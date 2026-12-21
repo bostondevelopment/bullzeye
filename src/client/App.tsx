@@ -5,15 +5,19 @@ import { Button, Logo, PaperGrid, Segmented, SYSTEM_OPTIONS } from './components
 import { AskScreen } from './screens/AskScreen';
 import { DoneScreen } from './screens/DoneScreen';
 import { RevealScreen } from './screens/RevealScreen';
+import { loadShot } from './shot/loader';
 import { liveStreak } from './state/progress';
 import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './state/reducer';
-import { revealViewOf } from './state/selectors';
+import { revealViewOf, shotOf } from './state/selectors';
 import { messageOf, useGame } from './state/useGame';
+import { useTheme } from './state/useMedia';
 
 const MODE_OPTIONS = [
   { value: 'daily' as const, label: 'Daily' },
   { value: 'practice' as const, label: 'Practice' },
 ];
+
+const PRELOAD_DELAY_MS = 300;
 
 export function App(props: { api: GameApi }) {
   const game = useGame(props.api);
@@ -25,6 +29,15 @@ export function App(props: { api: GameApi }) {
   useEffect(() => {
     mainRef.current?.querySelector<HTMLElement>('h2, .rating, #dh')?.focus({ preventScroll: true });
   }, [s.phase, answered]);
+
+  // Fetch Bully while the player is answering, after the page itself has settled. A failure here is quiet: the reveal has a plain target.
+  const theme = useTheme();
+  const asking = s.phase === 'ask';
+  useEffect(() => {
+    if (!asking) return;
+    const timer = setTimeout(() => void loadShot(theme).catch(() => undefined), PRELOAD_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [asking, theme]);
 
   const meta =
     s.mode === 'daily' && s.puzzle?.number
@@ -115,6 +128,7 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
         presentation={presentationOf(q, view.system)}
         view={view}
         receipt={receipt}
+        shot={shotOf(receipt, s.rules)}
         answered={s.receipts.length}
         total={puzzle.questions.length}
         score={totalOf(s.receipts)}

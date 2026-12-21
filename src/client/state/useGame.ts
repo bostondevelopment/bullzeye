@@ -14,7 +14,7 @@ import {
   saveProgress,
   saveSystem,
 } from './progress';
-import { currentQuestion, type GameState, gameReducer, initialState, totalOf } from './reducer';
+import { type Action, currentQuestion, type GameState, gameReducer, initialState, totalOf } from './reducer';
 
 export interface GameController {
   state: GameState;
@@ -31,10 +31,15 @@ export interface GameController {
 
 /** Owns the game: loads puzzles, submits guesses, keeps progress. Components only call these methods. */
 export function useGame(api: GameApi): GameController {
-  const [state, dispatch] = useReducer(gameReducer, initialState, (s) => ({ ...s, system: loadSystem() }));
+  const [state, render] = useReducer(gameReducer, initialState, (s) => ({ ...s, system: loadSystem() }));
   const [progress, setProgress] = useState<ProgressStore>(() => loadProgress());
   const latest = useRef({ state, progress });
   latest.current = { state, progress };
+  // Keeps `latest` current between renders: typing a number and pressing Enter commits it and locks it in one event.
+  const dispatch = useCallback((action: Action) => {
+    latest.current = { ...latest.current, state: gameReducer(latest.current.state, action) };
+    render(action);
+  }, []);
 
   const load = useCallback(
     async (mode: PuzzleMode) => {
@@ -49,7 +54,7 @@ export function useGame(api: GameApi): GameController {
         dispatch({ type: 'failed', message: messageOf(err) });
       }
     },
-    [api],
+    [api, dispatch],
   );
 
   useEffect(() => {
@@ -71,7 +76,7 @@ export function useGame(api: GameApi): GameController {
     } catch (err) {
       dispatch({ type: 'submitFailed', message: messageOf(err) });
     }
-  }, [api]);
+  }, [api, dispatch]);
 
   const today = dayKey(0);
   return {

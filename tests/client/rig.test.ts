@@ -1,0 +1,67 @@
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { createPoser, type Moment } from '../../src/client/shot/poses';
+import { RIG, scaleCharacter } from '../../src/client/shot/rigData';
+import { BANDS, type Reaction, RIM } from '../../src/domain/placement';
+
+const ART = join(process.cwd(), 'src/client/shot/art');
+const REACTIONS: Reaction[] = ['bull', 'inner', 'strong', 'outer', 'edge', 'miss'];
+
+const moment = (over: Partial<Moment>): Moment => ({
+  t: 0,
+  phase: 'ready',
+  reaction: 'bull',
+  draw: 0,
+  wobble: 0,
+  aim: 0,
+  nock: { x: 140, y: 160 },
+  hit: { x: 292, y: 150 },
+  sinceRelease: -1,
+  sinceImpact: -1,
+  reduced: false,
+  ...over,
+});
+
+describe('rig data', () => {
+  it('names only art that ships, and ships nothing else', () => {
+    const used = new Set(Object.values(RIG.parts).map((p) => p.file));
+    for (const f of used) expect(existsSync(join(ART, f)), f).toBe(true);
+    expect(readdirSync(ART).filter((f) => f.endsWith('.webp') && !used.has(f))).toEqual([]);
+  });
+
+  it('has the same rings as the placement rules', () => {
+    expect(BANDS.map((b) => b.outer)).toEqual(RIG.board.ringEdges);
+    expect(RIG.board.rimRadius / RIG.board.faceRadius).toBeCloseTo(RIM, 6);
+  });
+});
+
+describe('poses', () => {
+  it.each(REACTIONS)('%s uses only faces, hands and effects that exist, at finite positions', (reaction) => {
+    for (const k of [1, RIG.mobile.charScale]) {
+      const { pose } = createPoser(scaleCharacter(RIG, k), k);
+      for (let s = 0; s <= 1200; s += 40) {
+        const p = pose(moment({ phase: 'react', reaction, t: 1140 + s, sinceRelease: 340 + s, sinceImpact: s }));
+        expect(RIG.parts, p.face.eye).toHaveProperty(`face_eye_${p.face.eye}`);
+        expect(RIG.parts, p.face.mouth).toHaveProperty(`face_mouth_${p.face.mouth}`);
+        expect(RIG.parts, p.paw.draw).toHaveProperty(`paw_${p.paw.draw}`);
+        for (const e of Object.keys(p.face.extras)) expect(RIG.parts, e).toHaveProperty(`face_${e}`);
+        for (const v of [p.body.x, p.body.y, p.bow.x, p.bow.y, p.bow.rot, p.hand.draw.x, p.hand.draw.y]) {
+          expect(Number.isFinite(v)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('a perfect shot gets the highest jump', () => {
+    const { pose } = createPoser(RIG, 1);
+    const top = (reaction: Reaction) => {
+      let y = 0;
+      for (let s = 0; s < 1100; s += 10) {
+        y = Math.min(y, pose(moment({ phase: 'react', reaction, sinceRelease: s, sinceImpact: s, t: s })).body.y);
+      }
+      return y;
+    };
+    for (const r of REACTIONS.slice(1)) expect(top('bull')).toBeLessThan(top(r));
+  });
+});

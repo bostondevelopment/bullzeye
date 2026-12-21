@@ -1,0 +1,517 @@
+import type { Shot } from '../../domain/placement';
+import { clamp, D2R, easeInOut, easeOut, el, lerp, type Point, rng } from './math';
+import { createPoser, type Moment } from './poses';
+import { buildRig } from './rig';
+import { RIG, scaleCharacter, type Theme } from './rigData';
+
+export { loadArt } from './assets';
+
+/** Timeline in ms. The arrow lands 1.14 s in, and a miss a little later. */
+const READY = 200;
+const DRAW = 480;
+const HOLD = 120;
+const FLIGHT = 340;
+const RELEASE = READY + DRAW + HOLD;
+const SETTLE = 1100;
+const GRACE = 700;
+
+const SHAKE = { bull: 5.5, inner: 4.2, strong: 3.4, outer: 2.6, edge: 1.8, miss: 0 };
+const CHIPS = { bull: 0, inner: 1, strong: 0.9, outer: 0.75, edge: 0.6, miss: 0 };
+const CONFETTI = ['#e2472b', '#f4b72e', '#4f93bf', '#43936f', '#ffffff'];
+const SPARK = ['#f4b72e', '#ffffff'];
+const STRAW = ['#dcb868', '#b8923f', '#f7f0dc'];
+const TRAIL_MS = 150;
+/** A low miss sticks in the ground in front of the stand. */
+const GROUND: Point = { x: 232, y: 298 };
+
+interface Particle {
+  e: SVGElement;
+  age: number;
+  life: number;
+  ring?: { from: number; to: number; w: number };
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  rot: number;
+  vr: number;
+  g: number;
+  drag: number;
+  dust: boolean;
+}
+
+export interface SceneOptions {
+  shot: Shot;
+  theme: Theme;
+  /** Small screens draw the character larger. */
+  narrow: boolean;
+  /** Show the result at once: reduced motion, or a scene rebuilt after it has played. */
+  still: boolean;
+  onImpact(): void;
+  onSettled(): void;
+}
+
+export interface Scene {
+  /** Jumps to the settled result. */
+  skip(): void;
+  setTheme(theme: Theme): void;
+  destroy(): void;
+}
+
+/** Plays one shot inside an <svg viewBox="0 0 400 330">. Everything it creates or schedules is undone by destroy(). */
+export function playShot(svg: SVGElement, o: SceneOptions): Scene {
+  const { shot } = o;
+  const k = o.narrow ? RIG.mobile.charScale : 1;
+  const m = scaleCharacter(RIG, k);
+  const root = el('g', {}, svg);
+  const rig = buildRig(root, m, o.theme);
+  const { grip, pose } = createPoser(m, k);
+  const [cx, cy] = m.board.center;
+  const R = m.board.faceRadius;
+  const L = m.bow.arrowLen;
+  const nockX = (d: number) => m.bow.nockRest - m.bow.drawPx * d;
+
+  // ---- the shot
+  const inGround = shot.ring === 'off' && !shot.high;
+  const flyBy = shot.ring === 'off' && shot.high;
+  const hit = inGround ? GROUND : { x: cx + shot.x * R, y: cy + shot.y * R };
+  const aim = clamp(Math.atan2(hit.y - grip.y, hit.x - grip.x), -14 * D2R, 14 * D2R);
+  const dir = { x: Math.cos(aim), y: Math.sin(aim) };
+  const tip = { x: grip.x + (nockX(1) + L) * dir.x, y: grip.y + (nockX(1) + L) * dir.y };
+  const dist = Math.hypot(hit.x - tip.x, hit.y - tip.y);
+  const off = Math.acos(clamp((dir.x * (hit.x - tip.x) + dir.y * (hit.y - tip.y)) / dist, -1, 1));
+  const reach = dist / (2 * Math.max(0.35, Math.cos(off)));
+  const ctrl = { x: tip.x + dir.x * reach, y: tip.y + dir.y * reach };
+  const endLen = Math.hypot(hit.x - ctrl.x, hit.y - ctrl.y) || 1;
+  const end = { x: (hit.x - ctrl.x) / endLen, y: (hit.y - ctrl.y) / endLen };
+  const endAngle = Math.atan2(end.y, end.x);
+  const flight = flyBy ? FLIGHT * 1.45 : FLIGHT;
+  const past = flyBy ? 1.9 : 1; // how far along its path the arrow goes; above 1 it flies on past the target
+  const impactAt = RELEASE + flight;
+  const endAt = impactAt + SETTLE;
+
+  const pathAt = (u: number): Point => {
+    if (u > 1) return { x: hit.x + end.x * (u - 1) * dist, y: hit.y + end.y * (u - 1) * dist };
+    const [a, b, c] = [(1 - u) ** 2, 2 * (1 - u) * u, u * u];
+    return { x: a * tip.x + b * ctrl.x + c * hit.x, y: a * tip.y + b * ctrl.y + c * hit.y };
+  };
+  const angleAt = (u: number) => {
+    if (u >= 1) return endAngle;
+    const [a, b] = [2 * (1 - u), 2 * u];
+    return Math.atan2(a * (ctrl.y - tip.y) + b * (hit.y - ctrl.y), a * (ctrl.x - tip.x) + b * (hit.x - ctrl.x));
+  };
+
+  // ---- marks on the target: crowd ring, accuracy arc, distance label
+  const marks = el('g', {}, rig.board);
+  if (shot.crowdRadius !== null) {
+    const r = Math.max(3, shot.crowdRadius * R);
+    el('circle', { cx, cy, r, fill: 'none', stroke: '#f7f0dc', 'stroke-width': 4, opacity: 0.55 }, marks);
+    el(
+      'circle',
+      { cx, cy, r, fill: 'none', stroke: 'var(--crowd)', 'stroke-width': 2.4, 'stroke-dasharray': '5 4', class: 'cr' },
+      marks,
+    );
+  }
+  const arcR = m.board.rimRadius + 5;
+  const arcG = el('g', { transform: `rotate(-90 ${cx} ${cy})`, opacity: 0 }, marks);
+  el(
+    'circle',
+    { cx, cy, r: arcR, fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.12, 'stroke-width': 3 },
+    arcG,
+  );
+  const arc = el(
+    'circle',
+    { cx, cy, r: arcR, fill: 'none', stroke: 'var(--you)', 'stroke-width': 3.6, 'stroke-linecap': 'round' },
+    arcG,
+  );
+  const measured = !shot.perfect && shot.ring !== 'off';
+  const gap = el('g', { opacity: 0 }, marks);
+  const gapLine = el(
+    'path',
+    { fill: 'none', stroke: 'var(--ring-mark)', 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' },
+    gap,
+  );
+  if (measured) {
+    const label = el(
+      'text',
+      {
+        x: Math.min(hit.x + 4, o.narrow ? 352 : 366),
+        y: hit.y + (hit.y < cy ? -12 : 20),
+        'text-anchor': 'middle',
+        class: 'offby',
+      },
+      gap,
+    );
+    label.textContent = shot.offBy;
+  }
+
+  // ---- effects
+  const trail = Array.from({ length: 16 }, () =>
+    el('line', { 'stroke-linecap': 'round', stroke: '#ff8a6e', opacity: 0 }, rig.fx),
+  );
+  const rand = rng(7 + Math.round(shot.accuracy));
+  let particles: Particle[] = [];
+  let history: { x: number; y: number; a: number; t: number }[] = [];
+
+  function burst(b: {
+    kind: 'rect' | 'star' | 'dust';
+    n: number;
+    dir: number;
+    spread: number;
+    speed: number;
+    size: [number, number];
+    life: number;
+    g: number;
+    colors: string[];
+    drag?: number;
+  }) {
+    for (let i = 0; i < b.n; i++) {
+      const a = b.dir + (rand() - 0.5) * b.spread;
+      const v = b.speed * (0.45 + rand() * 0.75);
+      const fill = b.colors[Math.floor(rand() * b.colors.length)] ?? '#ffffff';
+      const s = lerp(b.size[0], b.size[1], rand());
+      const e =
+        b.kind === 'rect'
+          ? el('rect', { x: -s, y: -s / 2, width: s * 2, height: s, fill, rx: 0.6 }, rig.fx)
+          : b.kind === 'star'
+            ? el(
+                'path',
+                {
+                  d: `M0,${-s * 1.6} Q${s * 0.3},${-s * 0.3} ${s * 1.6},0 Q${s * 0.3},${s * 0.3} 0,${s * 1.6} Q${-s * 0.3},${s * 0.3} ${-s * 1.6},0 Q${-s * 0.3},${-s * 0.3} 0,${-s * 1.6}Z`,
+                  fill,
+                },
+                rig.fx,
+              )
+            : el('circle', { r: s, fill }, rig.fx);
+      particles.push({
+        e,
+        age: 0,
+        life: b.life * (0.7 + rand() * 0.6),
+        x: hit.x,
+        y: hit.y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        rot: rand() * 360,
+        vr: (rand() - 0.5) * 900,
+        g: b.g,
+        drag: b.drag ?? 0.9,
+        dust: b.kind === 'dust',
+      });
+    }
+  }
+  function ripple(from: number, to: number, life: number, stroke: string, w: number) {
+    const e = el('circle', { cx: hit.x, cy: hit.y, r: from, fill: 'none', stroke, 'stroke-width': w }, rig.fx);
+    const still = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0, g: 0, drag: 1, dust: false };
+    particles.push({ e, age: 0, life, ring: { from, to, w }, ...still });
+  }
+  function impactEffects() {
+    const back = Math.atan2(-end.y, -end.x);
+    if (inGround) {
+      burst({
+        kind: 'dust',
+        n: 6,
+        dir: -Math.PI / 2,
+        spread: 2.4,
+        speed: 0.07,
+        size: [3, 6],
+        life: 600,
+        g: -0.00003,
+        colors: ['#ffffff'],
+        drag: 0.94,
+      });
+      return;
+    }
+    if (flyBy) return;
+    if (shot.perfect) {
+      ripple(4, 54, 520, '#f1b52e', 4);
+      ripple(2, 80, 760, '#ffffff', 2);
+      burst({
+        kind: 'rect',
+        n: 26,
+        dir: -Math.PI / 2,
+        spread: Math.PI * 1.9,
+        speed: 0.34,
+        size: [2.2, 3.8],
+        life: 900,
+        g: 0.00055,
+        colors: CONFETTI,
+      });
+      burst({
+        kind: 'star',
+        n: 8,
+        dir: back,
+        spread: Math.PI * 2,
+        speed: 0.22,
+        size: [2, 3.4],
+        life: 640,
+        g: 0.0001,
+        colors: SPARK,
+      });
+      return;
+    }
+    const f = CHIPS[shot.reaction];
+    ripple(3, 18 + 14 * f, 360, '#ffffff', 2.5);
+    burst({
+      kind: 'rect',
+      n: Math.round(11 * f),
+      dir: back,
+      spread: 1.7,
+      speed: 0.2 * f + 0.08,
+      size: [1.6, 2.8],
+      life: 520,
+      g: 0.0007,
+      colors: STRAW,
+    });
+    burst({
+      kind: 'dust',
+      n: 4,
+      dir: back,
+      spread: 1.2,
+      speed: 0.05,
+      size: [3, 5],
+      life: 480,
+      g: -0.00004,
+      colors: ['#ffffff'],
+      drag: 0.94,
+    });
+    if (shot.reaction === 'inner') {
+      burst({
+        kind: 'star',
+        n: 4,
+        dir: back,
+        spread: 2.4,
+        speed: 0.16,
+        size: [1.8, 2.6],
+        life: 520,
+        g: 0.0001,
+        colors: SPARK,
+      });
+    }
+  }
+  function stepParticles(dt: number) {
+    particles = particles.filter((p) => {
+      p.age += dt;
+      const f = p.age / p.life;
+      if (f >= 1) {
+        p.e.remove();
+        return false;
+      }
+      if (p.ring) {
+        p.e.setAttribute('r', lerp(p.ring.from, p.ring.to, easeOut(f)).toFixed(2));
+        p.e.setAttribute('opacity', ((1 - f) * 0.9).toFixed(3));
+        p.e.setAttribute('stroke-width', Math.max(0.3, p.ring.w * (1 - f)).toFixed(2));
+        return true;
+      }
+      const slow = p.drag ** (dt / 16);
+      p.vy += p.g * dt;
+      p.vx *= slow;
+      if (p.dust) p.vy *= slow;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += (p.vr * dt) / 1000;
+      const size = p.dust ? 1 + f * 1.4 : 1 - 0.4 * f;
+      p.e.setAttribute(
+        'transform',
+        `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)}) scale(${size.toFixed(2)})`,
+      );
+      p.e.setAttribute('opacity', (p.dust ? 0.5 * (1 - f) : clamp((1 - f) * 2)).toFixed(3));
+      return true;
+    });
+  }
+  function clearEffects() {
+    for (const p of particles) p.e.remove();
+    particles = [];
+    history = [];
+    for (const l of trail) l.setAttribute('opacity', '0');
+  }
+
+  // ---- one frame
+  let still = o.still;
+  let t = 0;
+
+  function momentAt(): Moment {
+    const sinceRelease = t >= RELEASE ? t - RELEASE : -1;
+    const sinceImpact = t >= impactAt ? t - impactAt : -1;
+    const twang = Math.exp(-sinceRelease / 70) * Math.cos(sinceRelease / 13);
+    let phase: Moment['phase'] = 'react';
+    let draw = 0;
+    let wobble = 0;
+    if (t < READY) phase = 'ready';
+    else if (t < READY + DRAW) {
+      phase = 'draw';
+      draw = easeInOut((t - READY) / DRAW);
+    } else if (t < RELEASE) {
+      phase = 'hold';
+      draw = 1;
+      wobble = 0.1 * Math.sin(t / 17) * clamp((t - READY - DRAW) / 60);
+    } else {
+      wobble = twang;
+      if (t < impactAt) phase = 'flight';
+    }
+    const nock = { x: grip.x + nockX(draw) * dir.x, y: grip.y + nockX(draw) * dir.y };
+    return {
+      t,
+      phase,
+      reaction: shot.reaction,
+      draw,
+      wobble,
+      aim,
+      nock,
+      hit,
+      sinceRelease,
+      sinceImpact,
+      reduced: still,
+    };
+  }
+
+  function render() {
+    const c = momentAt();
+    const s = c.sinceImpact;
+    rig.apply(pose(c));
+
+    // the target shudders on impact
+    let shake = '';
+    if (s >= 0 && !still && !flyBy && !inGround) {
+      const amp = SHAKE[shot.reaction];
+      const rot = amp * Math.exp(-s / 150) * Math.sin(s / 17);
+      const dx = amp * 0.35 * Math.exp(-s / 120) * Math.cos(s / 17);
+      shake = `translate(${dx.toFixed(2)},0) rotate(${rot.toFixed(2)} ${cx} ${cy + R * 1.2})`;
+    }
+    rig.board.setAttribute('transform', shake);
+
+    // arrow: on the string, in the air, or stuck
+    const inTarget = c.phase === 'react' && !flyBy && !inGround;
+    rig.setStuck(inTarget, endAngle / D2R);
+    rig.setHole(inTarget ? hit : null);
+    rig.arrow.setAttribute('opacity', c.phase === 'react' && flyBy ? '0' : '1');
+    if (c.phase === 'flight') {
+      const x = c.sinceRelease / flight;
+      const u = (1 - (1 - x) ** 1.7) * past;
+      const p = pathAt(u);
+      const a = angleAt(u) + (still ? 0 : 0.035 * Math.sin(c.sinceRelease / 18) * (1 - x));
+      rig.arrow.setAttribute(
+        'transform',
+        `translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${(a / D2R).toFixed(2)})`,
+      );
+      history.push({ ...p, a, t });
+    } else if (c.phase === 'react') {
+      const sink = lerp(1, inGround ? 0.8 : 1, easeOut(still ? 1 : clamp(s / 110)));
+      const quiver = still ? 0 : 7 * Math.exp(-s / 90) * Math.sin(s / 11);
+      rig.arrow.setAttribute(
+        'transform',
+        `${inGround ? '' : shake} translate(${hit.x.toFixed(2)},${hit.y.toFixed(2)}) rotate(${(endAngle / D2R + quiver).toFixed(2)}) scale(${sink.toFixed(3)},1)`,
+      );
+    } else {
+      const lx = nockX(c.draw) + L;
+      rig.arrow.setAttribute(
+        'transform',
+        `translate(${(grip.x + lx * dir.x).toFixed(2)},${(grip.y + lx * dir.y).toFixed(2)}) rotate(${(aim / D2R).toFixed(2)})`,
+      );
+    }
+
+    history = history.filter((h) => h.t >= t - TRAIL_MS);
+    trail.forEach((line, i) => {
+      const a = history[i];
+      const b = history[i + 1];
+      if (still || !a || !b || c.phase !== 'flight') {
+        line.setAttribute('opacity', '0');
+        return;
+      }
+      const tail = (h: typeof a) => [h.x - Math.cos(h.a) * L * 0.9, h.y - Math.sin(h.a) * L * 0.9] as const;
+      const [x1, y1] = tail(a);
+      const [x2, y2] = tail(b);
+      const fresh = 1 - (t - a.t) / TRAIL_MS;
+      for (const [n, v] of Object.entries({ x1, y1, x2, y2 })) line.setAttribute(n, v.toFixed(2));
+      line.setAttribute('stroke-width', lerp(0.6, 5, fresh).toFixed(2));
+      line.setAttribute('opacity', (fresh * 0.55).toFixed(3));
+    });
+
+    // the bird leaves when the arrow comes
+    const gone = clamp((c.sinceRelease - 150) / 700);
+    rig.setBird(gone, gone > 0 ? 1 + (Math.floor(t / 55) % 4) : 0, still ? 0 : Math.sin(t / 260) * 0.6);
+
+    // marks draw themselves in after the hit
+    if (s >= 0) {
+      const sweep = still ? 1 : easeOut(clamp((s - 140) / 760));
+      const around = 2 * Math.PI * arcR;
+      arcG.setAttribute('opacity', '1');
+      arc.setAttribute('stroke-dasharray', `${((around * shot.accuracy * sweep) / 100).toFixed(1)} 900`);
+      if (measured) {
+        const g = still ? 1 : easeOut(clamp((s - 200) / 260));
+        gapLine.setAttribute('d', `M${cx},${cy} L${lerp(cx, hit.x, g).toFixed(1)},${lerp(cy, hit.y, g).toFixed(1)}`);
+        gap.setAttribute('opacity', clamp(g * 1.4).toFixed(2));
+      }
+    }
+  }
+
+  // ---- clock
+  let raf = 0;
+  let last = 0;
+  let landed = false;
+  let settled = false;
+  let alive = true;
+
+  function land() {
+    if (landed) return;
+    landed = true;
+    if (!still) impactEffects();
+    o.onImpact();
+  }
+  function settle() {
+    if (settled) return;
+    settled = true;
+    clearEffects();
+    o.onSettled();
+  }
+  /** Straight to the settled picture, with no effects left in the air. */
+  function finish() {
+    cancelAnimationFrame(raf);
+    clearEffects();
+    still = true;
+    t = endAt;
+    render();
+    land();
+    settle();
+  }
+  function tick(now: number) {
+    if (!alive) return;
+    // Real time, so a slow phone drops frames instead of stretching the shot. A long pause (a hidden tab) counts as one step.
+    const dt = clamp(now - last, 0, 100);
+    last = now;
+    const before = t;
+    t = Math.min(endAt, t + dt);
+    // never step over the landing in one frame: the hit itself is always drawn
+    if (before < impactAt && t > impactAt + 20) t = impactAt;
+    stepParticles(dt);
+    render();
+    if (t >= impactAt) land();
+    if (t < endAt) raf = requestAnimationFrame(tick);
+    else settle();
+  }
+
+  // If the browser stops drawing (a hidden tab, a stalled phone), the result still arrives on time.
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+
+  if (still) finish();
+  else {
+    deadline = setTimeout(() => {
+      if (alive && !settled) finish();
+    }, endAt + GRACE);
+    render();
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+
+  return {
+    skip() {
+      if (alive && !settled) finish();
+    },
+    setTheme: rig.setTheme,
+    destroy() {
+      alive = false;
+      clearTimeout(deadline);
+      cancelAnimationFrame(raf);
+      root.remove();
+    },
+  };
+}

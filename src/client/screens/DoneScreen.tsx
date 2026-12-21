@@ -2,11 +2,12 @@ import { useState } from 'preact/hooks';
 import type { GuessReceipt, QuestionDTO, ScoringRulesDTO } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
 import { fmt, verdict } from '../../domain/format';
+import { ringName } from '../../domain/placement';
 import { ratingFor } from '../../domain/score';
 import { buildShareText } from '../../domain/share';
 import { Button, Card } from '../components/chrome';
 import { DoneTarget } from '../components/target';
-import { revealViewOf } from '../state/selectors';
+import { revealViewOf, shotOf } from '../state/selectors';
 
 export interface DoneScreenProps {
   mode: 'daily' | 'practice';
@@ -28,6 +29,7 @@ export function DoneScreen(p: DoneScreenProps) {
   const head = daily ? `BullzEye No. ${p.puzzleNumber ?? ''}` : 'BullzEye practice';
   const shareText = buildShareText(p.receipts, p.rules, head, daily ? p.streak : null);
   const views = p.receipts.map((r, i) => revealViewOf(r, p.questions[i] as QuestionDTO, p.system));
+  const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r, p.rules) }));
 
   const copy = async () => {
     try {
@@ -52,10 +54,8 @@ export function DoneScreen(p: DoneScreenProps) {
       </div>
       <p class="rating">{ratingFor(total, p.rules.ratings)}</p>
       <DoneTarget
-        shots={p.receipts.map((r, i) => {
-          const v = views[i];
-          return { key: r.questionId, guess: v?.guess ?? 0, truth: v?.truth ?? 1, errorDecades: r.score.errorDecades };
-        })}
+        shots={shots}
+        label={`Your five arrows. ${shots.map(({ shot }, i) => `${i + 1}: ${shot.perfect ? 'bullseye' : ringName(shot.ring)}`).join(', ')}.`}
       />
       <ul class="rows">
         {p.receipts.map((r, i) => {

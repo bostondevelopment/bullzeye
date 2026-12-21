@@ -103,21 +103,27 @@
   color: var(--crowd-ink);
 }
 .verdict {
-  margin: 20px 0 0;
+  margin: 6px 0 0;
   font-size: 18px;
   font-weight: 600;
   font-variation-settings: "wdth" 85;
+}
+.note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 .scoreline {
   display: flex;
   align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 6px 0 0;
+  margin: 14px 0 0;
 }
 .scoreline strong {
   font: 600 40px / 1 var(--font-mono);
   letter-spacing: -0.03em;
+  color: var(--you);
   font-variant-numeric: tabular-nums;
 }
 .scoreline span {
@@ -137,6 +143,15 @@
   gap: 10px;
   flex-wrap: wrap;
   margin-top: 20px;
+}
+/* Next stays in reach while the answer scrolls under it */
+.actions.stay {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  margin: 12px 0 -12px;
+  padding: 10px 0 max(12px, env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
 }
 
 /* done */

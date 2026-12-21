@@ -41,6 +41,7 @@ test.describe('guessing', () => {
     await page.getByLabel('Or type a number').fill('300');
     await page.keyboard.press('Enter');
     await expect(page.locator('.verdict')).toBeVisible();
+    await expect(page.locator('.trio .y dd')).toHaveText('300');
   });
 
   test('the lock button locks the guess and is disabled while it is sent', async ({ page }) => {

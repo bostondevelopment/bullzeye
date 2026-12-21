@@ -35,7 +35,7 @@ Open http://localhost:5173. Edits to components, styles, server code and `data/*
 
 The end-to-end suite (`tests/e2e/`, Playwright) plays the real game in Chromium, against the production build. Run `npm run e2e:install` once, then `npm run e2e`.
 
-The suite covers daily and practice play, guessing by slider, keyboard and typing, unit conversion, persistence across reloads, the 360 px layout, and axe accessibility checks on each screen. It pins the clock to 20 December 2026 and blocks external fonts, so runs are repeatable.
+The suite covers the shot (every ring and reaction, skipping, reduced motion, themes, missing art), daily and practice play, guessing by slider, keyboard and typing, unit conversion, persistence across reloads, the 360 px layout, and axe accessibility checks on each screen. It pins the clock to 20 December 2026 and blocks external fonts, so runs are repeatable.
 
 Write a new browser test when a flow crosses screens or reaches the saved state. Put logic that needs no browser in a unit test.
 
@@ -54,6 +54,7 @@ src/
     api/                 the GameApi port and its HTTP and in-page transports
     state/               pure reducer, selectors, progress store, useGame hook
     components/          presentational components
+    shot/                the animated reveal and its art, loaded on demand
     screens/             Ask, Reveal and Done
   styles/                design tokens and stylesheets
 scripts/                 Vite dev API bridge, example generator

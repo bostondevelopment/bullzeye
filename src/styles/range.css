@@ -1,20 +1,133 @@
-/* archery visuals */
+/* the shot: Bully's scene, or the plain target in the same space */
+.shot {
+  margin: 16px 0 0;
+  position: relative;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 400 / 330;
+  border-radius: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--rule) 40%, var(--surface));
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+[data-shot="playing"] .scene,
+[data-shot="done"] .scene {
+  animation: fadein 0.2s ease;
+}
+.offby {
+  font:
+    italic 10.5px Georgia,
+    serif;
+  fill: var(--ring-mark);
+  paint-order: stroke;
+  stroke: var(--ring-white);
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+}
+.plain {
+  display: block;
+  height: 100%;
+  margin: 0 auto;
+}
+.skip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom-left-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  font: 600 12px / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.skip:focus-visible {
+  outline-offset: -3px;
+}
+.callout {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 15px / 1.4 var(--font-display);
+  font-variation-settings: "wdth" 80;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.25s ease 0.16s,
+    transform 0.25s ease 0.16s;
+}
+.callout.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* on a phone the label would cover the target stand, so it sits under the picture */
+@media (max-width: 560px) {
+  .offby {
+    font-size: 14px;
+  }
+  .callout {
+    position: static;
+    width: fit-content;
+    margin: 8px auto 0;
+    transform: translateY(8px);
+  }
+  .callout.on {
+    transform: none;
+  }
+}
+/* the answer waits for the arrow. Only opacity changes, so nothing moves and screen readers have it throughout */
+.answer > * {
+  transition: opacity 0.2s ease;
+}
+.answer.pending > * {
+  opacity: 0;
+}
+
+/* targets drawn on their own */
 .range {
   margin: 18px 0 0;
   display: grid;
   justify-items: center;
   gap: 6px;
 }
-.bowscene {
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  overflow: visible;
-}
 .board {
   width: min(100%, 270px);
   height: auto;
-  overflow: visible;
+}
+.num {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  fill: var(--on-you);
+}
+.shaft {
+  fill: none;
+  stroke: var(--you);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.shaft.halo {
+  stroke: var(--ring-white);
+  stroke-width: 5;
+}
+.shaft.vanes {
+  stroke-width: 2;
 }
 .range .legend {
   display: flex;
@@ -36,43 +149,11 @@
 .lg.you {
   --c: var(--you);
 }
-.lg.crowd {
-  --c: var(--crowd);
-}
-.lg.crowd::before {
-  border-top-style: dashed;
-}
-.flyer {
-  animation: fly 2.1s linear forwards;
-}
 .stuck {
-  animation: thunk 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 1.25s backwards;
+  animation: thunk 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 .cring {
-  animation: fadein 0.5s ease 1.4s backwards;
-}
-@keyframes fly {
-  0% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  45% {
-    transform: translateX(-24px);
-    opacity: 1;
-  }
-  46% {
-    transform: translateX(-24px);
-    opacity: 1;
-  }
-  58% {
-    transform: translateX(232px);
-    opacity: 1;
-  }
-  59%,
-  100% {
-    transform: translateX(232px);
-    opacity: 0;
-  }
+  animation: fadein 0.5s ease 0.15s backwards;
 }
 @keyframes thunk {
   from {
@@ -90,10 +171,14 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flyer,
   .stuck,
-  .cring {
+  .cring,
+  .shot .scene {
     animation: none;
+  }
+  .callout,
+  .answer > * {
+    transition: none;
   }
 }
 .mark {

@@ -17,6 +17,8 @@ Every colour is a token in `src/styles/tokens.css`. Components and other stylesh
 | `--crowd`     | `#0a7a84` | `#3cc0cb` | **The crowd**, always  |
 | `--crowd-ink` | `#07646d` | `#6fd6de` | Crowd-coloured text    |
 
+The target rings have their own tokens (`--ring-gold` to `--ring-mark`), sampled from the painted target and the same in both themes. Use them only on targets.
+
 Colour meaning is fixed. Vermilion is always the player, teal is always the crowd, and ink is always the truth. Do not reuse them for anything else. Light is the default. Dark follows `prefers-color-scheme`, or `data-theme="dark"` on the root element.
 
 Body text must reach 4.5:1 contrast in both themes.
@@ -43,8 +45,27 @@ Body text must reach 4.5:1 contrast in both themes.
 
 ## Motion
 
-- One orchestrated moment: the bow draws and releases on reveal. The pins and crowd band then settle in.
-- `prefers-reduced-motion` turns the bow scene into a still image.
+- One orchestrated moment: Bully takes the shot on reveal. The arrow lands after about 1.1 s and the numbers appear with it.
+- The player never waits for it. Next is on screen and works throughout, and Skip or a tap on the picture shows the result at once.
+- `prefers-reduced-motion` shows the settled result straight away, with no effects.
+
+## The shot
+
+`src/domain/placement.ts` decides where a guess lands. The arrow, the crowd ring, Bully's reaction, the caption, the screen-reader text and the results target all read from it.
+
+| Ring           | Unrounded accuracy | Reaction | Caption                                  | Share square |
+| -------------- | ------------------ | -------- | ---------------------------------------- | ------------ |
+| Gold           | 90 to 100          | `inner`  | So close! (Bullseye! if it shows as 100) | green        |
+| Red            | 80 to below 90     | `strong` | Nice shot                                | green        |
+| Light blue     | 50 to below 80     | `outer`  | On the board                             | yellow       |
+| Navy           | 20 to below 50     | `edge`   | A bit wide                               | orange       |
+| White          | 10 to below 20     | `edge`   | Barely!                                  | red          |
+| Off the target | below 10           | `miss`   | Whoops…                                  | red          |
+
+- An accuracy that shows as 100 lands on the exact centre and gets the `bull` reaction.
+- Scores and share squares use the rounded accuracy. When rounding up crosses a ring (79.6 scores 80), the reveal says so in one line.
+- The animation and its art are a separate download, fetched while the player answers and only for the current theme. If any of it fails, or is still loading 1.2 s into the reveal, the plain target shows the same shot.
+- The art comes from the approved `bully5` set. Change it there, then run `python3 -I scripts/artkit/export_production.py`. Do not edit `src/client/shot/art` or `rig.json` by hand.
 
 ## Accessibility
 
@@ -68,7 +89,9 @@ src/client/
   components/          presentational; no fetching, no game rules
     chrome.tsx         PaperGrid, Logo, Segmented, Button, Card, StatusBar
     ruler.tsx          Axis, AskRuler, RevealRuler
-    target.tsx         archery board: RevealTarget, DoneTarget
+    ShotScene.tsx      the reveal: loads, plays, skips and falls back
+    target.tsx         targets drawn on their own: PlainTarget, DoneTarget
+  shot/                Bully: rig, poses, timeline and art (loaded on demand)
   screens/             one per phase; compose components, take plain props
     AskScreen.tsx
     RevealScreen.tsx

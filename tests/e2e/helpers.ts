@@ -50,7 +50,13 @@ export async function playRound(page: Page): Promise<number> {
   return total;
 }
 
+/** Waits until the shot has finished, whichever target is showing. */
+export async function shotSettled(page: Page): Promise<void> {
+  await expect(page.locator('.shot')).toHaveAttribute('data-shot', /done|plain/);
+}
+
 /** Waits for CSS animations (the pin drop, the bow) to finish, so contrast is measured on settled colours. */
 export async function settleAnimations(page: Page): Promise<void> {
+  if (await page.locator('.shot').count()) await shotSettled(page);
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
 }

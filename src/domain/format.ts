@@ -41,12 +41,15 @@ export function parseNum(s: string): number | null {
   return v > 0 && Number.isFinite(v) ? v : null;
 }
 
+/** The ratio at which accuracy stops rounding to 100 (0.2 decades per half). "Spot on" and a score of 100 go together. */
+const SPOT_ON = 10 ** (0.2 * Math.log2(100 / 99.5));
+
 /** How a guess compares with the truth, in words. */
 export function verdict(guess: number, truth: number): string {
   const ratio = guess / truth;
   const r = ratio >= 1 ? ratio : 1 / ratio;
   const dir = ratio >= 1 ? 'too high' : 'too low';
-  if (r < 1.005) return 'Spot on.';
+  if (r < SPOT_ON) return 'Spot on.';
   if (r < 1.2) return `${(Math.abs(ratio - 1) * 100).toFixed(1).replace(/\.0$/, '')}% ${dir}.`;
   return `×${r >= 10 ? r.toFixed(0) : r.toFixed(1)} ${dir}.`;
 }

@@ -13,6 +13,15 @@
   --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --pad: 10px;
+  /* target rings, as painted; the same by day and night */
+  --ring-gold: #f0b934;
+  --ring-red: #dc5236;
+  --ring-blue: #5b97c9;
+  --ring-navy: #24365c;
+  --ring-white: #f3ead6;
+  --ring-rim: #c4934a;
+  --ring-line: #2a1913;
+  --ring-mark: #d4381c;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {

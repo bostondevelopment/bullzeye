@@ -6,6 +6,14 @@ export interface ScoringParams {
   maxBonus: number;
 }
 
+/** Accuracy before rounding, 0 to `maxAccuracy`. Works from a stored receipt, so past games need no migration. */
+export function exactAccuracy(
+  errorDecades: number,
+  params: Pick<ScoringParams, 'halfLifeDecades' | 'maxAccuracy'>,
+): number {
+  return params.maxAccuracy * 0.5 ** (errorDecades / params.halfLifeDecades);
+}
+
 /**
  * Scores one guess. Accuracy halves every `halfLifeDecades` of error.
  * Bonus is earned for being closer to the truth than the crowd median.
@@ -13,7 +21,7 @@ export interface ScoringParams {
 export function scoreGuess(truth: number, guess: number, crowdMedian: number, params: ScoringParams): ScoreDTO {
   const errorDecades = Math.abs(Math.log10(guess / truth));
   const crowdErrorDecades = Math.abs(Math.log10(crowdMedian / truth));
-  const accuracy = Math.round(params.maxAccuracy * 0.5 ** (errorDecades / params.halfLifeDecades));
+  const accuracy = Math.round(exactAccuracy(errorDecades, params));
   const share = crowdErrorDecades > 0 ? Math.max(0, Math.min(1, 1 - errorDecades / crowdErrorDecades)) : 0;
   const bonus = crowdErrorDecades > 0 ? Math.round(params.maxBonus * share) : 0;
   return { accuracy, bonus, total: accuracy + bonus, errorDecades, crowdErrorDecades };
