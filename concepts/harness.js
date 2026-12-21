@@ -89,11 +89,12 @@ export function mount(cfg) {
 
   function makePlan() {
     const tier = S.tier;
-    const rad = radiusFrac(tier.acc) * B.R;
+    const rf = cfg.radiusFn ? cfg.radiusFn(tier.acc) : radiusFrac(tier.acc);
+    const rad = rf * B.R;
     const ar = ANG[tier.id] * D2R;
     let hit = { x: B.cx + rad * Math.cos(ar), y: B.cy + S.dir * rad * Math.sin(ar) };
     if (tier.id === 'bull') hit = { x: B.cx + 0.6, y: B.cy + 0.4 };
-    let miss = tier.id === 'miss';
+    let miss = cfg.missFn ? cfg.missFn(rf, tier) : tier.id === 'miss';
     const ground = miss && S.dir < 0 && cfg.ground;
     if (ground) { hit = { x: cfg.ground.x, y: cfg.ground.y }; miss = false; }
     let aim = Math.atan2(hit.y - G.y, hit.x - G.x);
@@ -220,7 +221,7 @@ export function mount(cfg) {
       const u = (1 - (1 - x) ** 1.7) * P.uEnd;
       const p = bez(P, u);
       const ang = tang(P, u) + (S.reduced ? 0 : 0.035 * Math.sin(c.sinceRelease / 18) * (1 - x));
-      tr = `translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${(ang / D2R).toFixed(2)})`;
+      tr = `translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${(ang / D2R).toFixed(2)}) scale(${lerp(1, cfg.endScale ?? 1, easeOut(Math.min(1, x * 1.15))).toFixed(3)})`;
       S.hist.push({ x: p.x, y: p.y, a: ang, t });
       if (!S.reduced && P.miss && !S.fired.whoosh && u > 1) { S.fired.whoosh = 1; }
     } else if (c.phase === 'react') {
@@ -233,7 +234,7 @@ export function mount(cfg) {
         const k = S.reduced ? 1 : clamp(s / 110);
         const sx = lerp(1, P.ground ? (cfg.groundEmbed ?? 0.78) : (cfg.embed ?? 0.42), easeOut(k));
         const wob = S.reduced ? 0 : 7 * Math.exp(-s / 90) * Math.sin(s / 11);
-        tr = `${P.ground ? '' : bt} translate(${P.hit.x.toFixed(2)},${P.hit.y.toFixed(2)}) rotate(${(Math.atan2(P.endT.y, P.endT.x) / D2R + wob).toFixed(2)}) scale(${sx.toFixed(3)},1)`;
+        tr = `${P.ground ? '' : bt} translate(${P.hit.x.toFixed(2)},${P.hit.y.toFixed(2)}) rotate(${(Math.atan2(P.endT.y, P.endT.x) / D2R + wob).toFixed(2)}) scale(${(sx * (cfg.endScale ?? 1)).toFixed(3)},${cfg.endScale ?? 1})`;
       }
     } else {
       const lx = nockX(c.d) + L;
@@ -246,7 +247,7 @@ export function mount(cfg) {
     // trail
     const cut = t - 150;
     S.hist = S.hist.filter((h) => h.t >= cut);
-    const pts = S.hist.map((h) => ({ x: h.x - Math.cos(h.a) * L * 0.9, y: h.y - Math.sin(h.a) * L * 0.9, age: (t - h.t) / 150 }));
+    const pts = S.hist.map((h) => ({ x: h.x - Math.cos(h.a) * L * (cfg.endScale ?? 1) * 0.9, y: h.y - Math.sin(h.a) * L * (cfg.endScale ?? 1) * 0.9, age: (t - h.t) / 150 }));
     trailLines.forEach((ln, i) => {
       const a = pts[i];
       const b = pts[i + 1];

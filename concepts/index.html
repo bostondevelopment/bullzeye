@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BullzEye archery concepts</title>
+<link rel="stylesheet" href="./shell.css">
+<style>
+.wide { max-width: 1280px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+iframe { width: 100%; height: 880px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="veil"></div>
+<div class="wrap wide">
+  <h1 class="mark">Bull<span class="bz">z</span>Eye <span style="font-size:18px;font-weight:600">archery concepts</span></h1>
+  <p class="tag">Prototypes only · same timeline and scoring tiers · not part of the shipped build</p>
+  <div class="row" style="margin-top:12px" id="bar"></div>
+  <div class="grid">
+    <iframe data-f="a-mascot.html" title="Concept A"></iframe>
+    <iframe data-f="b-notebook.html" title="Concept B"></iframe>
+    <iframe data-f="c-scene.html" title="Concept C"></iframe>
+  </div>
+</div>
+<script>
+const tiers = [['bull', 'Bullseye'], ['inner', 'Inner'], ['strong', 'Strong'], ['outer', 'Outer'], ['edge', 'Edge'], ['miss', 'Miss'], ['miss&dir=down', 'Miss (low)']];
+const bar = document.getElementById('bar');
+const go = (t, theme) => document.querySelectorAll('iframe').forEach((f) => { f.src = `${f.dataset.f}?tier=${t}${theme ? '&theme=dark' : ''}`; });
+let dark = false, cur = 'strong';
+for (const [id, label] of tiers) { const b = document.createElement('button'); b.className = 'sw'; b.textContent = label; b.onclick = () => { cur = id; go(id, dark); }; bar.appendChild(b); }
+const d = document.createElement('button'); d.className = 'sw'; d.textContent = 'Dark'; d.onclick = () => { dark = !dark; d.setAttribute('aria-pressed', dark); go(cur, dark); }; bar.appendChild(d);
+go(cur, false);
+</script>
+</body>
+</html>

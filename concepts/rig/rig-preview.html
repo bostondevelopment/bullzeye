@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image-driven rig preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shell.css">
+<style>
+:root { --gold: #f1b52e; --r4: #e2472b; --r5: #f4b72e; --r3: #4f93bf; --tunic-l: #43936f; --straw: #dcb868; --straw-d: #b8923f; --r1: #f7f0dc; --trail: #ff8a6e; --fx2: #ffffff; --shadow: rgba(30,40,30,.22); --line: #2a1913; --cr: #0a7a84; --verm: #d4381c; }
+:root[data-theme="dark"] { --trail: #ff8a6e; --shadow: rgba(0,0,0,.35); --cr: #3cc0cb; --verm: #ff6b4a; }
+#arrow.stuck .flight { display: none; }
+#arrow:not(.stuck) .stuckimg { display: none; }
+.sw.small { padding: 5px 8px; }
+.meta { font: 500 11px var(--font-mono); color: var(--muted); margin: 6px 0 0; }
+.links a { color: var(--ink); font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin-right: 12px; }
+</style>
+</head>
+<body>
+<div class="veil"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1 class="mark">Bull<span class="bz">z</span>Eye</h1><p class="tag" id="tag">Image-driven rig · loading…</p></div>
+    <div class="switches"><button class="sw" id="theme" aria-pressed="false">Dark</button><button class="sw" id="reduce">Reduced motion</button></div>
+  </div>
+  <section class="card">
+    <p class="eyebrow">Question 3 of 5 · Population</p>
+    <h2>How many people live in Lagos, Nigeria?</h2>
+    <div class="stagebox">
+      <svg id="stage" viewBox="0 0 400 330" role="img" aria-label="Bully the bull archer, built from separate image parts, shoots at a target.">
+        <g id="world"></g>
+      </svg>
+      <div class="caption" id="caption"></div>
+    </div>
+    <p class="meta" id="readout"></p>
+    <p class="scoreline off" id="score"><strong id="scoreNum">+0</strong><span id="scoreSub"></span></p>
+    <p class="note" id="verdict" style="margin:2px 0 0"></p>
+    <div class="actions"><button class="btn" id="replay">Replay shot</button></div>
+    <div class="lab">
+      <h3>Accuracy tier</h3><div class="row" id="tiers"></div>
+      <h3>Arrow placement (display only; scoring is untouched)</h3>
+      <div class="row" id="rings"></div>
+      <h3>Overlays</h3>
+      <div class="row"><button class="sw small" id="tGauge" aria-pressed="true">Accuracy ring</button><button class="sw small" id="tDim" aria-pressed="true">Dimension line</button><button class="sw small" id="tDebug" aria-pressed="false">Skeleton</button><button class="sw small" id="dir" aria-pressed="false">Guess too high</button></div>
+      <div class="scrub">Scrub<input id="scrub" type="range" min="0" max="2400" value="0"></div>
+      <p class="links" style="margin:12px 0 0"><a href="pivot-tool.html" id="toolLink">Pivot tool</a><a href="../a-mascot.html">Compare: concept A (vector)</a><a href="../index.html">All concepts</a></p>
+    </div>
+  </section>
+</div>
+<script type="module">
+import { mount, TIERS, radiusFrac, el, clamp, easeOut } from '../harness.js';
+import { loadManifest, preload, buildRig } from './rig.js';
+import { makeFrame } from './bully-pose.js';
+
+const $ = (s) => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+const set = q.get('set') || 'placeholder';
+const source = q.get('manifest') === 'local' ? 'local' : 'disk';
+const m = await loadManifest(set, source);
+await preload(m);
+const rig = buildRig($('#world'), m);
+$('#tag').textContent = `Image-driven rig · art set “${set}” · manifest ${source}`;
+$('#toolLink').href = `pivot-tool.html?set=${set}${source === 'local' ? '&manifest=local' : ''}`;
+
+// ---- arrow placement modes (display only) -------------------------------------
+const PROPOSED = [[100, 0], [90, 0.22], [75, 0.44], [50, 0.68], [25, 1.0], [24, 1.15], [0, 1.6]];
+const pw = (tab) => (acc) => {
+  for (let i = 0; i < tab.length - 1; i++) {
+    const [a0, r0] = tab[i], [a1, r1] = tab[i + 1];
+    if (acc <= a0 && acc >= a1) return r0 + ((r1 - r0) * (a0 - acc)) / (a0 - a1);
+  }
+  return 1.6;
+};
+const MODES = {
+  proposed: { label: 'Proposed: accuracy bands', fn: pw(PROPOSED) },
+  current: { label: 'Current game: error-based', fn: (acc) => Math.min(1.17, (0.2 * Math.log2(100 / Math.max(acc, 0.1))) / 0.8) },
+  prototype: { label: 'Prototype table', fn: null },
+};
+const state = { mode: q.get('ring') in MODES ? q.get('ring') : 'proposed', gauge: true, dim: true };
+const radiusFn = (acc) => (MODES[state.mode].fn ? MODES[state.mode].fn(acc) : radiusFrac(acc));
+const ringName = (r) => (r < 0.05 ? 'centre spot' : r <= 0.22 ? 'gold' : r <= 0.44 ? 'red' : r <= 0.68 ? 'blue' : r <= 1.0 ? 'ivory' : 'off the face');
+
+// ---- overlays inside the board group (they shake with it) ------------------------
+const BC = { cx: 292, cy: 150, R: 84 };
+const ov = el('g', {}, rig.layers.board);
+const guides = el('g', { opacity: 0.0 }, ov);
+for (const f of [0.14, 0.3, 0.5, 0.75, 1.0]) el('circle', { cx: BC.cx, cy: BC.cy, r: BC.R * f, fill: 'none', stroke: '#ff00aa', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, guides);
+const crowd = el('circle', { cx: BC.cx, cy: BC.cy, r: 30, fill: 'none', stroke: 'var(--cr)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, ov);
+const gaugeG = el('g', { transform: `rotate(-90 ${BC.cx} ${BC.cy})` }, ov);
+el('circle', { cx: BC.cx, cy: BC.cy, r: 103, fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.12, 'stroke-width': 3 }, gaugeG);
+const gaugeP = el('circle', { cx: BC.cx, cy: BC.cy, r: 103, fill: 'none', stroke: 'var(--verm)', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 800' }, gaugeG);
+const dimG = el('g', { opacity: 0 }, ov);
+const dimLine = el('path', { fill: 'none', stroke: 'var(--verm)', 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' }, dimG);
+const dimTick = el('path', { fill: 'none', stroke: 'var(--verm)', 'stroke-width': 1.4 }, dimG);
+const dimText = el('text', { 'font-size': 10.5, 'text-anchor': 'middle', style: 'font-family:"IM Fell English",Georgia,serif;font-style:italic;fill:var(--verm);paint-order:stroke;stroke:var(--r1);stroke-width:3.4px;stroke-linejoin:round' }, dimG);
+const CROWD_ACC = 58;
+const ratio = (acc) => 10 ** (0.2 * Math.log2(100 / acc));
+
+function overlays(c) {
+  const P = c.plan;
+  const s = c.sinceImpact;
+  guides.setAttribute('opacity', state.mode === 'current' ? 0.9 : 0);
+  crowd.setAttribute('r', Math.max(3, radiusFn(CROWD_ACC) * BC.R));
+  const circ = 2 * Math.PI * 103;
+  const gk = s >= 0 ? (c.reduced ? 1 : easeOut(clamp((s - 140) / 760))) : 0;
+  gaugeP.setAttribute('stroke-dasharray', `${(circ * (c.tier.acc / 100) * gk).toFixed(1)} 900`);
+  gaugeG.setAttribute('opacity', state.gauge && s >= 0 ? 1 : 0);
+  const show = state.dim && s >= 0 && !P.miss && !P.ground && c.tier.id !== 'bull';
+  if (show) {
+    const k = c.reduced ? 1 : easeOut(clamp((s - 200) / 260));
+    const hx = BC.cx + (P.hit.x - BC.cx) * k;
+    const hy = BC.cy + (P.hit.y - BC.cy) * k;
+    dimLine.setAttribute('d', `M${BC.cx},${BC.cy} L${hx.toFixed(1)},${hy.toFixed(1)}`);
+    const ang = Math.atan2(P.hit.y - BC.cy, P.hit.x - BC.cx);
+    const nx = Math.cos(ang + Math.PI / 2);
+    const ny = Math.sin(ang + Math.PI / 2);
+    dimTick.setAttribute('d', `M${P.hit.x + nx * 5},${P.hit.y + ny * 5} l${-nx * 10},${-ny * 10}`);
+    dimText.textContent = `×${ratio(c.tier.acc).toFixed(2)} off`;
+    dimText.setAttribute('x', P.hit.x + 4);
+    dimText.setAttribute('y', P.hit.y + (P.hit.y < BC.cy ? -12 : 20));
+    dimG.setAttribute('opacity', clamp(k * 1.4));
+  } else dimG.setAttribute('opacity', 0);
+  const rf = radiusFn(c.tier.acc);
+  $('#readout').textContent = `${MODES[state.mode].label} · accuracy ${c.tier.acc} lands ${rf.toFixed(2)} × radius from the bullseye (${ringName(rf)})`;
+}
+
+const G = { x: 154, y: 160 };
+const frame = makeFrame(rig, G, overlays);
+
+// ---- environment follows the theme ----------------------------------------------
+function applyTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  for (const [name, n] of Object.entries(rig.nodes)) {
+    if (!name.startsWith('env_')) continue;
+    n.wrap.setAttribute('display', name.endsWith(dark ? '_night' : '_day') ? '' : 'none');
+  }
+}
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+applyTheme();
+
+mount({
+  board: BC, grip: G, drawPx: m.bow.drawPx, nockRest: m.bow.nockRest, arrowLen: 66, aimMax: 14, embed: 1, pivot: 1.2,
+  ground: { x: 232, y: 298 }, groundEmbed: 0.8, trailW: 5,
+  radiusFn: (acc) => radiusFn(acc),
+  missFn: (rf) => rf > 1.09,
+  palette: { confetti: ['--r4', '--r5', '--r3', '--tunic-l', '#ffffff'], spark: ['--r5', '#ffffff'], chips: ['--straw', '--straw-d', '--r1'], dust: ['#ffffff'] },
+  hooks: { frame },
+});
+
+// ---- controls --------------------------------------------------------------------
+const rings = $('#rings');
+for (const [id, v] of Object.entries(MODES)) {
+  const b = document.createElement('button');
+  b.className = 'sw small'; b.textContent = v.label; b.dataset.mode = id; b.setAttribute('aria-pressed', id === state.mode);
+  b.onclick = () => { state.mode = id; rings.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.mode === id)); window.__concept.play(); };
+  rings.appendChild(b);
+}
+for (const [id, key] of [['#tGauge', 'gauge'], ['#tDim', 'dim']]) $(id).onclick = (e) => { state[key] = !state[key]; e.target.setAttribute('aria-pressed', state[key]); window.__concept.seek(window.__concept.state.t); };
+$('#tDebug').onclick = (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); rig.setDebug(on); window.__concept.seek(window.__concept.state.t); };
+window.__rig = rig;
+</script>
+</body>
+</html>

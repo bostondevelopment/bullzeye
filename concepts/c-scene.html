@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C · The range</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shell.css">
+<style>
+:root {
+  --wall1: #f4f1e9; --wall2: #e4ded0; --floor1: #d6cdb8; --floor2: #bfb398; --haze: #fff;
+  --ink: #0e1b2c; --navy: #1c2940; --ivory: #f3ebd8; --verm: #d4381c; --gold: #e7b13a; --gold2: #f6d77a;
+  --wood: #6e4a2f; --wood2: #8c6140; --walnut: #3a281d; --brass: #c9a24a; --glove: #efe3c8; --glove2: #d8c6a0;
+  --fx2: #ffffff; --trail: #ff7a5c; --cone: rgba(255,255,255,.55); --refl: .16; --post: #4b4a52;
+}
+:root[data-theme="dark"] {
+  --wall1: #16263a; --wall2: #0d1824; --floor1: #14283a; --floor2: #0b1824; --haze: #3d607a;
+  --ink: #e7eff6; --navy: #0f1c2d; --ivory: #efe6d0; --verm: #ff6a48; --gold: #f6c24a; --gold2: #ffe08a;
+  --wood: #7d5636; --wood2: #a0714a; --walnut: #5a4030; --brass: #e0b95a; --glove: #e9dcc0; --glove2: #c9b78e;
+  --fx2: #ffe9b0; --trail: #ff9a7a; --cone: rgba(255,214,150,.17); --refl: .22; --post: #7a7b86;
+}
+.caption { background: var(--navy); color: var(--ivory); }
+:root[data-theme="dark"] .caption { background: var(--ivory); color: #0b1520; }
+#arrow.stuck .head { display: none; }
+</style>
+</head>
+<body>
+<div class="veil"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1 class="mark">Bull<span class="bz">z</span>Eye</h1><p class="tag">Concept C · The range, premium minimal</p></div>
+    <div class="switches"><button class="sw" id="theme" aria-pressed="false">Dark</button><button class="sw" id="reduce">Reduced motion</button></div>
+  </div>
+  <section class="card">
+    <p class="eyebrow">Question 3 of 5 · Population</p>
+    <h2>How many people live in Lagos, Nigeria?</h2>
+    <div class="stagebox">
+      <svg id="stage" viewBox="0 0 400 330" role="img" aria-label="First-person view of an arrow flying from a drawn bow to a target.">
+        <defs>
+          <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wall1)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
+          <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--floor1)"/><stop offset="1" stop-color="var(--floor2)"/></linearGradient>
+          <linearGradient id="coneg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cone)"/><stop offset="1" stop-color="var(--cone)" stop-opacity="0"/></linearGradient>
+          <radialGradient id="boardsh" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>
+          <radialGradient id="glowg"><stop offset="0" stop-color="var(--gold2)" stop-opacity=".9"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+          <linearGradient id="reflm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="reflmask" maskUnits="userSpaceOnUse" x="150" y="240" width="260" height="90"><rect x="150" y="240" width="260" height="90" fill="url(#reflm)"/></mask>
+          <linearGradient id="woodg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wood2)"/><stop offset="1" stop-color="var(--wood)"/></linearGradient>
+          <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>
+          <g id="boardArt">
+            <circle cx="278" cy="128" r="85" fill="url(#woodg)"/>
+            <circle cx="278" cy="128" r="85" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+            <circle cx="278" cy="128" r="79" fill="var(--ivory)"/>
+            <circle cx="278" cy="128" r="76" fill="var(--ivory)" stroke="var(--navy)" stroke-width=".8"/>
+            <circle cx="278" cy="128" r="62" fill="var(--navy)"/>
+            <circle cx="278" cy="128" r="47" fill="var(--ivory)"/>
+            <circle cx="278" cy="128" r="31" fill="var(--verm)"/>
+            <circle cx="278" cy="128" r="15.5" fill="var(--gold)"/>
+            <g fill="none" stroke-width=".9" opacity=".8"><circle cx="278" cy="128" r="62" stroke="var(--gold)"/><circle cx="278" cy="128" r="47" stroke="var(--navy)"/><circle cx="278" cy="128" r="31" stroke="var(--ivory)"/><circle cx="278" cy="128" r="15.5" stroke="var(--ivory)"/></g>
+            <circle cx="278" cy="128" r="3" fill="var(--navy)" opacity=".75"/>
+          </g>
+        </defs>
+        <rect width="400" height="250" fill="url(#wallg)"/>
+        <rect y="250" width="400" height="80" fill="url(#floorg)"/>
+        <rect y="248" width="400" height="3" fill="var(--haze)" opacity=".35"/>
+        <path d="M0,250 H400" stroke="#000" stroke-opacity=".12"/>
+        <g stroke="var(--haze)" stroke-opacity=".18" stroke-width="1"><path d="M200,250 L-60,330 M240,250 L120,330 M280,250 L280,330 M320,250 L440,330 M360,250 L560,330"/></g>
+        <!-- light -->
+        <path d="M262,-8 L294,-8 L398,252 L170,252Z" fill="url(#coneg)"/>
+        <!-- reflection + shadow -->
+        <g mask="url(#reflmask)" opacity="var(--refl)"><use href="#boardArt" transform="translate(0 500) scale(1 -1) translate(0 -40)"/></g>
+        <ellipse cx="278" cy="264" rx="62" ry="7" fill="#000" opacity=".22"/>
+        <!-- stand -->
+        <g><rect x="272" y="206" width="12" height="54" rx="3" fill="var(--post)"/><rect x="272" y="206" width="4" height="54" rx="2" fill="#fff" opacity=".18"/>
+        <path d="M244,262 Q278,252 312,262 L308,266 Q278,258 248,266Z" fill="var(--post)"/></g>
+        <g id="boardG">
+          <g id="boardX">
+            <circle id="rays" cx="278" cy="128" r="1" fill="none"/>
+            <circle id="glow" cx="278" cy="128" r="110" fill="url(#glowg)" opacity="0"/>
+            <use href="#boardArt"/>
+            <circle cx="278" cy="128" r="79" fill="url(#boardsh)"/>
+            <path d="M222,86 A66,66 0 0 1 256,64" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+            <g id="gauge" transform="rotate(-90 278 128)"><circle cx="278" cy="128" r="94" fill="none" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/><circle id="gaugeP" cx="278" cy="128" r="94" fill="none" stroke="var(--verm)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0 600"/></g>
+          </g>
+        </g>
+        <g id="flare" opacity="0"><path d="M0,-16 Q1.4,-1.4 16,0 Q1.4,1.4 0,16 Q-1.4,1.4 -16,0 Q-1.4,-1.4 0,-16Z" fill="var(--gold2)"/><circle r="2.6" fill="#fff"/></g>
+
+        <!-- foreground: bow, arms, arrow -->
+        <g id="armB"><path id="sleeveB" d="" fill="none" stroke="var(--verm)" stroke-width="34" stroke-linecap="round"/><path id="sleeveBs" d="" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="40" stroke-linecap="round" transform="translate(3 4)" opacity="0"/><path id="cuffB" d="" fill="none" stroke="var(--ivory)" stroke-width="34" stroke-linecap="butt"/></g>
+        <g id="bow"></g>
+        <g id="arrow">
+          <line x1="-99" y1="0" x2="-3" y2="0" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="-99" y1="-.6" x2="-3" y2="-.6" stroke="#caa66b" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="head" d="M12,0 L-4,-6.5 L-0,0 L-4,6.5Z" fill="#cdd6dd" stroke="#4a5560" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M-99,0 l-9,-9 h17 l6,9 l-6,9 h-17z" fill="var(--verm)"/>
+          <path d="M-84,0 l-6,-8 h13 l5,8 l-5,8 h-13z" fill="var(--ivory)"/>
+          <path d="M-99,0 l-9,-9 h17z" fill="#000" opacity=".12"/>
+          <rect x="-104" y="-3" width="6" height="6" rx="2" fill="var(--gold)"/>
+        </g>
+        <g id="over"></g>
+        <g id="armD"><path id="sleeveD" d="" fill="none" stroke="var(--verm)" stroke-width="30" stroke-linecap="round"/></g>
+        <rect width="400" height="330" fill="url(#vig)" pointer-events="none"/>
+        <g id="fx"></g>
+      </svg>
+      <div class="caption" id="caption"></div>
+    </div>
+    <p class="scoreline off" id="score"><strong id="scoreNum">+0</strong><span id="scoreSub"></span></p>
+    <p class="note" id="verdict" style="margin:2px 0 0"></p>
+    <div class="actions"><button class="btn" id="replay">Replay shot</button></div>
+    <div class="lab">
+      <h3>Accuracy tier</h3><div class="row" id="tiers"></div>
+      <div class="row"><button class="sw" id="dir" aria-pressed="false">Guess too high</button></div>
+      <div class="scrub">Scrub<input id="scrub" type="range" min="0" max="2400" value="0"></div>
+    </div>
+  </section>
+</div>
+<script type="module">
+import { mount, lerp, clamp, easeOut, D2R, el } from './harness.js';
+const $ = (s) => document.querySelector(s);
+const G = { x: 92, y: 230 };
+const BOARD = { cx: 278, cy: 128, R: 76 };
+const SC = 1.5;
+const bowG = $('#bow'), over = $('#over');
+
+// bow (authored at 1x, scaled 1.5x)
+const bowIn = el('g', {}, bowG);
+const bW = el('path', { fill: 'none', stroke: '#000', 'stroke-opacity': .22, 'stroke-width': 8.6, 'stroke-linecap': 'round' }, bowIn);
+const bW2 = el('path', { fill: 'none', stroke: 'var(--walnut)', 'stroke-width': 6.4, 'stroke-linecap': 'round' }, bowIn);
+const bHi = el('path', { fill: 'none', stroke: '#fff', 'stroke-opacity': .28, 'stroke-width': 1.4, 'stroke-linecap': 'round' }, bowIn);
+el('rect', { x: -4.5, y: -16, width: 13, height: 32, rx: 5, fill: 'var(--walnut)' }, bowIn);
+el('rect', { x: -4.5, y: -16, width: 4, height: 32, rx: 2, fill: '#fff', opacity: .14 }, bowIn);
+el('rect', { x: -4.5, y: -6, width: 13, height: 3, fill: 'var(--brass)' }, bowIn);
+el('rect', { x: -4.5, y: 4, width: 13, height: 3, fill: 'var(--brass)' }, bowIn);
+const bS = el('path', { fill: 'none', stroke: 'var(--ivory)', 'stroke-width': 1.1 }, bowIn);
+const glove = el('g', {}, over);
+const gB = el('g', {}, glove), gD = el('g', {}, glove);
+const mitt = (g, w) => { el('rect', { x: -13, y: -w, width: 26, height: w * 2, rx: 12, fill: 'var(--glove)' }, g); el('path', { d: `M-9,${-w + 6} q9,4 18,0 M-9,${w - 6} q9,-4 18,0`, fill: 'none', stroke: 'var(--glove2)', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, g); el('rect', { x: -13, y: -w, width: 8, height: w * 2, rx: 4, fill: '#fff', opacity: .25 }, g); };
+mitt(gB, 15); mitt(gD, 13);
+function drawBow(d, wob) {
+  const tx = -3 - 8 * d;
+  const limbs = `M${tx},-62 C13,-52 15,-18 5,-8 L5,8 C15,18 13,52 ${tx},62`;
+  bW.setAttribute('d', limbs); bW2.setAttribute('d', limbs);
+  bHi.setAttribute('d', `M${tx + 2},-56 C11,-47 12,-20 7,-10`);
+  bS.setAttribute('d', `M${tx},-64 L${(-6 - 44 * d).toFixed(1)},${(wob * 5).toFixed(1)} L${tx},62`);
+}
+drawBow(0, 0);
+
+const sleeve = (id, from, to, bend) => { const m = { x: (from.x + to.x) / 2 + bend.x, y: (from.y + to.y) / 2 + bend.y }; $(id).setAttribute('d', `M${from.x.toFixed(1)},${from.y.toFixed(1)} Q${m.x.toFixed(1)},${m.y.toFixed(1)} ${to.x.toFixed(1)},${to.y.toFixed(1)}`); };
+
+function frame(c) {
+  const T = c.t, P = c.plan, id = c.tier.id, s = c.sinceImpact;
+  // bow follows aim; relaxes after release
+  let gp = { x: G.x, y: G.y }, rot = c.aim / D2R, relax = 0;
+  if (c.phase === 'flight' || c.phase === 'react') {
+    const rec = Math.exp(-c.sinceRelease / 140) * 8;
+    gp = { x: G.x - rec * Math.cos(c.aim), y: G.y - rec * Math.sin(c.aim) };
+    rot = c.aim / D2R - (c.reduced ? 0 : 6 * Math.exp(-c.sinceRelease / 130));
+    relax = c.phase === 'react' ? easeOut(clamp(s / 500)) : 0;
+  }
+  const breathe = c.reduced ? 0 : Math.sin(T / 400) * 1.2;
+  gp = { x: gp.x + lerp(0, -10, relax), y: gp.y + breathe + lerp(0, 18, relax) };
+  rot = lerp(rot, rot + 22, relax * (id === 'bull' ? 0 : 1));
+  if (id === 'bull' && relax) { rot = lerp(rot, -48, relax); gp.y -= relax * 14; }
+  bowG.setAttribute('transform', `translate(${gp.x.toFixed(2)} ${gp.y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${SC})`);
+  drawBow(c.phase === 'react' ? 0 : c.d, c.phase === 'react' ? 0 : c.wob);
+  gB.setAttribute('transform', `translate(${gp.x.toFixed(1)} ${gp.y.toFixed(1)}) rotate(${(rot + 90).toFixed(1)}) scale(1.05)`);
+  // sleeve of bow arm: from off-canvas bottom-left to the glove
+  sleeve('#sleeveB', { x: -30, y: 350 }, { x: gp.x - 4, y: gp.y + 18 }, { x: 10, y: -6 });
+  $('#cuffB').setAttribute('d', (() => { const a = { x: gp.x - 4, y: gp.y + 18 }; const dx = a.x + 30, dy = a.y - 350; const l = Math.hypot(dx, dy); const ux = dx / l, uy = dy / l; return `M${(a.x - ux * 30).toFixed(1)},${(a.y - uy * 30).toFixed(1)} L${(a.x - ux * 22).toFixed(1)},${(a.y - uy * 22).toFixed(1)}`; })());
+  // draw hand
+  let dh;
+  if (c.phase === 'ready' || c.phase === 'draw' || c.phase === 'hold') dh = { x: c.nock.x, y: c.nock.y };
+  else {
+    const full = { x: G.x - 75 * c.ca, y: G.y - 75 * c.sa };
+    const rc = easeOut(clamp(c.sinceRelease / 120));
+    const back = { x: full.x - 22 * rc, y: full.y + 6 * rc };
+    dh = c.phase === 'flight' ? back : { x: lerp(back.x, 40, easeOut(clamp(s / 450))), y: lerp(back.y, 300, easeOut(clamp(s / 450))) };
+  }
+  gD.setAttribute('transform', `translate(${dh.x.toFixed(1)} ${dh.y.toFixed(1)}) rotate(${(rot + 90 + 8).toFixed(1)})`);
+  sleeve('#sleeveD', { x: -50, y: 360 }, { x: dh.x - 8, y: dh.y + 12 }, { x: 14, y: -4 });
+
+  // gauge: accuracy ring around the board, filled after impact
+  const circ = 2 * Math.PI * 94;
+  const gk = s >= 0 ? (c.reduced ? 1 : easeOut(clamp((s - 140) / 760))) : 0;
+  $('#gaugeP').setAttribute('stroke-dasharray', `${(circ * (c.tier.acc / 100) * gk).toFixed(1)} 800`);
+  $('#gauge').setAttribute('opacity', s >= 0 ? 1 : 0.0);
+
+  // reactions of the scene
+  const glow = $('#glow'), fl = $('#flare');
+  if (s >= 0 && id === 'bull') {
+    const k = clamp(s / 900);
+    glow.setAttribute('opacity', (Math.sin(Math.PI * Math.min(1, k * 1.2)) * 0.9).toFixed(2));
+    glow.setAttribute('r', lerp(70, 150, easeOut(k)).toFixed(1));
+    const fk = clamp(s / 420);
+    fl.setAttribute('opacity', (0.9 * Math.sin(Math.PI * fk)).toFixed(2));
+    fl.setAttribute('transform', `translate(${P.hit.x} ${P.hit.y}) scale(${(0.5 + 0.9 * easeOut(fk)).toFixed(2)}) rotate(${(fk * 40).toFixed(0)})`);
+  } else { glow.setAttribute('opacity', 0); fl.setAttribute('opacity', 0); }
+  // inner board motion: proud hop for good shots, a dodge for a miss
+  let tilt = 0, hop = 0;
+  if (s >= 0 && !c.reduced) {
+    if (id === 'miss' && !P.ground) tilt = -7 * Math.sin(Math.PI * clamp(s / 650)) * Math.exp(-s / 900);
+    if (id === 'bull') hop = -8 * Math.abs(Math.sin(Math.max(0, s - 60) / 130)) * Math.exp(-s / 500);
+    if (id === 'inner' || id === 'strong') hop = -3 * Math.abs(Math.sin(Math.max(0, s - 60) / 130)) * Math.exp(-s / 380);
+    if (id === 'edge') tilt = 2.5 * Math.sin(s / 90) * Math.exp(-s / 500);
+  }
+  $('#boardX').setAttribute('transform', `translate(0 ${hop.toFixed(2)}) rotate(${tilt.toFixed(2)} 278 250)`);
+}
+
+mount({
+  board: BOARD, grip: G, drawPx: 66, nockRest: -9, arrowLen: 99, aimMax: 40, embed: 0.45, pivot: 1.5, endScale: 0.6,
+  trailColor: 'var(--trail)', trailW: 6, ground: { x: 232, y: 290 }, groundEmbed: 0.8,
+  palette: { confetti: ['--verm', '--gold', '--ivory', '--gold2'], spark: ['--gold2', '#ffffff'], chips: ['--wood2', '--wood', '--ivory'], dust: ['--haze'] },
+  hooks: { frame },
+});
+</script>
+</body>
+</html>

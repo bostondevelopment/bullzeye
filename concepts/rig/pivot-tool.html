@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rig calibration tool</title>
+<style>
+:root { --bg: #14202c; --panel: #1b2a3a; --panel2: #223548; --ink: #e8eff5; --muted: #98abbd; --line: #2f465c; --acc: #ff6b4a; --ok: #6fd6a0; --warn: #f4c04a; --bad: #ff7a7a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.4 ui-sans-serif, system-ui, sans-serif; }
+body { display: grid; overflow: hidden; grid-template-columns: 190px minmax(320px, 1fr) 300px; grid-template-rows: auto 1fr; height: 100vh; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; font-size: 12px; overflow: hidden; align-items: center; gap: 10px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 14px; margin: 0 8px 0 0; }
+button, select, input { font: inherit; color: var(--ink); background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"], button.on { background: var(--acc); color: #1b0d09; border-color: var(--acc); font-weight: 600; }
+input[type=number] { width: 72px; }
+.status { margin-left: auto; color: var(--muted); font-size: 12px; }
+#list { overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 6px 0; }
+#list h4 { margin: 10px 10px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; justify-content: space-between; }
+#list .it { display: flex; align-items: center; gap: 6px; padding: 3px 10px; cursor: pointer; }
+#list .it:hover { background: var(--panel2); }
+#list .it.sel { background: #2c4660; }
+#list .it.missing .nm { color: var(--bad); }
+#list .it .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list .it .z { color: var(--muted); font-size: 11px; }
+#center { position: relative; display: flex; flex-direction: column; min-width: 0; }
+#bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; font-size: 12px; background: var(--panel); border-bottom: 1px solid var(--line); align-items: center; }
+#bar .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+#canvasWrap { flex: 1; min-height: 380px; position: relative; background-color: #0f1923; background-image: linear-gradient(45deg, #162432 25%, transparent 25%, transparent 75%, #162432 75%), linear-gradient(45deg, #162432 25%, transparent 25%, transparent 75%, #162432 75%); background-size: 24px 24px; background-position: 0 0, 12px 12px; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#side { overflow: auto; background: var(--panel); border-left: 1px solid var(--line); padding: 10px 12px; }
+#side h3 { margin: 14px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+#side h3:first-child { margin-top: 0; }
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; flex-wrap: wrap; }
+.row label { width: 74px; color: var(--muted); }
+#pivotBox { position: relative; background: repeating-conic-gradient(#1c2c3c 0% 25%, #162432 0% 50%) 0 0 / 14px 14px; border: 1px solid var(--line); overflow: auto; max-height: 240px; }
+#pivotBox .in { position: relative; display: inline-block; line-height: 0; cursor: crosshair; }
+#pivotBox img { image-rendering: auto; display: block; }
+#pivotBox .h, #pivotBox .v { position: absolute; background: #ff00aa; pointer-events: none; }
+#pivotBox .h { height: 1px; left: 0; right: 0; }
+#pivotBox .v { width: 1px; top: 0; bottom: 0; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0; }
+.warn { color: var(--warn); } .bad { color: var(--bad); } .ok { color: var(--ok); }
+#log { font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rig calibration</h1>
+  <label>Art set <input id="setName" style="width:120px" value="placeholder"></label>
+  <button id="load">Load</button>
+  <button id="loadLocal">Load autosave</button>
+  <button id="download">Download manifest.json</button>
+  <button id="copy">Copy JSON</button>
+  <button id="import">Import…</button><input type="file" id="file" accept=".json" hidden>
+  <button id="reset">Discard changes</button>
+  <a href="rig-preview.html" id="previewLink" style="color:var(--acc);margin-left:8px">Open preview →</a>
+  <span class="status" id="status"></span>
+</header>
+<div id="list"></div>
+<div id="center">
+  <div id="bar"></div>
+  <div id="canvasWrap"><svg id="view" xmlns="http://www.w3.org/2000/svg"><g id="world"></g><g id="overlay"></g></svg></div>
+</div>
+<div id="side"></div>
+<script type="module">
+import { loadManifest, preload, buildRig, presetPose } from './rig.js';
+import { el } from '../harness.js';
+
+const $ = (s) => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+let setName = q.get('set') || 'placeholder';
+$('#setName').value = setName;
+let m, rig, selected = null, poseName = 'draw', sweeping = false, pick = null;
+const ui = { ghost: true, debug: true, env: false, solo: false, markers: true };
+let saveTimer = 0;
+const missing = new Set();
+
+const status = (t, cls = '') => { $('#status').textContent = t; $('#status').className = `status ${cls}`; };
+
+async function boot(source) {
+  m = await loadManifest(setName, source);
+  await preload(m);
+  $('#previewLink').href = `rig-preview.html?set=${setName}&manifest=local`;
+  rebuild();
+  buildList();
+  select(selected && m.parts[selected] ? selected : 'head');
+  status(source === 'local' ? 'Loaded autosave' : 'Loaded manifest from disk');
+}
+
+function rebuild() {
+  rig = buildRig($('#world'), m);
+  missing.clear();
+  for (const [n, node] of Object.entries(rig.nodes)) node.img.addEventListener('error', () => { missing.add(n); buildList(); });
+  for (const [n, node] of Object.entries(rig.nodes)) {
+    node.wrap.style.cursor = 'pointer';
+    node.wrap.addEventListener('pointerdown', (e) => { if (!pick) { select(n); startDrag(e); } });
+  }
+  fitView('char');
+  refresh();
+}
+
+// ---- view --------------------------------------------------------------------
+const VIEWS = { char: [14, 40, 150, 270], bow: [60, 60, 140, 200], board: [190, 40, 210, 280], stage: [0, 0, 400, 330] };
+function fitView(k) { $('#view').setAttribute('viewBox', VIEWS[k].join(' ')); }
+const curPose = () => presetPose(poseName === 'sweep' ? 'sweep' : poseName, (performance.now() / 4000) % 1);
+function refresh() {
+  rig.layers.env.setAttribute('display', ui.env ? '' : 'none');
+  rig.layers.bird.setAttribute('display', ui.env ? '' : 'none');
+  rig.layers.stand.setAttribute('display', ui.env ? '' : 'none');
+  rig.layers.board.setAttribute('display', ui.env || (selected && ['board'].includes(m.parts[selected]?.container)) ? '' : 'none');
+  rig.layers.fx.setAttribute('display', 'none');
+  rig.setDebug(ui.debug);
+  const p = curPose();
+  rig.apply(p);
+  // nocked arrow so it can be checked against the string
+  const nx = m.bow.nockRest - m.bow.drawPx * (p.bow.draw ?? 0) + 66;
+  const r = (p.bow.rot ?? 0) * Math.PI / 180;
+  rig.arrowG.setAttribute('transform', `translate(${(p.bow.x + nx * Math.cos(r)).toFixed(2)} ${(p.bow.y + nx * Math.sin(r)).toFixed(2)}) rotate(${p.bow.rot ?? 0})`);
+  rig.arrowG.classList.remove('stuck');
+  for (const [name, n] of Object.entries(rig.nodes)) {
+    const dim = ui.ghost && selected && name !== selected && !(n.part.face && selected.startsWith('face_'));
+    n.wrap.style.opacity = ui.solo && selected && name !== selected ? 0 : dim ? 0.28 : 1;
+    if (n.wrap2) n.wrap2.style.opacity = n.wrap.style.opacity;
+  }
+  drawOverlay();
+}
+function loop() {
+  if (sweeping) refresh();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ---- overlay: selected bbox + markers ---------------------------------------------
+const CHAR_CONT = ['body', 'head', 'arms'];
+const toStage = (pt) => [pt[0] + m.origin[0], pt[1] + m.origin[1]];
+function drawOverlay() {
+  const ov = $('#overlay');
+  ov.replaceChildren();
+  if (!ui.markers) return;
+  const g = el('g', { transform: `translate(${m.origin[0]} ${m.origin[1]})`, 'pointer-events': 'none' }, ov);
+  for (const [k, pt] of Object.entries(m.markers)) {
+    el('circle', { cx: pt[0], cy: pt[1], r: 1.6, fill: pick === k ? '#00e5ff' : '#ffd000', stroke: '#000', 'stroke-width': 0.4 }, g);
+    const t = el('text', { x: pt[0] + 2.4, y: pt[1] - 1.6, 'font-size': 3.6, fill: '#ffd000', 'font-family': 'monospace' }, g);
+    t.textContent = k;
+  }
+  if (selected) {
+    const p = m.parts[selected];
+    const pos = p.anchor && m.markers[p.anchor] ? m.markers[p.anchor] : p.pos;
+    const st = CHAR_CONT.includes(p.container) ? [pos[0] + m.origin[0], pos[1] + m.origin[1]] : p.container === 'bow' || p.container === 'paws' || p.container === 'arrow' ? null : pos;
+    if (st) {
+      el('path', { d: `M${st[0] - 5},${st[1]} h10 M${st[0]},${st[1] - 5} v10`, stroke: '#ff00aa', 'stroke-width': 0.6, fill: 'none' }, ov);
+      const w = (p.size[0] / m.unit) * (p.scale ?? 1);
+      const h = (p.size[1] / m.unit) * (p.scale ?? 1);
+      if (!['arms', 'paws'].includes(p.container)) el('rect', { x: st[0] - (p.pivot[0] / m.unit) * (p.scale ?? 1), y: st[1] - (p.pivot[1] / m.unit) * (p.scale ?? 1), width: w, height: h, fill: 'none', stroke: '#00e5ff', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.4' }, ov);
+    }
+  }
+}
+
+// ---- dragging on the canvas -------------------------------------------------------
+const view = $('#view');
+function svgPoint(e) {
+  const pt = view.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const r = pt.matrixTransform(view.getScreenCTM().inverse());
+  return [r.x, r.y];
+}
+let drag = null;
+function startDrag(e) {
+  if (!selected) return;
+  const p = m.parts[selected];
+  if (['arms', 'paws', 'bow', 'arrow'].includes(p.container)) return;
+  const target = p.anchor ? m.markers[p.anchor] : p.pos;
+  const [sx, sy] = svgPoint(e);
+  const charSpace = CHAR_CONT.includes(p.container);
+  const base = charSpace ? [sx - m.origin[0], sy - m.origin[1]] : [sx, sy];
+  drag = { target, dx: target[0] - base[0], dy: target[1] - base[1], charSpace };
+  view.setPointerCapture(e.pointerId);
+}
+view.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const [sx, sy] = svgPoint(e);
+  const base = drag.charSpace ? [sx - m.origin[0], sy - m.origin[1]] : [sx, sy];
+  drag.target[0] = Math.round((base[0] + drag.dx) * 4) / 4;
+  drag.target[1] = Math.round((base[1] + drag.dy) * 4) / 4;
+  changed();
+});
+view.addEventListener('pointerup', () => { drag = null; });
+view.addEventListener('click', (e) => {
+  if (!pick) return;
+  const [sx, sy] = svgPoint(e);
+  m.markers[pick] = [Math.round((sx - m.origin[0]) * 4) / 4, Math.round((sy - m.origin[1]) * 4) / 4];
+  pick = null;
+  changed();
+  buildSide();
+});
+
+// ---- change tracking ---------------------------------------------------------------
+function changed() {
+  rig.sync();
+  refresh();
+  buildSide(true);
+  status('Edited (autosaving…)', 'warn');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { localStorage.setItem(`bullzeye.rig.${setName}`, JSON.stringify(m)); status('Autosaved to this browser. Download to keep.', 'ok'); }, 350);
+}
+
+// ---- parts list -------------------------------------------------------------------
+function buildList() {
+  const list = $('#list');
+  list.replaceChildren();
+  const groups = {};
+  for (const [n, p] of Object.entries(m.parts)) (groups[p.container] ??= []).push([n, p]);
+  for (const c of m.layers) {
+    const arr = (groups[c] ?? []).sort((a, b) => (a[1].z ?? 0) - (b[1].z ?? 0));
+    if (!arr.length) continue;
+    const h = document.createElement('h4');
+    h.innerHTML = `<span>${c}</span>`;
+    const bar = document.createElement('span');
+    const up = btn('▲', () => moveLayer(c, -1)); const dn = btn('▼', () => moveLayer(c, 1));
+    bar.append(up, dn); h.append(bar);
+    list.append(h);
+    for (const [n, p] of arr) {
+      const d = document.createElement('div');
+      d.className = `it${n === selected ? ' sel' : ''}${missing.has(n) ? ' missing' : ''}`;
+      d.innerHTML = `<input type="checkbox" ${p.visible === false ? '' : 'checked'} title="visible"><span class="nm">${n}</span><span class="z">z${p.z ?? 0}</span>`;
+      d.querySelector('input').onclick = (e) => { e.stopPropagation(); p.visible = e.target.checked; changed(); };
+      d.onclick = () => select(n);
+      list.append(d);
+    }
+  }
+}
+function btn(t, f, cls = '') { const b = document.createElement('button'); b.textContent = t; b.onclick = f; b.style.padding = '0 6px'; if (cls) b.className = cls; return b; }
+function moveLayer(c, d) {
+  const i = m.layers.indexOf(c); const j = i + d;
+  if (j < 0 || j >= m.layers.length) return;
+  [m.layers[i], m.layers[j]] = [m.layers[j], m.layers[i]];
+  changed(); buildList();
+}
+function select(n) { selected = n; buildList(); buildSide(); refresh(); }
+
+// ---- inspector ---------------------------------------------------------------------
+function num(parent, label, get, set, step = 0.5) {
+  const r = document.createElement('div'); r.className = 'row';
+  const l = document.createElement('label'); l.textContent = label;
+  const i = document.createElement('input'); i.type = 'number'; i.step = step; i.value = Number(get()).toFixed(step < 1 ? 2 : 0).replace(/\.?0+$/, '') || 0;
+  i.oninput = () => { set(Number(i.value)); changed(); };
+  i.onkeydown = (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { /* native step */ } };
+  r.append(l, i); parent.append(r); return i;
+}
+function pair(parent, label, arr, step = 0.5, after) {
+  const r = document.createElement('div'); r.className = 'row';
+  const l = document.createElement('label'); l.textContent = label; r.append(l);
+  for (let k = 0; k < 2; k++) {
+    const i = document.createElement('input'); i.type = 'number'; i.step = step; i.value = arr[k];
+    i.oninput = () => { arr[k] = Number(i.value); after?.(); changed(); };
+    r.append(i);
+  }
+  parent.append(r);
+}
+function buildSide(keepFocus) {
+  const side = $('#side');
+  if (keepFocus && side.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return; // do not rebuild while typing
+  side.replaceChildren();
+  if (!selected) return;
+  const p = m.parts[selected];
+  const h = document.createElement('h3'); h.textContent = `${selected}`; side.append(h);
+  const info = document.createElement('div'); info.className = 'hint';
+  info.innerHTML = `${p.container}${p.group ? ' · group ' + p.group : ''} · ${Math.round(p.size[0])}×${Math.round(p.size[1])} px (${(p.size[0] / m.unit).toFixed(1)}×${(p.size[1] / m.unit).toFixed(1)} u)${missing.has(selected) ? ' <span class="bad">· IMAGE MISSING</span>' : ''}`;
+  side.append(info);
+  if (p.anchor) {
+    const t = document.createElement('div'); t.className = 'hint'; t.textContent = `Placed at marker “${p.anchor}” (edit under Markers).`; side.append(t);
+  } else if (['arms', 'paws'].includes(p.container)) {
+    const t = document.createElement('div'); t.className = 'hint'; t.textContent = 'Placed by the rig (inverse kinematics). Edit the shoulder markers and bone lengths.'; side.append(t);
+  } else pair(side, 'Position (u)', p.pos, 0.25);
+  const h2 = document.createElement('h3'); h2.textContent = 'Pivot (image px)'; side.append(h2);
+  pair(side, 'Pivot x,y', p.pivot, 0.5);
+  const box = document.createElement('div'); box.id = 'pivotBox';
+  const inn = document.createElement('div'); inn.className = 'in';
+  const img = document.createElement('img'); img.src = new URL(p.file, m._base).href;
+  const zoom = Math.max(1, Math.min(8, Math.floor(280 / Math.max(p.size[0], 1)) || 1));
+  img.style.width = `${p.size[0] * zoom}px`; img.style.height = `${p.size[1] * zoom}px`;
+  const hh = document.createElement('div'); hh.className = 'h'; const vv = document.createElement('div'); vv.className = 'v';
+  hh.style.top = `${p.pivot[1] * zoom}px`; vv.style.left = `${p.pivot[0] * zoom}px`;
+  inn.append(img, hh, vv);
+  inn.onclick = (e) => { const r = inn.getBoundingClientRect(); p.pivot[0] = Math.round(((e.clientX - r.left) / zoom) * 2) / 2; p.pivot[1] = Math.round(((e.clientY - r.top) / zoom) * 2) / 2; changed(); buildSide(); };
+  box.append(inn); side.append(box);
+  const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = `Click the image to set the pivot (zoom ${zoom}×). The pivot is where the part rotates and where it is placed.`; side.append(hint);
+  const h3 = document.createElement('h3'); h3.textContent = 'Transform'; side.append(h3);
+  num(side, 'Scale', () => p.scale ?? 1, (v) => { p.scale = v; }, 0.01);
+  num(side, 'Rotation °', () => p.rot ?? 0, (v) => { p.rot = v; }, 0.5);
+  num(side, 'z within layer', () => p.z ?? 0, (v) => { p.z = v; }, 1);
+  if (p.joinFix != null) num(side, 'Contour (u)', () => p.joinFix, (v) => { p.joinFix = v; }, 0.1);
+  const row = document.createElement('div'); row.className = 'row';
+  row.append(btn('Nudge ←', () => nudge(-0.25, 0)), btn('→', () => nudge(0.25, 0)), btn('↑', () => nudge(0, -0.25)), btn('↓', () => nudge(0, 0.25)));
+  side.append(row);
+  // markers
+  const hm = document.createElement('h3'); hm.textContent = 'Markers (joints and anchors, character space u)'; side.append(hm);
+  for (const k of Object.keys(m.markers)) {
+    const r = document.createElement('div'); r.className = 'row';
+    const l = document.createElement('label'); l.textContent = k; l.style.width = '88px'; r.append(l);
+    for (let i = 0; i < 2; i++) { const inp = document.createElement('input'); inp.type = 'number'; inp.step = 0.25; inp.style.width = '58px'; inp.value = m.markers[k][i]; inp.oninput = () => { m.markers[k][i] = Number(inp.value); changed(); }; r.append(inp); }
+    const b = btn('pick', () => { pick = pick === k ? null : k; status(pick ? `Click the canvas to place “${k}”` : ''); buildSide(); drawOverlay(); }, pick === k ? 'on' : '');
+    r.append(b); side.append(r);
+  }
+  const hb = document.createElement('h3'); hb.textContent = 'Bones and bow'; side.append(hb);
+  num(side, 'Upper arm u', () => m.bones.upper, (v) => { m.bones.upper = v; }, 0.5);
+  num(side, 'Forearm u', () => m.bones.fore, (v) => { m.bones.fore = v; }, 0.5);
+  pair(side, 'Joint upper', m.bow.jointUpper, 0.25); pair(side, 'Joint lower', m.bow.jointLower, 0.25);
+  pair(side, 'Notch upper', m.bow.notchUpper, 0.25); pair(side, 'Notch lower', m.bow.notchLower, 0.25);
+  num(side, 'Flex °', () => m.bow.flexDeg, (v) => { m.bow.flexDeg = v; }, 0.5);
+  num(side, 'Nock rest', () => m.bow.nockRest, (v) => { m.bow.nockRest = v; }, 0.5);
+  num(side, 'Draw length', () => m.bow.drawPx, (v) => { m.bow.drawPx = v; }, 0.5);
+  const hv = document.createElement('h3'); hv.textContent = 'Check'; side.append(hv);
+  const log = document.createElement('div'); log.id = 'log';
+  const issues = [];
+  for (const [n, pp] of Object.entries(m.parts)) {
+    if (missing.has(n)) issues.push(`<span class="bad">${n}: image file missing</span>`);
+    else if (pp.pivot[0] < 0 || pp.pivot[1] < 0) issues.push(`<span class="warn">${n}: pivot is left of or above the image (fine for heads and bones, check it)</span>`);
+    if ((pp.scale ?? 1) !== 1 && Math.abs((pp.scale ?? 1) - 1) > 0.5) issues.push(`<span class="warn">${n}: scale ${pp.scale}</span>`);
+  }
+  log.innerHTML = issues.length ? issues.join('<br>') : '<span class="ok">No problems found.</span>';
+  side.append(log);
+}
+function nudge(dx, dy) {
+  const p = m.parts[selected];
+  const t = p.anchor ? m.markers[p.anchor] : p.pos;
+  t[0] += dx; t[1] += dy; changed();
+}
+
+// ---- toolbar -----------------------------------------------------------------------
+const bar = $('#bar');
+const add = (t, f, cls) => { const b = btn(t, f, cls); b.style.padding = '2px 6px'; bar.append(b); return b; };
+const sep = () => { const s = document.createElement('span'); s.className = 'sep'; bar.append(s); };
+for (const [k, t] of [['char', 'Character'], ['bow', 'Bow'], ['board', 'Target'], ['stage', 'Stage']]) add(t, () => fitView(k));
+sep();
+const poseBtns = {};
+for (const n of ['neutral', 'draw', 'cheer', 'droop', 'facepalm', 'sweep']) poseBtns[n] = add(n, () => { poseName = n; sweeping = n === 'sweep'; for (const [k, b] of Object.entries(poseBtns)) b.setAttribute('aria-pressed', k === n); refresh(); });
+poseBtns[poseName].setAttribute('aria-pressed', 'true');
+sep();
+for (const [k, t] of [['ghost', 'Ghost others'], ['solo', 'Solo'], ['debug', 'Skeleton'], ['markers', 'Markers'], ['env', 'Environment']]) { const b = add(t, () => { ui[k] = !ui[k]; b.setAttribute('aria-pressed', ui[k]); refresh(); }); b.setAttribute('aria-pressed', ui[k]); }
+sep();
+const eyes = ['open', 'focus', 'wide', 'happy', 'sad', 'blink', 'squeeze'];
+$('#view').addEventListener('wheel', (e) => { e.preventDefault(); const vb = $('#view').getAttribute('viewBox').split(' ').map(Number); const f = e.deltaY > 0 ? 1.1 : 0.9; const [px, py] = svgPoint(e); const nw = vb[2] * f; const nh = vb[3] * f; $('#view').setAttribute('viewBox', [px - (px - vb[0]) * f, py - (py - vb[1]) * f, nw, nh].join(' ')); }, { passive: false });
+
+// ---- file actions --------------------------------------------------------------------
+$('#load').onclick = () => { setName = $('#setName').value.trim() || 'placeholder'; boot('disk'); };
+$('#loadLocal').onclick = () => { setName = $('#setName').value.trim() || 'placeholder'; boot('local'); };
+$('#reset').onclick = () => { localStorage.removeItem(`bullzeye.rig.${setName}`); boot('disk'); };
+const json = () => { const c = JSON.parse(JSON.stringify(m)); delete c._base; delete c._set; return `${JSON.stringify(c, null, 2)}\n`; };
+$('#download').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' })); a.download = 'manifest.json'; a.click(); status('Downloaded. Put it next to the images as art/<set>/manifest.json.', 'ok'); };
+$('#copy').onclick = async () => { await navigator.clipboard.writeText(json()); status('Copied to clipboard', 'ok'); };
+$('#import').onclick = () => $('#file').click();
+$('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const t = JSON.parse(await f.text()); localStorage.setItem(`bullzeye.rig.${setName}`, JSON.stringify(t)); boot('local'); };
+window.addEventListener('keydown', (e) => {
+  if (!selected || e.target.tagName === 'INPUT') return;
+  const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (k) { e.preventDefault(); nudge(k[0] * (e.shiftKey ? 1 : 0.25), k[1] * (e.shiftKey ? 1 : 0.25)); }
+});
+window.__tool = { get m() { return m; }, select, setPose: (n) => poseBtns[n].click() };
+await boot(q.get('manifest') === 'local' ? 'local' : 'disk');
+</script>
+</body>
+</html>
