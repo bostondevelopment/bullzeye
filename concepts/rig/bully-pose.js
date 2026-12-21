@@ -68,6 +68,26 @@ function reactPose(c, G, F) {
   return o;
 }
 
+/**
+ * A set whose head or arms have other proportions can move the reaction targets: manifest.poses[tier] = { bow: [x, y], bowRot, draw: [x, y], eye }
+ * (stage u, unscaled character) and manifest.poses.stars = 'sway' (the dizzy ring rocks instead of spinning). Timing is not affected.
+ */
+function retarget(o, c, G, F, poses) {
+  const s = c.sinceImpact;
+  const t = poses?.[c.tier.id];
+  if (s < 0 || !poses) return o;
+  if (t) {
+    const r = easeOut(clamp((s - 80) / 280));
+    const mix = (from, to) => { const q = F(to[0], to[1]); return { x: lerp(from.x, q.x, r), y: lerp(from.y, q.y, r) }; };
+    if (t.bow) o.bowPos = mix(G, t.bow);
+    if (t.bowRot !== undefined) o.bowRot = lerp(c.aim / D2R, t.bowRot, r);
+    if (t.draw) o.drawHand = mix(c.nock, t.draw);
+    if (t.eye && s >= 130) o.e = t.eye;
+  }
+  if (poses.stars === 'sway' && o.fx.stars) o.fx.stars.r = 9 * Math.sin(s / 170);
+  return o;
+}
+
 /** Returns the per-frame hook. `extras` is called last with the context, for page-level overlays. */
 export function makeFrame(rig, G, extras, layout = {}) {
   const k = layout.k ?? 1;
@@ -90,7 +110,7 @@ export function makeFrame(rig, G, extras, layout = {}) {
     } else if (c.phase === 'flight') {
       p.e = 'focus'; p.b = 'focus'; p.m = 'press'; look.x = 1.8; look.y = c.hit.y > 150 ? 1.2 : -1.2; p.lean = 1.5;
     } else {
-      p = reactPose(c, G, F);
+      p = retarget(reactPose(c, G, F), c, G, F, rig.m.poses);
       look.x = id === 'bull' ? 0 : 1;
     }
     // draw hand: at the nock, then a recoil, then the reaction target

@@ -12,20 +12,20 @@ Three kinds of data are kept apart (see concepts/rig/ART-PIPELINE.md):
 The numbers below are first-guess defaults. Tune them in the pivot tool and save calibration.json instead of editing here.
 If manifest.json was changed by hand since the last build this script stops, so manual work is never overwritten.
 """
-import hashlib
-import sys
-import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).parent))
+from artset import ROOT, ArtBuild  # noqa: E402
+
 V2 = '--v2' in sys.argv  # build the 'bully2' set: V1 parts plus the V2 kit's Batch 1 replacements
 SET = 'bully2' if V2 else 'bully'
-SRC = ROOT / f'concepts/rig/art-src/{SET}'
-OUT = ROOT / f'concepts/rig/art/{SET}'
+build = ArtBuild(SET)  # stops here, before any write, if manifest.json was edited by hand
+SRC, OUT = build.src, build.out  # OUT is a staging folder until build.commit()
 U = 1.75  # source pixels per rig unit
 parts = {}
 
@@ -38,7 +38,6 @@ def ld(n):
 
 
 def save(fname, im):
-    OUT.mkdir(parents=True, exist_ok=True)
     im.save(OUT / fname, 'WEBP', quality=92, alpha_quality=100, method=6)
 
 
@@ -256,35 +255,4 @@ manifest = {
 }
 
 
-def merge(base, over):
-    for k, v in over.items():
-        if k.startswith('_'):
-            continue
-        if isinstance(v, dict) and isinstance(base.get(k), dict):
-            merge(base[k], v)
-        else:
-            base[k] = v
-    return base
-
-
-def finish(manifest):
-    out_json, gen_json, stamp = OUT / 'manifest.json', OUT / 'manifest.generated.json', OUT / '.manifest.sha256'
-    if out_json.exists() and stamp.exists() and '--force' not in sys.argv:
-        if hashlib.sha256(out_json.read_bytes()).hexdigest() != stamp.read_text().strip():
-            sys.exit('manifest.json was edited after the last build. Save those edits as calibration.json (pivot tool: '
-                     '"Download calibration.json") into concepts/rig/art-src/bully/, or rerun with --force to discard them.')
-    gen_json.write_text(json.dumps(manifest, indent=1))
-    cal_path = SRC / 'calibration.json'
-    cal = json.loads(cal_path.read_text()) if cal_path.exists() else {}
-    final = merge(json.loads(json.dumps(manifest)), cal)
-    stale = [n for n in cal.get('parts', {}) if n not in manifest['parts']]
-    if stale:
-        print('warning: calibration.json names parts that no longer exist:', ', '.join(stale))
-    out_json.write_text(json.dumps(final, indent=1))
-    stamp.write_text(hashlib.sha256(out_json.read_bytes()).hexdigest())
-    n = sum(1 for k in cal if not k.startswith('_'))
-    print(f'calibration applied: {n} top-level groups, {len(cal.get("parts", {}))} parts' if n else 'no calibration overrides')
-
-
-finish(manifest)
-print('parts', len(parts), 'files', len(list(OUT.glob('*.webp'))), 'KB', sum(f.stat().st_size for f in OUT.glob('*')) // 1024)
+build.commit(manifest)

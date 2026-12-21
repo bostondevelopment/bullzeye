@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA contact sheet</title>
+<style>
+  body { margin: 0; background: #1b222c; color: #e8edf3; font: 13px system-ui, sans-serif; }
+  #g { display: grid; grid-template-columns: repeat(var(--c, 3), 1fr); gap: 6px; padding: 6px; }
+  figure { margin: 0; } figcaption { padding: 2px 4px; }
+  .w { position: relative; overflow: hidden; } iframe { border: 0; position: absolute; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="g"></div>
+<script type="module">
+// Still frames of one art set, stage only. ?set=bully4&frames=bull:1600,miss:2000&cols=3&w=720 plus any rig-preview parameter
+// (theme, view, dir, ring, bands). window.__ready becomes true when every frame has rendered.
+const q = new URLSearchParams(location.search);
+const frames = (q.get('frames') ?? 'strong:0,strong:500,strong:760,bull:1600,inner:1700,strong:1700,outer:1700,edge:1900,miss:2000').split(',');
+const cols = +(q.get('cols') ?? 3);
+const w = +(q.get('w') ?? 720);
+const pass = new URLSearchParams([...q].filter(([k]) => !['frames', 'cols', 'w', 'set'].includes(k)));
+const g = document.getElementById('g');
+g.style.setProperty('--c', cols);
+const wait = [];
+for (const f of frames) {
+  const [tier, t, set = q.get('set') ?? 'bully4'] = f.split(':');
+  const fig = document.createElement('figure');
+  const box = document.createElement('div');
+  const cap = document.createElement('figcaption');
+  const fr = document.createElement('iframe');
+  box.className = 'w'; cap.textContent = `${set} · ${tier} · ${t} ms`;
+  fig.append(box, cap); box.append(fr); g.append(fig);
+  fr.style.width = `${w}px`; fr.style.height = '1200px';
+  wait.push(new Promise((res) => {
+    fr.onload = async () => {
+      const d = fr.contentDocument;
+      const stage = () => [...d.querySelectorAll('svg')].find((s) => s.querySelector('#boardG'));
+      while (!stage()) await new Promise((r) => setTimeout(r, 40));
+      await Promise.all([...d.querySelectorAll('image')].map((i) => new Promise((r) => { const m = new Image(); m.onload = m.onerror = r; m.src = i.getAttribute('href') || 'data:,'; })));
+      const r = stage().getBoundingClientRect();
+      const k = box.clientWidth / r.width;
+      box.style.height = `${r.height * k}px`;
+      fr.style.transform = `scale(${k}) translate(${-r.left}px, ${-r.top}px)`;
+      res();
+    };
+  }));
+  fr.src = `rig-preview.html?set=${set}&tier=${tier}&t=${t}&still=1&${pass}`;
+}
+Promise.all(wait).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

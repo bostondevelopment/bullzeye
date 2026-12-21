@@ -1,5 +1,10 @@
 # V3 artwork integration report (`bully3`)
 
+> **Corrections (found during the V4 work).** (1) The V2 bow limbs are 1.47 px/u, not 3.4 as stated in the table below. (2) `rig.js` ignored the
+> arrow hole's scale, so the V3 hole drew about 59 u wide instead of 8; fixed. (3) Referenced WebP weight is 196 KB for V2 and 377 KB for V3.
+> (4) The rig-update numbers were taken on a busy machine; interleaved runs give 4.7 ms (V2) and 5.1 ms (V3) median.
+> (5) The torso's sleeve removal left pinholes and a see-through gap beside the arm; `bully4` recuts it.
+
 Preview: `concepts/rig/rig-preview.html?set=bully3`. Four-way comparison: `concepts/rig/compare.html` (Concept A, V1, V2, V3).
 Nothing here touches production scoring, share-card thresholds or `src/`. The ring mappings (proposed, current, prototype, art) are still selectable; a new **Ring bands** overlay draws the active mapping's band edges (magenta) over the painted ring edges (cyan).
 

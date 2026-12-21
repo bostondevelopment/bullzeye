@@ -1,0 +1,962 @@
+[
+  {
+    "file": "character/head_base.png",
+    "source": "a_clean_high_detail_digital_illustration_png_spri.png",
+    "crop": [
+      8,
+      31,
+      898,
+      857
+    ],
+    "size": [
+      890,
+      826
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/horn_near.png",
+    "source": "a_clean_high_detail_digital_illustration_png_spri.png",
+    "crop": [
+      934,
+      21,
+      1247,
+      370
+    ],
+    "size": [
+      313,
+      349
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/ear_near.png",
+    "source": "a_clean_high_detail_digital_illustration_png_spri.png",
+    "crop": [
+      1365,
+      128,
+      1714,
+      359
+    ],
+    "size": [
+      349,
+      231
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/forelock.png",
+    "source": "a_clean_high_detail_digital_illustration_png_spri.png",
+    "crop": [
+      903,
+      375,
+      1247,
+      621
+    ],
+    "size": [
+      344,
+      246
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/hat_with_feather.png",
+    "source": "a_clean_high_detail_digital_illustration_png_spri.png",
+    "crop": [
+      1068,
+      370,
+      1730,
+      857
+    ],
+    "size": [
+      662,
+      487
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/hat.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      315,
+      5,
+      545,
+      143
+    ],
+    "size": [
+      230,
+      138
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/feather.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      550,
+      5,
+      760,
+      130
+    ],
+    "size": [
+      210,
+      125
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/head_reference.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      12,
+      2,
+      300,
+      232
+    ],
+    "size": [
+      288,
+      230
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/horn_far.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      895,
+      5,
+      995,
+      135
+    ],
+    "size": [
+      100,
+      130
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/ear_far.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1125,
+      15,
+      1230,
+      125
+    ],
+    "size": [
+      105,
+      110
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_neutral.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      510,
+      278,
+      575,
+      320
+    ],
+    "size": [
+      65,
+      42
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_focused.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      575,
+      278,
+      640,
+      320
+    ],
+    "size": [
+      65,
+      42
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_angry.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      640,
+      278,
+      705,
+      320
+    ],
+    "size": [
+      65,
+      42
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_surprised.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      705,
+      278,
+      770,
+      320
+    ],
+    "size": [
+      65,
+      42
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_wide.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      770,
+      278,
+      835,
+      320
+    ],
+    "size": [
+      65,
+      42
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_squint.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      510,
+      367,
+      575,
+      410
+    ],
+    "size": [
+      65,
+      43
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_suspicious.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      575,
+      367,
+      640,
+      410
+    ],
+    "size": [
+      65,
+      43
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_happy.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      640,
+      367,
+      705,
+      410
+    ],
+    "size": [
+      65,
+      43
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_closed.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      705,
+      367,
+      770,
+      410
+    ],
+    "size": [
+      65,
+      43
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/eyes_squeeze.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      770,
+      367,
+      835,
+      410
+    ],
+    "size": [
+      65,
+      43
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_neutral.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      850,
+      286,
+      920,
+      322
+    ],
+    "size": [
+      70,
+      36
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_focused.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      920,
+      286,
+      990,
+      322
+    ],
+    "size": [
+      70,
+      36
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_angry.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      990,
+      286,
+      1060,
+      322
+    ],
+    "size": [
+      70,
+      36
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_surprised.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1060,
+      286,
+      1130,
+      322
+    ],
+    "size": [
+      70,
+      36
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_sad.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      875,
+      372,
+      950,
+      407
+    ],
+    "size": [
+      75,
+      35
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_happy.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      952,
+      372,
+      1027,
+      407
+    ],
+    "size": [
+      75,
+      35
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/brows_worried.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1029,
+      372,
+      1104,
+      407
+    ],
+    "size": [
+      75,
+      35
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_neutral.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1138,
+      280,
+      1203,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_smile.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1203,
+      280,
+      1268,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_open_smile.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1268,
+      280,
+      1333,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_laugh.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1333,
+      280,
+      1398,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_laugh_wide.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1398,
+      280,
+      1463,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_grit.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1463,
+      280,
+      1528,
+      326
+    ],
+    "size": [
+      65,
+      46
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_surprised.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1165,
+      360,
+      1230,
+      408
+    ],
+    "size": [
+      65,
+      48
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_ooh.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1230,
+      360,
+      1295,
+      408
+    ],
+    "size": [
+      65,
+      48
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_blow.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1295,
+      360,
+      1360,
+      408
+    ],
+    "size": [
+      65,
+      48
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_frown.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1360,
+      360,
+      1425,
+      408
+    ],
+    "size": [
+      65,
+      48
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "character/mouth_sad.png",
+    "source": "a_detailed_polished_asset_sheet_collage_for_a_gam.png",
+    "crop": [
+      1425,
+      360,
+      1490,
+      408
+    ],
+    "size": [
+      65,
+      48
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/paw_hook.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      945,
+      345,
+      1040,
+      448
+    ],
+    "size": [
+      95,
+      103
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/paw_grip_reference.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      860,
+      345,
+      940,
+      440
+    ],
+    "size": [
+      80,
+      95
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/bow_full_reference.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      5,
+      520,
+      90,
+      730
+    ],
+    "size": [
+      85,
+      210
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/bow_riser.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      200,
+      540,
+      270,
+      705
+    ],
+    "size": [
+      70,
+      165
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/board_face.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      780,
+      520,
+      985,
+      725
+    ],
+    "size": [
+      205,
+      205
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/stand_left.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      985,
+      530,
+      1095,
+      715
+    ],
+    "size": [
+      110,
+      185
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/stand_right.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1200,
+      530,
+      1310,
+      715
+    ],
+    "size": [
+      110,
+      185
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/stand_crossbar.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1070,
+      630,
+      1215,
+      680
+    ],
+    "size": [
+      145,
+      50
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "props/arrow_hole.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      635,
+      545,
+      765,
+      690
+    ],
+    "size": [
+      130,
+      145
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_splash.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      955,
+      250,
+      1035,
+      325
+    ],
+    "size": [
+      80,
+      75
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_tear.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1040,
+      250,
+      1105,
+      330
+    ],
+    "size": [
+      65,
+      80
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_anger.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1110,
+      250,
+      1190,
+      325
+    ],
+    "size": [
+      80,
+      75
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_blush.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1190,
+      250,
+      1265,
+      325
+    ],
+    "size": [
+      75,
+      75
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_sparkle.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1270,
+      245,
+      1335,
+      325
+    ],
+    "size": [
+      65,
+      80
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_dizzy.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1335,
+      245,
+      1430,
+      325
+    ],
+    "size": [
+      95,
+      80
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "effects/fx_exclaim.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1440,
+      245,
+      1535,
+      330
+    ],
+    "size": [
+      95,
+      85
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/day_far.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      8,
+      738,
+      225,
+      865
+    ],
+    "size": [
+      217,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/day_mid.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      225,
+      738,
+      355,
+      865
+    ],
+    "size": [
+      130,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/day_tree.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      355,
+      738,
+      495,
+      865
+    ],
+    "size": [
+      140,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/day_fence.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      495,
+      780,
+      615,
+      865
+    ],
+    "size": [
+      120,
+      85
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/day_ground.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      615,
+      780,
+      765,
+      865
+    ],
+    "size": [
+      150,
+      85
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/night_far.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      774,
+      738,
+      991,
+      865
+    ],
+    "size": [
+      217,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/night_mid.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      991,
+      738,
+      1121,
+      865
+    ],
+    "size": [
+      130,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/night_tree.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1121,
+      738,
+      1261,
+      865
+    ],
+    "size": [
+      140,
+      127
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/night_fence.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1261,
+      780,
+      1381,
+      865
+    ],
+    "size": [
+      120,
+      85
+    ],
+    "status": "candidate; alpha and registration require review"
+  },
+  {
+    "file": "environment_references/night_ground.png",
+    "source": "a_highly_detailed_game_asset_kit_layout_on_a_trans.png",
+    "crop": [
+      1381,
+      780,
+      1531,
+      865
+    ],
+    "size": [
+      150,
+      85
+    ],
+    "status": "candidate; alpha and registration require review"
+  }
+]

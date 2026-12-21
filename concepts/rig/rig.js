@@ -437,7 +437,7 @@ export function buildRig(root, m) {
       const h = nodes.arrow_hole ?? holeFallback();
       if (!h) return;
       h.wrap.setAttribute('display', on ? '' : 'none');
-      h.wrap.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      h.wrap.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${h.part?.rot ?? 0}) scale(${h.part?.scale ?? 1})`);
     },
     setStuckAngle(a) { stuckW.setAttribute('transform', `translate(-6 0) rotate(${(-a).toFixed(2)})`); },
   };

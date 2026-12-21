@@ -7,7 +7,6 @@ hand-edited manifest.json is never overwritten silently (use --force).
 
 Run order: extract.py, extract2.py, extract3.py, build_bully.py, build_bully.py --v2, build_bully3.py
 """
-import hashlib
 import json
 import shutil
 import sys
@@ -17,10 +16,12 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).parent))
+from artset import ROOT, ArtBuild  # noqa: E402
+
+build = ArtBuild('bully3')  # stops here, before any write, if manifest.json was edited by hand
 BASE = ROOT / 'concepts/rig/art/bully2'
-SRC = ROOT / 'concepts/rig/art-src/bully3'
-OUT = ROOT / 'concepts/rig/art/bully3'
+SRC, OUT = build.src, build.out  # OUT is a staging folder until build.commit()
 U = 1.75
 
 ALL = ['feather', 'torso', 'hem', 'legs', 'tail', 'quiver', 'riser', 'hole', 'fx']
@@ -30,9 +31,6 @@ ACCEPT = [a for a in ONLY if a not in SKIP]
 
 man = json.load(open(BASE / 'manifest.generated.json'))
 parts = man['parts']
-OUT.mkdir(parents=True, exist_ok=True)
-for f in OUT.glob('*.webp'):
-    f.unlink()
 for f in BASE.glob('*.webp'):
     shutil.copy(f, OUT / f.name)
 
@@ -150,29 +148,4 @@ if 'fx' in ACCEPT:
 man['note'] = 'V3 overlay on bully2: ' + ', '.join(ACCEPT) + '. See docs/art-v3-integration.md.'
 man['parts'] = parts
 
-
-def merge(base, over):
-    for k, v in over.items():
-        if k.startswith('_'):
-            continue
-        if isinstance(v, dict) and isinstance(base.get(k), dict):
-            merge(base[k], v)
-        else:
-            base[k] = v
-    return base
-
-
-out_json, gen_json, stamp = OUT / 'manifest.json', OUT / 'manifest.generated.json', OUT / '.manifest.sha256'
-if out_json.exists() and stamp.exists() and '--force' not in sys.argv:
-    if hashlib.sha256(out_json.read_bytes()).hexdigest() != stamp.read_text().strip():
-        sys.exit('manifest.json was edited after the last build. Save the edits as art-src/bully3/calibration.json or use --force.')
-gen_json.write_text(json.dumps(man, indent=1))
-cal_path = SRC / 'calibration.json'
-cal = json.loads(cal_path.read_text()) if cal_path.exists() else {}
-final = merge(json.loads(json.dumps(man)), cal)
-stale = [n for n in cal.get('parts', {}) if n not in parts]
-if stale:
-    print('warning: calibration.json names parts that no longer exist:', ', '.join(stale))
-out_json.write_text(json.dumps(final, indent=1))
-stamp.write_text(hashlib.sha256(out_json.read_bytes()).hexdigest())
-print('bully3 accepted:', ', '.join(ACCEPT), '| parts', len(parts), '| KB', sum(f.stat().st_size for f in OUT.glob('*')) // 1024)
+build.commit(man)
