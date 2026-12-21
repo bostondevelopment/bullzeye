@@ -11,7 +11,8 @@
       "!**/bullzeye_art_kit",
       "!**/bullzeye_art_kit_v2",
       "!**/bullzeye_art_kit_v3",
-      "!**/bullzeye_art_kit_v4"
+      "!**/bullzeye_art_kit_v4",
+      "!**/bullzeye_art_kit_v5"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },

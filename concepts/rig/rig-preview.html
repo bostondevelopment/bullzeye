@@ -48,16 +48,18 @@
   </section>
 </div>
 <script type="module">
-import { mount, TIERS, radiusFrac, el, clamp, easeOut } from '../harness.js';
+import { mount, TIERS, el, clamp, easeOut } from '../harness.js';
 import { loadManifest, preload, buildRig, scaleManifest } from './rig.js';
 import { makeFrame } from './bully-pose.js';
+import { ringModes } from './ring-modes.js';
 
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const set = q.get('set') || 'placeholder';
 const source = q.get('manifest') === 'local' ? 'local' : 'disk';
 const m0 = await loadManifest(set, source);
-await preload(m0);
+const themeName = () => ((document.documentElement.dataset.theme === 'dark' || (!window.__concept && q.get('theme') === 'dark')) ? 'night' : 'day');
+await preload(m0, themeName());
 // Layout: character scale and camera can differ by screen size (manifest.layout, or ?charScale= and ?view=x,y,w,h)
 const layoutCfg = m0.layout ?? {};
 const narrow = window.matchMedia(`(max-width: ${layoutCfg.mobile?.breakpoint ?? 560}px)`);
@@ -67,40 +69,26 @@ const VIEW = q.get('view')?.split(',').map(Number) ?? L.view ?? [0, 0, 400, 330]
 narrow.addEventListener('change', () => location.reload());
 $('#stage').setAttribute('viewBox', VIEW.join(' '));
 const m = scaleManifest(m0, K);
-const rig = buildRig($('#world'), m);
+const rig = buildRig($('#world'), m, themeName());
 $('#tag').textContent = `Image-driven rig · art set “${set}” · manifest ${source}${K !== 1 ? ` · character ×${K}` : ''}`;
 $('#toolLink').href = `pivot-tool.html?set=${set}${source === 'local' ? '&manifest=local' : ''}`;
 
 // ---- arrow placement modes (display only) -------------------------------------
-const PROPOSED = [[100, 0], [90, 0.22], [75, 0.44], [50, 0.68], [25, 1.0], [24, 1.15], [0, 1.6]];
-const pw = (tab) => (acc) => {
-  for (let i = 0; i < tab.length - 1; i++) {
-    const [a0, r0] = tab[i], [a1, r1] = tab[i + 1];
-    if (acc <= a0 && acc >= a1) return r0 + ((r1 - r0) * (a0 - acc)) / (a0 - a1);
-  }
-  return 1.6;
-};
 const ART = m.board?.ringEdges;
-const MODES = {
-  proposed: { label: 'Proposed: accuracy bands', fn: pw(PROPOSED) },
-  current: { label: 'Current game: error-based', fn: (acc) => Math.min(1.17, (0.2 * Math.log2(100 / Math.max(acc, 0.1))) / 0.8) },
-  prototype: { label: 'Prototype table', fn: null },
-  ...(ART ? { art: { label: 'Painted rings of this art set', fn: pw([[100, 0], [90, ART[0]], [75, ART[1]], [50, ART[2]], [25, ART[3]], [10, ART[4]], [0, 1.6]]) } } : {}),
-};
-const state = { mode: q.get('ring') in MODES ? q.get('ring') : ART ? 'art' : 'proposed', gauge: true, dim: true, bands: q.get('bands') === '1' };
-const radiusFn = (acc) => (MODES[state.mode].fn ? MODES[state.mode].fn(acc) : radiusFrac(acc));
-const ringName = (r) => { const E = state.mode === 'art' && ART ? ART : [0.22, 0.44, 0.68, 0.84, 1.0]; return r < 0.05 ? 'centre spot' : r <= E[0] ? 'gold' : r <= E[1] ? 'red' : r <= E[2] ? 'blue' : r <= E[E.length - 1] ? 'outer ring' : 'off the face'; };
+const MODES = ringModes(ART);
+const state = { mode: q.get('ring') in MODES ? q.get('ring') : m.ringMode in MODES ? m.ringMode : ART ? 'art' : 'proposed', gauge: true, dim: true, bands: q.get('bands') === '1' };
+const radiusFn = (acc) => MODES[state.mode].fn(acc);
+const ringName = (r) => { const E = ['art', 'aligned'].includes(state.mode) ? ART : [0.22, 0.44, 0.68, 0.84, 1.0]; return r < 0.05 ? 'centre spot' : r <= E[0] ? 'gold' : r <= E[1] ? 'red' : r <= E[2] ? 'blue' : r <= E[E.length - 1] ? 'outer ring' : 'off the face'; };
 
 // ---- overlays inside the board group (they shake with it) ------------------------
 const BC = { cx: 292, cy: 150, R: 84 };
 const ov = el('g', {}, rig.layers.board);
 const guides = el('g', { opacity: 0.0 }, ov);
-// Ring bands: magenta dashes = where the ACTIVE mapping puts the score-band edges (accuracy 90, 75, 50, 25, 10);
+// Ring bands: magenta dashes = where the ACTIVE mapping puts the score-band edges (each mode lists its own);
 // cyan = the painted ring edges of this art set. When the two disagree the picture and the mapping do not match.
-const BAND_ACC = [90, 75, 50, 25, 10];
 function drawBands() {
   guides.replaceChildren();
-  BAND_ACC.forEach((acc) => el('circle', { cx: BC.cx, cy: BC.cy, r: Math.max(0.5, radiusFn(acc) * BC.R), fill: 'none', stroke: '#ff00aa', 'stroke-width': 1.1, 'stroke-dasharray': '3 3' }, guides));
+  MODES[state.mode].bands.forEach((acc) => el('circle', { cx: BC.cx, cy: BC.cy, r: Math.max(0.5, radiusFn(acc) * BC.R), fill: 'none', stroke: '#ff00aa', 'stroke-width': 1.1, 'stroke-dasharray': '3 3' }, guides));
   if (ART) ART.forEach((f) => el('circle', { cx: BC.cx, cy: BC.cy, r: f * BC.R, fill: 'none', stroke: '#00c8d8', 'stroke-width': 0.9 }, guides));
 }
 const crowd = el('circle', { cx: BC.cx, cy: BC.cy, r: 30, fill: 'none', stroke: 'var(--cr)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, ov);
@@ -149,15 +137,16 @@ const G = { x: ANCHOR.x + K * (G0.x - ANCHOR.x), y: ANCHOR.y + K * (G0.y - ANCHO
 const frame = makeFrame(rig, G, overlays, { k: K, anchor: ANCHOR });
 
 // ---- environment follows the theme ----------------------------------------------
-function applyTheme() {
-  const dark = document.documentElement.dataset.theme === 'dark';
+async function applyTheme() {
+  const dark = themeName() === 'night';
+  if (!(await rig.setTheme(themeName()))) return;
   for (const [name, n] of Object.entries(rig.nodes)) {
     if (!name.startsWith('env_')) continue;
     n.wrap.setAttribute('display', name.endsWith(dark ? '_night' : '_day') ? '' : 'none');
   }
 }
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-applyTheme();
+await applyTheme();
 
 mount({
   board: BC, grip: G, drawPx: m.bow.drawPx, nockRest: m.bow.nockRest, arrowLen: m.bow.arrowLen ?? 66, aimMax: 14, embed: 1, pivot: 1.2,

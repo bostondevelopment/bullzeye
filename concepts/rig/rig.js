@@ -74,9 +74,10 @@ export function scaleManifest(m, k, anchor = [70, 248]) {
   return c;
 }
 
-export function preload(m) {
+/** Parts marked `theme: 'day' | 'night'` are only fetched for the theme in use; rig.setTheme() loads the other on demand. */
+export function preload(m, theme = 'day') {
   return Promise.all(
-    Object.values(m.parts).map(
+    Object.values(m.parts).filter((p) => !p.theme || p.theme === theme).map(
       (p) =>
         new Promise((res) => {
           const i = new Image();
@@ -91,7 +92,8 @@ export function preload(m) {
  * Builds all layers inside `root` (an SVG <g>). Returns the rig. The page owns the stage, harness and timeline.
  * Elements with the ids boardG, arrow and fx are created because the timeline harness drives them.
  */
-export function buildRig(root, m) {
+export function buildRig(root, m, theme = 'day') {
+  let themeNow = theme;
   const U = m.unit;
   const [ox, oy] = m.origin;
   root.replaceChildren();
@@ -100,6 +102,9 @@ export function buildRig(root, m) {
   for (const name of m.layers) layers[name] = el('g', { 'data-layer': name }, root);
   layers.board.id = 'boardG';
   layers.fx.id = 'fx';
+  // Night: one flat translucent wash over the whole scene (below the effects) so characters and scenery share the same light.
+  const wash = m.nightWash ? el('rect', { x: -20, y: -20, width: 440, height: 370, fill: m.nightWash.color, opacity: m.nightWash.opacity, display: theme === 'night' ? '' : 'none' }) : null;
+  if (wash) root.insertBefore(wash, layers.fx);
 
   const nodes = {}; // part name -> { wrap, img, part }
   const groups = {}; // path -> g
@@ -112,9 +117,16 @@ export function buildRig(root, m) {
   const stuckW = el('g', { class: 'stuckw' }, arrowG);
   const paws = { bow: el('g', {}, layers.paws), draw: el('g', {}, layers.paws) };
   const shadow = el('ellipse', { cx: m.markers.neck[0], cy: m.footY ?? 250, rx: 42, ry: 6, fill: 'var(--shadow, rgba(30,40,30,.22))' }, null);
+  if (m.shadow) { // soft contact shadow: a radial gradient that follows the ellipse as the hop shrinks it
+    const g = el('radialGradient', { id: 'rigShadow' }, defs);
+    for (const [o, a] of [[0, 0.95], [0.55, 0.62], [1, 0]]) el('stop', { offset: o, 'stop-color': m.shadow.color, 'stop-opacity': a * (m.shadow.strength ?? 1) }, g);
+    shadow.setAttribute('fill', 'url(#rigShadow)');
+    shadow.setAttribute('ry', m.shadow.ry ?? 8);
+  }
   container.body.appendChild(shadow);
 
   const urlOf = (p) => new URL(p.file, m._base).href;
+  const hrefFor = (p) => (p.theme && p.theme !== themeNow ? '' : urlOf(p));
   const rootFor = (p) => {
     if (p.container === 'body') return container.body;
     if (p.container === 'head') return container.head;
@@ -127,7 +139,7 @@ export function buildRig(root, m) {
 
   // ---- create nodes
   for (const [name, p] of Object.entries(m.parts)) {
-    const img = el('image', { href: urlOf(p), preserveAspectRatio: 'none' });
+    const img = el('image', { href: hrefFor(p), preserveAspectRatio: 'none' });
     if (name === 'bird_sheet') continue;
     const wrap = el('g', {});
     wrap.appendChild(img);
@@ -254,7 +266,7 @@ export function buildRig(root, m) {
       n.img.setAttribute('height', p.size[1] / U);
       n.img.setAttribute('x', -p.pivot[0] / U);
       n.img.setAttribute('y', -p.pivot[1] / U);
-      n.img.setAttribute('href', urlOf(p));
+      n.img.setAttribute('href', hrefFor(p));
       if (n.img2) {
         for (const [k, v] of Object.entries({ width: p.size[0] / U, height: p.size[1] / U, x: -p.pivot[0] / U, y: -p.pivot[1] / U, href: urlOf(p) })) n.img2.setAttribute(k, v);
         n.filter.firstChild.setAttribute('radius', p.joinFix);
@@ -399,7 +411,7 @@ export function buildRig(root, m) {
     // shadow follows ground
     shadow.setAttribute('transform', `translate(0 ${-b.y})`);
     if (pose.shadow) {
-      shadow.setAttribute('rx', pose.shadow.rx);
+      shadow.setAttribute('rx', pose.shadow.rx * (m.shadow?.widen ?? 1));
       shadow.setAttribute('opacity', pose.shadow.o);
     }
     // debug skeleton
@@ -431,6 +443,16 @@ export function buildRig(root, m) {
   return {
     m, layers, groups, nodes, bowRoot, arrowG, stuckW, birdWrap, birdSvg, shadow, debug, faceSets,
     apply, sync,
+    /** Switches day/night. Resolves once that theme's images are ready, so the page can swap without a blank frame. */
+    async setTheme(t) {
+      themeNow = t;
+      const own = Object.values(nodes).filter((n) => n.part.theme === t);
+      await Promise.all(own.map((n) => { const i = new Image(); i.src = urlOf(n.part); return i.decode().catch(() => {}); }));
+      if (themeNow !== t) return false;
+      for (const n of own) n.img.setAttribute('href', urlOf(n.part));
+      wash?.setAttribute('display', t === 'night' ? '' : 'none');
+      return true;
+    },
     setDebug(on) { debug.setAttribute('display', on ? '' : 'none'); },
     setBirdFrame(i) { birdSvg.setAttribute('viewBox', `${clamp(Math.round(i), 0, 4) * 40} 0 40 40`); },
     placeHole(x, y, on) {

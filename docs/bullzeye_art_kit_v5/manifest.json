@@ -1,0 +1,50 @@
+{
+  "stage": {
+    "width": 1200,
+    "height": 990,
+    "units": [
+      400,
+      330
+    ],
+    "ground_y": 894,
+    "character_zone": [
+      90,
+      300,
+      510,
+      900
+    ],
+    "target_center": [
+      876,
+      450
+    ],
+    "target_rim_radius": 294
+  },
+  "assets": [
+    {
+      "file": "background_day.png",
+      "size": [
+        1200,
+        990
+      ],
+      "source_native_size": [
+        1381,
+        1139
+      ],
+      "processing": "downsample and negligible aspect crop"
+    },
+    {
+      "file": "background_night.png",
+      "size": [
+        1200,
+        990
+      ],
+      "processing": "cool night color grade of day; identical geometry"
+    }
+  ],
+  "layering": "opaque composite behind all rig elements",
+  "limitations": [
+    "No independent parallax layers",
+    "Night is a color grade, not independently painted moonlit art",
+    "Ground alignment and contrast require preview validation"
+  ]
+}

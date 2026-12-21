@@ -21,6 +21,7 @@ Three kinds of file, kept apart so a rebuild never loses hand work.
 
 | `bully3` | `bully2` plus kit V3 (`docs/bullzeye_art_kit_v3/`) | V3 torso (sleeves erased), hem, legs, tail, quiver, feather, riser, arrow-hole decal and reaction effects. V3 head, face, hat, paws, board and environment are rejected, see `docs/art-v3-integration.md`. |
 | `bully4` | `bully3` plus kit V4 (`docs/bullzeye_art_kit_v4/`) and the hero | Three-quarter head, face, hat, horns, feather, stand and effects from the V4 sheets; bow limbs from the hero; target face generated from `board.ringEdges`; V3 torso recut. See `docs/art-v4-integration.md`. |
+| `bully5` | `bully4` plus kit V5 (`docs/bullzeye_art_kit_v5/`) | Full-resolution day scene and a night regrade of it, stand on the guide ground line, contact shadows, foreground boulder cut-out. See `docs/art-v5-integration.md`. |
 
 `concepts/rig/compare.html` shows Concept A and the four sets side by side with shared tier, time, dark and Play all controls.
 `concepts/rig/qa-sheet.html?set=bully4&frames=bull:1600,miss:2000&cols=3` renders still frames as a contact sheet (any `rig-preview` parameter passes through; `w=375` for mobile).
@@ -47,6 +48,7 @@ python3 -I scripts/artkit/extract3.py      # V3 kit -> art-src/bully3 masters
 python3 -I scripts/artkit/build_bully3.py  # bully3 set = bully2 + accepted V3 parts (--only=a,b / --skip=a,b to toggle parts)
 python3 -I scripts/artkit/extract4.py      # V4 sheets and hero -> art-src/bully4 masters
 python3 -I scripts/artkit/build_bully4.py  # bully4 set = bully3 + V4 parts
+python3 -I scripts/artkit/build_bully5.py  # bully5 set = bully4 + V5 scenery
 ```
 
 Needs Python 3 with Pillow, NumPy and SciPy.
@@ -82,3 +84,10 @@ Safety nets:
 ## What not to touch
 
 Production scoring, share thresholds and `src/` are unchanged by all of this. The ring mappings (`Proposed`, `Current game`, `Prototype`, and the set's painted rings) are display-only options in the preview.
+
+## Added with `bully5`
+
+- `parts.*.theme` (`day` or `night`): the image is fetched only when that theme is in use. `rig.setTheme()` loads the other and resolves when it is decoded.
+- `nightWash` (`color`, `opacity`): a flat tint over the stage at night, below the effects.
+- `shadow` (`color`, `strength`, `ry`, `widen`): a soft contact shadow under the character. Sets without it keep the flat ellipse.
+- `ringMode`: the preview's default arrow placement. Modes live in `ring-modes.js`; `rings.html` compares them.

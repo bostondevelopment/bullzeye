@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring mappings compared</title>
+<style>
+  body { margin: 0; padding: 16px; font: 14px/1.45 system-ui, sans-serif; background: #0f1720; color: #e8edf2; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 80ch; color: #b9c5d1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  figure { margin: 0; background: #17212c; border-radius: 8px; padding: 10px; border: 2px solid transparent; }
+  figure.pick { border-color: #e8b33c; }
+  figcaption { font-weight: 600; margin-bottom: 6px; }
+  figcaption small { display: block; font-weight: 400; color: #b9c5d1; }
+  svg { width: 100%; display: block; }
+  .wrap { overflow-x: auto; margin-top: 16px; }
+  table { border-collapse: collapse; }
+  th, td { padding: 6px 10px; text-align: center; border: 2px solid #0f1720; white-space: nowrap; }
+  th:first-child { text-align: left; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; }
+  .key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #111; vertical-align: -2px; margin-right: 5px; }
+</style>
+</head>
+<body>
+<h1>Where the arrow lands for the same score</h1>
+<p>Each dot is one guess, labelled with its accuracy and coloured like its share-card square. A good mapping keeps one colour of dot inside one group of rings.</p>
+<div class="key" id="key"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table id="tab"></table></div>
+<script type="module">
+import { ringModes } from './ring-modes.js';
+const m = await (await fetch('art/bully5/manifest.json', { cache: 'no-store' })).json();
+const E = m.board.ringEdges;
+const MODES = ringModes(E);
+const NOTE = {
+  aligned: 'Recommended. Gold or red is a green square, light blue is yellow, navy is orange, white or off is red.',
+  art: 'Close, but 75 to 79 lands in red on a yellow square, and 20 to 24 in white on an orange one.',
+  current: 'Placement in the live game. Accuracy 50 sits just outside gold; almost nothing leaves the board.',
+  proposed: 'Made before the target was painted, so its bands miss the painted lines.',
+  prototype: 'Concept A table, kept for reference.',
+};
+const SQ = [[80, '#3fae5a', 'green, 80 and up'], [50, '#f2cf3b', 'yellow, 50 to 79'], [20, '#f08a2c', 'orange, 20 to 49'], [0, '#d8342b', 'red, under 20']];
+const sq = (a) => SQ.find(([min]) => a >= min)[1];
+const RING = [['gold', '#f0b934', '#1b1206'], ['red', '#dc5236', '#fff'], ['light blue', '#5b97c9', '#08131d'], ['navy', '#24365c', '#fff'], ['white', '#f3ead6', '#1b1206'], ['off', '#3a4654', '#fff']];
+const ringOf = (r) => { const i = E.findIndex((e) => r <= e + 1e-9); return RING[i < 0 ? 5 : i]; };
+const ACC = [100, 95, 90, 85, 80, 77, 65, 50, 35, 22, 15, 5];
+document.querySelector('#key').innerHTML = SQ.map(([, c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+const f = m.parts.board_face;
+const px = f.scale / m.unit; // u per image px
+const R = m.board.faceRadius;
+document.querySelector('#grid').innerHTML = Object.entries(MODES).map(([id, v]) => {
+  const dots = ACC.map((a, i) => {
+    const r = Math.min(v.fn(a), 1.36) * R;
+    const t = ((i * 137.5 - 90) * Math.PI) / 180;
+    const x = r * Math.cos(t);
+    const y = r * Math.sin(t);
+    return `<circle cx="${x}" cy="${y}" r="8.4" fill="${sq(a)}" stroke="#111" stroke-width="1.6"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#111">${a}</text>`;
+  }).join('');
+  return `<figure class="${id === 'aligned' ? 'pick' : ''}"><figcaption>${v.label}<small>${NOTE[id]}</small></figcaption><svg viewBox="-126 -126 252 252" role="img" aria-label="${v.label}"><image href="art/bully5/${f.file}" x="${-f.pivot[0] * px}" y="${-f.pivot[1] * px}" width="${f.size[0] * px}" height="${f.size[1] * px}"/>${dots}</svg></figure>`;
+}).join('');
+document.querySelector('#tab').innerHTML = `<tr><th>Accuracy</th>${ACC.map((a) => `<th style="border-bottom:5px solid ${sq(a)}">${a}</th>`).join('')}</tr>`
+  + Object.values(MODES).map((v) => `<tr><th>${v.label}</th>${ACC.map((a) => { const [n, bg, fg] = ringOf(v.fn(a)); return `<td style="background:${bg};color:${fg}">${n}</td>`; }).join('')}</tr>`).join('');
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare: Concept A, V1, V2, V3, V4</title>
+<title>Compare: Concept A, V1, V2, V3, V4, V5</title>
 <style>
   body { margin: 0; font: 14px system-ui, sans-serif; background: #0f1720; color: #e8edf2; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; background: #17212c; position: sticky; top: 0; z-index: 2; }
@@ -11,19 +11,19 @@
   button { background: #243344; color: inherit; border: 1px solid #3a4d63; border-radius: 6px; padding: 5px 9px; cursor: pointer; }
   button[aria-pressed="true"] { background: #e8b33c; color: #1a1205; border-color: #e8b33c; }
   label { display: flex; align-items: center; gap: 6px; }
-  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 8px; }
   figure { margin: 0; background: #17212c; border-radius: 8px; overflow: hidden; }
   figcaption { padding: 6px 10px; font-weight: 600; }
   figcaption small { font-weight: 400; opacity: .7; display: block; }
   iframe { width: 100%; height: 760px; border: 0; background: #fff; display: block; }
-  @media (max-width: 1700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Concept A · V1 · V2 · V3 · V4</h1>
+  <h1>Concept A · V1 · V2 · V3 · V4 · V5</h1>
   <span id="tiers"></span>
   <label>Time <input id="t" type="range" min="0" max="2200" step="50" value="1500"> <output id="tv">1500</output> ms</label>
   <button id="play">Play all</button>
@@ -35,6 +35,7 @@
   <figure><figcaption>V2 artwork rig (set “bully2”)<small>kit V2 Batch 1: straight arms, hand poses, new arrow, closed eyes</small></figcaption><iframe id="f2" title="V2 rig"></iframe></figure>
   <figure><figcaption>V3 artwork rig (set “bully3”)<small>kit V3: torso, outfit, legs, tail, quiver, feather, grip, arrow hole, reaction effects</small></figcaption><iframe id="f3" title="V3 rig"></iframe></figure>
   <figure><figcaption>V4 artwork rig (set “bully4”)<small>kit V4: three-quarter head, face, hat, horns, stand, effects; hero bow; generated target face</small></figcaption><iframe id="f4" title="V4 rig"></iframe></figure>
+  <figure><figcaption>V5 artwork rig (set “bully5”)<small>V4 character in the V5 scenery: full-resolution day and night, grounded stand, contact shadows</small></figcaption><iframe id="f5" title="V5 rig"></iframe></figure>
 </div>
 <script>
 const TIERS = ['bull', 'inner', 'strong', 'outer', 'edge', 'miss'];
@@ -47,13 +48,14 @@ function load(live = false) {
   $('f2').src = `rig-preview.html?set=bully2&${q}`;
   $('f3').src = `rig-preview.html?set=bully3&${q}`;
   $('f4').src = `rig-preview.html?set=bully4&${q}`;
+  $('f5').src = `rig-preview.html?set=bully5&${q}`;
   document.querySelectorAll('#tiers button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === s.tier));
 }
 for (const t of TIERS) { const b = document.createElement('button'); b.textContent = t; b.dataset.t = t; b.onclick = () => { s.tier = t; load(); }; $('tiers').append(b); }
 $('t').value = s.t; $('tv').value = s.t;
 $('t').oninput = (e) => { s.t = +e.target.value; $('tv').value = s.t; };
 $('t').onchange = () => load();
-// load every rig running, then restart them together so the five shots stay in step
+// load every rig running, then restart them together so the six shots stay in step
 $('play').onclick = () => {
   const f = [...document.querySelectorAll('iframe')];
   Promise.all(f.map((x) => new Promise((r) => { x.onload = () => { x.onload = null; setTimeout(r, 700); }; }))).then(() => f.forEach((x) => x.contentWindow.__concept?.play()));
