@@ -1,0 +1,122 @@
+import { useState } from 'preact/hooks';
+import type { GuessReceipt, QuestionDTO, ScoringRulesDTO } from '../../contracts/api';
+import type { UnitSystem } from '../../contracts/banks';
+import { fmt, verdict } from '../../domain/format';
+import { ratingFor } from '../../domain/score';
+import { buildShareText } from '../../domain/share';
+import { Button, Card } from '../components/chrome';
+import { DoneTarget } from '../components/target';
+import { revealViewOf } from '../state/selectors';
+
+export interface DoneScreenProps {
+  mode: 'daily' | 'practice';
+  puzzleNumber: number | null;
+  receipts: GuessReceipt[];
+  questions: QuestionDTO[];
+  system: UnitSystem;
+  rules: ScoringRulesDTO;
+  stats: { streak: number; best: number; played: number };
+  streak: number;
+  onPractice(): void;
+  onDaily(): void;
+}
+
+export function DoneScreen(p: DoneScreenProps) {
+  const [copyMessage, setCopyMessage] = useState('');
+  const total = p.receipts.reduce((sum, r) => sum + r.score.total, 0);
+  const daily = p.mode === 'daily';
+  const head = daily ? `BullzEye No. ${p.puzzleNumber ?? ''}` : 'BullzEye practice';
+  const shareText = buildShareText(p.receipts, p.rules, head, daily ? p.streak : null);
+  const views = p.receipts.map((r, i) => revealViewOf(r, p.questions[i] as QuestionDTO, p.system));
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopyMessage('Copied.');
+    } catch {
+      setCopyMessage('Press copy on your keyboard to finish.');
+      const ta = document.getElementById('sh') as HTMLTextAreaElement | null;
+      ta?.focus();
+      ta?.select();
+    }
+  };
+
+  return (
+    <Card labelledBy="dh">
+      <p class="eyebrow">{daily ? `No. ${p.puzzleNumber ?? ''} complete` : 'Practice complete'}</p>
+      <div class="big">
+        <strong id="dh" tabIndex={-1}>
+          {total}
+        </strong>
+        <span>of {p.rules.maxTotal}</span>
+      </div>
+      <p class="rating">{ratingFor(total, p.rules.ratings)}</p>
+      <DoneTarget
+        shots={p.receipts.map((r, i) => {
+          const v = views[i];
+          return { key: r.questionId, guess: v?.guess ?? 0, truth: v?.truth ?? 1, errorDecades: r.score.errorDecades };
+        })}
+      />
+      <ul class="rows">
+        {p.receipts.map((r, i) => {
+          const v = views[i];
+          if (!v) return null;
+          return (
+            <li key={r.questionId}>
+              <span class="n">{p.questions[i]?.short}</span>
+              <span class="p">{r.score.total}</span>
+              <span class="d">
+                Truth {fmt(v.truth)} · You {fmt(v.guess)} · {verdict(v.guess, v.truth).replace(/\.$/, '')}
+              </span>
+              <span class="bar" aria-hidden="true">
+                <i style={`width:${Math.min(100, r.score.total / 1.5)}%`} />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="share">
+        <label class="eyebrow" for="sh">
+          Share card
+        </label>
+        <textarea id="sh" rows={4} readOnly value={shareText} />
+        <div class="actions">
+          <Button onClick={() => void copy()}>Copy result</Button>
+          {daily ? (
+            <Button variant="ghost" onClick={p.onPractice}>
+              Play a practice round
+            </Button>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={p.onPractice}>
+                Another round
+              </Button>
+              <Button variant="ghost" onClick={p.onDaily}>
+                Back to daily
+              </Button>
+            </>
+          )}
+        </div>
+        <p class="msg" role="status" style="color:var(--crowd-ink)">
+          {copyMessage}
+        </p>
+      </div>
+      {daily && (
+        <>
+          <div class="stats">
+            <div>
+              <b>{p.streak}</b>Streak
+            </div>
+            <div>
+              <b>{p.stats.best}</b>Best
+            </div>
+            <div>
+              <b>{p.stats.played}</b>Played
+            </div>
+          </div>
+          <p class="foot">A new puzzle arrives at midnight.</p>
+        </>
+      )}
+    </Card>
+  );
+}

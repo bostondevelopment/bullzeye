@@ -1,0 +1,53 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/puzzles/daily/2026-12-20/answers",
+    "body": {
+      "questionId": "titanic",
+      "guess": {
+        "value": 316.2277660168379,
+        "system": "us"
+      }
+    }
+  },
+  "status": 200,
+  "body": {
+    "ref": {
+      "mode": "daily",
+      "key": "2026-12-20"
+    },
+    "questionId": "titanic",
+    "guess": {
+      "value": 316.228,
+      "system": "us",
+      "clamped": false
+    },
+    "truth": {
+      "metric": 269,
+      "us": 883
+    },
+    "fact": {
+      "metric": "She sank in 1912 on her maiden voyage, after hitting an iceberg.",
+      "us": "She sank in 1912 on her maiden voyage, after hitting an iceberg."
+    },
+    "crowd": {
+      "metric": {
+        "median": 298,
+        "lo": 167.1514578427359,
+        "hi": 531.6339030441555
+      },
+      "us": {
+        "median": 979,
+        "lo": 548.6793207254118,
+        "hi": 1745.1031092490307
+      }
+    },
+    "score": {
+      "accuracy": 21,
+      "bonus": 0,
+      "total": 21,
+      "errorDecades": 0.4459603822346333,
+      "crowdErrorDecades": 0.044821988225569216
+    }
+  }
+}

@@ -1,0 +1,108 @@
+/* archery visuals */
+.range {
+  margin: 18px 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.bowscene {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+}
+.board {
+  width: min(100%, 270px);
+  height: auto;
+  overflow: visible;
+}
+.range .legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font: 500 12px / 1.3 var(--font-mono);
+  color: var(--muted);
+}
+.lg::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px solid var(--c);
+}
+.lg.you {
+  --c: var(--you);
+}
+.lg.crowd {
+  --c: var(--crowd);
+}
+.lg.crowd::before {
+  border-top-style: dashed;
+}
+.flyer {
+  animation: fly 2.1s linear forwards;
+}
+.stuck {
+  animation: thunk 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 1.25s backwards;
+}
+.cring {
+  animation: fadein 0.5s ease 1.4s backwards;
+}
+@keyframes fly {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-24px);
+    opacity: 1;
+  }
+  46% {
+    transform: translateX(-24px);
+    opacity: 1;
+  }
+  58% {
+    transform: translateX(232px);
+    opacity: 1;
+  }
+  59%,
+  100% {
+    transform: translateX(232px);
+    opacity: 0;
+  }
+}
+@keyframes thunk {
+  from {
+    opacity: 0;
+    transform: translate(-18px, -14px) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(2px, 1px);
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flyer,
+  .stuck,
+  .cring {
+    animation: none;
+  }
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo {
+  width: 0.8em;
+  height: 0.8em;
+  flex: none;
+}

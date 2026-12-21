@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "answers": [
+    {
+      "id": "bones",
+      "truths": {
+        "metric": {
+          "value": 206,
+          "fact": "Babies are born with roughly 270 to 300 bones. Many fuse together as we grow."
+        }
+      }
+    },
+    {
+      "id": "un",
+      "truths": {
+        "metric": {
+          "value": 193,
+          "fact": "South Sudan joined in 2011 as the 193rd member."
+        }
+      }
+    },
+    {
+      "id": "burj",
+      "truths": {
+        "metric": {
+          "value": 828,
+          "fact": "The tower has 163 floors above ground."
+        },
+        "us": {
+          "value": 2717,
+          "fact": "The tower has 163 floors above ground."
+        }
+      }
+    },
+    {
+      "id": "everest",
+      "truths": {
+        "metric": {
+          "value": 8849,
+          "fact": "China and Nepal jointly announced 8,848.86 m in 2020."
+        },
+        "us": {
+          "value": 29032,
+          "fact": "China and Nepal jointly announced 8,848.86 m, or 29,031.7 ft, in 2020."
+        }
+      }
+    },
+    {
+      "id": "marathon",
+      "truths": {
+        "metric": {
+          "value": 42195,
+          "fact": "The odd 195 m comes from the 1908 London Olympics course, which ran from Windsor Castle to the stadium."
+        },
+        "us": {
+          "value": 26.22,
+          "fact": "The odd 385 yards comes from the 1908 London Olympics course, which ran from Windsor Castle to the stadium."
+        }
+      }
+    },
+    {
+      "id": "earth",
+      "truths": {
+        "metric": {
+          "value": 12742,
+          "fact": "Earth is about 42 km wider across the equator than from pole to pole."
+        },
+        "us": {
+          "value": 7918,
+          "fact": "Earth is about 26 miles wider across the equator than from pole to pole."
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "truths": {
+        "metric": {
+          "value": 384400,
+          "fact": "Light takes about 1.3 seconds to make the trip."
+        },
+        "us": {
+          "value": 238855,
+          "fact": "Light takes about 1.3 seconds to make the trip."
+        }
+      }
+    },
+    {
+      "id": "light",
+      "truths": {
+        "metric": {
+          "value": 299792,
+          "fact": "Since 1983 the metre is defined from this speed: exactly 299,792,458 m/s."
+        },
+        "us": {
+          "value": 186282,
+          "fact": "The metre has been defined from this speed since 1983, so the US figure is an exact conversion, rounded."
+        }
+      }
+    },
+    {
+      "id": "year",
+      "truths": {
+        "metric": {
+          "value": 31536000,
+          "fact": "A leap year adds another 86,400."
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "truths": {
+        "metric": {
+          "value": 149597871,
+          "fact": "This distance is defined as one astronomical unit."
+        },
+        "us": {
+          "value": 92955807,
+          "fact": "This distance is defined as one astronomical unit."
+        }
+      }
+    },
+    {
+      "id": "universe",
+      "truths": {
+        "metric": {
+          "value": 13800000000,
+          "fact": "The estimate comes from the cosmic microwave background. It is 13.8 billion years, give or take about 20 million."
+        }
+      }
+    },
+    {
+      "id": "eiffel",
+      "truths": {
+        "metric": {
+          "value": 1665,
+          "fact": "The public stairs end at the second floor, 674 steps up. Lifts cover the rest."
+        }
+      }
+    },
+    {
+      "id": "elements",
+      "truths": {
+        "metric": {
+          "value": 118,
+          "fact": "The last four, 113, 115, 117 and 118, were officially named in 2016."
+        }
+      }
+    },
+    {
+      "id": "teeth",
+      "truths": {
+        "metric": {
+          "value": 32,
+          "fact": "That count includes four wisdom teeth. Children have 20 baby teeth."
+        }
+      }
+    },
+    {
+      "id": "piano",
+      "truths": {
+        "metric": {
+          "value": 88,
+          "fact": "There are 52 white keys and 36 black keys."
+        }
+      }
+    },
+    {
+      "id": "chromo",
+      "truths": {
+        "metric": {
+          "value": 46,
+          "fact": "They come in 23 pairs, with one of each pair inherited from each parent."
+        }
+      }
+    },
+    {
+      "id": "sound",
+      "truths": {
+        "metric": {
+          "value": 343,
+          "fact": "That is about 1,235 km/h. Sound moves faster in warmer air."
+        },
+        "us": {
+          "value": 1125,
+          "fact": "That is about 767 mph. Sound moves faster in warmer air."
+        }
+      }
+    },
+    {
+      "id": "fuji",
+      "truths": {
+        "metric": {
+          "value": 3776,
+          "fact": "Fuji last erupted in 1707."
+        },
+        "us": {
+          "value": 12389,
+          "fact": "Fuji last erupted in 1707."
+        }
+      }
+    },
+    {
+      "id": "kili",
+      "truths": {
+        "metric": {
+          "value": 5895,
+          "fact": "It is Africa's highest peak and the tallest free-standing mountain in the world."
+        },
+        "us": {
+          "value": 19340,
+          "fact": "It is Africa's highest peak and the tallest free-standing mountain in the world."
+        }
+      }
+    },
+    {
+      "id": "day",
+      "truths": {
+        "metric": {
+          "value": 86400,
+          "fact": "That is 24 x 60 x 60. Earth's real rotation speed drifts by a few milliseconds over time."
+        }
+      }
+    },
+    {
+      "id": "titanic",
+      "truths": {
+        "metric": {
+          "value": 269,
+          "fact": "She sank in 1912 on her maiden voyage, after hitting an iceberg."
+        },
+        "us": {
+          "value": 883,
+          "fact": "She sank in 1912 on her maiden voyage, after hitting an iceberg."
+        }
+      }
+    },
+    {
+      "id": "earthage",
+      "truths": {
+        "metric": {
+          "value": 4540000000,
+          "fact": "Radiometric dating of meteorites and old rocks gives 4.54 billion years, give or take about 1 percent."
+        }
+      }
+    },
+    {
+      "id": "dino",
+      "truths": {
+        "metric": {
+          "value": 66000000,
+          "fact": "An asteroid struck near Chicxulub, in modern Mexico, about 66 million years ago."
+        }
+      }
+    }
+  ]
+}

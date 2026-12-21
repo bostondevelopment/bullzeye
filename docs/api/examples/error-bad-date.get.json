@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/puzzles/daily/20-12-2026",
+    "body": null
+  },
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "invalid_date",
+      "message": "Daily puzzles are keyed by date, YYYY-MM-DD"
+    }
+  }
+}

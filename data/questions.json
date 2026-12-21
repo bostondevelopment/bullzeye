@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "bones",
+      "short": "Human bones",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many bones does an adult human have?",
+          "unit": "bones",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "un",
+      "short": "UN members",
+      "hard": 0.25,
+      "presentations": {
+        "metric": {
+          "prompt": "How many member states does the United Nations have?",
+          "unit": "states",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "burj",
+      "short": "Burj Khalifa",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is the Burj Khalifa, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 5
+          }
+        },
+        "us": {
+          "prompt": "How tall is the Burj Khalifa, in feet?",
+          "unit": "ft",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 5
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "everest",
+      "short": "Mount Everest",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Everest above sea level, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          }
+        },
+        "us": {
+          "prompt": "How high is Mount Everest above sea level, in feet?",
+          "unit": "ft",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "marathon",
+      "short": "Marathon length",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is a marathon, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          }
+        },
+        "us": {
+          "prompt": "How long is a marathon, in miles?",
+          "unit": "mi",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 3
+          },
+          "fromMetric": 0.000621371
+        }
+      }
+    },
+    {
+      "id": "earth",
+      "short": "Earth diameter",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the average diameter of the Earth, in kilometres?",
+          "unit": "km",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 7
+          }
+        },
+        "us": {
+          "prompt": "What is the average diameter of the Earth, in miles?",
+          "unit": "mi",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          },
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "short": "Distance to Moon",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How far is the Moon from Earth on average, in kilometres?",
+          "unit": "km",
+          "ruler": {
+            "minExp": 3,
+            "maxExp": 8
+          }
+        },
+        "us": {
+          "prompt": "How far is the Moon from Earth on average, in miles?",
+          "unit": "mi",
+          "ruler": {
+            "minExp": 3,
+            "maxExp": 8
+          },
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "light",
+      "short": "Speed of light",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast does light travel in a vacuum, in kilometres per second?",
+          "unit": "km/s",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 7
+          }
+        },
+        "us": {
+          "prompt": "How fast does light travel in a vacuum, in miles per second?",
+          "unit": "mi/s",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 7
+          },
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "year",
+      "short": "Seconds in a year",
+      "hard": 0.7,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds are in a 365-day year?",
+          "unit": "seconds",
+          "ruler": {
+            "minExp": 4,
+            "maxExp": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "short": "Distance to Sun",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How far is the Earth from the Sun on average, in kilometres?",
+          "unit": "km",
+          "ruler": {
+            "minExp": 5,
+            "maxExp": 10
+          }
+        },
+        "us": {
+          "prompt": "How far is the Earth from the Sun on average, in miles?",
+          "unit": "mi",
+          "ruler": {
+            "minExp": 5,
+            "maxExp": 10
+          },
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "universe",
+      "short": "Age of universe",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How old is the universe, in years?",
+          "unit": "years",
+          "ruler": {
+            "minExp": 6,
+            "maxExp": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "eiffel",
+      "short": "Eiffel Tower steps",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many steps lead to the top of the Eiffel Tower?",
+          "unit": "steps",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "elements",
+      "short": "Periodic table",
+      "hard": 0.2,
+      "presentations": {
+        "metric": {
+          "prompt": "How many elements are on the periodic table?",
+          "unit": "elements",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "teeth",
+      "short": "Adult teeth",
+      "hard": 0.2,
+      "presentations": {
+        "metric": {
+          "prompt": "How many teeth does a full set of adult human teeth have?",
+          "unit": "teeth",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "piano",
+      "short": "Piano keys",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many keys does a standard piano have?",
+          "unit": "keys",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "chromo",
+      "short": "Human chromosomes",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many chromosomes are in a typical human body cell?",
+          "unit": "chromosomes",
+          "ruler": {
+            "minExp": 0,
+            "maxExp": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "sound",
+      "short": "Speed of sound",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in metres per second?",
+          "unit": "m/s",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 5
+          }
+        },
+        "us": {
+          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in feet per second?",
+          "unit": "ft/s",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 4
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "fuji",
+      "short": "Mount Fuji",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Fuji, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          }
+        },
+        "us": {
+          "prompt": "How high is Mount Fuji, in feet?",
+          "unit": "ft",
+          "ruler": {
+            "minExp": 3,
+            "maxExp": 6
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "kili",
+      "short": "Kilimanjaro",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Kilimanjaro, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 6
+          }
+        },
+        "us": {
+          "prompt": "How high is Mount Kilimanjaro, in feet?",
+          "unit": "ft",
+          "ruler": {
+            "minExp": 3,
+            "maxExp": 6
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "day",
+      "short": "Seconds in a day",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds are in one day of 24 hours?",
+          "unit": "seconds",
+          "ruler": {
+            "minExp": 2,
+            "maxExp": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "titanic",
+      "short": "Titanic length",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How long was the RMS Titanic, in metres?",
+          "unit": "m",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 5
+          }
+        },
+        "us": {
+          "prompt": "How long was the RMS Titanic, in feet?",
+          "unit": "ft",
+          "ruler": {
+            "minExp": 1,
+            "maxExp": 4
+          },
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "earthage",
+      "short": "Age of Earth",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How old is the Earth, in years?",
+          "unit": "years",
+          "ruler": {
+            "minExp": 6,
+            "maxExp": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "dino",
+      "short": "Dinosaur extinction",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years ago did the non-bird dinosaurs die out?",
+          "unit": "years",
+          "ruler": {
+            "minExp": 4,
+            "maxExp": 10
+          }
+        }
+      }
+    }
+  ]
+}

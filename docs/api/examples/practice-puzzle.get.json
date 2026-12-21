@@ -1,0 +1,105 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/puzzles/practice/example01",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "ref": {
+      "mode": "practice",
+      "key": "example01"
+    },
+    "number": null,
+    "questions": [
+      {
+        "id": "eiffel",
+        "short": "Eiffel Tower steps",
+        "presentations": {
+          "metric": {
+            "prompt": "How many steps lead to the top of the Eiffel Tower?",
+            "unit": "steps",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 6
+            }
+          }
+        }
+      },
+      {
+        "id": "burj",
+        "short": "Burj Khalifa",
+        "presentations": {
+          "metric": {
+            "prompt": "How tall is the Burj Khalifa, in metres?",
+            "unit": "m",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 5
+            }
+          },
+          "us": {
+            "prompt": "How tall is the Burj Khalifa, in feet?",
+            "unit": "ft",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 5
+            },
+            "fromMetric": 3.28084
+          }
+        }
+      },
+      {
+        "id": "marathon",
+        "short": "Marathon length",
+        "presentations": {
+          "metric": {
+            "prompt": "How long is a marathon, in metres?",
+            "unit": "m",
+            "ruler": {
+              "minExp": 2,
+              "maxExp": 6
+            }
+          },
+          "us": {
+            "prompt": "How long is a marathon, in miles?",
+            "unit": "mi",
+            "ruler": {
+              "minExp": 0,
+              "maxExp": 3
+            },
+            "fromMetric": 0.000621371
+          }
+        }
+      },
+      {
+        "id": "elements",
+        "short": "Periodic table",
+        "presentations": {
+          "metric": {
+            "prompt": "How many elements are on the periodic table?",
+            "unit": "elements",
+            "ruler": {
+              "minExp": 0,
+              "maxExp": 3
+            }
+          }
+        }
+      },
+      {
+        "id": "un",
+        "short": "UN members",
+        "presentations": {
+          "metric": {
+            "prompt": "How many member states does the United Nations have?",
+            "unit": "states",
+            "ruler": {
+              "minExp": 0,
+              "maxExp": 4
+            }
+          }
+        }
+      }
+    ]
+  }
+}

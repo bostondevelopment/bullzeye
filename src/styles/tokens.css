@@ -1,0 +1,45 @@
+/* Layout idea: one column of log graph paper; a single card holds the question and a decade ruler you drag along. */
+:root {
+  --paper: #edf2f6;
+  --surface: #f9fbfc;
+  --ink: #0e1b2c;
+  --muted: #52667a;
+  --rule: #c2cfdb;
+  --you: #d4381c;
+  --on-you: #ffffff;
+  --crowd: #0a7a84;
+  --crowd-ink: #07646d;
+  --on-crowd: #ffffff;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pad: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b1520;
+    --surface: #122130;
+    --ink: #e7eff6;
+    --muted: #9db0c2;
+    --rule: #2a3f54;
+    --you: #ff6b4a;
+    --on-you: #0b1520;
+    --crowd: #3cc0cb;
+    --crowd-ink: #6fd6de;
+    --on-crowd: #0b1520;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b1520;
+  --surface: #122130;
+  --ink: #e7eff6;
+  --muted: #9db0c2;
+  --rule: #2a3f54;
+  --you: #ff6b4a;
+  --on-you: #0b1520;
+  --crowd: #3cc0cb;
+  --crowd-ink: #6fd6de;
+  --on-crowd: #0b1520;
+  color-scheme: dark;
+}

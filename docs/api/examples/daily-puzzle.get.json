@@ -1,0 +1,105 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/puzzles/daily/2026-12-20",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "ref": {
+      "mode": "daily",
+      "key": "2026-12-20"
+    },
+    "number": 5,
+    "questions": [
+      {
+        "id": "titanic",
+        "short": "Titanic length",
+        "presentations": {
+          "metric": {
+            "prompt": "How long was the RMS Titanic, in metres?",
+            "unit": "m",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 5
+            }
+          },
+          "us": {
+            "prompt": "How long was the RMS Titanic, in feet?",
+            "unit": "ft",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 4
+            },
+            "fromMetric": 3.28084
+          }
+        }
+      },
+      {
+        "id": "piano",
+        "short": "Piano keys",
+        "presentations": {
+          "metric": {
+            "prompt": "How many keys does a standard piano have?",
+            "unit": "keys",
+            "ruler": {
+              "minExp": 0,
+              "maxExp": 3
+            }
+          }
+        }
+      },
+      {
+        "id": "sun",
+        "short": "Distance to Sun",
+        "presentations": {
+          "metric": {
+            "prompt": "How far is the Earth from the Sun on average, in kilometres?",
+            "unit": "km",
+            "ruler": {
+              "minExp": 5,
+              "maxExp": 10
+            }
+          },
+          "us": {
+            "prompt": "How far is the Earth from the Sun on average, in miles?",
+            "unit": "mi",
+            "ruler": {
+              "minExp": 5,
+              "maxExp": 10
+            },
+            "fromMetric": 0.621371
+          }
+        }
+      },
+      {
+        "id": "earthage",
+        "short": "Age of Earth",
+        "presentations": {
+          "metric": {
+            "prompt": "How old is the Earth, in years?",
+            "unit": "years",
+            "ruler": {
+              "minExp": 6,
+              "maxExp": 12
+            }
+          }
+        }
+      },
+      {
+        "id": "bones",
+        "short": "Human bones",
+        "presentations": {
+          "metric": {
+            "prompt": "How many bones does an adult human have?",
+            "unit": "bones",
+            "ruler": {
+              "minExp": 1,
+              "maxExp": 4
+            }
+          }
+        }
+      }
+    ]
+  }
+}
