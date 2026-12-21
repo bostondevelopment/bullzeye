@@ -2,13 +2,15 @@
 // Art is replaceable: change the images and the manifest, never this file or the animation logic.
 import { clamp, D2R, el, ik, lerp } from '../harness.js';
 
+// Built from a variable on purpose: Vite treats new URL('literal/...', import.meta.url) as a bundled asset or glob.
+const ART_DIR = 'art/';
 const GROUP_MARKER = { head: 'neck', 'head/ear': 'ear', 'head/feather': 'feather', tail: 'tail' };
 const deg = (r) => r / D2R;
 
 export async function loadManifest(set = 'placeholder', source = 'disk') {
   // Not written as new URL(..., import.meta.url) on purpose: Vite would treat that as a bundled asset.
   const here = import.meta.url;
-  const base = new URL(`art/${set}/`, here);
+  const base = new URL(`${ART_DIR}${set}/`, here);
   let m = await (await fetch(new URL('manifest.json', base), { cache: 'no-store' })).json();
   if (source === 'local') {
     const saved = localStorage.getItem(`bullzeye.rig.${set}`);
@@ -17,6 +19,59 @@ export async function loadManifest(set = 'placeholder', source = 'disk') {
   m._base = base.href;
   m._set = set;
   return m;
+}
+
+/** The unmodified generator output for a set, if there is one (calibration is a diff against this). */
+export async function loadGenerated(set) {
+  const base = new URL(`${ART_DIR}${set}/`, import.meta.url);
+  for (const f of ['manifest.generated.json', 'manifest.json']) {
+    const r = await fetch(new URL(f, base), { cache: 'no-store' });
+    if (r.ok) return { json: await r.json(), file: f };
+  }
+  return null;
+}
+
+/** Sparse difference between two manifests: only changed leaves, objects merged key by key, arrays replaced whole. */
+export function diffManifest(base, cur) {
+  const out = {};
+  for (const k of Object.keys(cur)) {
+    if (k.startsWith('_')) continue;
+    const a = base?.[k];
+    const b = cur[k];
+    if (b && typeof b === 'object' && !Array.isArray(b)) {
+      const d = diffManifest(a && typeof a === 'object' ? a : {}, b);
+      if (Object.keys(d).length) out[k] = d;
+    } else if (JSON.stringify(a) !== JSON.stringify(b)) out[k] = b;
+  }
+  return out;
+}
+
+/**
+ * Returns a copy of the manifest with the character enlarged by `k` about a point on the ground (character space).
+ * Only the character and what it holds (body, head, arms, paws, bow, arrow) scale. Board, scenery and bird do not.
+ * Use it to compose the character differently on small screens without touching the art or the animation logic.
+ */
+export function scaleManifest(m, k, anchor = [70, 248]) {
+  if (k === 1) return m;
+  const c = JSON.parse(JSON.stringify(m));
+  const sp = (p) => [anchor[0] + k * (p[0] - anchor[0]), anchor[1] + k * (p[1] - anchor[1])];
+  for (const key of Object.keys(c.markers)) c.markers[key] = sp(c.markers[key]);
+  c.bones.upper *= k;
+  c.bones.fore *= k;
+  const b = c.bow;
+  for (const key of ['jointUpper', 'jointLower', 'notchUpper', 'notchLower']) b[key] = b[key].map((v) => v * k);
+  b.nockRest *= k;
+  b.drawPx *= k;
+  if (b.arrowLen) b.arrowLen *= k;
+  if (c.footY) c.footY = sp([0, c.footY])[1];
+  const CHAR = ['body', 'head', 'arms', 'paws', 'bow', 'arrow'];
+  for (const p of Object.values(c.parts)) {
+    if (!CHAR.includes(p.container)) continue;
+    p.scale = (p.scale ?? 1) * k;
+    if (['body', 'head'].includes(p.container)) p.pos = sp(p.pos);
+  }
+  c.charScale = k;
+  return c;
 }
 
 export function preload(m) {
@@ -56,7 +111,7 @@ export function buildRig(root, m) {
   const arrowG = el('g', { id: 'arrow' }, layers.arrow);
   const stuckW = el('g', { class: 'stuckw' }, arrowG);
   const paws = { bow: el('g', {}, layers.paws), draw: el('g', {}, layers.paws) };
-  const shadow = el('ellipse', { cx: m.markers.neck[0], cy: 250, rx: 42, ry: 6, fill: 'var(--shadow, rgba(30,40,30,.22))' }, null);
+  const shadow = el('ellipse', { cx: m.markers.neck[0], cy: m.footY ?? 250, rx: 42, ry: 6, fill: 'var(--shadow, rgba(30,40,30,.22))' }, null);
   container.body.appendChild(shadow);
 
   const urlOf = (p) => new URL(p.file, m._base).href;
@@ -206,6 +261,7 @@ export function buildRig(root, m) {
         n.wrap2.setAttribute('display', p.visible === false ? 'none' : '');
       }
       n.wrap.setAttribute('display', p.visible === false ? 'none' : '');
+      if (p.css) n.wrap.style.cssText = p.css;
       const pos = p.anchor && m.markers[p.anchor] ? m.markers[p.anchor] : p.pos;
       const dynamic = ['arms', 'paws'].includes(p.container) || ['limbUpper', 'limbLower'].includes(p.role);
       if (['flight', 'stuck'].includes(p.role)) n.wrap.setAttribute('transform', `rotate(${p.rot ?? 0}) scale(${sc})`);
@@ -230,8 +286,8 @@ export function buildRig(root, m) {
   const faceNow = { eye: '', brow: '', mouth: '' };
 
   const bow = { rot: 0 };
-  const strG = el('path', { fill: 'none', stroke: 'var(--line, #2a1913)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, bowRoot);
-  const strP = el('path', { fill: 'none', stroke: m.bow.string, 'stroke-width': 1.7, 'stroke-linecap': 'round' }, bowRoot);
+  const strG = el('path', { fill: 'none', stroke: m.bow.outline ?? 'var(--line, #2a1913)', 'stroke-width': m.bow.outlineW ?? 3.4, 'stroke-linecap': 'round' }, bowRoot);
+  const strP = el('path', { fill: 'none', stroke: m.bow.string, 'stroke-width': m.bow.stringW ?? 1.7, 'stroke-linecap': 'round' }, bowRoot);
 
   const armNodes = (side) => ({ upper: nodes[`arm_${side}_upper`], fore: nodes[`arm_${side}_fore`] });
   const debug = el('g', { 'data-debug': '1', display: 'none', 'pointer-events': 'none' }, root);
@@ -358,13 +414,24 @@ export function buildRig(root, m) {
     for (const [name, mk] of Object.entries(m.markers)) el('circle', { cx: mk[0], cy: mk[1], r: 1.2, fill: '#ffd000' }, g);
   }
 
+  // sets without a painted arrow hole get a small code-drawn one
+  let holeNode = null;
+  function holeFallback() {
+    if (holeNode) return holeNode;
+    const wrap = el('g', { display: 'none' }, layers.board);
+    el('ellipse', { rx: 4.2, ry: 3.4, fill: '#2a1913', opacity: 0.85 }, wrap);
+    el('ellipse', { rx: 4.2, ry: 3.4, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 1 }, wrap);
+    holeNode = { wrap };
+    return holeNode;
+  }
+
   return {
     m, layers, groups, nodes, bowRoot, arrowG, stuckW, birdWrap, birdSvg, shadow, debug, faceSets,
     apply, sync,
     setDebug(on) { debug.setAttribute('display', on ? '' : 'none'); },
     setBirdFrame(i) { birdSvg.setAttribute('viewBox', `${clamp(Math.round(i), 0, 4) * 40} 0 40 40`); },
     placeHole(x, y, on) {
-      const h = nodes.arrow_hole;
+      const h = nodes.arrow_hole ?? holeFallback();
       if (!h) return;
       h.wrap.setAttribute('display', on ? '' : 'none');
       h.wrap.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);

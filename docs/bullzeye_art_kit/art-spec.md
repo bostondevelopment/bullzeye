@@ -1,0 +1,254 @@
+# BullzEye art specification: "Bully" and the range
+
+Hand this file to an image-generation model, or to an illustrator. It defines the character, every separable part, the pivots the animation rig needs, the target, the environment, and the delivery format. Section 11 has paste-ready prompts.
+
+The working prototypes are in `concepts/` (open `concepts/index.html` through `npm run dev`). They are the animation reference. The art is meant to replace their vector shapes without changing the motion.
+
+## 1. Recommended approach: modular parts plus swappable faces
+
+| Option | Verdict |
+| --- | --- |
+| One sprite sheet of full-body poses | Rejected. It cannot aim at a variable angle, draw the bow by an amount, or reach a hand to a variable point. |
+| Skeletal mesh (Spine, DragonBones) | Rejected for now. It adds a runtime and a licence, and the motion we need is two-bone arms. |
+| **Modular rigid parts, 2-bone IK arms, face-layer swaps** | **Recommended.** The IK already in `concepts/harness.js` solves joint positions and does not care what is drawn. Each limb segment becomes an image rotated about its joint. |
+
+What stays in code: the bowstring (a line from the limb tips to the nock), the motion trail, particles, rings, the accuracy ring, shadows, and all timing. What becomes artwork: character, bow, arrow, target, environment, flare and confetti sprites.
+
+Known risk: generation models are unreliable at producing consistent separable parts. Section 10 gives a delivery workflow that tolerates that. The first deliverable to check is the assembled hero (Sheet H), then the parts sheets.
+
+## 2. Style bible
+
+**Character: Bully.** A small, confident, slightly overeager young bull who thinks he is a legendary outlaw archer. Warm, cheeky, easily flustered. Think "hero in his own mind". Original design. Do not echo any existing film or game character. No fox, no Disney Robin Hood look.
+
+**Silhouette first.** It must read as a solid black shape at 64 px tall: big head, two horns, feathered pointed cap, round muzzle with a gold nose ring, stocky body, short legs.
+
+**Proportions.** About 2.7 heads tall. The head is a wide rounded form with a large muzzle. The torso is a rounded trapezoid. Arms are short and thick. Legs are short with chunky hooves.
+
+**Rendering.**
+- Polished modern mobile-game illustration. Clean vector-like shapes with soft painterly shading.
+- Three tones per material: base, shade, highlight. One soft top-left key light and a thin cool rim light on the right.
+- Subtle fur texture suggested by a few short strokes, not a noise pattern.
+- A single warm dark-brown contour on the outside of each part, about 2.5 units thick, and thinner internal lines. See section 3 for units.
+- No pure black, no pure white. No gradients that band. No glossy plastic look.
+- Cohesive with the bow, arrow, target and environment. They share the same line weight and light direction.
+
+**Mood.** Playful and warm. Celebrations can be exaggerated and silly. Disappointment is comic, never grim.
+
+**Palette** (starting values; the generator may shift saturation slightly but must keep hue families):
+
+| Role | Hex |
+| --- | --- |
+| Fur base / shade / light | `#cf8f58` / `#b0713f` / `#e6b27c` |
+| Muzzle | `#f3bca3` |
+| Horn / horn shade | `#f7edd3` / `#dcc99c` |
+| Tunic base / shade / light | `#2f7a5b` / `#235f46` / `#43936f` |
+| Belt / hoof | `#5d3a22` / `#3a251a` |
+| Gold | `#f1b52e` |
+| Feather and arrow fletching (the player colour) | `#e2472b` |
+| Contour | `#2a1913` |
+| Target navy / ivory / sky blue | `#243b57` / `#f7f0dc` / `#4f93bf` |
+| Wood | `#94603a` and `#6e4426` |
+
+The artwork must read on both a light sky (`#cfe4ee`) and a night sky (`#16283b`). Do not rely on a pale outline for separation.
+
+## 3. Units, coordinates and file rules
+
+- The stage is **400 × 330 logical units (u)**. Origin top-left, x right, y down.
+- Deliver all art at **3×**: 1 u = 3 px. A 100 u part is 300 px wide.
+- Parts are tightly cropped to their pixels plus a 3 px transparent margin. Do not pad to a common canvas, except where a section says "fixed canvas".
+- Character faces **right**: torso three-quarter front, head in profile looking right, bow arm extended toward the target on the right, draw arm folded back on the left. Right-handed archer. The viewer sees the archer's front.
+- Format: **WebP lossless with alpha** for delivery, plus the **PNG master**. Target total size of all parts under 600 KB after WebP.
+- Names are lower-case snake_case with a folder prefix, for example `bully/forearm_draw.webp`.
+- Pivot positions and anchors in this document are in assembled-pose coordinates, section 4. I will set exact pivots with a rig tool after delivery, so the artist does not draw markers.
+
+## 4. Character: assembled neutral pose
+
+Assembled canvas: **240 × 260 u** (720 × 780 px). Ground line at y = 250. This is the reference pose all parts must fit when stacked in z-order. Numbers below are where each joint should sit in that pose.
+
+| Joint | Position (u) |
+| --- | --- |
+| Neck pivot (head rotates here) | 68, 134 |
+| Head centre | 70, 100 |
+| Bow-arm shoulder | 95, 146 |
+| Draw-arm shoulder | 41, 146 |
+| Tail root | 48, 196 |
+| Ear pivot | 50, 100 |
+| Feather pivot | 62, 56 |
+| Left hip / right hip | 52, 212 / 84, 212 |
+| Hoof soles | y = 252 |
+
+Bone lengths the IK relies on: **upper arm 36 u, forearm 38 u**, measured joint to joint. The art for each segment must be drawn straight, with its long axis horizontal, pointing right, and its length matching those numbers (including the rounded ends).
+
+Neutral pose for the assembled reference: standing, feet apart, bow arm straight toward the right at shoulder height, draw arm bent with the hand near the cheek.
+
+## 5. Character parts
+
+Each part is its own transparent image. "Pivot" is where it rotates and where the previous bone attaches. Order is back to front (z increases down the table).
+
+| z | File | Content | Pivot (relative to part) | Canvas hint |
+| --- | --- | --- | --- | --- |
+| 1 | `bully/tail.webp` | Tail with fur tuft, hanging down-left | root, top-right of part | 30 × 60 u |
+| 2 | `bully/leg_back.webp` | Back leg with hoof, straight | hip, top centre | 26 × 62 u |
+| 3 | `bully/leg_front.webp` | Front leg with hoof | hip, top centre | 26 × 62 u |
+| 4 | `bully/quiver.webp` | Quiver with 3 fletched arrows, drawn tilted back | n/a, static | 50 × 70 u |
+| 5 | `bully/torso.webp` | Tunic, belt, buckle, scalloped hem, collar. No arms. | n/a, static | 76 × 90 u |
+| 6 | `bully/arm_draw_upper.webp` | Upper arm, horizontal | shoulder end (left) | 36 + caps u long, 17 u thick |
+| 7 | `bully/arm_draw_fore.webp` | Forearm, horizontal | elbow end (left) | 38 + caps u long |
+| 8 | `bully/arm_bow_upper.webp` | Upper arm, same design, may differ in shade | shoulder end | as above |
+| 9 | `bully/arm_bow_fore.webp` | Forearm | elbow end | as above |
+| 10 | `bully/horn_far.webp` | Far horn, peeking behind the cap | base, bottom | 30 × 40 u |
+| 11 | `bully/ear.webp` | Near ear, hanging back and slightly down | root, right edge | 32 × 26 u |
+| 12 | `bully/head.webp` | Skull, muzzle, nostril, gold nose ring. **No eyes, brows or mouth.** Neutral flat muzzle. | neck, bottom centre | 80 × 76 u |
+| 13 | `bully/cap.webp` | Pointed feathered-hat base without the feather, sits tilted back on the head | n/a, parented to head | 76 × 52 u |
+| 14 | `bully/feather.webp` | Long swooping feather with a quill line | root | 70 × 40 u |
+| 15 | `bully/horn_near.webp` | Near horn, crescent, thick base | base | 36 × 58 u |
+| 16 | face layers | See section 6 | n/a | n/a |
+| 17 | paws | See below | wrist | n/a |
+
+**Paw sprites** (drawn on top of the forearm, each about 26 × 26 u, pivot at the wrist). A paw is a fur mitt with a hint of hoof, not a human hand. Deliver these states, all facing right:
+`paw_grip` (wrapped around a bow grip), `paw_hook` (three fingers hooked on a string, seen from the side), `paw_relaxed`, `paw_fist` (victory), `paw_open` (open, cheering), `paw_flat` (flat, for a facepalm).
+
+Arms are drawn as **separate straight segments that overlap at the elbow with a rounded end** so rotation does not show a seam. Both ends of each segment must be fully rounded and opaque.
+
+Fixed-pose torso variants are not needed. Squash and lean are done in code.
+
+## 6. Faces: swappable layers
+
+The base head has no features. Features are separate sprites on a **fixed canvas each**, centred on the anchor, so swapping never needs repositioning.
+
+Anchors in the assembled pose: **eye (86, 91) u, brow (85, 76) u, mouth (101, 120) u.**
+
+| Layer | Fixed canvas | Variants (all required) |
+| --- | --- | --- |
+| Eye | 40 × 40 u | `open`, `focus` (heavy upper lid, aiming), `wide` (shocked, tiny pupil), `happy` (closed upward arc), `sad` (droopy lid, big shiny pupil), `blink`, `squeeze` (wincing chevron), `star` (celebrating, star pupil), `dizzy` |
+| Brow | 40 × 24 u | `neutral`, `focus` (inner end low), `happy` (raised arc), `sad` (inner end high), `wide` (high), `smug` (one raised) |
+| Mouth | 56 × 40 u | `flat`, `press` (tight), `smile`, `smirk`, `grin` (open, teeth and tongue), `cheer` (huge open), `frown`, `wobble`, `o`, `tongue` (sticking out), `gritted` |
+| Extras | own canvas | `sweat_drop` (falls), `blush` (cheek patch), `tear` (single comic tear), `anger_mark`, `sparkle` |
+
+All eyes are for the near eye only. The far eye is hidden by the profile.
+
+## 7. Bow, string and arrow
+
+The bow limbs flex when drawn. The string is **code-drawn** (a line), so do not paint a string.
+
+| File | Content | Pivot |
+| --- | --- | --- |
+| `bow/riser.webp` | Grip and centre section with leather wrap and brass details, vertical | centre of grip |
+| `bow/limb_upper.webp` | Upper limb, tip curves back toward the archer, with a string notch at the tip | joint with riser, bottom |
+| `bow/limb_lower.webp` | Lower limb, mirror of upper | joint with riser, top |
+
+Total bow height at rest: **124 u**. The limbs rotate about the riser by up to about 9° as the bow is drawn. String-notch positions are found by the rig tool.
+
+| File | Content | Notes |
+| --- | --- | --- |
+| `arrow/arrow_flight.webp` | Side view, pointing right: steel head, wooden shaft, 3-vane fletching in `#e2472b` with a cream stripe, gold nock | **70 u × 14 u.** Pivot at the tip. The shaft is straight and horizontal. |
+| `arrow/arrow_stuck.webp` | The same arrow seen from behind as it sits in the board: three vanes in a star, short stub of shaft | 34 × 34 u, pivot at the centre |
+| `arrow/hole.webp` | A small dark puncture decal for the hit point | 16 × 16 u |
+
+## 8. Target
+
+The scoring face is a **circle of radius 84 u**. Rings must follow these band edges exactly, as fractions of that radius. They map one-to-one onto the accuracy tiers (section 12):
+
+| Band | Outer edge | Colour | Tier |
+| --- | --- | --- | --- |
+| Centre spot | 0.05 | gold, with a small cross | 100% |
+| Gold | 0.22 | `#f4b72e` | 90–99% |
+| Red | 0.44 | `#e2472b` | 75–89% |
+| Blue | 0.68 | `#4f93bf` | 50–74% |
+| Ivory | 1.00 | `#f7f0dc` | 25–49% |
+| Off the face | beyond 1.00 | n/a | under 25% |
+
+Files:
+- `target/board_face.webp`: the face only, a **168 u diameter circle** (504 px), thin dark ring lines, painterly shading, a soft highlight arc at the top left. No stand.
+- `target/board_rim.webp`: the wooden or straw rim as a ring that fits around the face, 192 u outer diameter, with a transparent centre.
+- `target/stand.webp`: an easel with two splayed front legs and a rear prop, 90 u wide, 80 u tall, behind the board. A separate `target/post.webp` is not needed.
+- The board shakes about a pivot at its base. Pivot is the centre of the stand top.
+
+## 9. Environment and effects
+
+Stage 400 × 330 u, delivered at 1200 × 990 px. All layers full canvas and transparent where empty, except sky.
+
+| File | Content |
+| --- | --- |
+| `env/sky_day.webp`, `env/sky_night.webp` | Opaque sky gradients with soft shapes |
+| `env/clouds_day.webp`, `env/clouds_night.webp` | 3 clouds, transparent, separately placeable |
+| `env/hills_far.webp`, `env/hills_near.webp` | Rolling hills, day and night variants (`_day`, `_night`) |
+| `env/ground_day.webp`, `env/ground_night.webp` | Foreground meadow, horizon at y ≈ 296 u, with tufts and a flower or two |
+| `env/bird_sheet.webp` | Small yellow bird: sitting, then 4 flap frames, on a 5-cell strip (each cell 40 × 40 u) |
+
+Effects (sprites; everything else is drawn in code):
+`fx/star_flare.webp` (four-point glint, 48 × 48 u), `fx/confetti_sheet.webp` (8 shapes: rectangle, dot, star, curl, in the palette), `fx/dust_puff.webp`.
+
+Day and night versions differ in colour only, so layer positions are identical.
+
+## 10. Delivery format and workflow
+
+Generation models cannot be trusted to emit clean layered parts directly, so the workflow is staged:
+
+1. **Sheet H, hero.** One assembled image of Bully in the neutral pose, plus a second image in the bullseye-celebration pose, plus a third in the miss pose. These lock the design. Review before anything else.
+2. **Sheet P, parts.** The same character disassembled into separate parts laid out on a **6-column × 4-row grid**, each part inside a 600 × 600 px cell, on flat chroma green `#00FF00`, generous spacing, no overlap, no shadows. Cell order follows the z-table in section 5.
+3. **Sheets F1, F2, F3, face parts.** Eyes in a 3 × 3 grid, brows in a 3 × 2 grid, mouths in a 4 × 3 grid, same cell size, same chroma green.
+4. **Sheet B, bow and arrow**, **Sheet T, target**, **Sheets E, environment**.
+5. I slice each sheet by grid position, remove the green, trim, name the files, set pivots in a rig tool, and write `public/art/manifest.json`. If a part is inconsistent with the hero, I will say which and you can regenerate that cell only.
+
+If the generator cannot hold consistency across sheets, give it the hero image as a reference and reuse the same seed or character-reference setting for every sheet.
+
+**Manifest** (I write it; for reference):
+
+```json
+{
+  "bully/forearm_draw": { "file": "bully/arm_draw_fore.webp", "w": 38, "h": 17, "pivot": [8, 8.5] },
+  "face/eye_open": { "file": "face/eye_open.webp", "anchor": [86, 91] }
+}
+```
+
+Acceptance checks before I integrate:
+- Every part sits correctly in the assembled neutral pose when stacked at its anchor.
+- Arms segments are straight and length-correct to within 1 u.
+- Edges are clean at 3×, with no green fringe.
+- All faces swap without the head shape changing.
+- Silhouette reads at 64 px.
+
+## 11. Paste-ready prompts
+
+**Master style prompt (prefix every sheet with this):**
+
+> Original character "Bully", a small cheeky young bull archer, anthropomorphic, about 2.7 heads tall, big rounded head with a wide pink muzzle and a gold nose ring, two cream crescent horns, warm tan fur, wearing a deep-green scalloped-hem tunic with a brown belt and gold buckle, and a pointed green feathered outlaw cap tilted back with one long red feather. Modern polished mobile-game mascot illustration: clean shapes, soft painterly shading with three tones per material, soft top-left key light, thin cool rim light, a single warm dark-brown outer contour of consistent weight, subtle short-stroke fur hints. Playful, warm, confident, slightly overeager. Palette: tan fur, green tunic, red feather, gold accents, cream horns. Not pixel art, not 3D, not photoreal, no text, no watermark, no pure black, no pure white. Original design, not resembling any existing film or game character.
+
+**Sheet H prompt:**
+
+> [master style prompt] Full-body character sheet on a plain pale background: Bully standing three-quarter front, head in profile facing right, bow arm extended to the right holding a recurve bow, draw arm bent with the hand at the cheek, short sturdy legs with hooves. Then the same character in the same pose cheering with the bow thrown overhead and mouth wide open, and a third panel with him wincing, one paw over his eyes, bow hanging, a sweat drop. Same proportions and colours in all three.
+
+**Sheet P prompt:**
+
+> [master style prompt] A disassembled parts sheet of the same character on a flat pure green (#00FF00) background, 6 columns by 4 rows, every part isolated in its own cell with wide margins, nothing overlapping, no shadows, all parts drawn flat and unrotated. Parts in reading order: tail, back leg, front leg, quiver with three arrows, torso (tunic only, no arms), upper arm (straight, horizontal, pointing right), forearm (straight, horizontal, pointing right), upper arm, forearm, far horn, ear, head with no eyes, brows or mouth, pointed cap without the feather, long feather, near horn, six paws (grip, hook, relaxed, fist, open, flat).
+
+**Faces prompt:**
+
+> [master style prompt] Facial feature sprites for the same character, drawn alone on flat green, one per cell: [list the eye, brow or mouth variants from section 6]. Each centred in its cell, same scale, same line weight.
+
+**Bow, target, environment prompts** follow the same pattern: restate the master style, name the exact parts from sections 7–9 in order, require a flat green background (or full-bleed for sky), and state the target ring fractions and colours verbatim.
+
+## 12. Scoring and where the arrow lands
+
+Findings from the code (`target.tsx`, `score.ts`, `data/scoring.json`):
+
+- Accuracy is `100 × 0.5^(error / 0.2)`, where error is in decades (a factor of 1.58 per halving).
+- The current board puts the arrow at `radius = R × error / 0.8`, with rings at 0.14, 0.30, 0.50, 0.75 and 1.0.
+- That makes ring edges fall at accuracies of **68, 43, 25, 12.5 and 6**. Half marks (accuracy 50) sit in the second ring, and an arrow 6 times off the answer is still on the board. The board is far too generous and the rings do not match the score tiers or the share squares (80 / 50 / 20).
+
+Recommended fix, which changes drawing only and leaves scoring untouched: place the arrow by **accuracy**, with a continuous piecewise-linear map whose breakpoints are the tier edges, and draw the board rings at the same fractions (section 8).
+
+| Accuracy | Radius (fraction of the face) |
+| --- | --- |
+| 100 | 0 |
+| 90 | 0.22 |
+| 75 | 0.44 |
+| 50 | 0.68 |
+| 25 | 1.00 |
+| 24 | 1.15 (just off the face) |
+| 0 | 1.6 |
+
+The crowd's dashed ring uses the crowd's accuracy through the same map, so "inside the ring" still means "beat the crowd". The Done screen's five arrows use it too. The direction (above or below the bullseye) still comes from whether the guess was too high or too low.
+
+One related choice for you: the share-square thresholds (80 / 50 / 20 in `data/scoring.json`) will no longer line up with the visual tiers (90 / 75 / 50 / 25). Aligning them changes the shared text output, so I have not changed it.

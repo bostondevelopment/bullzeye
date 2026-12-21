@@ -1,0 +1,2 @@
+# BullzEye art reference kit
+Approved hero design is reference/hero.png. The overview is a generated visual guide, not a valid sprite atlas. Crops are convenience references with backgrounds; they are not transparent or pivot-calibrated. Some hero crops may include adjacent artwork. Do not use as final limb textures. The original art-spec.md is included. manifest.json describes actual crop files and pixel sizes, not runtime anchors. Use the existing rig and request isolated straight limb assets as needed. Keep exact scoring rings in code.

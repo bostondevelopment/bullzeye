@@ -53,6 +53,7 @@ input[type=number] { width: 72px; }
   <button id="load">Load</button>
   <button id="loadLocal">Load autosave</button>
   <button id="download">Download manifest.json</button>
+  <button id="downloadCal" title="Only what differs from the generated manifest. Save as art-src/&lt;set&gt;/calibration.json">Download calibration.json</button>
   <button id="copy">Copy JSON</button>
   <button id="import">Import…</button><input type="file" id="file" accept=".json" hidden>
   <button id="reset">Discard changes</button>
@@ -66,7 +67,7 @@ input[type=number] { width: 72px; }
 </div>
 <div id="side"></div>
 <script type="module">
-import { loadManifest, preload, buildRig, presetPose } from './rig.js';
+import { loadManifest, preload, buildRig, presetPose, loadGenerated, diffManifest } from './rig.js';
 import { el } from '../harness.js';
 
 const $ = (s) => document.querySelector(s);
@@ -350,7 +351,17 @@ $('#load').onclick = () => { setName = $('#setName').value.trim() || 'placeholde
 $('#loadLocal').onclick = () => { setName = $('#setName').value.trim() || 'placeholder'; boot('local'); };
 $('#reset').onclick = () => { localStorage.removeItem(`bullzeye.rig.${setName}`); boot('disk'); };
 const json = () => { const c = JSON.parse(JSON.stringify(m)); delete c._base; delete c._set; return `${JSON.stringify(c, null, 2)}\n`; };
-$('#download').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' })); a.download = 'manifest.json'; a.click(); status('Downloaded. Put it next to the images as art/<set>/manifest.json.', 'ok'); };
+$('#download').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' })); a.download = 'manifest.json'; a.click(); status('Downloaded the full manifest. Prefer Download calibration.json: it survives rebuilds.', 'ok'); };
+$('#downloadCal').onclick = async () => {
+  const gen = await loadGenerated(setName);
+  const d = diffManifest(gen?.json ?? {}, m);
+  const txt = `${JSON.stringify({ _note: 'Hand-tuned overrides merged over manifest.generated.json by the art build. Sparse: only changed values.', ...d }, null, 2)}\n`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+  a.download = 'calibration.json';
+  a.click();
+  status(`Calibration downloaded (${Object.keys(d).length} groups, diff against ${gen?.file}). Save into concepts/rig/art-src/${setName}/ and rebuild.`, 'ok');
+};
 $('#copy').onclick = async () => { await navigator.clipboard.writeText(json()); status('Copied to clipboard', 'ok'); };
 $('#import').onclick = () => $('#file').click();
 $('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const t = JSON.parse(await f.text()); localStorage.setItem(`bullzeye.rig.${setName}`, JSON.stringify(t)); boot('local'); };
@@ -359,7 +370,7 @@ window.addEventListener('keydown', (e) => {
   const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (k) { e.preventDefault(); nudge(k[0] * (e.shiftKey ? 1 : 0.25), k[1] * (e.shiftKey ? 1 : 0.25)); }
 });
-window.__tool = { get m() { return m; }, select, setPose: (n) => poseBtns[n].click() };
+window.__tool = { get m() { return m; }, get rig() { return rig; }, presetPose, refresh, setT(t) { sweeping = false; const p = presetPose('sweep', t); rig.apply(p); }, select, setPose: (n) => poseBtns[n].click() };
 await boot(q.get('manifest') === 'local' ? 'local' : 'disk');
 </script>
 </body>

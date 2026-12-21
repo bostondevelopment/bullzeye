@@ -55,3 +55,19 @@ Production scoring, share-card thresholds and `src/` are unchanged.
 4. Refine, then the faces, other paws, board, environment.
 
 Transparent backgrounds: ask the generator for a transparent PNG. If it only gives a flat background, remove it with a matting tool before the pivot step. Check dark-halo fringes against the night environment (preview with `theme=dark`).
+
+## Approved-artwork set (`bully`)
+
+`?set=bully` loads the set built from `docs/bullzeye_art_kit/`. It is rebuilt with:
+
+```bash
+python3 -I scripts/artkit/extract.py       # crops -> transparent PNG masters in art-src/bully/
+python3 -I scripts/artkit/build_bully.py   # masters -> WebP + manifest.json in art/bully/
+```
+
+Needs Python with Pillow, NumPy and SciPy. `build_bully.py` holds first-guess calibration only. Tune in the pivot tool (`pivot-tool.html?set=bully`), click **Download calibration.json** and save it to `art-src/bully/`. Rebuilds merge it back in and refuse to overwrite a hand-edited manifest. See [ART-PIPELINE.md](ART-PIPELINE.md) for what is source, generated and calibration data, and for the mobile `layout` settings.
+
+What is still missing or too small for this set is in [../../docs/art-requests.md](../../docs/art-requests.md), in batches.
+
+The preview shows `Painted rings of this art set` by default for this set. Scoring is not touched.
+

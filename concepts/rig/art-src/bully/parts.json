@@ -1,0 +1,808 @@
+{
+ "head": {
+  "sheet": "body_parts",
+  "box": [
+   8,
+   1,
+   182,
+   132
+  ],
+  "size": [
+   174,
+   131
+  ]
+ },
+ "hat": {
+  "sheet": "body_parts",
+  "box": [
+   192,
+   15,
+   319,
+   96
+  ],
+  "size": [
+   127,
+   81
+  ]
+ },
+ "feather": {
+  "sheet": "body_parts",
+  "box": [
+   311,
+   14,
+   410,
+   100
+  ],
+  "size": [
+   99,
+   86
+  ]
+ },
+ "horn_a": {
+  "sheet": "body_parts",
+  "box": [
+   412,
+   16,
+   468,
+   88
+  ],
+  "size": [
+   56,
+   72
+  ]
+ },
+ "horn_b": {
+  "sheet": "body_parts",
+  "box": [
+   489,
+   13,
+   544,
+   87
+  ],
+  "size": [
+   55,
+   74
+  ]
+ },
+ "tuft": {
+  "sheet": "body_parts",
+  "box": [
+   560,
+   15,
+   664,
+   85
+  ],
+  "size": [
+   104,
+   70
+  ]
+ },
+ "ear_a": {
+  "sheet": "body_parts",
+  "box": [
+   536,
+   87,
+   600,
+   131
+  ],
+  "size": [
+   64,
+   44
+  ]
+ },
+ "ear_b": {
+  "sheet": "body_parts",
+  "box": [
+   614,
+   87,
+   674,
+   130
+  ],
+  "size": [
+   60,
+   43
+  ]
+ },
+ "torso_strap": {
+  "sheet": "body_parts",
+  "box": [
+   175,
+   110,
+   308,
+   240
+  ],
+  "size": [
+   133,
+   130
+  ]
+ },
+ "torso_back": {
+  "sheet": "body_parts",
+  "box": [
+   407,
+   114,
+   531,
+   234
+  ],
+  "size": [
+   124,
+   120
+  ]
+ },
+ "torso_vest": {
+  "sheet": "body_parts",
+  "box": [
+   21,
+   138,
+   169,
+   245
+  ],
+  "size": [
+   148,
+   107
+  ]
+ },
+ "belt_pouch": {
+  "sheet": "body_parts",
+  "box": [
+   322,
+   116,
+   394,
+   185
+  ],
+  "size": [
+   72,
+   69
+  ]
+ },
+ "hem": {
+  "sheet": "body_parts",
+  "box": [
+   308,
+   200,
+   413,
+   252
+  ],
+  "size": [
+   105,
+   52
+  ]
+ },
+ "leg_a": {
+  "sheet": "body_parts",
+  "box": [
+   112,
+   247,
+   199,
+   376
+  ],
+  "size": [
+   87,
+   129
+  ]
+ },
+ "leg_b": {
+  "sheet": "body_parts",
+  "box": [
+   25,
+   248,
+   110,
+   376
+  ],
+  "size": [
+   85,
+   128
+  ]
+ },
+ "tail": {
+  "sheet": "body_parts",
+  "box": [
+   196,
+   256,
+   340,
+   350
+  ],
+  "size": [
+   144,
+   94
+  ]
+ },
+ "quiver": {
+  "sheet": "body_parts",
+  "box": [
+   356,
+   251,
+   438,
+   384
+  ],
+  "size": [
+   82,
+   133
+  ]
+ },
+ "arm_a": {
+  "sheet": "body_parts",
+  "box": [
+   520,
+   148,
+   616,
+   263
+  ],
+  "size": [
+   96,
+   115
+  ]
+ },
+ "arm_b": {
+  "sheet": "body_parts",
+  "box": [
+   602,
+   147,
+   684,
+   267
+  ],
+  "size": [
+   82,
+   120
+  ]
+ },
+ "paw_a": {
+  "sheet": "body_parts",
+  "box": [
+   469,
+   268,
+   528,
+   321
+  ],
+  "size": [
+   59,
+   53
+  ]
+ },
+ "paw_b": {
+  "sheet": "body_parts",
+  "box": [
+   536,
+   272,
+   599,
+   322
+  ],
+  "size": [
+   63,
+   50
+  ]
+ },
+ "paw_c": {
+  "sheet": "body_parts",
+  "box": [
+   607,
+   268,
+   672,
+   319
+  ],
+  "size": [
+   65,
+   51
+  ]
+ },
+ "paw_d": {
+  "sheet": "body_parts",
+  "box": [
+   453,
+   323,
+   528,
+   384
+  ],
+  "size": [
+   75,
+   61
+  ]
+ },
+ "paw_e": {
+  "sheet": "body_parts",
+  "box": [
+   534,
+   327,
+   598,
+   381
+  ],
+  "size": [
+   64,
+   54
+  ]
+ },
+ "paw_f": {
+  "sheet": "body_parts",
+  "box": [
+   604,
+   321,
+   673,
+   382
+  ],
+  "size": [
+   69,
+   61
+  ]
+ },
+ "eyes_r0c2": {
+  "sheet": "eyes",
+  "box": [
+   184,
+   22,
+   257,
+   66
+  ],
+  "size": [
+   73,
+   44
+  ]
+ },
+ "eyes_r0c0": {
+  "sheet": "eyes",
+  "box": [
+   11,
+   23,
+   81,
+   66
+  ],
+  "size": [
+   70,
+   43
+  ]
+ },
+ "eyes_r0c1": {
+  "sheet": "eyes",
+  "box": [
+   97,
+   23,
+   170,
+   66
+  ],
+  "size": [
+   73,
+   43
+  ]
+ },
+ "eyes_r1c2": {
+  "sheet": "eyes",
+  "box": [
+   184,
+   83,
+   258,
+   128
+  ],
+  "size": [
+   74,
+   45
+  ]
+ },
+ "eyes_r1c1": {
+  "sheet": "eyes",
+  "box": [
+   97,
+   86,
+   172,
+   111
+  ],
+  "size": [
+   75,
+   25
+  ]
+ },
+ "eyes_r1c0": {
+  "sheet": "eyes",
+  "box": [
+   8,
+   90,
+   86,
+   120
+  ],
+  "size": [
+   78,
+   30
+  ]
+ },
+ "eyes_r2c2": {
+  "sheet": "eyes",
+  "box": [
+   184,
+   151,
+   258,
+   192
+  ],
+  "size": [
+   74,
+   41
+  ]
+ },
+ "eyes_r2c0": {
+  "sheet": "eyes",
+  "box": [
+   9,
+   152,
+   84,
+   187
+  ],
+  "size": [
+   75,
+   35
+  ]
+ },
+ "eyes_r2c1": {
+  "sheet": "eyes",
+  "box": [
+   97,
+   154,
+   173,
+   188
+  ],
+  "size": [
+   76,
+   34
+  ]
+ },
+ "brows_r0c1": {
+  "sheet": "brows",
+  "box": [
+   122,
+   25,
+   198,
+   59
+  ],
+  "size": [
+   76,
+   34
+  ]
+ },
+ "brows_r0c0": {
+  "sheet": "brows",
+  "box": [
+   14,
+   32,
+   95,
+   56
+  ],
+  "size": [
+   81,
+   24
+  ]
+ },
+ "brows_r1c1": {
+  "sheet": "brows",
+  "box": [
+   121,
+   87,
+   201,
+   110
+  ],
+  "size": [
+   80,
+   23
+  ]
+ },
+ "brows_r1c0": {
+  "sheet": "brows",
+  "box": [
+   17,
+   91,
+   92,
+   117
+  ],
+  "size": [
+   75,
+   26
+  ]
+ },
+ "brows_r2c1": {
+  "sheet": "brows",
+  "box": [
+   124,
+   144,
+   199,
+   177
+  ],
+  "size": [
+   75,
+   33
+  ]
+ },
+ "brows_r2c0": {
+  "sheet": "brows",
+  "box": [
+   14,
+   151,
+   95,
+   181
+  ],
+  "size": [
+   81,
+   30
+  ]
+ },
+ "mouth_0": {
+  "sheet": "mouths",
+  "box": [
+   9,
+   17,
+   84,
+   72
+  ],
+  "size": [
+   75,
+   55
+  ]
+ },
+ "mouth_1": {
+  "sheet": "mouths",
+  "box": [
+   99,
+   17,
+   176,
+   73
+  ],
+  "size": [
+   77,
+   56
+  ]
+ },
+ "mouth_2": {
+  "sheet": "mouths",
+  "box": [
+   184,
+   8,
+   267,
+   79
+  ],
+  "size": [
+   83,
+   71
+  ]
+ },
+ "mouth_3": {
+  "sheet": "mouths",
+  "box": [
+   276,
+   12,
+   357,
+   74
+  ],
+  "size": [
+   81,
+   62
+  ]
+ },
+ "mouth_4": {
+  "sheet": "mouths",
+  "box": [
+   10,
+   84,
+   90,
+   140
+  ],
+  "size": [
+   80,
+   56
+  ]
+ },
+ "mouth_5": {
+  "sheet": "mouths",
+  "box": [
+   97,
+   84,
+   176,
+   142
+  ],
+  "size": [
+   79,
+   58
+  ]
+ },
+ "mouth_6": {
+  "sheet": "mouths",
+  "box": [
+   196,
+   85,
+   265,
+   146
+  ],
+  "size": [
+   69,
+   61
+  ]
+ },
+ "mouth_7": {
+  "sheet": "mouths",
+  "box": [
+   287,
+   84,
+   361,
+   144
+  ],
+  "size": [
+   74,
+   60
+  ]
+ },
+ "mouth_8": {
+  "sheet": "mouths",
+  "box": [
+   236,
+   150,
+   314,
+   209
+  ],
+  "size": [
+   78,
+   59
+  ]
+ },
+ "mouth_9": {
+  "sheet": "mouths",
+  "box": [
+   27,
+   150,
+   113,
+   213
+  ],
+  "size": [
+   86,
+   63
+  ]
+ },
+ "mouth_10": {
+  "sheet": "mouths",
+  "box": [
+   136,
+   151,
+   215,
+   209
+  ],
+  "size": [
+   79,
+   58
+  ]
+ },
+ "bow_string": {
+  "sheet": "equipment",
+  "box": [
+   20,
+   5,
+   109,
+   226
+  ],
+  "size": [
+   89,
+   221
+  ]
+ },
+ "bow": {
+  "sheet": "equipment",
+  "box": [
+   131,
+   5,
+   199,
+   226
+  ],
+  "size": [
+   68,
+   221
+  ]
+ },
+ "grip_wrap": {
+  "sheet": "equipment",
+  "box": [
+   128,
+   94,
+   151,
+   143
+  ],
+  "size": [
+   23,
+   49
+  ]
+ },
+ "arrow_flight": {
+  "sheet": "equipment",
+  "box": [
+   206,
+   35,
+   341,
+   64
+  ],
+  "size": [
+   135,
+   29
+  ]
+ },
+ "arrow_blur": {
+  "sheet": "equipment",
+  "box": [
+   225,
+   89,
+   332,
+   116
+  ],
+  "size": [
+   107,
+   27
+  ]
+ },
+ "arrow_diag": {
+  "sheet": "equipment",
+  "box": [
+   227,
+   121,
+   304,
+   219
+  ],
+  "size": [
+   77,
+   98
+  ]
+ },
+ "target": {
+  "sheet": "target",
+  "box": [
+   16,
+   6,
+   265,
+   226
+  ],
+  "size": [
+   249,
+   220
+  ]
+ },
+ "bird_a": {
+  "sheet": "effects",
+  "box": [
+   9,
+   15,
+   106,
+   94
+  ],
+  "size": [
+   97,
+   79
+  ]
+ },
+ "bird_b": {
+  "sheet": "effects",
+  "box": [
+   146,
+   13,
+   247,
+   95
+  ],
+  "size": [
+   101,
+   82
+  ]
+ },
+ "env_day": {
+  "sheet": "environment_day",
+  "box": [
+   7,
+   7,
+   404,
+   222
+  ],
+  "size": [
+   397,
+   215
+  ]
+ },
+ "env_night": {
+  "sheet": "environment_night",
+  "box": [
+   7,
+   7,
+   397,
+   222
+  ],
+  "size": [
+   390,
+   215
+  ]
+ }
+}
