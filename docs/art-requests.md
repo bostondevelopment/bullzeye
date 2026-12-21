@@ -1,5 +1,7 @@
 # Additional art needed, in batches
 
+> **Superseded.** The remaining work is specified in [art-requests-v3.md](art-requests-v3.md). This file is kept as the record of the V1/V2 requests.
+
 Written after running the approved kit (`docs/bullzeye_art_kit/`) through the rig. What the kit already covers is in `concepts/rig/art/bully/`. This file lists only what is missing or too small, in the order to generate it.
 
 ## Why the kit alone is not enough
