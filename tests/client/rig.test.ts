@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createPoser, type Moment } from '../../src/client/shot/poses';
+import { blend, createPoser, type Moment } from '../../src/client/shot/poses';
 import { RIG, scaleCharacter } from '../../src/client/shot/rigData';
 import { BANDS, type Reaction, RIM } from '../../src/domain/placement';
 
@@ -63,5 +63,33 @@ describe('poses', () => {
       return y;
     };
     for (const r of REACTIONS.slice(1)) expect(top('bull')).toBeLessThan(top(r));
+  });
+});
+
+describe('waiting', () => {
+  const { idle, pose } = createPoser(RIG, 1);
+
+  it('uses only art that exists, and loops without a jump', () => {
+    let last = idle(0, false);
+    for (let t = 30; t <= 24000; t += 30) {
+      const p = idle(t, false);
+      expect(RIG.parts, p.face.eye).toHaveProperty(`face_eye_${p.face.eye}`);
+      expect(RIG.parts, p.face.mouth).toHaveProperty(`face_mouth_${p.face.mouth}`);
+      expect(Math.hypot(p.bow.x - last.bow.x, p.bow.y - last.bow.y), `at ${t}`).toBeLessThan(4);
+      expect(Math.abs(p.rot.head - last.rot.head), `at ${t}`).toBeLessThan(3);
+      last = p;
+    }
+  });
+
+  it('is still under reduced motion', () => {
+    expect(idle(5000, true)).toEqual(idle(0, true));
+  });
+
+  it('blends from one pose to the other', () => {
+    const a = idle(0, false);
+    const b = pose(moment({}));
+    expect(blend(a, b, 1)).toEqual(b);
+    expect(blend(a, b, 0).bow).toEqual({ ...a.bow, wob: b.bow.wob });
+    expect(blend(a, b, 0.5).bow.x).toBeCloseTo((a.bow.x + b.bow.x) / 2, 6);
   });
 });

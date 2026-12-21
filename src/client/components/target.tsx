@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { BANDS, describeShot, OFF_FAR, RIM, type Shot } from '../../domain/placement';
+import { BANDS, OFF_FAR, RIM, type Shot } from '../../domain/placement';
 import boardFace from '../shot/art/board_face.webp';
 
 // Target geometry in a 200x200 viewBox. Ring edges are the painted ones, so a landing point means the same thing on every target.
@@ -85,14 +85,14 @@ function CrowdRing(props: { radius: number }) {
   );
 }
 
-/** The reveal without Bully: used when the artwork cannot load in time. Same rings, same landing point. */
-export function PlainTarget(props: { shot: Shot }) {
+/** The picture without Bully: used when the artwork cannot load in time. Same rings, same landing point. */
+export function PlainTarget(props: { shot: Shot | null; label: string }) {
   const { shot } = props;
   return (
-    <svg class="plain" viewBox={viewBox([shot])} focusable="false" role="img" aria-label={describeShot(shot)}>
+    <svg class="plain" viewBox={viewBox(shot ? [shot] : [])} focusable="false" role="img" aria-label={props.label}>
       <VectorFace />
-      {shot.crowdRadius !== null && <CrowdRing radius={shot.crowdRadius} />}
-      <Arrow {...at(shot)} />
+      {shot && shot.crowdRadius !== null && <CrowdRing radius={shot.crowdRadius} />}
+      {shot && <Arrow {...at(shot)} />}
     </svg>
   );
 }

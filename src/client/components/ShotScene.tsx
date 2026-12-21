@@ -5,82 +5,108 @@ import type { Scene } from '../shot/scene';
 import { useMedia, useReducedMotion, useTheme } from '../state/useMedia';
 import { PlainTarget } from './target';
 
-/** How long the reveal waits for art that is still downloading before it shows the plain target instead. */
+/** How long a shot waits for art that is still downloading before it uses the plain target instead. */
 const PATIENCE_MS = 1200;
 
+const WAITING = 'Bully the bull stands by the target with his bow, waiting for your guess.';
+
 /**
- * Bully takes the shot. Calls `onLand` once, when the arrow arrives, or at once if there is nothing to wait for (reduced motion, or the
- * plain target). A tap or the Skip button jumps to the result. Leaving the screen stops everything.
+ * Bully and his target, on screen for the whole round. With no shot he waits; given one, he takes it. `turn` numbers the shots.
+ * Calls `onLand(turn)` when the arrow arrives, or at once if there is nothing to wait for (reduced motion, or the plain target).
+ * A tap or the Skip button jumps to the result. Leaving the screen stops everything.
  */
-export function ShotScene(props: { shot: Shot; onLand(): void }) {
-  const { shot } = props;
+export function ShotScene(props: { turn: number; shot: Shot | null; landed: boolean; onLand(turn: number): void }) {
+  const { turn, shot, landed } = props;
   const theme = useTheme();
   const reduced = useReducedMotion();
   const narrow = useMedia('(max-width: 560px)');
   const svg = useRef<SVGSVGElement>(null);
-  const scene = useRef<Scene | null>(null);
-  const played = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
+  const scene = useRef<Scene | null>(null);
+  /** The last turn whose shot was started or skipped. Drawing it again shows the result. */
+  const played = useRef(0);
   const [mod, setMod] = useState<ShotModule | null>(() => shotIfReady(theme) ?? null);
   const [plain, setPlain] = useState(false);
-  const [landed, setLanded] = useState(false);
-  const [settled, setSettled] = useState(false);
+  const [settledTurn, setSettledTurn] = useState(0);
+  const onLand = useRef(props.onLand);
+  onLand.current = props.onLand;
 
-  const live = useRef(props);
-  live.current = props;
-  const land = useRef(() => {
-    setLanded(true);
-    live.current.onLand();
-  });
+  const asking = shot === null;
+  const settled = !asking && settledTurn === turn;
 
-  // After typing on a phone the page may be scrolled past the picture.
-  useLayoutEffect(() => {
-    stage.current?.scrollIntoView({ block: 'nearest' });
-  }, []);
-
-  // Wait briefly for the art. Once the plain target is up it stays, so nothing changes under the player.
+  // Fetch the art as soon as a question is up, and try again at each new question if that failed.
   useEffect(() => {
-    if (mod || plain) return;
+    if (mod || !asking) return;
     let open = true;
-    const giveUp = () => {
-      if (!open) return;
+    loadShot(theme).then(
+      (m) => open && setMod(m),
+      () => open && setPlain(true),
+    );
+    return () => {
       open = false;
-      setPlain(true);
-      setSettled(true);
-      land.current();
     };
+  }, [mod, theme, asking]);
+
+  // A shot waits only briefly for the art.
+  useEffect(() => {
+    if (asking || mod || plain) return;
+    let open = true;
+    const giveUp = () => open && setPlain(true);
     const timer = setTimeout(giveUp, PATIENCE_MS);
-    loadShot(theme).then((m) => {
-      if (open) setMod(m);
-    }, giveUp);
+    loadShot(theme).then((m) => open && setMod(m), giveUp);
     return () => {
       open = false;
       clearTimeout(timer);
     };
-  }, [mod, plain, theme]);
+  }, [asking, mod, plain, theme]);
 
-  // Build the scene. Crossing the phone breakpoint rebuilds it, already settled. Theme and motion
-  // changes are handled below, without a rebuild.
+  // Once a shot is on the plain target it stays there. Bully is back for the next question if his art is in by then.
+  useEffect(() => {
+    if (mod && asking) setPlain(false);
+  }, [mod, asking]);
+  useEffect(() => {
+    if (!plain || asking) return;
+    setSettledTurn(turn);
+    onLand.current(turn);
+  }, [plain, asking, turn]);
+
+  // Build the scene. Crossing the phone breakpoint rebuilds it.
   useLayoutEffect(() => {
-    if (!mod || !svg.current) return;
-    const s = mod.playShot(svg.current, {
-      shot,
-      theme: shotIfReady(theme) ? theme : theme === 'day' ? 'night' : 'day',
-      narrow,
-      still: reduced || played.current,
-      onImpact: () => land.current(),
-      onSettled: () => {
-        played.current = true;
-        setSettled(true);
-      },
-    });
+    if (!mod || plain || !svg.current) return;
+    const drawable = shotIfReady(theme) ? theme : theme === 'day' ? 'night' : 'day';
+    const s = mod.createScene(svg.current, { theme: drawable, narrow, reduced });
     scene.current = s;
     return () => {
       scene.current = null;
-      played.current = true;
       s.destroy();
     };
-  }, [mod, narrow]);
+  }, [mod, narrow, plain]);
+
+  // Wait, or shoot. Runs after the build above, so a rebuilt scene picks up where the old one was.
+  const latest = useRef<Scene | null>(null);
+  useLayoutEffect(() => {
+    const s = scene.current;
+    if (!s) return;
+    const fresh = latest.current !== s;
+    latest.current = s;
+    if (!shot) {
+      if (!fresh) s.wait();
+      return;
+    }
+    const still = reduced || played.current === turn;
+    played.current = turn;
+    s.shoot({
+      shot,
+      still,
+      onImpact: () => onLand.current(turn),
+      onSettled: () => setSettledTurn(turn),
+    });
+  }, [mod, narrow, plain, asking, turn]);
+
+  // After typing on a phone the page may be scrolled past the picture.
+  useLayoutEffect(() => {
+    stage.current?.scrollIntoView({ block: 'nearest' });
+  }, [asking]);
 
   // Swap day and night once the other background is in. If it cannot load, the current one stays.
   useEffect(() => {
@@ -95,34 +121,33 @@ export function ShotScene(props: { shot: Shot; onLand(): void }) {
     };
   }, [mod, theme]);
 
-  useEffect(() => {
-    if (reduced) scene.current?.skip();
-  }, [reduced]);
+  useEffect(() => scene.current?.setReduced(reduced), [reduced]);
 
   const skip = () => {
+    if (asking || settled) return;
     if (scene.current) scene.current.skip();
-    else if (!plain) {
-      played.current = true; // still loading: show the numbers now, and the picture already settled when it comes
-      land.current();
+    else {
+      played.current = turn; // still loading: show the numbers now, and the picture already settled when it comes
+      onLand.current(turn);
     }
   };
 
-  const state = plain ? 'plain' : settled ? 'done' : mod ? 'playing' : 'waiting';
+  const state = asking ? 'idle' : plain ? 'plain' : settled ? 'done' : mod ? 'playing' : 'waiting';
+  const label = shot ? describeShot(shot) : WAITING;
   return (
-    <figure class="shot" data-shot={state} data-ring={shot.ring} data-reaction={shot.reaction}>
+    <figure
+      class="shot"
+      data-shot={state}
+      data-art={plain ? 'plain' : mod ? 'ready' : 'loading'}
+      data-ring={shot?.ring}
+      data-reaction={shot?.reaction}
+    >
       <div class="stage" ref={stage}>
         {plain ? (
-          <PlainTarget shot={shot} />
+          <PlainTarget shot={shot} label={label} />
         ) : (
           // biome-ignore lint/a11y/useKeyWithClickEvents: a shortcut for the Skip button beside it
-          <svg
-            ref={svg}
-            class="scene"
-            viewBox="0 0 400 330"
-            role="img"
-            aria-label={describeShot(shot)}
-            onClick={skip}
-          />
+          <svg ref={svg} class="scene" viewBox="0 4 400 302" role="img" aria-label={label} onClick={skip} />
         )}
         {(state === 'playing' || state === 'waiting') && !landed && (
           <button type="button" class="skip" onClick={skip}>
@@ -130,9 +155,11 @@ export function ShotScene(props: { shot: Shot; onLand(): void }) {
           </button>
         )}
       </div>
-      <p class={landed ? 'callout on' : 'callout'} aria-hidden="true">
-        {shot.caption}
-      </p>
+      {shot && (
+        <p class={landed ? 'callout on' : 'callout'} aria-hidden="true">
+          {shot.caption}
+        </p>
+      )}
     </figure>
   );
 }

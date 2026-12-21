@@ -45,7 +45,9 @@ Body text must reach 4.5:1 contrast in both themes.
 
 ## Motion
 
-- One orchestrated moment: Bully takes the shot on reveal. The arrow lands after about 1.1 s and the numbers appear with it.
+- Bully's picture sits above the question for the whole round and is never rebuilt or moved within it. While the player answers he waits with his bow lowered: breathing, blinking, glancing at the target and the question. Waiting is drawn at half frame rate.
+- One orchestrated moment: when the guess is locked in he raises the bow from that pose and shoots. The arrow lands after about 1.2 s and the numbers appear with it. He lowers the bow again for the next question.
+- On a phone the picture, the question and the main button share one screen. The picture gives up height first; mirrored scenery fills its sides.
 - The player never waits for it. Next is on screen and works throughout, and Skip or a tap on the picture shows the result at once.
 - `prefers-reduced-motion` shows the settled result straight away, with no effects.
 
@@ -64,7 +66,7 @@ Body text must reach 4.5:1 contrast in both themes.
 
 - An accuracy that shows as 100 lands on the exact centre and gets the `bull` reaction.
 - Scores and share squares use the rounded accuracy. When rounding up crosses a ring (79.6 scores 80), the reveal says so in one line.
-- The animation and its art are a separate download, fetched while the player answers and only for the current theme. If any of it fails, or is still loading 1.2 s into the reveal, the plain target shows the same shot.
+- The animation and its art are a separate download, fetched as soon as a question is up and only for the current theme. If any of it fails, or is still loading 1.2 s into the reveal, the plain target shows the same shot.
 - The art comes from the approved `bully5` set. Change it there, then run `python3 -I scripts/artkit/export_production.py`. Do not edit `src/client/shot/art` or `rig.json` by hand.
 
 ## Accessibility
@@ -89,11 +91,12 @@ src/client/
   components/          presentational; no fetching, no game rules
     chrome.tsx         PaperGrid, Logo, Segmented, Button, Card, StatusBar
     ruler.tsx          Axis, AskRuler, RevealRuler
-    ShotScene.tsx      the reveal: loads, plays, skips and falls back
+    ShotScene.tsx      Bully's picture: loads, waits, shoots, skips, falls back
     target.tsx         targets drawn on their own: PlainTarget, DoneTarget
   shot/                Bully: rig, poses, timeline and art (loaded on demand)
   screens/             one per phase; compose components, take plain props
     AskScreen.tsx
+    PlayScreen.tsx     one question: status, Bully's picture, then Ask or Reveal
     RevealScreen.tsx
     DoneScreen.tsx
   state/               pure reducer, selectors, progress store, the useGame hook

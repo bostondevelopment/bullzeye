@@ -1,12 +1,12 @@
 /* ruler */
 .ruler {
   position: relative;
-  margin-top: 18px;
+  margin-top: 8px;
   padding: 0;
 }
 .axis {
   position: relative;
-  height: 46px;
+  height: 42px;
 }
 .axis::before {
   content: "";

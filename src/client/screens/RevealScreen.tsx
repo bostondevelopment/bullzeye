@@ -2,9 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { GuessReceipt, PresentationDTO, QuestionDTO } from '../../contracts/api';
 import { fmt, verdict } from '../../domain/format';
 import { crowdLine, roundingNote, type Shot } from '../../domain/placement';
-import { Button, Card, StatusBar } from '../components/chrome';
+import { Button } from '../components/chrome';
 import { RevealRuler } from '../components/ruler';
-import { ShotScene } from '../components/ShotScene';
 import type { RevealView } from '../state/selectors';
 import { useReducedMotion } from '../state/useMedia';
 
@@ -16,63 +15,54 @@ export interface RevealScreenProps {
   shot: Shot;
   answered: number;
   total: number;
-  score: number;
+  /** The arrow has arrived, so the numbers may show. */
+  landed: boolean;
   onNext(): void;
 }
 
-/** The shot, then the answer. The numbers appear as the arrow lands; Next works at any time. */
+/** The answer, under the picture. The numbers appear as the arrow lands; Next works at any time. */
 export function RevealScreen(p: RevealScreenProps) {
-  const { view: v, receipt: r, shot } = p;
-  const [landed, setLanded] = useState(false);
+  const { view: v, receipt: r, shot, landed } = p;
   const note = roundingNote(shot.accuracy);
   return (
     <>
-      <StatusBar
-        answered={p.answered}
-        total={p.total}
-        current={false}
-        score={landed ? p.score : p.score - r.score.total}
-      />
-      <Card labelledBy="qh">
-        <p class="eyebrow">
-          Question {p.answered} of {p.total} · {p.question.short}
+      <p class="eyebrow">
+        Question {p.answered} of {p.total} · {p.question.short}
+      </p>
+      <h2 id="qh" tabIndex={-1}>
+        {p.presentation.prompt}
+      </h2>
+      <div class={landed ? 'answer' : 'answer pending'}>
+        <p class="scoreline">
+          <CountUp to={r.score.total} run={landed} />
+          <span>
+            Accuracy {r.score.accuracy} · Crowd bonus {r.score.bonus}
+          </span>
         </p>
-        <h2 id="qh" tabIndex={-1}>
-          {p.presentation.prompt}
-        </h2>
-        <ShotScene shot={shot} onLand={() => setLanded(true)} />
-        <div class={landed ? 'answer' : 'answer pending'}>
-          <p class="scoreline">
-            <CountUp to={r.score.total} run={landed} />
-            <span>
-              Accuracy {r.score.accuracy} · Crowd bonus {r.score.bonus}
-            </span>
-          </p>
-          <p class="verdict">
-            {verdict(v.guess, v.truth)} {crowdLine(shot)}
-          </p>
-          {note && <p class="note">{note}</p>}
-          <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} crowd={v.crowd} />
-          <dl class="trio">
-            <div class="t">
-              <dt>Truth</dt>
-              <dd>{fmt(v.truth)}</dd>
-            </div>
-            <div class="y">
-              <dt>You</dt>
-              <dd>{fmt(v.guess)}</dd>
-            </div>
-            <div class="c">
-              <dt>Crowd median</dt>
-              <dd>{fmt(v.crowd.median)}</dd>
-            </div>
-          </dl>
-          <p class="fact">{v.fact}</p>
-        </div>
-        <div class="actions stay">
-          <Button onClick={p.onNext}>{p.answered >= p.total ? 'See results' : 'Next question'}</Button>
-        </div>
-      </Card>
+        <p class="verdict">
+          {verdict(v.guess, v.truth)} {crowdLine(shot)}
+        </p>
+        {note && <p class="note">{note}</p>}
+        <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} crowd={v.crowd} />
+        <dl class="trio">
+          <div class="t">
+            <dt>Truth</dt>
+            <dd>{fmt(v.truth)}</dd>
+          </div>
+          <div class="y">
+            <dt>You</dt>
+            <dd>{fmt(v.guess)}</dd>
+          </div>
+          <div class="c">
+            <dt>Crowd median</dt>
+            <dd>{fmt(v.crowd.median)}</dd>
+          </div>
+        </dl>
+        <p class="fact">{v.fact}</p>
+      </div>
+      <div class="actions stay">
+        <Button onClick={p.onNext}>{p.answered >= p.total ? 'See results' : 'Next question'}</Button>
+      </div>
     </>
   );
 }

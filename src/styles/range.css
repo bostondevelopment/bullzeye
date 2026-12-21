@@ -1,12 +1,16 @@
-/* the shot: Bully's scene, or the plain target in the same space */
+/* Bully's picture: the scene, or the plain target in the same space. It fills the top of the card, edge to edge */
 .shot {
-  margin: 16px 0 0;
+  margin: calc(-1 * var(--card-y)) calc(-1 * var(--card-x)) 30px;
   position: relative;
 }
 .stage {
   position: relative;
-  aspect-ratio: 400 / 330;
-  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 400 / 302;
+  /* as tall as it can be with the question and the button still on the first screen; --below is what they need */
+  --below: 540px;
+  max-height: max(260px, 100vh - var(--below));
+  max-height: max(260px, 100svh - var(--below));
   overflow: hidden;
   background: color-mix(in srgb, var(--rule) 40%, var(--surface));
 }
@@ -16,9 +20,8 @@
   height: 100%;
   touch-action: manipulation;
 }
-[data-shot="playing"] .scene,
-[data-shot="done"] .scene {
-  animation: fadein 0.2s ease;
+[data-art="ready"] .scene {
+  animation: fadein 0.25s ease;
 }
 .offby {
   font:
@@ -32,7 +35,9 @@
 }
 .plain {
   display: block;
+  width: 100%;
   height: 100%;
+  padding: 6px 0;
   margin: 0 auto;
 }
 .skip {
@@ -54,10 +59,11 @@
 .skip:focus-visible {
   outline-offset: -3px;
 }
+/* sits across the picture's lower edge, clear of the target stand */
 .callout {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: -26px;
   margin: 0;
   padding: 5px 12px;
   border-radius: 999px;
@@ -77,19 +83,17 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-/* on a phone the label would cover the target stand, so it sits under the picture */
 @media (max-width: 560px) {
+  .shot {
+    margin-bottom: 28px;
+  }
+  .stage {
+    --below: 440px;
+    max-height: max(180px, 100vh - var(--below));
+    max-height: max(180px, 100svh - var(--below));
+  }
   .offby {
     font-size: 14px;
-  }
-  .callout {
-    position: static;
-    width: fit-content;
-    margin: 8px auto 0;
-    transform: translateY(8px);
-  }
-  .callout.on {
-    transform: none;
   }
 }
 /* the answer waits for the arrow. Only opacity changes, so nothing moves and screen readers have it throughout */

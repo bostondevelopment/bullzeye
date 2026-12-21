@@ -1,16 +1,15 @@
 /* entry */
 .entry {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--rule);
+  position: relative;
+  margin-top: 10px;
 }
+/* for screen readers; the hint inside the field says the same */
 .entry label {
-  display: block;
-  font: 500 12px / 1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .entryrow {
   display: flex;
@@ -253,9 +252,19 @@
   max-width: 60ch;
 }
 
+@media (max-width: 560px) {
+  .entryrow input {
+    flex-basis: 120px;
+    font-size: 16px;
+  }
+  .entryrow .btn {
+    padding-inline: 16px;
+  }
+}
 @media (max-width: 420px) {
   .card {
-    padding: 18px 14px;
+    --card-x: 14px;
+    --card-y: 18px;
   }
   .trio {
     grid-template-columns: 1fr;

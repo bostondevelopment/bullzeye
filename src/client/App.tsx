@@ -4,20 +4,17 @@ import type { GameApi } from './api/gameApi';
 import { Button, Logo, PaperGrid, Segmented, SYSTEM_OPTIONS } from './components/chrome';
 import { AskScreen } from './screens/AskScreen';
 import { DoneScreen } from './screens/DoneScreen';
+import { PlayScreen } from './screens/PlayScreen';
 import { RevealScreen } from './screens/RevealScreen';
-import { loadShot } from './shot/loader';
 import { liveStreak } from './state/progress';
 import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './state/reducer';
 import { revealViewOf, shotOf } from './state/selectors';
 import { messageOf, useGame } from './state/useGame';
-import { useTheme } from './state/useMedia';
 
 const MODE_OPTIONS = [
   { value: 'daily' as const, label: 'Daily' },
   { value: 'practice' as const, label: 'Practice' },
 ];
-
-const PRELOAD_DELAY_MS = 300;
 
 export function App(props: { api: GameApi }) {
   const game = useGame(props.api);
@@ -29,15 +26,6 @@ export function App(props: { api: GameApi }) {
   useEffect(() => {
     mainRef.current?.querySelector<HTMLElement>('h2, .rating, #dh')?.focus({ preventScroll: true });
   }, [s.phase, answered]);
-
-  // Fetch Bully while the player is answering, after the page itself has settled. A failure here is quiet: the reveal has a plain target.
-  const theme = useTheme();
-  const asking = s.phase === 'ask';
-  useEffect(() => {
-    if (!asking) return;
-    const timer = setTimeout(() => void loadShot(theme).catch(() => undefined), PRELOAD_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [asking, theme]);
 
   const meta =
     s.mode === 'daily' && s.puzzle?.number
@@ -96,23 +84,34 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
   }
   if (!puzzle || !s.rules) return null;
 
+  // Both halves of a question share one PlayScreen in one place in the tree, so Bully's picture is never rebuilt between them.
   if (s.phase === 'ask') {
     const q = currentQuestion(s);
-    if (!q || !s.estimate) return null;
+    const estimate = s.estimate?.value;
+    if (!q || estimate === undefined) return null;
     return (
-      <AskScreen
-        question={q}
-        presentation={presentationOf(q, effectiveSystem(q, s.system))}
-        index={s.receipts.length}
+      <PlayScreen
+        answered={s.receipts.length}
         total={puzzle.questions.length}
         score={totalOf(s.receipts)}
-        estimate={s.estimate.value}
-        notice={s.notice}
-        submitting={s.submitting}
-        onSlider={game.setSlider}
-        onTyped={game.setTyped}
-        onLock={game.lockIn}
-      />
+        reveal={null}
+      >
+        {() => (
+          <AskScreen
+            key={q.id}
+            question={q}
+            presentation={presentationOf(q, effectiveSystem(q, s.system))}
+            index={s.receipts.length}
+            total={puzzle.questions.length}
+            estimate={estimate}
+            notice={s.notice}
+            submitting={s.submitting}
+            onSlider={game.setSlider}
+            onTyped={game.setTyped}
+            onLock={game.lockIn}
+          />
+        )}
+      </PlayScreen>
     );
   }
 
@@ -122,18 +121,28 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
     const q = puzzle.questions[i];
     if (!receipt || !q) return null;
     const view = revealViewOf(receipt, q, s.system);
+    const shot = shotOf(receipt, s.rules);
     return (
-      <RevealScreen
-        question={q}
-        presentation={presentationOf(q, view.system)}
-        view={view}
-        receipt={receipt}
-        shot={shotOf(receipt, s.rules)}
+      <PlayScreen
         answered={s.receipts.length}
         total={puzzle.questions.length}
         score={totalOf(s.receipts)}
-        onNext={game.next}
-      />
+        reveal={{ shot, points: receipt.score.total }}
+      >
+        {(landed) => (
+          <RevealScreen
+            question={q}
+            presentation={presentationOf(q, view.system)}
+            view={view}
+            receipt={receipt}
+            shot={shot}
+            landed={landed}
+            answered={s.receipts.length}
+            total={puzzle.questions.length}
+            onNext={game.next}
+          />
+        )}
+      </PlayScreen>
     );
   }
 

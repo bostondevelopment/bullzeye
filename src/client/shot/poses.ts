@@ -1,5 +1,5 @@
 import type { Reaction } from '../../domain/placement';
-import { clamp, D2R, easeOut, lerp, type Point } from './math';
+import { clamp, D2R, easeInOut, easeOut, lerp, type Point } from './math';
 import type { Pose } from './rig';
 import type { RigData } from './rigData';
 
@@ -252,5 +252,83 @@ export function createPoser(m: RigData, k: number) {
     };
   }
 
-  return { grip, pose };
+  /** Bully between shots: bow lowered with an arrow on the string, breathing, blinking and looking about. `t` is ms spent waiting. */
+  function idle(t: number, reduced: boolean): Pose {
+    const c = reduced ? 0 : t % IDLE_LOOP;
+    const wave = (period: number) => (reduced ? 0 : Math.sin((t / period) * 2 * Math.PI));
+    /** 1 between two times in the loop, eased at both ends. */
+    const during = (from: number, to: number) =>
+      reduced ? 0 : easeInOut(clamp((c - from) / 320)) * (1 - easeInOut(clamp((c - to) / 320)));
+    const target = during(2600, 4300); // sizes up the target
+    const reading = during(5600, 7300); // looks down at the question
+    const ready = during(8500, 9700); // tests the bow
+    const breath = wave(3400);
+    const lean = 2 * wave(IDLE_LOOP / 2);
+    const rot = 38 - 20 * ready + 1.5 * breath;
+    const low = at(145, 196);
+    const bow = { x: low.x + k * (lean + 2 * ready), y: low.y - k * (1.3 * breath + 12 * ready) };
+    const nock = { x: bow.x + m.bow.nockRest * Math.cos(rot * D2R), y: bow.y + m.bow.nockRest * Math.sin(rot * D2R) };
+    const blink = !reduced && BLINKS.some((b) => c >= b && c < b + 130);
+    const flick = c > 6500 && c < 6900 ? Math.sin(((c - 6500) / 400) * 4 * Math.PI) : 0;
+    return {
+      body: { x: lean * k, y: -1.3 * k * breath },
+      rot: {
+        head: 1 + breath - 6 * target + 9 * reading - 3 * ready,
+        ear: 8 * flick,
+        feather: 3.5 * wave(2100),
+        tail: 7 * wave(2600) + 3 * wave(1100),
+      },
+      face: {
+        eye: blink ? 'blink' : 'open',
+        brow: 'none',
+        mouth: ready > 0.5 ? 'smirk' : 'smile',
+        look: { x: 1.8 * (target + ready) + 0.6 * reading, y: 1.8 * reading - 0.7 * target },
+        extras: {},
+      },
+      bow: { ...bow, rot, draw: 0, wob: 0 },
+      hand: { bow, draw: nock },
+      paw: { bow: 'grip', draw: 'hook' },
+      shadow: { rx: 42 * k, o: 1 },
+    };
+  }
+
+  return { grip, pose, idle };
+}
+
+/** One round of looking about, and when he blinks in it. */
+const IDLE_LOOP = 11000;
+const BLINKS = [900, 2500, 5450, 7400, 7650, 9900];
+
+/** Between two poses. Anything that cannot be mixed (faces, paws) changes over early, while the eye follows the movement. */
+export function blend(a: Pose, b: Pose, u: number): Pose {
+  if (u >= 1) return b;
+  const n = (x: number, y: number) => lerp(x, y, u);
+  const pt = (p: Point, q: Point): Point => ({ x: n(p.x, q.x), y: n(p.y, q.y) });
+  const near = u < 0.35 ? a : b;
+  return {
+    body: pt(a.body, b.body),
+    rot: {
+      head: n(a.rot.head, b.rot.head),
+      ear: n(a.rot.ear, b.rot.ear),
+      feather: n(a.rot.feather, b.rot.feather),
+      tail: n(a.rot.tail, b.rot.tail),
+    },
+    face: { ...near.face, look: pt(a.face.look, b.face.look) },
+    bow: { ...pt(a.bow, b.bow), rot: n(a.bow.rot, b.bow.rot), draw: n(a.bow.draw, b.bow.draw), wob: b.bow.wob },
+    hand: { bow: pt(a.hand.bow, b.hand.bow), draw: pt(a.hand.draw, b.hand.draw) },
+    paw: near.paw,
+    shadow: { rx: n(a.shadow.rx, b.shadow.rx), o: n(a.shadow.o, b.shadow.o) },
+  };
+}
+
+/** Keeps a finished reaction alive while the player reads: the same pose, with breath and the odd blink. */
+export function linger(p: Pose, t: number): Pose {
+  const c = t % IDLE_LOOP;
+  const canBlink = p.face.eye === 'open' || p.face.eye === 'bright' || p.face.eye === 'sad';
+  return {
+    ...p,
+    body: { x: p.body.x, y: p.body.y - 0.7 * Math.sin(t / 540) },
+    rot: { ...p.rot, feather: p.rot.feather + 2.5 * Math.sin(t / 340), tail: p.rot.tail + 4 * Math.sin(t / 430) },
+    face: canBlink && BLINKS.some((b) => c >= b && c < b + 130) ? { ...p.face, eye: 'blink' } : p.face,
+  };
 }

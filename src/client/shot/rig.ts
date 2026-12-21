@@ -47,7 +47,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const layers: Record<string, SVGElement> = {};
   for (const name of [...m.layers.filter((l) => l !== 'fx')]) layers[name] = el('g', {}, root);
   // One flat translucent wash at night, under the effects, so character and scenery share the same light.
-  const wash = el('rect', { x: 0, y: 0, width: 400, height: 330, fill: m.nightWash.color }, root);
+  const wash = el('rect', { x: -400, y: 0, width: 1200, height: 330, fill: m.nightWash.color }, root);
   wash.setAttribute('opacity', String(m.nightWash.opacity));
   const fx = el('g', {}, root);
   const layer = (name: string) => layers[name] as SVGElement;
@@ -114,6 +114,16 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
         : `translate(${px} ${py}) rotate(${p.rot}) scale(${p.scale})`,
     );
     nodes[name] = { name, part: p, wrap, img };
+    if (p.container === 'env') {
+      // A short, wide picture shows more than the 400 units of scenery, so mirrored copies carry it on at both sides.
+      // They tuck a hair under the original so no seam shows.
+      const id = `shot_${name}`;
+      const w = p.size[0] / U;
+      img.setAttribute('id', id);
+      el('use', { href: `#${id}`, transform: 'translate(1 0) scale(-1 1)' }, wrap);
+      el('use', { href: `#${id}`, transform: `translate(${2 * w - 1} 0) scale(-1 1)` }, wrap);
+      wrap.appendChild(img);
+    }
     if (!p.group) {
       placed.push({ parent: baseOf(p), z: p.role === 'hole' ? 1e6 : p.z, node: wrap });
       continue;

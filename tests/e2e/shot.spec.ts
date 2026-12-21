@@ -72,6 +72,91 @@ test.describe('reactions', () => {
   });
 });
 
+test.describe('waiting', () => {
+  /** Measured on the page, not the screen: clicking a button may scroll. */
+  const pictureBox = (page: Page) =>
+    page.locator('.stage').evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      return { x: r.x, y: Math.round(r.y + scrollY), width: r.width, height: r.height };
+    });
+  const ready = (page: Page) => expect(shot(page)).toHaveAttribute('data-art', 'ready');
+  /** Where the bow is: it moves whenever Bully does. */
+  const bow = (page: Page) =>
+    page
+      .locator('.scene')
+      .evaluate((e) => [...e.querySelectorAll('g[transform]')].map((g) => g.getAttribute('transform')).join());
+
+  test('Bully is above the question from the start, moving, with nothing given away', async ({ page }) => {
+    await openDaily(page);
+    await ready(page);
+    await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
+    await expect(picture(page)).toHaveAttribute('aria-label', /waiting for your guess/);
+    const stage = await pictureBox(page);
+    const question = await page.locator('h2').evaluate((e) => e.getBoundingClientRect().y + scrollY);
+    expect(stage.y + stage.height).toBeLessThanOrEqual(question);
+    const before = await bow(page);
+    await expect.poll(() => bow(page)).not.toBe(before);
+    await expect(page.locator('.callout, .skip, .scene .cr')).toHaveCount(0);
+    await page.locator('.scene').click({ position: { x: 60, y: 120 } }); // a tap does nothing yet
+    await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
+  });
+
+  test('the same picture stays up, in the same place, for the whole round', async ({ page }) => {
+    await openDaily(page);
+    await ready(page);
+    await page.locator('.scene').evaluate((e) => e.setAttribute('data-same', 'yes'));
+    const same = page.locator('.scene[data-same=yes]');
+    for (let i = 0; i < 5; i++) {
+      await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
+      await expect(page.locator('.scene .cr, .scene .offby')).toHaveCount(0); // nothing left from the last shot
+      const before = await pictureBox(page);
+      await lockSlider(page);
+      await expect(same).toBeVisible();
+      if (i === 0) expect(await pictureBox(page)).toEqual(before);
+      await shotSettled(page);
+      await expect(shot(page)).toHaveAttribute('data-shot', 'done');
+      await nextButton(page).click();
+      if (i < 4) await expect(same).toBeVisible();
+    }
+  });
+
+  test('with reduced motion he stands still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openDaily(page);
+    await ready(page);
+    const before = await bow(page);
+    await page.waitForTimeout(600);
+    expect(await bow(page)).toBe(before);
+  });
+
+  test('if his art fails once, he is back for a later question', async ({ page }) => {
+    let broken = true;
+    await page.route('**/head-*.webp', (route) => (broken ? route.abort() : route.continue()));
+    await openDaily(page);
+    await expect(shot(page)).toHaveAttribute('data-art', 'plain');
+    await lockSlider(page);
+    await expect(shot(page)).toHaveAttribute('data-shot', 'plain');
+    broken = false;
+    await nextButton(page).click();
+    await ready(page);
+    await expect(page.locator('.scene')).toBeVisible();
+  });
+
+  test('picture, question and button share one phone screen, and so does the score', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 660 }); // a 6.1 inch phone with the browser's bars showing
+    await openDaily(page);
+    for (const part of ['.stage', 'h2', 'input[type=range]', '#lock']) {
+      await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+    }
+    await lockSlider(page);
+    await shotSettled(page);
+    const button = await page.locator('.actions').boundingBox();
+    const score = await page.locator('.scoreline').boundingBox();
+    expect((score?.y ?? 0) + (score?.height ?? 0)).toBeLessThanOrEqual(button?.y ?? 0);
+    await expect(page.locator('.stage')).toBeInViewport({ ratio: 1 });
+  });
+});
+
 test.describe('pace', () => {
   test('the numbers wait for the arrow, then the total counts them', async ({ page }) => {
     await openDaily(page);
@@ -136,7 +221,9 @@ test.describe('pace', () => {
     await page.getByRole('button', { name: 'Practice' }).click();
     await expect(page.locator('.eyebrow').first()).toHaveText('Question 1 of 5');
     await page.waitForTimeout(1500);
-    await expect(page.locator('.scene')).toHaveCount(0);
+    await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
+    await expect(page.locator('.scene > g')).toHaveCount(1);
+    await expect(page.locator('.callout')).toHaveCount(0);
   });
 
   test('reduced motion goes straight to the result', async ({ page }) => {
@@ -163,7 +250,7 @@ test.describe('artwork', () => {
   test('is fetched while the player answers, for the current theme only', async ({ page }) => {
     const seen = scenery(page);
     await openDaily(page);
-    await expect.poll(() => seen).toEqual(['day']);
+    await expect.poll(() => [...new Set(seen)]).toEqual(['day']);
     await lockSlider(page);
     await expect(shot(page)).toHaveAttribute('data-shot', /playing|done/);
     expect(new Set(seen)).toEqual(new Set(['day']));
@@ -264,8 +351,10 @@ test.describe('layout of the reveal', () => {
     const stage = await page.locator('.stage').boundingBox();
     const caption = await page.locator('.callout').boundingBox();
     if (!stage || !caption) throw new Error('nothing drawn');
-    // the stand's feet end at 298 of 330
-    expect(caption.y).toBeGreaterThanOrEqual(stage.y + (stage.height * 298) / 330 - 1);
+    // the stand's feet end at 298, in a picture that runs from 4 to 306
+    expect(caption.y).toBeGreaterThanOrEqual(stage.y + (stage.height * 294) / 302 - 1);
+    const eyebrow = await page.locator('.eyebrow').boundingBox();
+    expect(caption.y + caption.height).toBeLessThanOrEqual(eyebrow?.y ?? 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 

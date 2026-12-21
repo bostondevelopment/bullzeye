@@ -1,13 +1,13 @@
 import type { Shot } from '../../domain/placement';
 import { clamp, D2R, easeInOut, easeOut, el, lerp, type Point, rng } from './math';
-import { createPoser, type Moment } from './poses';
-import { buildRig } from './rig';
-import { RIG, scaleCharacter, type Theme } from './rigData';
+import { blend, createPoser, linger, type Moment } from './poses';
+import { buildRig, type Pose, type Rig } from './rig';
+import { RIG, type RigData, scaleCharacter, type Theme } from './rigData';
 
 export { loadArt } from './assets';
 
-/** Timeline in ms. The arrow lands 1.14 s in, and a miss a little later. */
-const READY = 200;
+/** Timeline of a shot in ms. The arrow lands 1.18 s in, and a miss a little later. */
+const READY = 240;
 const DRAW = 480;
 const HOLD = 120;
 const FLIGHT = 340;
@@ -41,31 +41,165 @@ interface Particle {
 }
 
 export interface SceneOptions {
-  shot: Shot;
   theme: Theme;
   /** Small screens draw the character larger. */
   narrow: boolean;
-  /** Show the result at once: reduced motion, or a scene rebuilt after it has played. */
+  /** No movement: Bully stands still, and shots show their result at once. */
+  reduced: boolean;
+}
+
+export interface ShotOptions {
+  shot: Shot;
+  /** Show the result at once: reduced motion, or a scene rebuilt after the shot was played. */
   still: boolean;
   onImpact(): void;
   onSettled(): void;
 }
 
 export interface Scene {
-  /** Jumps to the settled result. */
+  /** Bully waits for the next shot. This is how a new scene starts. */
+  wait(): void;
+  /** Takes a shot from wherever he is standing. */
+  shoot(o: ShotOptions): void;
+  /** Jumps to the settled result of the shot in progress. */
   skip(): void;
   setTheme(theme: Theme): void;
+  setReduced(reduced: boolean): void;
   destroy(): void;
 }
 
-/** Plays one shot inside an <svg viewBox="0 0 400 330">. Everything it creates or schedules is undone by destroy(). */
-export function playShot(svg: SVGElement, o: SceneOptions): Scene {
-  const { shot } = o;
+/** Waiting is slow movement, so it is drawn at half rate to go easy on a phone's battery. */
+const IDLE_FRAME = 30;
+/** How long he takes to lower the bow again for the next question. */
+const RETURN = 420;
+
+/**
+ * Bully and his target, inside an <svg>. The scene stays up for a whole round: he waits, shoots, and waits again.
+ * Everything it creates or schedules is undone by destroy().
+ */
+export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   const k = o.narrow ? RIG.mobile.charScale : 1;
   const m = scaleCharacter(RIG, k);
   const root = el('g', {}, svg);
   const rig = buildRig(root, m, o.theme);
-  const { grip, pose } = createPoser(m, k);
+  const poser = createPoser(m, k);
+  const tipX = m.bow.nockRest + m.bow.arrowLen;
+
+  let { reduced } = o;
+  let shot: ShotRun | null = null;
+  let current: Pose = poser.idle(0, reduced);
+  let from: Pose | null = null; // the reaction he is coming back from
+  let waited = 0;
+  let raf = 0;
+  let last = 0;
+
+  const show = (p: Pose) => {
+    current = p;
+    rig.apply(p);
+  };
+  function renderIdle() {
+    const u = from ? easeInOut(clamp(waited / RETURN)) : 1;
+    if (u >= 1) from = null;
+    const p = poser.idle(waited, reduced);
+    show(from ? blend(from, p, u) : p);
+    const { bow } = current;
+    const a = bow.rot * D2R;
+    rig.arrow.setAttribute(
+      'transform',
+      `translate(${(bow.x + tipX * Math.cos(a)).toFixed(2)},${(bow.y + tipX * Math.sin(a)).toFixed(2)}) rotate(${bow.rot.toFixed(2)})`,
+    );
+    rig.arrow.setAttribute('opacity', clamp(u * 2 - 1).toFixed(2));
+    rig.setBird(0, 0, reduced ? 0 : Math.sin(waited / 260) * 0.6);
+  }
+
+  const run = () => {
+    cancelAnimationFrame(raf);
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  function tick(now: number) {
+    raf = requestAnimationFrame(tick);
+    // Real time, so a slow phone drops frames instead of stretching the shot. A long pause (a hidden tab) counts as one step.
+    const dt = clamp(now - last, 0, 100);
+    if ((!shot || shot.settled) && dt < IDLE_FRAME) return;
+    last = now;
+    if (!shot) {
+      waited += dt;
+      renderIdle();
+    } else if (shot.settled) {
+      waited += dt;
+      rig.apply(linger(current, waited));
+    } else {
+      shot.step(dt);
+      waited = 0;
+    }
+  }
+
+  function wait() {
+    if (shot) {
+      shot.destroy();
+      shot = null;
+      from = reduced ? null : current;
+    }
+    waited = 0;
+    rig.board.setAttribute('transform', '');
+    rig.setStuck(false);
+    rig.setHole(null);
+    renderIdle();
+    if (reduced) cancelAnimationFrame(raf);
+    else run();
+  }
+
+  wait();
+  return {
+    wait,
+    shoot(options) {
+      shot?.destroy();
+      shot = startShot({ rig, m, poser, narrow: o.narrow, start: current, show }, options);
+      waited = 0;
+      if (reduced) cancelAnimationFrame(raf);
+      else run();
+    },
+    skip: () => shot?.finish(),
+    setTheme: rig.setTheme,
+    setReduced(v) {
+      if (v === reduced) return;
+      reduced = v;
+      if (v) {
+        cancelAnimationFrame(raf);
+        if (shot) shot.finish();
+        else wait();
+      } else run();
+    },
+    destroy() {
+      cancelAnimationFrame(raf);
+      shot?.destroy();
+      root.remove();
+    },
+  };
+}
+
+interface Stage {
+  rig: Rig;
+  m: RigData;
+  poser: ReturnType<typeof createPoser>;
+  narrow: boolean;
+  /** The pose the shot begins from. */
+  start: Pose;
+  show(p: Pose): void;
+}
+
+interface ShotRun {
+  readonly settled: boolean;
+  step(dt: number): void;
+  finish(): void;
+  destroy(): void;
+}
+
+/** One shot, from raising the bow to the settled result. */
+function startShot({ rig, m, poser, narrow, start, show }: Stage, o: ShotOptions): ShotRun {
+  const { shot } = o;
+  const { grip, pose } = poser;
   const [cx, cy] = m.board.center;
   const R = m.board.faceRadius;
   const L = m.bow.arrowLen;
@@ -135,7 +269,7 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
     const label = el(
       'text',
       {
-        x: Math.min(hit.x + 4, o.narrow ? 352 : 366),
+        x: Math.min(hit.x + 4, narrow ? 352 : 366),
         y: hit.y + (hit.y < cy ? -12 : 20),
         'text-anchor': 'middle',
         class: 'offby',
@@ -367,7 +501,9 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
   function render() {
     const c = momentAt();
     const s = c.sinceImpact;
-    rig.apply(pose(c));
+    // he raises the bow from wherever he was waiting
+    const p = !still && t < READY ? blend(start, pose(c), easeInOut(t / READY)) : pose(c);
+    show(p);
 
     // the target shudders on impact
     let shake = '';
@@ -387,13 +523,13 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
     if (c.phase === 'flight') {
       const x = c.sinceRelease / flight;
       const u = (1 - (1 - x) ** 1.7) * past;
-      const p = pathAt(u);
+      const at = pathAt(u);
       const a = angleAt(u) + (still ? 0 : 0.035 * Math.sin(c.sinceRelease / 18) * (1 - x));
       rig.arrow.setAttribute(
         'transform',
-        `translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${(a / D2R).toFixed(2)})`,
+        `translate(${at.x.toFixed(2)},${at.y.toFixed(2)}) rotate(${(a / D2R).toFixed(2)})`,
       );
-      history.push({ ...p, a, t });
+      history.push({ ...at, a, t });
     } else if (c.phase === 'react') {
       const sink = lerp(1, inGround ? 0.8 : 1, easeOut(still ? 1 : clamp(s / 110)));
       const quiver = still ? 0 : 7 * Math.exp(-s / 90) * Math.sin(s / 11);
@@ -402,10 +538,11 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
         `${inGround ? '' : shake} translate(${hit.x.toFixed(2)},${hit.y.toFixed(2)}) rotate(${(endAngle / D2R + quiver).toFixed(2)}) scale(${sink.toFixed(3)},1)`,
       );
     } else {
-      const lx = nockX(c.draw) + L;
+      const lx = nockX(p.bow.draw) + L;
+      const a = p.bow.rot * D2R;
       rig.arrow.setAttribute(
         'transform',
-        `translate(${(grip.x + lx * dir.x).toFixed(2)},${(grip.y + lx * dir.y).toFixed(2)}) rotate(${(aim / D2R).toFixed(2)})`,
+        `translate(${(p.bow.x + lx * Math.cos(a)).toFixed(2)},${(p.bow.y + lx * Math.sin(a)).toFixed(2)}) rotate(${p.bow.rot.toFixed(2)})`,
       );
     }
 
@@ -445,8 +582,6 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
   }
 
   // ---- clock
-  let raf = 0;
-  let last = 0;
   let landed = false;
   let settled = false;
   let alive = true;
@@ -460,12 +595,13 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
   function settle() {
     if (settled) return;
     settled = true;
+    clearTimeout(deadline);
     clearEffects();
     o.onSettled();
   }
   /** Straight to the settled picture, with no effects left in the air. */
   function finish() {
-    cancelAnimationFrame(raf);
+    if (!alive || settled) return;
     clearEffects();
     still = true;
     t = endAt;
@@ -473,45 +609,33 @@ export function playShot(svg: SVGElement, o: SceneOptions): Scene {
     land();
     settle();
   }
-  function tick(now: number) {
-    if (!alive) return;
-    // Real time, so a slow phone drops frames instead of stretching the shot. A long pause (a hidden tab) counts as one step.
-    const dt = clamp(now - last, 0, 100);
-    last = now;
-    const before = t;
-    t = Math.min(endAt, t + dt);
-    // never step over the landing in one frame: the hit itself is always drawn
-    if (before < impactAt && t > impactAt + 20) t = impactAt;
-    stepParticles(dt);
-    render();
-    if (t >= impactAt) land();
-    if (t < endAt) raf = requestAnimationFrame(tick);
-    else settle();
-  }
 
   // If the browser stops drawing (a hidden tab, a stalled phone), the result still arrives on time.
-  let deadline: ReturnType<typeof setTimeout> | undefined;
-
+  const deadline = setTimeout(finish, endAt + GRACE);
   if (still) finish();
-  else {
-    deadline = setTimeout(() => {
-      if (alive && !settled) finish();
-    }, endAt + GRACE);
-    render();
-    last = performance.now();
-    raf = requestAnimationFrame(tick);
-  }
+  else render();
 
   return {
-    skip() {
-      if (alive && !settled) finish();
+    get settled() {
+      return settled;
     },
-    setTheme: rig.setTheme,
+    step(dt) {
+      const before = t;
+      t = Math.min(endAt, t + dt);
+      // never step over the landing in one frame: the hit itself is always drawn
+      if (before < impactAt && t > impactAt + 20) t = impactAt;
+      stepParticles(dt);
+      render();
+      if (t >= impactAt) land();
+      if (t >= endAt) settle();
+    },
+    finish,
     destroy() {
       alive = false;
       clearTimeout(deadline);
-      cancelAnimationFrame(raf);
-      root.remove();
+      clearEffects();
+      marks.remove();
+      for (const l of trail) l.remove();
     },
   };
 }

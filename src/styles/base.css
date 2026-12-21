@@ -28,7 +28,7 @@ body {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 20px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+  padding: 14px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
 }
 
 /* header */
@@ -81,10 +81,10 @@ body {
   margin: 12px 0 0;
   color: var(--muted);
   font-size: 15px;
-  max-width: 52ch;
+  text-wrap: pretty;
 }
 .meta {
-  margin: 6px 0 18px;
+  margin: 4px 0 10px;
   font: 400 12px / 1.4 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -98,6 +98,32 @@ input {
 :focus-visible {
   outline: 3px solid var(--crowd);
   outline-offset: 2px;
+}
+
+/* On a phone the picture, the question and the button should share one screen, so the header is short and the small print moves below. */
+@media (max-width: 560px) {
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+  }
+  .top {
+    gap: 8px;
+  }
+  .mark {
+    font-size: 32px;
+  }
+  .meta {
+    order: 1;
+    margin: 16px 0 0;
+  }
+  .sub,
+  .foot {
+    order: 2;
+  }
+  #app {
+    margin-top: 10px;
+  }
 }
 
 /* status strip */
@@ -141,7 +167,9 @@ input {
   border: 1px solid var(--rule);
   border-top: 4px solid var(--ink);
   border-radius: 2px;
-  padding: 22px 20px 22px;
+  --card-x: 20px;
+  --card-y: 22px;
+  padding: var(--card-y) var(--card-x);
 }
 .eyebrow {
   margin: 0 0 8px;
@@ -167,10 +195,10 @@ h2:focus {
   align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 22px;
+  margin-top: 10px;
 }
 .readout output {
-  font: 600 clamp(38px, 11.5vw, 60px) / 1 var(--font-mono);
+  font: 600 clamp(36px, 10vw, 52px) / 1 var(--font-mono);
   letter-spacing: -0.03em;
   color: var(--you);
   font-variant-numeric: tabular-nums;
@@ -181,8 +209,8 @@ h2:focus {
   color: var(--muted);
 }
 .words {
-  min-height: 22px;
-  margin: 4px 0 0;
+  min-height: 18px;
+  margin: 2px 0 0;
   font: 400 13px / 1.4 var(--font-mono);
   color: var(--muted);
 }

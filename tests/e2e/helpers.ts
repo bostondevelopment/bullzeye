@@ -50,9 +50,9 @@ export async function playRound(page: Page): Promise<number> {
   return total;
 }
 
-/** Waits until the shot has finished, whichever target is showing. */
+/** Waits until the shot has finished, whichever target is showing. While a question is open there is nothing to wait for. */
 export async function shotSettled(page: Page): Promise<void> {
-  await expect(page.locator('.shot')).toHaveAttribute('data-shot', /done|plain/);
+  await expect(page.locator('.shot')).toHaveAttribute('data-shot', /idle|done|plain/);
 }
 
 /** Waits for CSS animations (the pin drop, the bow) to finish, so contrast is measured on settled colours. */
