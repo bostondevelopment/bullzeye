@@ -1,0 +1,200 @@
+{
+  "assets": [
+    {
+      "file": "ui/logo.png",
+      "size": [
+        529,
+        238
+      ],
+      "source_crop": [
+        0,
+        20,
+        565,
+        310
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/score_panel.png",
+      "size": [
+        418,
+        141
+      ],
+      "source_crop": [
+        570,
+        65,
+        1020,
+        265
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/streak_panel.png",
+      "size": [
+        454,
+        160
+      ],
+      "source_crop": [
+        1035,
+        55,
+        1536,
+        265
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/sound_on.png",
+      "size": [
+        261,
+        252
+      ],
+      "source_crop": [
+        120,
+        340,
+        430,
+        635
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/settings.png",
+      "size": [
+        261,
+        251
+      ],
+      "source_crop": [
+        615,
+        340,
+        925,
+        635
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/sound_off.png",
+      "size": [
+        260,
+        252
+      ],
+      "source_crop": [
+        1110,
+        340,
+        1420,
+        635
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/legend_panel.png",
+      "size": [
+        568,
+        175
+      ],
+      "source_crop": [
+        0,
+        725,
+        610,
+        945
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/bull_selected.png",
+      "size": [
+        307,
+        316
+      ],
+      "source_crop": [
+        610,
+        650,
+        980,
+        1010
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "ui/target_medallion.png",
+      "size": [
+        287,
+        291
+      ],
+      "source_crop": [
+        1090,
+        660,
+        1430,
+        1000
+      ],
+      "status": "candidate; inspect edges and glow"
+    },
+    {
+      "file": "icons/ring_gold.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "icons/ring_red.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "icons/ring_light_blue.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "icons/ring_navy.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "icons/ring_white.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "icons/ring_miss.png",
+      "size": [
+        256,
+        256
+      ],
+      "status": "derived UI icon; not target geometry"
+    },
+    {
+      "file": "environment/background_night.png",
+      "size": [
+        1200,
+        990
+      ],
+      "status": "V5 source reference; prefer calibrated runtime background"
+    },
+    {
+      "file": "environment/background_day.png",
+      "size": [
+        1200,
+        990
+      ],
+      "status": "V5 source reference; prefer calibrated runtime background"
+    }
+  ],
+  "baseline": "existing V5 runtime",
+  "reference_only": [
+    "reference/approved_direction.webp",
+    "reference/concept_sheet.png"
+  ],
+  "notes": "No new rig parts; use existing calibrated V5 or Claude V6 candidates."
+}

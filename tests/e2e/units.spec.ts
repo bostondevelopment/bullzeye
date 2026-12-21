@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
+import { choose, lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
 
 test.describe('units', () => {
   test('US is the default and is shown as pressed', async ({ page }) => {
@@ -16,14 +16,14 @@ test.describe('units', () => {
       const usUnit = (await unit.textContent())?.trim() ?? '';
       const usValue = await readoutValue(page);
 
-      await unitToggle(page, 'Metric').click();
+      await choose(page, unitToggle(page, 'Metric'));
       const metricUnit = (await unit.textContent())?.trim() ?? '';
       if (metricUnit !== usUnit) {
         converted++;
         const metricValue = await readoutValue(page);
         expect(metricValue).not.toBeCloseTo(usValue, 0);
       }
-      await unitToggle(page, 'US').click();
+      await choose(page, unitToggle(page, 'US'));
       expect(await readoutValue(page)).toBeCloseTo(usValue, -1);
 
       await lockSlider(page);
@@ -35,7 +35,7 @@ test.describe('units', () => {
 
   test('the chosen unit is remembered across reloads', async ({ page }) => {
     await openDaily(page);
-    await unitToggle(page, 'Metric').click();
+    await choose(page, unitToggle(page, 'Metric'));
     await page.reload();
     await expect(page.locator('.meta')).toContainText('No. 5');
     await expect(unitToggle(page, 'Metric')).toHaveAttribute('aria-pressed', 'true');
@@ -48,10 +48,10 @@ test.describe('units', () => {
       await nextButton(page).click();
     }
     const usTruths = await page.locator('.rows .d').allTextContents();
-    await unitToggle(page, 'Metric').click();
+    await choose(page, unitToggle(page, 'Metric'));
     const metricTruths = await page.locator('.rows .d').allTextContents();
     expect(metricTruths).not.toEqual(usTruths);
-    await unitToggle(page, 'US').click();
+    await choose(page, unitToggle(page, 'US'));
     expect(await page.locator('.rows .d').allTextContents()).toEqual(usTruths);
   });
 });

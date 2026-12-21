@@ -1,33 +1,30 @@
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
 import type { Shot } from '../../domain/placement';
-import { Card, StatusBar } from '../components/chrome';
+import { Card, Progress } from '../components/chrome';
+import { Legend } from '../components/legend';
 import { ShotScene } from '../components/ShotScene';
 
 export interface PlayScreenProps {
   answered: number;
   total: number;
-  score: number;
-  /** The shot being revealed and its points, or null while the player is answering. */
-  reveal: { shot: Shot; points: number } | null;
+  /** The shot being revealed, or null while the player is answering. */
+  shot: Shot | null;
+  /** The arrow for this question has arrived. Kept by App, so the header score can wait for it too. */
+  landed: boolean;
+  onLand(turn: number): void;
   /** What sits under the picture. `landed` says the arrow has arrived. */
   children(landed: boolean): ComponentChildren;
 }
 
 /** A question from start to finish. Bully's picture stays up the whole round; only the part below it changes. */
 export function PlayScreen(p: PlayScreenProps) {
-  const [landedAt, setLandedAt] = useState(0);
-  const landed = p.reveal !== null && landedAt === p.answered;
+  const { landed } = p;
   return (
     <>
-      <StatusBar
-        answered={p.answered}
-        total={p.total}
-        current={p.reveal === null}
-        score={p.reveal && !landed ? p.score - p.reveal.points : p.score}
-      />
-      <Card labelledBy="qh">
-        <ShotScene turn={p.answered} shot={p.reveal?.shot ?? null} landed={landed} onLand={setLandedAt} />
+      <Progress answered={p.answered} total={p.total} current={p.shot === null} />
+      <Card labelledBy="qh" class={p.shot ? 'play revealing' : 'play asking'}>
+        <ShotScene turn={p.answered} shot={p.shot} landed={landed} onLand={p.onLand} />
+        <Legend hit={landed && p.shot ? p.shot.ring : null} perfect={p.shot?.perfect === true} />
         {p.children(landed)}
       </Card>
     </>

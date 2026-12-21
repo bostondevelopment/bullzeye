@@ -48,7 +48,7 @@ test.describe('guessing', () => {
     await openDaily(page);
     await lockButton(page).click();
     await expect(page.locator('.verdict')).toBeVisible();
-    await expect(page.locator('.status .seg.done')).toHaveCount(1);
+    await expect(page.locator('.progress .seg.done')).toHaveCount(1);
   });
 
   test('the next heading takes focus after a screen change', async ({ page }) => {

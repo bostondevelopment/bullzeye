@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { niceDate, puzzleNo } from '../domain/dates';
 import type { GameApi } from './api/gameApi';
-import { Button, Logo, PaperGrid, Segmented, SYSTEM_OPTIONS } from './components/chrome';
+import { Button, Logo, Signs } from './components/chrome';
+import { Settings } from './components/settings';
 import { AskScreen } from './screens/AskScreen';
 import { DoneScreen } from './screens/DoneScreen';
 import { PlayScreen } from './screens/PlayScreen';
@@ -11,16 +12,19 @@ import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './sta
 import { revealViewOf, shotOf } from './state/selectors';
 import { messageOf, useGame } from './state/useGame';
 
-const MODE_OPTIONS = [
-  { value: 'daily' as const, label: 'Daily' },
-  { value: 'practice' as const, label: 'Practice' },
-];
-
 export function App(props: { api: GameApi }) {
   const game = useGame(props.api);
   const s = game.state;
   const answered = s.receipts.length;
   const mainRef = useRef<HTMLElement>(null);
+  /** The last question whose arrow has arrived. The header score waits for the arrow, as the reveal does. */
+  const [landedAt, setLandedAt] = useState(0);
+  const revealing = s.phase === 'reveal' ? s.receipts[answered - 1] : undefined;
+  const landed = revealing !== undefined && landedAt === answered;
+  const total = totalOf(s.receipts);
+  const shownScore = revealing && !landed ? total - revealing.score.total : total;
+  // A new round starts with no arrow in.
+  useEffect(() => setLandedAt(0), [s.mode, s.puzzle]);
 
   // Move focus to the new heading after each screen change.
   useEffect(() => {
@@ -29,26 +33,24 @@ export function App(props: { api: GameApi }) {
 
   const meta =
     s.mode === 'daily' && s.puzzle?.number
-      ? `No. ${s.puzzle.number} · ${niceDate(s.puzzle.ref.key)} · Streak ${game.streak}`
+      ? `No. ${s.puzzle.number} · ${niceDate(s.puzzle.ref.key)}`
       : s.mode === 'daily'
         ? 'Daily puzzle'
         : 'Practice round · not counted toward your streak';
 
   return (
     <>
-      <PaperGrid />
+      <div class="backdrop" aria-hidden="true" />
       <div class="wrap">
         <header class="top">
           <Logo />
-          <div class="switches">
-            <Segmented label="Game mode" options={MODE_OPTIONS} value={s.mode} onChange={game.start} />
-            <Segmented label="Units" options={SYSTEM_OPTIONS} value={s.system} onChange={game.setSystem} />
-          </div>
+          <Signs score={shownScore} streak={game.streak} />
+          <Settings mode={s.mode} system={s.system} onMode={game.start} onSystem={game.setSystem} />
         </header>
         <p class="sub">Five estimates on a log scale. Every 1.6 times you miss by halves your score.</p>
         <p class="meta">{meta}</p>
         <main id="app" ref={mainRef}>
-          <Body game={game} api={props.api} />
+          <Body game={game} api={props.api} landed={landed} onLand={setLandedAt} />
         </main>
         <p class="foot">
           Crowd figures are simulated for now. They stand in for the guesses of other players until there are enough
@@ -59,7 +61,7 @@ export function App(props: { api: GameApi }) {
   );
 }
 
-function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
+function Body(props: { game: ReturnType<typeof useGame>; api: GameApi; landed: boolean; onLand(turn: number): void }) {
   const { game } = props;
   const s = game.state;
   const puzzle = s.puzzle;
@@ -93,8 +95,9 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
       <PlayScreen
         answered={s.receipts.length}
         total={puzzle.questions.length}
-        score={totalOf(s.receipts)}
-        reveal={null}
+        shot={null}
+        landed={false}
+        onLand={props.onLand}
       >
         {() => (
           <AskScreen
@@ -126,8 +129,9 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi }) {
       <PlayScreen
         answered={s.receipts.length}
         total={puzzle.questions.length}
-        score={totalOf(s.receipts)}
-        reveal={{ shot, points: receipt.score.total }}
+        shot={shot}
+        landed={props.landed}
+        onLand={props.onLand}
       >
         {(landed) => (
           <RevealScreen

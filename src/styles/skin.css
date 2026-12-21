@@ -1,0 +1,583 @@
+/*
+ * V6 skin: painted wood, gold and parchment around live text.
+ * Art is chosen per component from the two V6 kits (see docs/art-v6-integration.md). Frames are nine-slice border images,
+ * so signs and panels stretch to fit their text. Only the active theme's backdrop is fetched.
+ */
+:root {
+  --art-logo: url("../client/ui/art/ui_logo.webp");
+  --art-sign-score: url("../client/ui/art/ui_sign_score.webp");
+  --art-sign-streak: url("../client/ui/art/ui_sign_streak.webp");
+  --art-tray: url("../client/ui/art/ui_tray.webp");
+  --art-btn-settings: url("../client/ui/art/ui_btn_settings.webp");
+  --art-medal-gold: url("../client/ui/art/ui_medal_gold.webp");
+  --art-medal-red: url("../client/ui/art/ui_medal_red.webp");
+  --art-medal-blue: url("../client/ui/art/ui_medal_blue.webp");
+  --art-medal-navy: url("../client/ui/art/ui_medal_navy.webp");
+  --art-medal-white: url("../client/ui/art/ui_medal_white.webp");
+  --art-medal-off: url("../client/ui/art/ui_medal_off.webp");
+  --art-backdrop: url("../client/ui/art/ui_backdrop_day.webp");
+  /* nine-slice insets, in the art's own pixels */
+  --slice-score: 38 44 fill;
+  --slice-streak: 50 60 36 124 fill;
+  --slice-tray: 60 90 fill;
+  --slice-frame: 38 44;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --art-backdrop: url("../client/ui/art/ui_backdrop_night.webp");
+  }
+}
+:root[data-theme="dark"] {
+  --art-backdrop: url("../client/ui/art/ui_backdrop_night.webp");
+}
+
+/* the countryside behind everything, softened so the panels read first */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--veil), var(--veil-deep) 78%),
+    var(--art-backdrop) center top / cover no-repeat,
+    var(--paper);
+}
+
+/* header: logo, signs, settings */
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  margin: 0;
+  width: clamp(132px, 30vw, 200px);
+  aspect-ratio: 529 / 238;
+  background: var(--art-logo) center / contain no-repeat;
+  filter: drop-shadow(0 3px 3px var(--panel-shadow));
+}
+.signs {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sign {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--sign-ink);
+  text-shadow: 0 2px 0 var(--sign-shadow);
+  font-variation-settings: "wdth" 85;
+  white-space: nowrap;
+  border-style: solid;
+  /* under the painted wood: what screen checks measure against, and what shows if the art cannot load */
+  background: var(--wood-deep) padding-box;
+  border-color: var(--wood);
+  border-radius: 10px;
+}
+.sign .k {
+  font: 800 12px / 1 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sign-label);
+}
+.sign b {
+  font: 800 28px / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.sign .u {
+  font: 700 13px / 1 var(--font-display);
+  color: var(--sign-label);
+}
+.sign.score {
+  flex: 0 1 172px;
+  border-width: 16px 20px;
+  border-image: var(--art-sign-score) var(--slice-score) / 16px 20px stretch;
+  padding: 2px 4px;
+}
+.sign.streak {
+  flex: 0 1 190px;
+  border-width: 20px 24px 15px 52px;
+  border-image: var(--art-sign-streak) var(--slice-streak) / 20px 24px 15px 52px stretch;
+  padding: 0 2px 2px;
+}
+
+/* painted buttons: lift on hover, sink when pressed */
+.iconbtn {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: center / contain no-repeat;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 2px var(--panel-shadow));
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease;
+}
+.iconbtn.settings {
+  background-image: var(--art-btn-settings);
+}
+.iconbtn:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 5px 3px var(--panel-shadow)) brightness(1.08);
+}
+.iconbtn:active {
+  transform: translateY(2px) scale(0.96);
+  filter: drop-shadow(0 1px 1px var(--panel-shadow)) brightness(0.95);
+}
+.iconbtn:focus-visible {
+  outline-offset: 3px;
+}
+
+/* question pips */
+.progress {
+  display: flex;
+  gap: 5px;
+  margin: 0 4px 8px;
+}
+.seg {
+  flex: 1;
+  height: 9px;
+  border: 1.5px solid var(--wood-deep);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+.seg.done {
+  background: linear-gradient(var(--gold-hi), var(--gold) 55%, var(--gold-deep));
+}
+.seg.cur {
+  background: color-mix(in srgb, var(--you) 55%, var(--surface));
+}
+
+/* the parchment card in a painted wooden frame */
+.card {
+  --card-x: 20px;
+  --card-y: 22px;
+  position: relative;
+  padding: var(--card-y) var(--card-x);
+  background: var(--surface);
+  background-clip: padding-box;
+  border: 14px solid var(--wood);
+  border-image: var(--art-sign-score) var(--slice-frame) / 14px 16px stretch;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px var(--panel-shadow);
+}
+.card .shot {
+  margin-bottom: 36px;
+  border-radius: 6px 6px 0 0;
+  overflow: visible;
+}
+.card .stage {
+  border-radius: 6px 6px 0 0;
+}
+
+/* the accuracy legend: a wooden tray of medals. The ring the arrow hit lights up in gold */
+.legend-tray {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 2px 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-style: solid;
+  border-width: 18px 30px;
+  border-color: var(--wood);
+  border-radius: 40px;
+  background: var(--wood-deep) padding-box;
+  border-image: var(--art-tray) var(--slice-tray) / 18px 30px stretch;
+}
+.tier {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.medal {
+  display: block;
+  width: clamp(30px, 8vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: center / contain no-repeat;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.tier[data-ring="gold"] .medal {
+  background-image: var(--art-medal-gold);
+}
+.tier[data-ring="red"] .medal {
+  background-image: var(--art-medal-red);
+}
+.tier[data-ring="blue"] .medal {
+  background-image: var(--art-medal-blue);
+}
+.tier[data-ring="navy"] .medal {
+  background-image: var(--art-medal-navy);
+}
+.tier[data-ring="white"] .medal {
+  background-image: var(--art-medal-white);
+}
+.tier[data-ring="off"] .medal {
+  background-image: var(--art-medal-off);
+}
+.tl-k {
+  font: 800 12px / 1 var(--font-display);
+  color: var(--sign-ink);
+  text-shadow: 0 1px 0 var(--sign-shadow);
+  font-variant-numeric: tabular-nums;
+}
+.legend-tray:has(.on) .tier:not(.on) .medal {
+  filter: saturate(0.55) brightness(0.8);
+}
+.tier.on .medal {
+  transform: translateY(-3px) scale(1.12);
+  box-shadow:
+    0 0 0 3px var(--gold-hi),
+    0 0 16px 6px var(--gold-glow);
+  animation: medal-glow 1.8s ease-in-out 0.5s 2;
+}
+.tier.on .tl-k {
+  color: var(--gold-hi);
+}
+/* a single ring of light opens out from the medal as it lights */
+.tier.on::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(30px, 8vw, 46px);
+  aspect-ratio: 1;
+  margin-left: calc(clamp(30px, 8vw, 46px) / -2);
+  border-radius: 50%;
+  border: 3px solid var(--gold-hi);
+  opacity: 0;
+  pointer-events: none;
+  animation: medal-ring 0.7s ease-out 0.05s;
+}
+.tier.on.perfect::after {
+  animation: medal-ring 0.7s ease-out 0.05s 2;
+}
+@keyframes medal-glow {
+  50% {
+    box-shadow:
+      0 0 0 3px var(--gold-hi),
+      0 0 24px 10px var(--gold-glow);
+  }
+}
+@keyframes medal-ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* buttons: gold for the main action, wood for the rest */
+.btn {
+  font: 800 15px / 1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 15px 22px;
+  min-height: 48px;
+  border: 2px solid var(--wood-deep);
+  border-radius: 12px;
+  background: linear-gradient(var(--gold-hi), var(--gold) 48%, var(--gold-deep));
+  color: var(--btn-ink);
+  box-shadow:
+    inset 0 2px 0 var(--gold-hi),
+    0 4px 0 var(--wood-deep);
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.12s ease;
+}
+.btn:hover {
+  filter: brightness(1.07);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 var(--gold-hi),
+    0 1px 0 var(--wood-deep);
+}
+.btn:disabled {
+  cursor: default;
+  filter: saturate(0.3);
+  opacity: 0.7;
+  transform: none;
+  box-shadow: inset 0 2px 0 var(--gold-hi);
+}
+.btn:focus-visible {
+  outline-offset: 3px;
+}
+.btn.ghost {
+  background: linear-gradient(var(--wood-hi), var(--wood));
+  color: var(--sign-ink);
+  text-shadow: 0 1px 0 var(--sign-shadow);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--gold-hi) 35%, transparent),
+    0 4px 0 var(--wood-deep);
+}
+.btn.ghost:active {
+  box-shadow: 0 1px 0 var(--wood-deep);
+}
+
+/* segmented choices, in the settings panel */
+.modes {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border: 2px solid var(--wood-deep);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.modes button {
+  font: 700 14px / 1 var(--font-display);
+  letter-spacing: 0.04em;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.modes button:hover {
+  background: color-mix(in srgb, var(--gold) 25%, transparent);
+}
+.modes button[aria-pressed="true"] {
+  background: linear-gradient(var(--gold-hi), var(--gold) 50%, var(--gold-deep));
+  color: var(--btn-ink);
+  box-shadow: inset 0 0 0 1.5px var(--wood-deep);
+}
+
+/* settings panel */
+.sheet {
+  width: min(420px, calc(100% - 24px));
+  padding: 0;
+  border: 14px solid var(--wood);
+  border-image: var(--art-sign-score) var(--slice-frame) / 14px 16px stretch;
+  border-radius: 22px;
+  background: var(--surface);
+  background-clip: padding-box;
+  color: var(--ink);
+}
+.sheet::backdrop {
+  background: var(--scrim);
+}
+.sheet-body {
+  padding: 18px 20px 20px;
+}
+.sheet-title {
+  margin: 0 0 14px;
+  font: 800 26px / 1.1 var(--font-display);
+  font-variation-settings: "wdth" 80;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  justify-items: start;
+}
+.field-k {
+  font: 600 12px / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sheet-actions {
+  display: flex;
+  margin-top: 6px;
+  justify-content: flex-end;
+}
+
+/* the reveal: a gold plaque for the caption, wood for Skip */
+.callout {
+  background: linear-gradient(var(--gold-hi), var(--gold) 55%, var(--gold-deep));
+  color: var(--btn-ink);
+  border: 2px solid var(--wood-deep);
+  box-shadow: 0 3px 0 var(--wood-deep);
+  font-size: 16px;
+  padding: 4px 16px;
+  bottom: -33px;
+}
+.skip {
+  margin: 8px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 2px solid var(--wood-deep);
+  background: linear-gradient(var(--wood-hi), var(--wood));
+  color: var(--sign-ink);
+  text-shadow: 0 1px 0 var(--sign-shadow);
+  font: 800 13px / 1 var(--font-display);
+}
+.skip:hover {
+  filter: brightness(1.1);
+}
+.trio div {
+  padding: 8px 10px 6px;
+  border-radius: 0 0 8px 8px;
+  background: var(--surface-2);
+}
+.fact {
+  border-radius: 0 8px 8px 0;
+}
+.actions.stay {
+  margin-bottom: 0;
+}
+
+/* results */
+.rating {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 2px solid var(--wood-deep);
+  border-radius: 10px;
+  background: linear-gradient(var(--gold-hi), var(--gold) 55%, var(--gold-deep));
+  color: var(--btn-ink);
+  box-shadow: 0 3px 0 var(--wood-deep);
+}
+.rows .bar {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.rows .bar i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 120px));
+  gap: 8px;
+}
+.stats div {
+  min-width: 0;
+  padding: 0 6px 2px;
+  border-style: solid;
+  border-width: 14px 16px;
+  border-color: var(--wood);
+  border-radius: 10px;
+  background: var(--wood-deep) padding-box;
+  border-image: var(--art-sign-score) var(--slice-score) / 14px 16px stretch;
+  color: var(--sign-label);
+  text-align: center;
+  text-shadow: 0 1px 0 var(--sign-shadow);
+}
+.stats b {
+  color: var(--sign-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* while answering the question comes first: the legend arrives with the shot, unless the screen is tall enough for both */
+.card.asking .legend-tray {
+  display: none;
+}
+.card.asking .shot {
+  margin-bottom: 16px;
+}
+@media (min-width: 561px) and (min-height: 1040px) {
+  .card.asking .legend-tray {
+    display: grid;
+  }
+  .card.asking .shot {
+    margin-bottom: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier.on .medal,
+  .tier.on::after {
+    animation: none;
+  }
+  .medal,
+  .btn,
+  .iconbtn {
+    transition: none;
+  }
+}
+
+/* phones: one short header row; the signs stack beside the logo */
+@media (max-width: 560px) {
+  .top {
+    gap: 8px;
+  }
+  .brand {
+    width: 108px;
+  }
+  .signs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .sign {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .sign .k {
+    margin-right: auto;
+  }
+  .sign .k {
+    font-size: 10px;
+  }
+  .sign b {
+    font-size: 16px;
+  }
+  .sign .u {
+    font-size: 11px;
+  }
+  .sign.score {
+    flex: none;
+    border-width: 6px 10px;
+    border-image-width: 6px 10px;
+    padding: 0 2px;
+  }
+  .sign.streak {
+    flex: none;
+    border-width: 7px 12px 5px 22px;
+    border-image-width: 7px 12px 5px 22px;
+    padding: 0 2px 0 0;
+  }
+  .iconbtn {
+    width: 48px;
+    height: 48px;
+  }
+  .card {
+    border-width: 10px;
+    border-image-width: 10px 12px;
+    border-radius: 16px;
+  }
+  .legend-tray {
+    border-width: 12px 18px;
+    border-image-width: 12px 18px;
+    margin-bottom: 14px;
+  }
+  /* the eyebrow already says which question this is */
+  .progress {
+    display: none;
+  }
+  .stage {
+    --below: 460px;
+  }
+  .tl-k {
+    font-size: 11px;
+  }
+}

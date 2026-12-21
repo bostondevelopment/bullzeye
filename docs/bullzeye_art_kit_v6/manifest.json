@@ -1,0 +1,662 @@
+{
+ "kit": "bullzeye_art_kit_v6",
+ "canvas": [
+  1983,
+  793
+ ],
+ "source": "reference/approved_picture.png",
+ "status_key": {
+  "ready": "complete and transparent where needed",
+  "partial": "some of the object is hidden or cut off in the picture",
+  "reference": "for matching only, do not ship"
+ },
+ "assets": [
+  {
+   "file": "ui/logo.png",
+   "size": [
+    338,
+    141
+   ],
+   "status": "ready",
+   "place": {
+    "x": 21,
+    "y": 0
+   }
+  },
+  {
+   "file": "ui/sign_score_blank.png",
+   "size": [
+    346,
+    95
+   ],
+   "status": "ready",
+   "place": {
+    "x": 791,
+    "y": 9
+   },
+   "note": "Put the live score on top as text."
+  },
+  {
+   "file": "ui/sign_streak_blank.png",
+   "size": [
+    318,
+    84
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1174,
+    "y": 15
+   },
+   "note": "Flame and text removed. Put effects/flame.png and live text on top."
+  },
+  {
+   "file": "ui/button_blank.png",
+   "size": [
+    100,
+    82
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1857,
+    "y": 9
+   },
+   "note": "Shared by every square button."
+  },
+  {
+   "file": "ui/button_sound.png",
+   "size": [
+    101,
+    84
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1741,
+    "y": 9
+   }
+  },
+  {
+   "file": "ui/button_settings.png",
+   "size": [
+    100,
+    82
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1857,
+    "y": 9
+   }
+  },
+  {
+   "file": "ui/icon_sound.png",
+   "size": [
+    56,
+    52
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1765,
+    "y": 24
+   }
+  },
+  {
+   "file": "ui/icon_settings.png",
+   "size": [
+    58,
+    57
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1879,
+    "y": 21
+   }
+  },
+  {
+   "file": "ui/points_bar_blank.png",
+   "size": [
+    640,
+    121
+   ],
+   "status": "ready",
+   "place": {
+    "x": 998,
+    "y": 666
+   },
+   "note": "Medals, labels, values and highlight removed."
+  },
+  {
+   "file": "ui/medal_bull.png",
+   "size": [
+    94,
+    83
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1036,
+    "y": 635
+   }
+  },
+  {
+   "file": "ui/medal_inner.png",
+   "size": [
+    87,
+    80
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1169,
+    "y": 636
+   }
+  },
+  {
+   "file": "ui/medal_strong.png",
+   "size": [
+    87,
+    80
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1289,
+    "y": 636
+   }
+  },
+  {
+   "file": "ui/medal_outer.png",
+   "size": [
+    86,
+    80
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1408,
+    "y": 636
+   }
+  },
+  {
+   "file": "ui/medal_edge.png",
+   "size": [
+    86,
+    80
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1524,
+    "y": 636
+   }
+  },
+  {
+   "file": "reference/sign_score_720.png",
+   "size": [
+    346,
+    95
+   ],
+   "status": "reference",
+   "place": {
+    "x": 791,
+    "y": 9
+   },
+   "note": "Baked text, to match the lettering."
+  },
+  {
+   "file": "reference/sign_streak_x3.png",
+   "size": [
+    318,
+    95
+   ],
+   "status": "reference",
+   "place": {
+    "x": 1174,
+    "y": 4
+   },
+   "note": "Baked text, to match the lettering."
+  },
+  {
+   "file": "reference/points_bar_highlighted.png",
+   "size": [
+    655,
+    181
+   ],
+   "status": "reference",
+   "place": {
+    "x": 990,
+    "y": 612
+   }
+  },
+  {
+   "file": "ui/icon_sound_off.png",
+   "size": [
+    56,
+    52
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1765,
+    "y": 24
+   },
+   "note": "Made from the speaker and the x on the streak sign."
+  },
+  {
+   "file": "effects/highlight_glow.png",
+   "size": [
+    160,
+    190
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1002,
+    "y": 605
+   },
+   "note": "Centre it on a medal: x = medal centre - 80, y = 605 (1x)."
+  },
+  {
+   "file": "effects/highlight_glow@2x.png",
+   "size": [
+    320,
+    380
+   ],
+   "status": "ready",
+   "note": "Centre it on a medal: x = medal centre - 80, y = 605 (1x)."
+  },
+  {
+   "file": "effects/shadow_bully.png",
+   "size": [
+    409,
+    33
+   ],
+   "status": "ready",
+   "place": {
+    "x": 251,
+    "y": 732
+   },
+   "note": "Drawn to match. Shrink it when Bully leaves the ground."
+  },
+  {
+   "file": "effects/shadow_target.png",
+   "size": [
+    385,
+    25
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1388,
+    "y": 652
+   },
+   "note": "Drawn to match. Shrink it when Bully leaves the ground."
+  },
+  {
+   "file": "effects/flame.png",
+   "size": [
+    70,
+    90
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1183,
+    "y": 2
+   }
+  },
+  {
+   "file": "effects/impact_burst.png",
+   "size": [
+    82,
+    77
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1389,
+    "y": 211
+   }
+  },
+  {
+   "file": "effects/chirp_burst.png",
+   "size": [
+    48,
+    47
+   ],
+   "status": "ready",
+   "place": {
+    "x": 237,
+    "y": 135
+   }
+  },
+  {
+   "file": "character/bully_aim_full.png",
+   "size": [
+    665,
+    621
+   ],
+   "status": "ready",
+   "place": {
+    "x": 221,
+    "y": 141
+   }
+  },
+  {
+   "file": "character/parts/head.png",
+   "size": [
+    388,
+    335
+   ],
+   "status": "partial",
+   "place": {
+    "x": 269,
+    "y": 162
+   },
+   "note": "String and arrow painted out; the lower left cheek is missing where the glove covered it."
+  },
+  {
+   "file": "character/parts/feather.png",
+   "size": [
+    206,
+    92
+   ],
+   "status": "ready",
+   "place": {
+    "x": 273,
+    "y": 162
+   }
+  },
+  {
+   "file": "character/parts/tail.png",
+   "size": [
+    90,
+    66
+   ],
+   "status": "ready",
+   "place": {
+    "x": 259,
+    "y": 610
+   }
+  },
+  {
+   "file": "character/parts/pouch.png",
+   "size": [
+    109,
+    90
+   ],
+   "status": "partial",
+   "place": {
+    "x": 337,
+    "y": 558
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/parts/quiver.png",
+   "size": [
+    146,
+    212
+   ],
+   "status": "partial",
+   "place": {
+    "x": 221,
+    "y": 394
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/parts/draw_arm.png",
+   "size": [
+    193,
+    107
+   ],
+   "status": "partial",
+   "place": {
+    "x": 302,
+    "y": 422
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/parts/bow_arm.png",
+   "size": [
+    215,
+    126
+   ],
+   "status": "partial",
+   "place": {
+    "x": 606,
+    "y": 436
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/parts/bow_upper.png",
+   "size": [
+    204,
+    292
+   ],
+   "status": "partial",
+   "place": {
+    "x": 600,
+    "y": 141
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/parts/bow_lower.png",
+   "size": [
+    181,
+    233
+   ],
+   "status": "partial",
+   "place": {
+    "x": 614,
+    "y": 516
+   },
+   "note": "Cut from the picture, so hidden areas are missing. Use as a colour and style match, or repaint with ART_PROMPT.md."
+  },
+  {
+   "file": "character/arrow_flight.png",
+   "size": [
+    412,
+    61
+   ],
+   "status": "ready",
+   "note": "Straightened to horizontal, points right."
+  },
+  {
+   "file": "character/bird.png",
+   "size": [
+    118,
+    108
+   ],
+   "status": "ready",
+   "place": {
+    "x": 134,
+    "y": 154
+   }
+  },
+  {
+   "file": "target/target_clean.png",
+   "size": [
+    385,
+    460
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1388,
+    "y": 217
+   },
+   "note": "Arrows and their shadows painted out."
+  },
+  {
+   "file": "target/target_board.png",
+   "size": [
+    366,
+    400
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1395,
+    "y": 217
+   }
+  },
+  {
+   "file": "target/target_stand.png",
+   "size": [
+    384,
+    137
+   ],
+   "status": "partial",
+   "place": {
+    "x": 1389,
+    "y": 540
+   },
+   "note": "Only the parts below the board. Keep it behind target_board.png."
+  },
+  {
+   "file": "reference/target_with_arrows.png",
+   "size": [
+    385,
+    460
+   ],
+   "status": "reference",
+   "place": {
+    "x": 1388,
+    "y": 217
+   }
+  },
+  {
+   "file": "target/arrow_stuck_a.png",
+   "size": [
+    126,
+    73
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1410,
+    "y": 303
+   }
+  },
+  {
+   "file": "target/arrow_stuck_b.png",
+   "size": [
+    92,
+    50
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1487,
+    "y": 363
+   }
+  },
+  {
+   "file": "target/arrow_stuck_c.png",
+   "size": [
+    121,
+    46
+   ],
+   "status": "ready",
+   "place": {
+    "x": 1413,
+    "y": 408
+   }
+  },
+  {
+   "file": "props/banner.png",
+   "size": [
+    157,
+    388
+   ],
+   "status": "ready",
+   "place": {
+    "x": 872,
+    "y": 148
+   }
+  },
+  {
+   "file": "props/hay.png",
+   "size": [
+    237,
+    102
+   ],
+   "status": "ready",
+   "place": {
+    "x": 968,
+    "y": 501
+   }
+  },
+  {
+   "file": "props/rock.png",
+   "size": [
+    158,
+    78
+   ],
+   "status": "partial",
+   "place": {
+    "x": 838,
+    "y": 519
+   },
+   "note": "A little grass remains along the base."
+  },
+  {
+   "file": "props/barrel_left.png",
+   "size": [
+    155,
+    215
+   ],
+   "status": "partial",
+   "place": {
+    "x": 0,
+    "y": 477
+   },
+   "note": "Cut off by the left edge of the picture."
+  },
+  {
+   "file": "props/barrel_right.png",
+   "size": [
+    192,
+    143
+   ],
+   "status": "partial",
+   "place": {
+    "x": 1791,
+    "y": 650
+   },
+   "note": "Cut off by the picture edge and softly out of focus."
+  },
+  {
+   "file": "background/range_clean.png",
+   "size": [
+    1983,
+    793
+   ],
+   "status": "ready",
+   "place": {
+    "x": 0,
+    "y": 0
+   },
+   "note": "Bully, target, bird and interface painted out. The filled areas are softer than original paint; props are still in it."
+  },
+  {
+   "file": "background/repaint_mask.png",
+   "size": [
+    1983,
+    793
+   ],
+   "status": "reference",
+   "place": {
+    "x": 0,
+    "y": 0
+   },
+   "note": "White = reconstructed. Use as an inpainting mask to repaint those areas."
+  },
+  {
+   "file": "reference/approved_picture.png",
+   "size": [
+    1983,
+    793
+   ],
+   "status": "reference"
+  },
+  {
+   "file": "reference/earlier_poses_aim_cheer_miss.png",
+   "size": [
+    1920,
+    819
+   ],
+   "status": "reference",
+   "note": "V1 hero sheet, for the cheer and miss poses."
+  }
+ ]
+}

@@ -14,203 +14,76 @@ body {
   font-variation-settings: "wdth" 100;
   -webkit-text-size-adjust: 100%;
 }
-.paper {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.55;
-}
 .wrap {
   position: relative;
   z-index: 1;
-  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 14px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+  padding: 12px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+}
+/* for screen readers only */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* header */
-.top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.mark {
-  margin: 0;
-  font-size: clamp(40px, 11vw, 56px);
-  line-height: 0.9;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  font-variation-settings: "wdth" 75;
-}
-.mark .bz {
-  color: var(--you);
-  font-weight: inherit;
-}
-.switches {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.modes {
-  display: flex;
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.modes button {
-  font: 500 12px / 1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 10px 14px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-.modes button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
+.sub,
+.meta {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: 0 1px 3px var(--panel-shadow);
 }
 .sub {
-  margin: 12px 0 0;
-  color: var(--muted);
+  margin: 10px 0 0;
+  padding: 4px 14px;
+  color: var(--ink);
   font-size: 15px;
   text-wrap: pretty;
 }
 .meta {
-  margin: 4px 0 10px;
-  font: 400 12px / 1.4 var(--font-mono);
+  margin: 8px 0 10px;
+  padding: 4px 12px;
+  font: 500 12px / 1.4 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--muted);
   text-transform: uppercase;
 }
 
 button,
-input {
+input,
+textarea {
   font-family: inherit;
 }
 :focus-visible {
-  outline: 3px solid var(--crowd);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* On a phone the picture, the question and the button should share one screen, so the header is short and the small print moves below. */
+/* The picture, the question and the button should share one screen, so the header is short and the small print sits below. */
+.sub,
+.foot {
+  order: 2;
+}
+.sub {
+  margin-top: 16px;
+}
 @media (max-width: 560px) {
   .wrap {
-    display: flex;
-    flex-direction: column;
-    padding-top: 12px;
-  }
-  .top {
-    gap: 8px;
-  }
-  .mark {
-    font-size: 32px;
+    padding-top: 8px;
   }
   .meta {
     order: 1;
     margin: 16px 0 0;
   }
-  .sub,
-  .foot {
-    order: 2;
-  }
   #app {
-    margin-top: 10px;
+    margin-top: 8px;
   }
-}
-
-/* status strip */
-.status {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  font: 500 12px / 1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.segs {
-  display: flex;
-  gap: 4px;
-  flex: 1;
-}
-.seg {
-  height: 8px;
-  flex: 1;
-  border: 1.5px solid var(--ink);
-  border-radius: 1px;
-}
-.seg.done {
-  background: var(--ink);
-}
-.seg.cur {
-  border-color: var(--you);
-  background: color-mix(in srgb, var(--you) 35%, transparent);
-}
-.status .tot {
-  color: var(--ink);
-  min-width: 9ch;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-/* card */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: 2px;
-  --card-x: 20px;
-  --card-y: 22px;
-  padding: var(--card-y) var(--card-x);
-}
-.eyebrow {
-  margin: 0 0 8px;
-  font: 500 12px / 1 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-h2 {
-  margin: 0;
-  font-size: clamp(25px, 6.6vw, 34px);
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  font-variation-settings: "wdth" 80;
-  text-wrap: balance;
-}
-h2:focus {
-  outline: none;
-}
-.readout {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-.readout output {
-  font: 600 clamp(36px, 10vw, 52px) / 1 var(--font-mono);
-  letter-spacing: -0.03em;
-  color: var(--you);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.unit {
-  font: 500 14px / 1 var(--font-mono);
-  color: var(--muted);
-}
-.words {
-  min-height: 18px;
-  margin: 2px 0 0;
-  font: 400 13px / 1.4 var(--font-mono);
-  color: var(--muted);
 }

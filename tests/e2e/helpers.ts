@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Pinned clock: local noon on 20 December 2026, so the daily puzzle and its number are stable. */
 export const TODAY = new Date(2026, 11, 20, 12);
@@ -14,10 +14,24 @@ export async function openDaily(page: Page): Promise<void> {
 
 export const lockButton = (page: Page) => page.getByRole('button', { name: /Lock in guess/ });
 export const nextButton = (page: Page) => page.getByRole('button', { name: /Next question|See results/ });
+/** These sit in the Settings panel, so they are found even while it is closed. Press them with choose(). */
 export const unitToggle = (page: Page, name: 'US' | 'Metric') =>
-  page.getByRole('navigation', { name: 'Units' }).getByRole('button', { name });
+  page
+    .getByRole('navigation', { name: 'Units', includeHidden: true })
+    .getByRole('button', { name, includeHidden: true });
 export const modeToggle = (page: Page, name: 'Daily' | 'Practice') =>
-  page.getByRole('navigation', { name: 'Game mode' }).getByRole('button', { name });
+  page
+    .getByRole('navigation', { name: 'Game mode', includeHidden: true })
+    .getByRole('button', { name, includeHidden: true });
+
+/** Mode and units live in the Settings panel: open it, press the choice, and close it again if it is still open. */
+export async function choose(page: Page, option: Locator): Promise<void> {
+  const panel = page.getByRole('dialog', { name: 'Settings' });
+  if (!(await panel.isVisible())) await page.getByRole('button', { name: 'Settings' }).click();
+  await option.click();
+  if (await panel.isVisible()) await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+}
 
 /** The number shown in the readout, without thousands separators. */
 export async function readoutValue(page: Page): Promise<number> {

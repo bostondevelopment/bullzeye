@@ -1,0 +1,203 @@
+{
+ "canvas": [
+  1983,
+  793
+ ],
+ "units": "pixels of the approved picture, origin top left",
+ "text": {
+  "score_label": [
+   848,
+   65,
+   34
+  ],
+  "score_value": [
+   1034,
+   74,
+   56
+  ],
+  "streak_label": [
+   1265,
+   66,
+   34
+  ],
+  "streak_value": [
+   1390,
+   69,
+   46
+  ],
+  "points_label_baseline": 735,
+  "points_value_baseline": 760
+ },
+ "points_bar": {
+  "slots": [
+   {
+    "id": "bull",
+    "label": "Bull",
+    "cx": 1082.5,
+    "cy": 676,
+    "picture_value": "+400"
+   },
+   {
+    "id": "inner",
+    "label": "Inner",
+    "cx": 1212,
+    "cy": 676,
+    "picture_value": "+240"
+   },
+   {
+    "id": "strong",
+    "label": "Strong",
+    "cx": 1332,
+    "cy": 676,
+    "picture_value": "+120"
+   },
+   {
+    "id": "outer",
+    "label": "Outer",
+    "cx": 1450.5,
+    "cy": 676,
+    "picture_value": "+60"
+   },
+   {
+    "id": "edge",
+    "label": "Edge",
+    "cx": 1566.5,
+    "cy": 676,
+    "picture_value": "+30"
+   }
+  ],
+  "glow_offset": [
+   -80,
+   605
+  ]
+ },
+ "target_rings": {
+  "how": "The board is seen at an angle. A point on ring edge i at angle t is (cx,cy) + matrix * (cos t, sin t). For a point between two edges, interpolate cx, cy and matrix linearly. The centre has a zero matrix.",
+  "edges": [
+   {
+    "ring": "gold",
+    "outer_edge": {
+     "cx": 1561.2,
+     "cy": 409.9,
+     "matrix": [
+      [
+       31.0,
+       -0.8
+      ],
+      [
+       -0.8,
+       33.2
+      ]
+     ]
+    }
+   },
+   {
+    "ring": "red",
+    "outer_edge": {
+     "cx": 1562.3,
+     "cy": 410.8,
+     "matrix": [
+      [
+       57.6,
+       -1.7
+      ],
+      [
+       -1.7,
+       64.4
+      ]
+     ]
+    }
+   },
+   {
+    "ring": "light blue",
+    "outer_edge": {
+     "cx": 1564.7,
+     "cy": 411.4,
+     "matrix": [
+      [
+       85.3,
+       -2.7
+      ],
+      [
+       -2.7,
+       95.9
+      ]
+     ]
+    }
+   },
+   {
+    "ring": "navy",
+    "outer_edge": {
+     "cx": 1568.0,
+     "cy": 411.8,
+     "matrix": [
+      [
+       116.8,
+       -4.1
+      ],
+      [
+       -4.1,
+       130.9
+      ]
+     ]
+    }
+   },
+   {
+    "ring": "ivory",
+    "outer_edge": {
+     "cx": 1570.3,
+     "cy": 411.8,
+     "matrix": [
+      [
+       148.1,
+       -5.2
+      ],
+      [
+       -5.2,
+       164.5
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "bully": {
+  "arrow_tip": [
+   882,
+   427
+  ],
+  "string_top": [
+   612,
+   187
+  ],
+  "string_bottom": [
+   625,
+   697
+  ],
+  "draw_hand": [
+   472,
+   452
+  ],
+  "ground_y": 755
+ },
+ "draw_order": [
+  "background/range_clean.png",
+  "effects/shadow_target.png",
+  "target/target_clean.png",
+  "stuck arrows",
+  "character/bird.png",
+  "effects/shadow_bully.png",
+  "character/bully_aim_full.png",
+  "ui"
+ ],
+ "phone": {
+  "crop": {
+   "x": 215,
+   "y": 0,
+   "w": 1130,
+   "h": 793
+  },
+  "move_target_x": -440,
+  "note": "Target moves left so Bully and the target both stay large. Signs scale up; the points bar goes under the picture."
+ }
+}

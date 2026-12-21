@@ -1,36 +1,30 @@
 import type { ComponentChildren } from 'preact';
 import type { UnitSystem } from '../../contracts/banks';
 
-/** Decorative log-paper background. Pure SVG, no interaction. */
-export function PaperGrid() {
-  const lines = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => {
-    const x = 320 * Math.log10(k) + 0.5;
-    return <line key={k} x1={x} x2={x} y1={0} y2={8} style={`stroke:var(--rule);stroke-width:${k === 1 ? 2 : 1}`} />;
-  });
+/** The painted BullzEye sign. The name stays as text for screen readers and search. */
+export function Logo() {
   return (
-    <svg class="paper" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="logp" width="320" height="8" patternUnits="userSpaceOnUse">
-          {lines}
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#logp)" />
-    </svg>
+    <h1 class="brand">
+      <span class="vh">BullzEye</span>
+    </h1>
   );
 }
 
-export function Logo() {
+/**
+ * The wooden Score and Streak signs. Values are live text over painted, stretchable frames.
+ * The score sign keeps the `status` / `tot` names the rest of the app and its tests know it by.
+ */
+export function Signs(props: { score: number; streak: number }) {
+  const days = props.streak === 1 ? 'day' : 'days';
   return (
-    <h1 class="mark">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="3" />
-        <circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="3" />
-        <circle cx="20" cy="20" r="4.5" fill="var(--you)" />
-      </svg>
-      <span>
-        <b class="bz">Bullz</b>Eye
-      </span>
-    </h1>
+    <div class="status signs">
+      <p class="sign score tot">
+        <span class="k">Score</span> <b>{props.score}</b>
+      </p>
+      <p class="sign streak">
+        <span class="k">Streak</span> <b>{props.streak}</b> <span class="u">{days}</span>
+      </p>
+    </div>
   );
 }
 
@@ -82,26 +76,23 @@ export function Button(props: {
   );
 }
 
-export function Card(props: { labelledBy: string; children: ComponentChildren }) {
+export function Card(props: { labelledBy: string; children: ComponentChildren; class?: string }) {
   return (
-    <section class="card" aria-labelledby={props.labelledBy}>
+    <section class={props.class ? `card ${props.class}` : 'card'} aria-labelledby={props.labelledBy}>
       {props.children}
     </section>
   );
 }
 
-/** Score strip under the header: one square per question, and the running total. */
-export function StatusBar(props: { answered: number; total: number; current: boolean; score: number }) {
+/** One pip per question: done, current, or still to come. */
+export function Progress(props: { answered: number; total: number; current: boolean }) {
   const segs = Array.from({ length: props.total }, (_, i) => {
     const cls = i < props.answered ? 'seg done' : i === props.answered && props.current ? 'seg cur' : 'seg';
     return <i key={i} class={cls} />;
   });
   return (
-    <div class="status">
-      <div class="segs" aria-hidden="true">
-        {segs}
-      </div>
-      <span class="tot">Score {props.score}</span>
+    <div class="progress segs" aria-hidden="true">
+      {segs}
     </div>
   );
 }

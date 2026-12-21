@@ -1,0 +1,28 @@
+/* Comparison only: the ChatGPT V6 kit's art exactly as supplied (magenta-keyed edges, flat ring icons), in the same V6 layout. */
+:root {
+  --art-logo: url("/kits/gpt/ui/logo.png");
+  --art-sign-score: url("/kits/gpt/ui/score_panel.png");
+  --art-sign-streak: url("/kits/gpt/ui/streak_panel.png");
+  --art-tray: url("/kits/gpt/ui/legend_panel.png");
+  --art-btn-settings: url("/kits/gpt/ui/settings.png");
+  --art-medal-gold: url("/kits/gpt/icons/ring_gold.png");
+  --art-medal-red: url("/kits/gpt/icons/ring_red.png");
+  --art-medal-blue: url("/kits/gpt/icons/ring_light_blue.png");
+  --art-medal-navy: url("/kits/gpt/icons/ring_navy.png");
+  --art-medal-white: url("/kits/gpt/icons/ring_white.png");
+  --art-medal-off: url("/kits/gpt/icons/ring_miss.png");
+  --art-backdrop: url("/kits/gpt/environment/background_day.png");
+}
+:root[data-theme="dark"] {
+  --art-backdrop: url("/kits/gpt/environment/background_night.png");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --art-backdrop: url("/kits/gpt/environment/background_night.png");
+  }
+}
+/* the supplied selected-medal art, with its glow painted in */
+.tier.on[data-ring="gold"] .medal {
+  background-image: url("/kits/gpt/ui/bull_selected.png");
+  box-shadow: none;
+}

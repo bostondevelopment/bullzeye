@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BullzEye V6 comparison</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #14110d;
+        --panel: #221c15;
+        --ink: #f4e8cf;
+        --muted: #b9a88a;
+        --gold: #f6b72c;
+        font: 15px/1.4 system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--panel);
+        border-bottom: 1px solid #3a2f22;
+      }
+      h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .group {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .group > span {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-right: 4px;
+      }
+      button {
+        font: inherit;
+        padding: 6px 11px;
+        border-radius: 8px;
+        border: 1px solid #5a4630;
+        background: #2e261c;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: var(--gold);
+        color: #2a1606;
+        border-color: var(--gold);
+      }
+      button:focus-visible {
+        outline: 2px solid #7cc4ff;
+        outline-offset: 2px;
+      }
+      #status {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      main {
+        display: grid;
+        gap: 14px;
+        padding: 14px;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      }
+      figure {
+        margin: 0;
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 8px;
+        min-width: 0;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 4px 6px;
+      }
+      figcaption b {
+        font-size: 15px;
+      }
+      figcaption small {
+        color: var(--muted);
+      }
+      .viewport {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        aspect-ratio: var(--fw) / var(--fh);
+        border-radius: 6px;
+      }
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 0;
+        width: calc(var(--fw) * 1px);
+        height: calc(var(--fh) * 1px);
+        transform-origin: 0 0;
+        transform: scale(var(--k, 0.5));
+        background: #000;
+      }
+      .note {
+        padding: 0 16px 24px;
+        color: var(--muted);
+        max-width: 90ch;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>BullzEye V6: four-way comparison</h1>
+      <div class="group" role="group" aria-label="Screen">
+        <span>Screen</span>
+        <button type="button" data-screen="phone" aria-pressed="true">Phone 375</button>
+        <button type="button" data-screen="desktop" aria-pressed="false">Desktop 1280</button>
+      </div>
+      <div class="group" role="group" aria-label="Look">
+        <span>Look</span>
+        <button type="button" data-theme="light" aria-pressed="true">Day</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Night</button>
+      </div>
+      <div class="group" role="group" aria-label="Shoot all four">
+        <span>Shoot all four</span>
+        <button type="button" data-shoot="100">Bullseye</button>
+        <button type="button" data-shoot="94">Gold</button>
+        <button type="button" data-shoot="85">Red</button>
+        <button type="button" data-shoot="65">Light blue</button>
+        <button type="button" data-shoot="35">Navy</button>
+        <button type="button" data-shoot="15">White</button>
+        <button type="button" data-shoot="0">Miss</button>
+      </div>
+      <div class="group" role="group" aria-label="Round">
+        <span>Round</span>
+        <button type="button" id="skip">Skip</button>
+        <button type="button" id="next">Next</button>
+        <button type="button" id="reset">New round</button>
+      </div>
+      <span id="status" role="status"></span>
+    </header>
+    <main id="grid"></main>
+    <p class="note">
+      All four play today's daily puzzle and share one saved round, so they stay in step:
+      every button acts on all four at once. 2 to 4 use the same V6 layout and differ only in their art, so the
+      comparison is of the assets. <b>Claude V6</b> uses the art cut from the approved picture; <b>ChatGPT V6</b> uses
+      that kit as supplied; <b>Reconciled</b> is the proposed build. V5 is the live game at commit 53defbf.
+    </p>
+    <script type="module">
+      const FRAMES = [
+        { key: 'v5', title: '1 · V5 (live)', note: 'current production', src: '/v5/' },
+        { key: 'claude', title: '2 · Claude V6', note: 'cut from picture', src: '/v6/?skin=claude' },
+        { key: 'gpt', title: '3 · ChatGPT V6', note: 'kit as supplied', src: '/v6/?skin=gpt' },
+        { key: 'final', title: '4 · Reconciled V6', note: 'proposed', src: '/v6/' },
+      ];
+      const SCREENS = { phone: { w: 375, h: 740, cols: 4 }, desktop: { w: 1280, h: 900, cols: 2 } };
+      const grid = document.getElementById('grid');
+      const status = document.getElementById('status');
+      let theme = 'light';
+      let screen = 'phone';
+
+      const [questions, answers] = await Promise.all([
+        fetch('./data/questions.json').then((r) => r.json()),
+        fetch('./data/answers.json').then((r) => r.json()),
+      ]);
+
+      function build() {
+        const s = SCREENS[screen];
+        grid.style.setProperty('--cols', s.cols);
+        grid.innerHTML = '';
+        for (const f of FRAMES) {
+          const fig = document.createElement('figure');
+          fig.innerHTML = `<figcaption><b>${f.title}</b><small>${f.note}</small></figcaption><div class="viewport"><iframe title="${f.title}" src="${f.src}"></iframe></div>`;
+          const vp = fig.querySelector('.viewport');
+          vp.style.setProperty('--fw', s.w);
+          vp.style.setProperty('--fh', s.h);
+          const frame = fig.querySelector('iframe');
+          frame.addEventListener('load', () => applyTheme(frame));
+          grid.append(fig);
+        }
+        fit();
+      }
+      function fit() {
+        const s = SCREENS[screen];
+        for (const vp of grid.querySelectorAll('.viewport')) vp.style.setProperty('--k', vp.clientWidth / s.w);
+      }
+      addEventListener('resize', fit);
+      const frames = () => [...grid.querySelectorAll('iframe')];
+      const docOf = (f) => f.contentDocument;
+
+      function applyTheme(frame) {
+        const d = docOf(frame);
+        if (d) d.documentElement.dataset.theme = theme;
+      }
+
+      /** The truth for the question on screen, found by its prompt. */
+      function truthFor(d) {
+        const prompt = d.querySelector('h2')?.textContent?.trim();
+        for (const q of questions.questions) {
+          for (const [system, p] of Object.entries(q.presentations)) {
+            if (p.prompt === prompt) {
+              const a = answers.answers.find((x) => x.id === q.id);
+              return a?.truths[system]?.value ?? a?.truths.metric.value;
+            }
+          }
+        }
+        return null;
+      }
+      /** The guess that scores about this accuracy: the score halves every 0.2 decades. 0 means well off the target. */
+      const guessFor = (truth, acc) =>
+        acc >= 100 ? truth : acc <= 0 ? truth * 2000 : truth * 10 ** (0.2 * Math.log2(100 / acc));
+
+      function shoot(acc) {
+        let done = 0;
+        for (const f of frames()) {
+          const d = docOf(f);
+          const input = d?.querySelector('#typed');
+          const lock = d?.querySelector('#lock');
+          const truth = d && truthFor(d);
+          if (!input || !lock || !truth) continue;
+          const value = String(Number(guessFor(truth, acc).toPrecision(6)));
+          const setter = Object.getOwnPropertyDescriptor(f.contentWindow.HTMLInputElement.prototype, 'value').set;
+          setter.call(input, value);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          done++;
+        }
+        // press all four Lock buttons in the same frame, so the four shots start together
+        requestAnimationFrame(() => {
+          for (const f of frames()) docOf(f)?.querySelector('#lock')?.click();
+        });
+        status.textContent = done ? `Shot fired in ${done} of 4` : 'Answer screen not showing: press Next or New round';
+      }
+      function press(re) {
+        for (const f of frames()) {
+          const b = [...(docOf(f)?.querySelectorAll('button') ?? [])].find((x) => re.test(x.textContent));
+          b?.click();
+        }
+      }
+
+      document.querySelectorAll('[data-shoot]').forEach((b) =>
+        b.addEventListener('click', () => shoot(Number(b.dataset.shoot))),
+      );
+      document.getElementById('skip').addEventListener('click', () => press(/^Skip$/));
+      document.getElementById('next').addEventListener('click', () => press(/Next question|See results/));
+      document.getElementById('reset').addEventListener('click', () => {
+        localStorage.removeItem('bullzeye:progress:v2');
+        build();
+      });
+      document.querySelectorAll('[data-theme]').forEach((b) =>
+        b.addEventListener('click', () => {
+          theme = b.dataset.theme;
+          document.querySelectorAll('[data-theme]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+          frames().forEach(applyTheme);
+        }),
+      );
+      document.querySelectorAll('[data-screen]').forEach((b) =>
+        b.addEventListener('click', () => {
+          screen = b.dataset.screen;
+          document.querySelectorAll('[data-screen]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+          build();
+        }),
+      );
+      build();
+    </script>
+  </body>
+</html>

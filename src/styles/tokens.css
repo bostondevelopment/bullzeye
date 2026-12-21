@@ -1,11 +1,12 @@
-/* Layout idea: one column of log graph paper; a single card holds the question and a decade ruler you drag along. */
+/* V6: a wooden, sunlit archery range. Parchment panels by day, a lamplit night range after dark. Art lives in skin.css. */
 :root {
-  --paper: #edf2f6;
-  --surface: #f9fbfc;
-  --ink: #0e1b2c;
-  --muted: #52667a;
-  --rule: #c2cfdb;
-  --you: #d4381c;
+  --paper: #e9dcbc;
+  --surface: #fbf3df;
+  --surface-2: #f3e6c6;
+  --ink: #3b2412;
+  --muted: #74553a;
+  --rule: #d6c094;
+  --you: #b8321a;
   --on-you: #ffffff;
   --crowd: #0a7a84;
   --crowd-ink: #07646d;
@@ -13,6 +14,24 @@
   --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --pad: 10px;
+  /* wood and gold, as painted on the signs */
+  --wood-deep: #3a1c08;
+  --wood: #7a4318;
+  --wood-hi: #b5702c;
+  --gold: #f6b72c;
+  --gold-hi: #ffe28c;
+  --gold-deep: #c47a0c;
+  --gold-glow: rgb(255 196 64 / 0.75);
+  --sign-ink: #fff3d2;
+  --sign-label: #ffd77a;
+  --sign-shadow: #2a1204;
+  --btn-ink: #3a1a04;
+  --focus: #1b6fd6;
+  --focus-halo: #ffffff;
+  --veil: rgb(250 240 214 / 0.5);
+  --veil-deep: rgb(233 220 188 / 0.92);
+  --panel-shadow: rgb(58 28 8 / 0.28);
+  --scrim: rgb(28 14 4 / 0.55);
   /* target rings, as painted; the same by day and night */
   --ring-gold: #f0b934;
   --ring-red: #dc5236;
@@ -26,29 +45,43 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0b1520;
-    --surface: #122130;
-    --ink: #e7eff6;
-    --muted: #9db0c2;
-    --rule: #2a3f54;
-    --you: #ff6b4a;
-    --on-you: #0b1520;
+    --paper: #0c1322;
+    --surface: #1c2232;
+    --surface-2: #242b3d;
+    --ink: #f4e8cf;
+    --muted: #c4b192;
+    --rule: #3b4459;
+    --you: #ff8a5c;
+    --on-you: #1a0e06;
     --crowd: #3cc0cb;
     --crowd-ink: #6fd6de;
     --on-crowd: #0b1520;
+    --focus: #7cc4ff;
+    --focus-halo: #0c1322;
+    --veil: rgb(10 16 30 / 0.45);
+    --veil-deep: rgb(12 19 34 / 0.94);
+    --panel-shadow: rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0b1520;
-  --surface: #122130;
-  --ink: #e7eff6;
-  --muted: #9db0c2;
-  --rule: #2a3f54;
-  --you: #ff6b4a;
-  --on-you: #0b1520;
+  --paper: #0c1322;
+  --surface: #1c2232;
+  --surface-2: #242b3d;
+  --ink: #f4e8cf;
+  --muted: #c4b192;
+  --rule: #3b4459;
+  --you: #ff8a5c;
+  --on-you: #1a0e06;
   --crowd: #3cc0cb;
   --crowd-ink: #6fd6de;
   --on-crowd: #0b1520;
+  --focus: #7cc4ff;
+  --focus-halo: #0c1322;
+  --veil: rgb(10 16 30 / 0.45);
+  --veil-deep: rgb(12 19 34 / 0.94);
+  --panel-shadow: rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }

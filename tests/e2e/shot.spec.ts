@@ -1,6 +1,16 @@
 import { expect, type Page, test } from '@playwright/test';
 import answers from '../../data/answers.json' with { type: 'json' };
-import { lockSlider, lockTyped, nextButton, openDaily, playRound, shotSettled, unitToggle } from './helpers';
+import {
+  choose,
+  lockSlider,
+  lockTyped,
+  modeToggle,
+  nextButton,
+  openDaily,
+  playRound,
+  shotSettled,
+  unitToggle,
+} from './helpers';
 
 /** The first question on the pinned day, in US units, on a 10 to 10,000 ruler. */
 const TRUTH = answers.answers.find((a) => a.id === 'titanic')?.truths.us?.value ?? Number.NaN;
@@ -60,6 +70,10 @@ test.describe('reactions', () => {
       await expect(shot(page)).toHaveAttribute('data-shot', 'done');
       await expect(page.locator('.callout.on')).toHaveText(c.says);
       await expect(picture(page)).toHaveAttribute('aria-label', new RegExp(c.heard));
+      // the legend lights the same ring, and says so to screen readers
+      await expect(page.locator('.tier.on')).toHaveCount(1);
+      await expect(page.locator('.tier.on')).toHaveAttribute('data-ring', c.ring);
+      await expect(page.locator('.tier[aria-current="true"]')).toContainText('your arrow');
     });
   }
 
@@ -218,7 +232,7 @@ test.describe('pace', () => {
   test('switching game mode in the middle of a shot is clean', async ({ page }) => {
     await openDaily(page);
     await lockSlider(page);
-    await page.getByRole('button', { name: 'Practice' }).click();
+    await choose(page, modeToggle(page, 'Practice'));
     await expect(page.locator('.eyebrow').first()).toHaveText('Question 1 of 5');
     await page.waitForTimeout(1500);
     await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
@@ -283,6 +297,7 @@ test.describe('artwork', () => {
       await expect(shot(page)).toHaveAttribute('data-shot', 'plain');
       await expect(picture(page)).toHaveAttribute('aria-label', /light blue ring, above/);
       await expect(page.locator('.callout.on')).toHaveText('On the board');
+      await expect(page.locator('.tier.on')).toHaveAttribute('data-ring', 'blue');
       await expect(page.locator('.answer.pending')).toHaveCount(0);
       await nextButton(page).click();
       await expect(page.locator('.eyebrow').first()).toHaveText('Question 2 of 5');
@@ -290,7 +305,8 @@ test.describe('artwork', () => {
   }
 
   test('if it is slow, the reveal does not wait for it', async ({ page }) => {
-    await page.route('**/*.webp', async (route) => {
+    // the animation's art is slow; the painted interface (ui_*) is not part of this test
+    await page.route(/\/(?!ui_)[^/]+\.webp$/, async (route) => {
       await new Promise((r) => setTimeout(r, 6000));
       await route.continue().catch(() => undefined);
     });
@@ -307,7 +323,8 @@ test.describe('artwork', () => {
     await page.reload();
     await expect(page.locator('.big strong')).toBeVisible();
     await page.waitForTimeout(800);
-    expect(files.filter((f) => f.endsWith('.webp') && !f.startsWith('board_face'))).toEqual([]);
+    // the painted interface (ui_*) is part of the page; the animation's art is not fetched
+    expect(files.filter((f) => f.endsWith('.webp') && !f.startsWith('board_face') && !f.startsWith('ui_'))).toEqual([]);
     expect(files.filter((f) => f.startsWith('scene-'))).toEqual([]);
   });
 });
@@ -326,7 +343,7 @@ test.describe('results', () => {
     expect(label).toContain('1: bullseye');
     const spots = () => board.locator('g > circle').evaluateAll((c) => c.map((e) => e.getAttribute('cx')));
     const before = await spots();
-    await unitToggle(page, 'Metric').click();
+    await choose(page, unitToggle(page, 'Metric'));
     expect(await spots()).toEqual(before);
     await page.reload();
     await expect(board).toHaveAttribute('aria-label', label ?? '');
@@ -363,5 +380,49 @@ test.describe('layout of the reveal', () => {
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await lockSlider(page);
     await expect(page.locator('.stage')).toBeInViewport({ ratio: 0.95 });
+  });
+});
+
+test.describe('interface art', () => {
+  test('if the painted interface cannot load, every value and control still works', async ({ page }) => {
+    await page.route('**/ui_*.webp', (route) => route.abort());
+    await openDaily(page);
+    await expect(page.locator('.status .tot')).toHaveText('Score 0');
+    await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible();
+    await lockTyped(page, guessFor(85, false));
+    await shotSettled(page);
+    await expect(page.locator('.tier.on')).toHaveAttribute('data-ring', 'red');
+    await expect(page.locator('.status .tot')).not.toHaveText('Score 0');
+  });
+
+  test('the legend waits for the arrow before lighting a ring', async ({ page }) => {
+    await openDaily(page);
+    await expect(page.locator('.tier.on')).toHaveCount(0);
+    await lockTyped(page, String(TRUTH));
+    await expect(page.locator('.answer.pending')).toHaveCount(1);
+    await expect(page.locator('.tier.on')).toHaveCount(0);
+    await shotSettled(page);
+    await expect(page.locator('.tier.on.perfect')).toHaveAttribute('data-ring', 'gold');
+  });
+
+  test('Night in Settings switches the page and the scenery, and is remembered', async ({ page }) => {
+    await openDaily(page);
+    await choose(page, page.getByRole('navigation', { name: 'Day or night' }).getByRole('button', { name: 'Night' }));
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await lockSlider(page);
+    await expect(page.locator('.scene g:not([display="none"]) > image[href*="env_scene_night"]')).toHaveCount(1);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('Settings opens from the keyboard and Escape returns focus to its button', async ({ page }) => {
+    await openDaily(page);
+    const button = page.getByRole('button', { name: 'Settings' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeHidden();
+    await expect(button).toBeFocused();
   });
 });

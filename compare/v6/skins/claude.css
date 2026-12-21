@@ -1,0 +1,25 @@
+/* Comparison only: the Claude V6 kit's art, cut from the approved picture, in the same V6 layout. */
+:root,
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --art-logo: url("/kits/claude/ui/logo.png");
+  --art-sign-score: url("/kits/claude/ui/sign_score_blank.png");
+  --art-sign-streak: url("/kits/claude/ui/sign_streak_blank.png");
+  --art-tray: url("/kits/claude/ui/points_bar_blank.png");
+  --art-btn-settings: url("/kits/claude/ui/button_settings.png");
+  --art-medal-gold: url("/kits/claude/ui/medal_bull.png");
+  --art-medal-red: url("/kits/claude/ui/medal_inner.png");
+  --art-medal-blue: url("/kits/claude/ui/medal_strong.png");
+  --art-medal-navy: url("/kits/claude/ui/medal_outer.png");
+  --art-medal-white: url("/kits/claude/ui/medal_edge.png");
+  --art-medal-off: none;
+  --art-backdrop: url("/kits/claude/background/range_clean.png");
+  --slice-score: 24 30 fill;
+  --slice-streak: 22 40 fill;
+  --slice-tray: 34 60 fill;
+  --slice-frame: 24 30;
+}
+/* the Claude kit has no miss medal */
+.tier[data-ring="off"] .medal {
+  background: radial-gradient(circle, #6b4a32 60%, #e6c98f 62%, #e6c98f 78%, #3a2412 80%);
+}

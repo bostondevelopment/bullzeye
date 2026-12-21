@@ -7,7 +7,7 @@ test.describe('daily puzzle', () => {
     await expect(page.locator('.meta')).toContainText('No. 5');
     await expect(page.locator('.status .tot')).toHaveText('Score 0');
     await expect(page.locator('.eyebrow').first()).toHaveText('Question 1 of 5');
-    await expect(page.locator('.status .seg')).toHaveCount(5);
+    await expect(page.locator('.progress .seg')).toHaveCount(5);
   });
 
   test('plays a full round to the results screen', async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe('daily puzzle', () => {
     await lockSlider(page);
     await page.reload();
     await expect(page.locator('.eyebrow').first()).toHaveText('Question 3 of 5');
-    await expect(page.locator('.status .seg.done')).toHaveCount(2);
+    await expect(page.locator('.progress .seg.done')).toHaveCount(2);
   });
 
   test('a typed guess is locked as typed', async ({ page }) => {

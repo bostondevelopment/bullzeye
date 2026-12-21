@@ -7,5 +7,7 @@ import { apiDevMiddleware } from './scripts/vite-api-plugin.ts';
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS ? '/bullzeye/' : '/',
   plugins: [preact(), apiDevMiddleware() as Plugin],
+  // Interface art stays as files, so each theme's backdrop is fetched only when that theme is showing.
+  build: { assetsInlineLimit: (file: string) => (file.includes('/ui/art/') ? false : undefined) },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 });

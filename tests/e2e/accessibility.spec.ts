@@ -32,12 +32,8 @@ test.describe('accessibility', () => {
   test('the controls are named for screen readers', async ({ page }) => {
     await openDaily(page);
     await expect(page.getByRole('slider')).toHaveAccessibleName(/log scale/);
-    await expect(
-      page
-        .getByRole('group')
-        .first()
-        .or(page.getByRole('navigation', { name: 'Units' })),
-    ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Accuracy rings', includeHidden: true })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /Lock in guess/ })).toBeVisible();
   });
 });

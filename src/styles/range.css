@@ -185,13 +185,3 @@
     transition: none;
   }
 }
-.mark {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.logo {
-  width: 0.8em;
-  height: 0.8em;
-  flex: none;
-}
