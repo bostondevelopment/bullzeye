@@ -1,0 +1,52 @@
+/* Prototype shell: mimics the BullzEye results card so each concept is judged in context. Not shipped. */
+:root {
+  --paper: #edf2f6; --surface: #f9fbfc; --ink: #0e1b2c; --muted: #52667a; --rule: #c2cfdb;
+  --you: #d4381c; --on-you: #fff; --crowd: #0a7a84;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0b1520; --surface: #122130; --ink: #e7eff6; --muted: #9db0c2; --rule: #2a3f54;
+  --you: #ff6b4a; --on-you: #0b1520; --crowd: #3cc0cb; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-display); font-size: 16px; line-height: 1.5;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 28px 28px; background-position: -1px -1px;
+}
+.veil { position: fixed; inset: 0; background: color-mix(in srgb, var(--paper) 62%, transparent); pointer-events: none; }
+.wrap { position: relative; max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mark { margin: 0; font-size: 44px; line-height: .9; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "wdth" 75; }
+.mark .bz { color: var(--you); }
+.tag { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 0; }
+.switches { display: flex; gap: 8px; flex-wrap: wrap; }
+.sw { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 7px 10px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 2px; cursor: pointer; }
+.sw[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.card { margin-top: 16px; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--ink); border-radius: 2px; padding: 16px 16px 20px; }
+.eyebrow { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 4px; }
+h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.15; font-weight: 800; font-variation-settings: "wdth" 85; letter-spacing: -.01em; }
+.stagebox { position: relative; border-radius: 6px; overflow: hidden; }
+#stage { display: block; width: 100%; height: auto; }
+.caption { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 8px); opacity: 0; transition: opacity .25s, transform .25s;
+  font: 800 15px var(--font-display); font-variation-settings: "wdth" 80; letter-spacing: .01em; padding: 5px 12px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); white-space: nowrap; pointer-events: none; }
+.caption.on { opacity: 1; transform: translate(-50%, 0); }
+.scoreline { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 0; min-height: 52px; }
+.scoreline strong { font-size: 46px; line-height: 1; font-weight: 800; color: var(--you); font-variation-settings: "wdth" 75; font-variant-numeric: tabular-nums; }
+.scoreline span { font: 500 12px var(--font-mono); color: var(--muted); }
+.scoreline > * { transition: opacity .2s; }
+.scoreline.off > * { opacity: 0; }
+.actions { margin-top: 12px; }
+.btn { font: 700 15px var(--font-display); padding: 12px 18px; background: var(--ink); color: var(--paper); border: 0; border-radius: 2px; cursor: pointer; }
+.lab { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.lab h3 { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.scrub { display: flex; align-items: center; gap: 10px; font: 500 11px var(--font-mono); color: var(--muted); }
+.scrub input { flex: 1; accent-color: var(--you); }
+.note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }

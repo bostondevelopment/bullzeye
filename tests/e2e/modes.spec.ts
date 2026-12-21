@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+import { modeToggle, openDaily, playRound } from './helpers';
+
+test.describe('practice mode', () => {
+  test('switches to practice and says it does not count toward the streak', async ({ page }) => {
+    await openDaily(page);
+    await modeToggle(page, 'Practice').click();
+    await expect(page.locator('.meta')).toContainText('Practice round');
+    await expect(modeToggle(page, 'Practice')).toHaveAttribute('aria-pressed', 'true');
+    await expect(modeToggle(page, 'Daily')).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('a practice round does not change the daily streak', async ({ page }) => {
+    await openDaily(page);
+    await playRound(page);
+    await page.getByRole('button', { name: 'Play a practice round' }).click();
+    await modeToggle(page, 'Practice').click();
+    await playRound(page);
+    await page.getByRole('button', { name: 'Back to daily' }).click();
+    await expect(page.locator('.stats b').nth(2)).toHaveText('1');
+  });
+
+  test('practice rounds are not saved, so reload starts a fresh one', async ({ page }) => {
+    await openDaily(page);
+    await modeToggle(page, 'Practice').click();
+    await playRound(page);
+    await page.reload();
+    await expect(page.locator('.meta')).toContainText('No. 5');
+    await expect(page.locator('.status .tot')).toHaveText('Score 0');
+  });
+});

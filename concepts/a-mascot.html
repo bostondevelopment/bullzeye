@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Bully the archer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shell.css">
+<style>
+:root {
+  --sky: #cfe4ee; --sky2: #eaf3f4; --hill1: #b4d3b0; --hill2: #9cc6a0; --ground: #86b886; --ground2: #6fa575; --blade: #5f9a69;
+  --fur: #cf8f58; --fur-d: #b0713f; --fur-l: #e6b27c; --muzzle: #f3bca3; --horn: #f7edd3; --horn-d: #dcc99c;
+  --tunic: #2f7a5b; --tunic-d: #235f46; --tunic-l: #43936f; --cap: #276a50; --belt: #5d3a22; --gold: #f1b52e; --hoof: #3a251a; --cream: #f6ead0;
+  --line: #2a1913; --wood: #94603a; --wood-d: #6e4426; --string: #f6efe2;
+  --straw: #dcb868; --straw-d: #b8923f; --r1: #f7f0dc; --r2: #243b57; --r3: #4f93bf; --r4: #e2472b; --r5: #f4b72e;
+  --trail: #ff8a6e; --fx2: #ffffff; --shadow: rgba(30, 40, 30, .22); --post: #8a5a36;
+}
+:root[data-theme="dark"] {
+  --sky: #16283b; --sky2: #1c3348; --hill1: #1d3a44; --hill2: #1b4040; --ground: #1f4a43; --ground2: #1a3e3a; --blade: #2c6b57;
+  --fur: #d89860; --fur-d: #b47544; --fur-l: #ebb883; --muzzle: #f5c0a8; --horn: #f7edd3; --horn-d: #d9c598;
+  --tunic: #3b9a73; --tunic-d: #2c7a5a; --tunic-l: #52b48a; --cap: #31845f; --belt: #6b4528; --gold: #f7c443; --hoof: #2d1c14; --cream: #f6ead0;
+  --line: #120b09; --wood: #a06a40; --wood-d: #744a2b; --string: #f6efe2;
+  --straw: #d6b15f; --straw-d: #a98334; --r1: #f3ead0; --r2: #1c2c44; --r3: #4a8db8; --r4: #ff6240; --r5: #ffc83b;
+  --trail: #ff8a6e; --fx2: #ffffff; --shadow: rgba(0, 0, 0, .35); --post: #8f5f3a;
+}
+.ln { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.caption { background: var(--ink); }
+#arrow.stuck .head { display: none; }
+[data-theme="dark"] #clouds { opacity: .09; }
+</style>
+</head>
+<body>
+<div class="veil"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1 class="mark">Bull<span class="bz">z</span>Eye</h1><p class="tag">Concept A · Bully, the flat-vector mascot</p></div>
+    <div class="switches"><button class="sw" id="theme" aria-pressed="false">Dark</button><button class="sw" id="reduce">Reduced motion</button></div>
+  </div>
+  <section class="card">
+    <p class="eyebrow">Question 3 of 5 · Population</p>
+    <h2>How many people live in Lagos, Nigeria?</h2>
+    <div class="stagebox">
+      <svg id="stage" viewBox="0 0 400 330" role="img" aria-label="Bully the bull archer shoots at a target.">
+        <defs>
+          <clipPath id="skull"><ellipse cx="100" cy="150" rx="27" ry="26"/></clipPath>
+          <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        </defs>
+        <rect width="400" height="330" fill="url(#skyg)"/>
+        <!-- scenery -->
+        <g id="clouds" fill="#fff" opacity=".75"><path d="M40,60 c0,-10 14,-14 22,-8 c4,-8 20,-6 22,4 c10,0 14,12 4,16 l-46,0 c-10,-2 -10,-10 -2,-12z"/><path d="M168,34 c0,-7 10,-10 16,-6 c3,-6 14,-4 15,3 c7,0 10,9 3,11 l-33,0 c-7,-1 -7,-7 -1,-8z"/><path d="M330,40 c0,-8 12,-12 19,-7 c4,-7 17,-5 19,4 c8,0 12,10 3,13 l-40,0 c-8,-2 -8,-8 -1,-10z"/></g>
+        <path d="M0,246 C50,216 100,226 150,238 C210,200 280,214 340,236 C370,226 390,230 400,234 L400,330 L0,330Z" fill="var(--hill1)"/>
+        <path d="M0,266 C70,246 140,252 210,264 C270,246 340,252 400,262 L400,330 L0,330Z" fill="var(--hill2)"/>
+        <path d="M-5,296 C120,286 260,292 405,292 L405,335 L-5,335Z" fill="var(--ground)"/>
+        <path d="M-5,314 C120,306 260,311 405,309 L405,335 L-5,335Z" fill="var(--ground2)"/>
+        <g fill="var(--blade)" stroke="none">
+          <path d="M20,300 l3,-9 l3,9z M28,302 l2,-7 l3,7z M362,299 l3,-9 l3,9z M370,301 l2,-6 l3,6z M190,305 l2,-7 l3,7z"/>
+        </g>
+        <ellipse id="shadow" cx="98" cy="300" rx="42" ry="6" fill="var(--shadow)"/>
+        <!-- stand -->
+        <g id="stand">
+          <line x1="258" y1="232" x2="238" y2="304" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="258" y1="232" x2="238" y2="304" stroke="var(--wood-d)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="326" y1="232" x2="346" y2="304" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="326" y1="232" x2="346" y2="304" stroke="var(--wood-d)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="292" cy="306" rx="66" ry="6" fill="var(--shadow)"/>
+        </g>
+        <!-- target -->
+        <g id="boardG">
+          <line x1="292" y1="150" x2="292" y2="296" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+          <line x1="292" y1="150" x2="292" y2="296" stroke="var(--wood)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="292" cy="150" r="94" fill="var(--straw)" stroke="var(--line)" stroke-width="3"/>
+          <g stroke="var(--straw-d)" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85">
+            <path d="M292,60 l0,8 M326,68 l-3,7 M356,92 l-6,5 M376,122 l-8,3 M376,164 l-8,-3 M358,206 l-6,-4 M326,232 l-4,-6 M292,240 l0,-8 M258,232 l3,-7 M228,206 l6,-5 M208,164 l8,-3 M208,122 l8,3 M226,92 l6,5 M258,68 l3,7"/>
+          </g>
+          <circle cx="292" cy="150" r="84" fill="var(--r1)" stroke="var(--line)" stroke-width="3"/>
+          <circle cx="292" cy="150" r="67" fill="var(--r2)" stroke="var(--line)" stroke-width="2.5"/>
+          <circle cx="292" cy="150" r="50" fill="var(--r3)" stroke="var(--line)" stroke-width="2.5"/>
+          <circle cx="292" cy="150" r="33" fill="var(--r4)" stroke="var(--line)" stroke-width="2.5"/>
+          <circle cx="292" cy="150" r="17" fill="var(--r5)" stroke="var(--line)" stroke-width="2.5"/>
+          <path d="M283,142 a14,14 0 0 1 14,-6" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M292,144.5 v11 M286.5,150 h11" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M240,112 a60,60 0 0 1 28,-24" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- bird -->
+        <g id="bird">
+          <ellipse cx="0" cy="-3" rx="9" ry="7" fill="#f0b323" class="ln" style="stroke-width:2.2"/>
+          <path d="M-9,-2 l-8,4 l9,1.5z" fill="#d88f12" class="ln" style="stroke-width:2"/>
+          <circle cx="7" cy="-9" r="5.5" fill="#f0b323" class="ln" style="stroke-width:2.2"/>
+          <path d="M11.5,-9.5 l6,2 l-6,2z" fill="#e8591f" class="ln" style="stroke-width:1.8"/>
+          <circle cx="8.5" cy="-10" r="1.5" fill="#1a110d"/>
+          <path id="wing" d="M-3,-4 q-3,-9 6,-10 q-1,6 -2,11z" fill="#d88f12" class="ln" style="stroke-width:2"/>
+          <path d="M-2,4 l0,5 M3,4 l0,5" stroke="#d86a1a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- character -->
+        <g id="bully">
+          <g id="tail"><path d="M78,246 C54,246 44,262 48,282" class="ln" fill="none" stroke-width="11"/><path d="M78,246 C54,246 44,262 48,282" fill="none" stroke="var(--fur-d)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M48,274 C38,278 38,296 48,300 C58,296 58,278 48,274z" fill="var(--hoof)" class="ln" style="stroke-width:2.4"/></g>
+          <!-- legs -->
+          <g id="legs">
+            <line x1="82" y1="262" x2="76" y2="296" class="ln" stroke-width="20" fill="none"/><line x1="114" y1="262" x2="120" y2="296" class="ln" stroke-width="20" fill="none"/>
+            <line x1="82" y1="262" x2="76" y2="296" stroke="var(--fur-d)" stroke-width="14" stroke-linecap="round"/><line x1="114" y1="262" x2="120" y2="296" stroke="var(--fur-d)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M64,294 C64,288 86,288 86,294 L88,301 C80,305 68,305 62,301Z" fill="var(--hoof)" class="ln" style="stroke-width:2.6"/>
+            <path d="M108,294 C108,288 130,288 130,294 L132,301 C124,305 112,305 106,301Z" fill="var(--hoof)" class="ln" style="stroke-width:2.6"/>
+          </g>
+          <g id="torsoG">
+            <!-- quiver -->
+            <g id="quiver">
+              <g transform="rotate(-22 66 190)">
+                <rect x="55" y="156" width="14" height="40" rx="3" fill="var(--wood-d)" class="ln" style="stroke-width:2.4"/>
+                <rect x="55" y="170" width="14" height="5" fill="var(--gold)" opacity=".9"/>
+                <path d="M58,156 v-16 M62,156 v-22 M66,156 v-18" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M58,142 l-4,-8 l4,2 l0,6z M62,136 l-4,-8 l4,2z M66,138 l4,-8 l-4,2z" fill="var(--r4)" class="ln" style="stroke-width:1.6"/>
+                <path d="M62,136 l4,-8 l-4,2z" fill="var(--r5)" class="ln" style="stroke-width:1.6"/>
+              </g>
+            </g>
+            <path d="M72,189 Q98,178 124,189 L135,257 Q98,268 61,257Z" fill="var(--tunic)" class="ln"/>
+            <path d="M80,194 Q98,186 116,194 L121,236 Q98,244 76,236Z" fill="var(--tunic-l)" opacity=".5"/>
+            <path d="M88,187 L98,207 L108,187Z" fill="var(--cream)" class="ln" style="stroke-width:2.4"/>
+            <path d="M62,236 L134,236 L135,248 L61,248Z" fill="var(--belt)" class="ln" style="stroke-width:2.6"/>
+            <rect x="90" y="233" width="16" height="18" rx="3" fill="var(--gold)" class="ln" style="stroke-width:2.6"/>
+            <rect x="94" y="238" width="8" height="8" rx="1.5" fill="none" stroke="var(--line)" stroke-width="2"/>
+            <path d="M61,257 L66,271 L75,259 L83,273 L91,260 L99,274 L107,260 L115,273 L123,259 L131,271 L135,257Z" fill="var(--tunic-d)" class="ln" style="stroke-width:2.6"/>
+            <circle cx="72" cy="196" r="12" fill="var(--tunic-d)" class="ln"/><circle cx="125" cy="196" r="12" fill="var(--tunic-d)" class="ln"/>
+          </g>
+          <!-- head -->
+          <g id="head">
+            <!-- far horn -->
+            <path d="M112,124 C112,106 122,92 136,88 C130,98 126,110 128,126Z" fill="var(--horn-d)" class="ln" style="stroke-width:2.6"/>
+            <!-- ear -->
+            <g id="ear"><path d="M80,146 C62,138 54,146 52,156 C62,160 72,158 82,156Z" fill="var(--fur-d)" class="ln"/><path d="M76,149 C66,146 62,150 60,154 C66,155 71,154 77,153Z" fill="var(--muzzle)"/></g>
+            <ellipse cx="100" cy="150" rx="27" ry="26" fill="var(--fur)" class="ln"/>
+            <g clip-path="url(#skull)"><path d="M70,170 C90,188 120,178 128,158 L128,190 L70,190Z" fill="var(--fur-d)" opacity=".55"/><path d="M78,134 C84,126 94,124 100,126" stroke="var(--fur-l)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g>
+            <ellipse cx="100" cy="150" rx="27" ry="26" fill="none" class="ln"/>
+            <!-- muzzle -->
+            <path d="M104,147 C108,139 126,138 138,141 C150,144 152,160 148,168 C144,178 128,180 116,177 C106,174 102,160 104,147Z" fill="var(--muzzle)" class="ln"/>
+            <path d="M126,142 C136,142 146,148 147,156" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="141" cy="155" rx="3.6" ry="4.4" fill="var(--line)" transform="rotate(-18 141 155)"/>
+            <circle cx="147" cy="173" r="5.2" fill="none" stroke="var(--gold)" stroke-width="3"/><circle cx="147" cy="173" r="5.2" fill="none" stroke="var(--line)" stroke-width=".9"/>
+            <ellipse cx="108" cy="163" rx="6.5" ry="4" fill="var(--r4)" opacity=".28"/>
+            <!-- face parts, toggled per frame -->
+            <g id="eyes"></g><g id="brows"></g><g id="mouth"></g>
+            <g id="sweat" opacity="0"><path d="M92,114 q-6,10 0,15 q6,-5 0,-15z" fill="#8fd0f0" class="ln" style="stroke-width:2"/></g>
+            <!-- cap -->
+            <g id="cap">
+              <path d="M76,136 C70,112 84,94 106,94 C128,94 142,108 140,130 C124,122 98,122 76,136Z" fill="var(--cap)" class="ln"/>
+              <path d="M84,112 C90,102 100,98 110,98" stroke="var(--tunic-l)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+              <path d="M74,138 C100,122 126,122 143,133" fill="none" class="ln" stroke-width="12"/>
+              <path d="M74,138 C100,122 126,122 143,133" fill="none" stroke="var(--tunic-d)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M104,96 C116,84 128,82 138,88 C130,92 124,96 118,102Z" fill="var(--cap)" class="ln" style="stroke-width:2.6"/>
+              <g id="feather"><path d="M92,108 C78,84 52,70 30,74 C48,76 58,88 66,98 C76,108 86,114 92,108Z" fill="var(--r4)" class="ln"/>
+                <path d="M88,106 C74,90 58,80 40,76" stroke="#ffd9c8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
+                <path d="M62,94 l-6,-3 M70,100 l-6,-2" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round"/></g>
+            </g>
+            <!-- near horn -->
+            <path d="M84,128 C74,110 82,84 110,72 C100,88 102,104 112,118 C104,122 94,126 84,128Z" fill="var(--horn)" class="ln"/>
+            <path d="M90,112 C88,98 96,86 106,80" stroke="var(--horn-d)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- arms, bow, arrow, hands -->
+        <g id="arms"></g>
+        <g id="bow"></g>
+        <g id="arrow">
+          <line x1="-66" y1="0" x2="-2" y2="0" stroke="var(--line)" stroke-width="5.6" stroke-linecap="round"/>
+          <line x1="-66" y1="0" x2="-2" y2="0" stroke="#ecc994" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="head" d="M4,0 l-12,-5.6 l3.2,5.6 l-3.2,5.6z" fill="#e4eaee" class="ln" stroke="var(--line)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-66,0 l-6,-8 l15,0 l5,8 l-5,8 l-15,0z" fill="var(--r4)" class="ln" style="stroke-width:2.2"/>
+          <path d="M-60,0 l-4,-5 M-60,0 l-4,5" stroke="#ffd9c8" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+          <path d="M-52,0 l-4,-7 l9,0 l3,7 l-3,7 l-9,0z" fill="var(--r5)" class="ln" style="stroke-width:2"/>
+        </g>
+        <g id="over"></g>
+        <g id="fx"></g>
+      </svg>
+      <div class="caption" id="caption"></div>
+    </div>
+    <p class="scoreline off" id="score"><strong id="scoreNum">+0</strong><span id="scoreSub"></span></p>
+    <p class="note" id="verdict" style="margin:2px 0 0"></p>
+    <div class="actions"><button class="btn" id="replay">Replay shot</button></div>
+    <div class="lab">
+      <h3>Accuracy tier</h3><div class="row" id="tiers"></div>
+      <div class="row"><button class="sw" id="dir" aria-pressed="false">Guess too high</button></div>
+      <div class="scrub">Scrub<input id="scrub" type="range" min="0" max="2400" value="0"></div>
+    </div>
+  </section>
+</div>
+<script type="module">
+import { mount, ik, lerp, clamp, easeOut, easeInOut, D2R, el } from './harness.js';
+
+const $ = (s) => document.querySelector(s);
+const G = { x: 154, y: 160 };
+const SH_BOW = { x: 125, y: 196 };      // bow-arm shoulder
+const SH_DRAW = { x: 71, y: 196 };      // draw-arm shoulder
+const NECK = { x: 98, y: 184 };
+
+// ---- face parts ----------------------------------------------------------------
+const eyes = {
+  open: `<ellipse cx="116" cy="141" rx="7.6" ry="8.6" fill="#fff" class="ln" style="stroke-width:2.6"/><circle class="pup" cx="118" cy="142" r="4.6" fill="var(--line)"/><circle class="pup" cx="119.6" cy="140" r="1.7" fill="#fff"/>`,
+  focus: `<ellipse cx="116" cy="142" rx="7.6" ry="8.2" fill="#fff" class="ln" style="stroke-width:2.6"/><circle class="pup" cx="118.4" cy="143" r="4.4" fill="var(--line)"/><circle class="pup" cx="119.8" cy="141.4" r="1.5" fill="#fff"/><path d="M107,142.5 L125,138 L125,132 L107,132Z" fill="var(--fur)" /><path d="M107,142.5 L125,138" class="ln" style="stroke-width:3"/>`,
+  wide: `<ellipse cx="116" cy="140" rx="9.2" ry="10.4" fill="#fff" class="ln" style="stroke-width:2.6"/><circle class="pup" cx="117" cy="141" r="2.8" fill="var(--line)"/><circle cx="118" cy="140" r="1" fill="#fff"/>`,
+  happy: `<path d="M107.5,144 Q116,131 125,144" fill="none" class="ln" style="stroke-width:4"/>`,
+  sad: `<ellipse cx="116" cy="142" rx="7.6" ry="8.6" fill="#fff" class="ln" style="stroke-width:2.6"/><circle class="pup" cx="116.6" cy="145" r="4.8" fill="var(--line)"/><circle cx="118.6" cy="143" r="2" fill="#fff"/><circle cx="114.6" cy="147" r="1.1" fill="#fff"/><path d="M107,139 L125,134 L125,128 L107,128Z" fill="var(--fur)"/><path d="M107,139.5 L125,134" class="ln" style="stroke-width:3"/>`,
+  blink: `<path d="M108,143 Q116,148 124,143" fill="none" class="ln" style="stroke-width:3.6"/>`,
+  squeeze: `<path d="M108,138 L122,142.5 L108,147" fill="none" class="ln" style="stroke-width:3.6"/>`,
+};
+const brows = {
+  neutral: 'M106,128 Q115,124 125,128', focus: 'M105,124 L127,132', happy: 'M105,125 Q115,117 126,123',
+  sad: 'M105,132 L126,122', wide: 'M106,121 Q116,114 126,119', blink: 'M106,129 Q115,126 125,129',
+};
+const mouths = {
+  flat: `<path d="M121,170 Q132,171.5 143,168" fill="none" class="ln" style="stroke-width:3"/>`,
+  press: `<path d="M120,171 Q131,166 144,171" fill="none" class="ln" style="stroke-width:3"/>`,
+  smile: `<path d="M120,167 Q131,177 144,165" fill="none" class="ln" style="stroke-width:3.2"/>`,
+  smirk: `<path d="M120,171 Q132,173 144,164" fill="none" class="ln" style="stroke-width:3.2"/><path d="M144,164 l3,-3" class="ln" style="stroke-width:2.4"/>`,
+  grin: `<path d="M118,165 Q131,166 146,163 Q142,182 128,181 Q118,178 118,165Z" fill="#5b1f22" class="ln" style="stroke-width:2.8"/><path d="M122,177 Q131,171 140,176 Q136,181 128,180Z" fill="#f08a8a"/><path d="M121,166.5 Q131,168 142,165 L142,168.5 Q131,171 121,170Z" fill="#fff"/>`,
+  frown: `<path d="M120,176 Q132,166 145,174" fill="none" class="ln" style="stroke-width:3.2"/>`,
+  wobble: `<path d="M118,172 q3.6,-5 7.2,0 t7.2,0 t7.2,0 t6,0" fill="none" class="ln" style="stroke-width:3"/>`,
+  o: `<ellipse cx="131" cy="171" rx="5.2" ry="6.4" fill="#5b1f22" class="ln" style="stroke-width:2.8"/>`,
+};
+const gEyes = $('#eyes'), gBrows = $('#brows'), gMouth = $('#mouth');
+const brow = el('path', { fill: 'none', class: 'ln', 'stroke-width': 4.4 }, gBrows);
+let curE = '', curM = '';
+function face(e, b, m, look) {
+  if (e !== curE) { gEyes.innerHTML = eyes[e]; curE = e; }
+  if (m !== curM) { gMouth.innerHTML = mouths[m]; curM = m; }
+  brow.setAttribute('d', brows[b]);
+  gEyes.querySelectorAll('.pup').forEach((p) => p.setAttribute('transform', `translate(${look.x} ${look.y})`));
+}
+
+// ---- arms (outlined tubes + paws) -----------------------------------------------
+const arms = $('#arms'), over = $('#over'), bowG = $('#bow');
+const limb = (a, b, c) => ({
+  o: el('path', { class: 'ln', fill: 'none', 'stroke-width': 17 }, a),
+  i: el('path', { fill: 'none', stroke: 'var(--fur)', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a),
+});
+const armBow = limb(arms), armDraw = limb(arms);
+const paw = () => { const g = el('g', {}, over); el('circle', { r: 9.5, fill: 'var(--fur)', class: 'ln' }, g); el('path', { d: 'M-2,-8 q5,-2 8,3', stroke: 'var(--fur-l)', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, g); return g; };
+const pawBow = paw(), pawDraw = paw();
+const setLimb = (L, s, e, h) => { const d = `M${s.x},${s.y} L${e.x.toFixed(1)},${e.y.toFixed(1)} L${h.x.toFixed(1)},${h.y.toFixed(1)}`; L.o.setAttribute('d', d); L.i.setAttribute('d', d); };
+
+// bow art in local frame
+const bowWood = el('path', { fill: 'none', class: 'ln', 'stroke-width': 11 }, bowG);
+const bowWood2 = el('path', { fill: 'none', stroke: 'var(--wood)', 'stroke-width': 6, 'stroke-linecap': 'round' }, bowG);
+const bowHi = el('path', { fill: 'none', stroke: '#e6b27c', 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: .8 }, bowG);
+const grip = el('rect', { x: -4, y: -11, width: 11, height: 22, rx: 3, fill: 'var(--belt)', class: 'ln', style: 'stroke-width:2.4' }, bowG);
+const strG = el('path', { fill: 'none', stroke: 'var(--line)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, bowG);
+const str = el('path', { fill: 'none', stroke: 'var(--string)', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, bowG);
+function drawBow(d, wob) {
+  const tx = -3 - 8 * d;
+  const limbs = `M${tx},-60 C22,-50 24,-18 6,-7 L6,7 C24,18 22,50 ${tx},60`;
+  bowWood.setAttribute('d', limbs); bowWood2.setAttribute('d', limbs);
+  bowHi.setAttribute('d', `M${tx + 3},-54 C20,-44 21,-18 8,-8`);
+  const nx = -6 - 44 * d; const ny = wob * 5;
+  const s = `M${tx},-60 L${nx.toFixed(1)},${ny.toFixed(1)} L${tx},60`;
+  strG.setAttribute('d', s); str.setAttribute('d', s);
+}
+drawBow(0, 0);
+
+// ---- bird ----------------------------------------------------------------------
+const bird = $('#bird');
+
+// ---- per-frame pose -----------------------------------------------------------
+const isHit = (t) => t !== 'miss';
+function reactPose(c) {
+  const s = c.sinceImpact;
+  const id = c.tier.id;
+  const o = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0 };
+  if (s < 0) return o;
+  const k = clamp(s / 380);
+  const beat = s < 130; // startled beat before the real reaction
+  if (id === 'bull') {
+    o.e = beat ? 'wide' : 'happy'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'grin';
+    const j = Math.max(0, s - 100);
+    o.hop = 22 * Math.abs(Math.sin(j / 170)) * Math.exp(-j / 900);
+    const r = easeOut(clamp((s - 60) / 240));
+    o.bowPos = { x: lerp(G.x, 150, r), y: lerp(G.y, 100, r) }; o.bowRot = lerp(c.aim / D2R, -62, r);
+    o.drawHand = { x: lerp(c.nock.x, 94, r), y: lerp(c.nock.y, 96, r) };
+    o.tail = 18 * Math.sin(s / 70); o.headRot = -5 * r;
+  } else if (id === 'inner') {
+    o.e = beat ? 'wide' : 'open'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'grin';
+    const j = Math.max(0, s - 100);
+    o.hop = 8 * Math.abs(Math.sin(j / 150)) * Math.exp(-j / 500);
+    const r = easeOut(clamp((s - 80) / 260));
+    o.bowPos = { x: lerp(G.x, 146, r), y: lerp(G.y, 132, r) }; o.bowRot = lerp(c.aim / D2R, -35, r);
+    o.drawHand = { x: lerp(c.nock.x, 90, r), y: lerp(c.nock.y, 188, r) };
+    o.tail = 10 * Math.sin(s / 90);
+  } else if (id === 'strong') {
+    o.e = beat ? 'wide' : 'open'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'smile';
+    const r = easeOut(clamp((s - 100) / 300));
+    o.hop = 4 * Math.abs(Math.sin(Math.max(0, s - 100) / 140)) * Math.exp(-s / 700);
+    o.bowPos = { x: lerp(G.x, 146, r), y: lerp(G.y, 158, r) }; o.bowRot = lerp(c.aim / D2R, -10, r);
+    o.drawHand = { x: lerp(c.nock.x, 92, r), y: lerp(c.nock.y, 196, r) };
+    o.tail = 6 * Math.sin(s / 110);
+  } else if (id === 'outer') {
+    o.e = beat ? 'wide' : 'open'; o.b = beat ? 'wide' : 'neutral'; o.m = beat ? 'o' : 'smirk';
+    const r = easeOut(clamp((s - 100) / 360));
+    o.bowPos = { x: lerp(G.x, 142, r), y: lerp(G.y, 188, r) }; o.bowRot = lerp(c.aim / D2R, 18, r);
+    o.drawHand = { x: lerp(c.nock.x, 94, r), y: lerp(c.nock.y, 202, r) };
+    o.headRot = 3 * r;
+  } else if (id === 'edge') {
+    o.e = beat ? 'wide' : 'sad'; o.b = beat ? 'wide' : 'sad'; o.m = beat ? 'o' : 'frown';
+    const r = easeOut(clamp((s - 120) / 420));
+    o.bowPos = { x: lerp(G.x, 136, r), y: lerp(G.y, 222, r) }; o.bowRot = lerp(c.aim / D2R, 62, r);
+    o.drawHand = { x: lerp(c.nock.x, 96, r), y: lerp(c.nock.y, 206, r) };
+    o.headRot = 9 * r; o.bodyY = 3 * r; o.tail = -10 * r; o.lean = 2 * r;
+  } else { // miss
+    o.e = beat ? 'wide' : 'squeeze'; o.b = beat ? 'wide' : 'sad'; o.m = beat ? 'o' : 'wobble';
+    const r = easeOut(clamp((s - 90) / 300));
+    o.bowPos = { x: lerp(G.x, 138, r), y: lerp(G.y, 226, r) }; o.bowRot = lerp(c.aim / D2R, 70, r);
+    o.drawHand = { x: lerp(c.nock.x, 100, r), y: lerp(c.nock.y, 142, r) };
+    o.headRot = -7 * r; o.bodyY = 2 * r;
+    o.sweat = clamp((s - 250) / 200);
+    o.tail = -14 * r;
+  }
+  return o;
+}
+
+let blinkUntil = 0;
+function frame(c) {
+  const T = c.t;
+  const id = c.tier.id;
+  let p = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0 };
+  const look = { x: 0, y: 0 };
+  const breathe = c.reduced ? 0 : Math.sin(T / 320);
+  if (c.phase === 'ready') {
+    p.e = (T % 2600 > 2480) ? 'blink' : 'open'; p.b = 'neutral'; p.m = 'press';
+    const k = easeOut(clamp(T / 180)); p.headRot = -2 * k;
+  } else if (c.phase === 'draw' || c.phase === 'hold') {
+    p.e = 'focus'; p.b = 'focus'; p.m = 'press'; p.headRot = -2;
+    look.x = 1.4; look.y = c.hit.y > 150 ? 0.8 : -0.8;
+    if (c.phase === 'hold' && !c.reduced) { p.bodyY = 0.5 * Math.sin(T / 22); }
+  } else if (c.phase === 'flight') {
+    p.e = 'focus'; p.b = 'focus'; p.m = 'press'; look.x = 1.8; look.y = c.hit.y > 150 ? 1.2 : -1.2;
+    const r = clamp(c.sinceRelease / 140); p.drawHand = { x: c.nock.x, y: c.nock.y };
+    p.lean = 1.5;
+  } else {
+    p = reactPose(c);
+    if (p.drawHand == null) p.drawHand = { x: c.nock.x, y: c.nock.y };
+    look.x = id === 'bull' ? 0 : 1; look.y = 0;
+  }
+  // post-release recoil of the draw hand
+  let dh;
+  if (c.phase === 'draw' || c.phase === 'hold' || c.phase === 'ready') dh = { x: c.nock.x, y: c.nock.y };
+  else {
+    const full = { x: G.x + (-50) * c.ca, y: G.y + (-50) * c.sa };
+    const rc = easeOut(clamp(c.sinceRelease / 110));
+    const back = { x: full.x - 18 * rc, y: full.y + 4 * rc };
+    if (c.phase === 'flight') dh = back;
+    else {
+      const m = clamp((c.sinceImpact + 0.001) / 1);
+      dh = p.drawHand && c.sinceImpact >= 0 ? { x: lerp(back.x, p.drawHand.x, easeOut(clamp(c.sinceImpact / 120))), y: lerp(back.y, p.drawHand.y, easeOut(clamp(c.sinceImpact / 120))) } : back;
+      if (c.sinceImpact >= 0 && c.sinceImpact < 120) dh = { x: lerp(back.x, p.drawHand.x, 0), y: back.y };
+      // blend draw hand towards its reaction target after the beat
+      const bl = easeOut(clamp((c.sinceImpact) / 380));
+      dh = { x: lerp(back.x, p.drawHand.x, bl), y: lerp(back.y, p.drawHand.y, bl) };
+    }
+  }
+  // bow placement
+  let gp = { x: G.x, y: G.y }, rot = c.aim / D2R;
+  if (c.phase === 'flight' || c.phase === 'react') {
+    const kick = easeOut(clamp(c.sinceRelease / 120));
+    const rec = c.sinceRelease >= 0 ? Math.exp(-c.sinceRelease / 140) * 6 : 0;
+    gp = { x: G.x - rec * Math.cos(c.aim), y: G.y - rec * Math.sin(c.aim) - (c.reduced ? 0 : 0) };
+    rot = c.aim / D2R - 5 * Math.exp(-c.sinceRelease / 130) * (c.reduced ? 0 : 1);
+  }
+  if (p.bowPos) { gp = p.bowPos; rot = p.bowRot; }
+  const bodyY = -p.hop + p.bodyY + (c.phase === 'ready' || c.phase === 'react' ? breathe * 0.7 : 0);
+  const lean = p.lean;
+  // character translate
+  $('#bully').setAttribute('transform', `translate(${lean} ${bodyY.toFixed(2)})`);
+  $('#shadow').setAttribute('rx', (42 - p.hop * 0.5).toFixed(1));
+  $('#shadow').setAttribute('opacity', (1 - p.hop / 60).toFixed(2));
+  // head
+  const aimTilt = c.aim / D2R * 0.5;
+  $('#head').setAttribute('transform', `rotate(${(p.headRot + aimTilt).toFixed(2)} ${NECK.x} ${NECK.y})`);
+  $('#feather').setAttribute('transform', `rotate(${(c.reduced ? 0 : 3.5 * Math.sin(T / 210) + (c.phase === 'flight' ? -6 : 0)).toFixed(2)} 92 106)`);
+  $('#ear').setAttribute('transform', `rotate(${(c.reduced ? 0 : (p.e === 'sad' ? 14 : p.e === 'happy' ? -10 : 0) + (p.e === 'wide' ? -12 : 0)).toFixed(1)} 80 150)`);
+  $('#tail').setAttribute('transform', `rotate(${(c.reduced ? 0 : p.tail + 3 * Math.sin(T / 400)).toFixed(1)} 78 246)`);
+  $('#sweat').setAttribute('opacity', p.sweat.toFixed(2));
+  $('#sweat').setAttribute('transform', `translate(0 ${(p.sweat * 14).toFixed(1)})`);
+  face(p.e, p.b, p.m, look);
+
+  // arms
+  const sb = { x: SH_BOW.x + lean * 0, y: SH_BOW.y };
+  const gA = { x: gp.x, y: gp.y - bodyY };
+  const ikB = ik(sb, gA, 36, 38, 1);
+  setLimb(armBow, sb, ikB.elbow, ikB.hand);
+  const dhW = { x: dh.x, y: dh.y - bodyY };
+  const a1 = ik(SH_DRAW, dhW, 36, 38, 1), a2 = ik(SH_DRAW, dhW, 36, 38, -1);
+  const ikD = a1.elbow.x < a2.elbow.x ? a1 : a2;
+  setLimb(armDraw, SH_DRAW, ikD.elbow, ikD.hand);
+  // arms live outside #bully so offset them manually
+  $('#arms').setAttribute('transform', `translate(${lean} ${bodyY.toFixed(2)})`);
+  pawBow.setAttribute('transform', `translate(${(ikB.hand.x + lean).toFixed(1)} ${(ikB.hand.y + bodyY).toFixed(1)})`);
+  pawDraw.setAttribute('transform', `translate(${(ikD.hand.x + lean).toFixed(1)} ${(ikD.hand.y + bodyY).toFixed(1)})`);
+  // bow
+  bowG.setAttribute('transform', `translate(${(gp.x + lean).toFixed(2)} ${gp.y.toFixed(2)}) rotate(${rot.toFixed(2)})`);
+  const bowD = c.phase === 'react' ? 0 : c.d;
+  drawBow(bowD, c.phase === 'react' ? Math.exp(-(T - (c.t - c.sinceRelease)) / 80) * 0 : c.wob);
+
+  // bird flies off as the arrow arrives
+  const fl = c.sinceRelease;
+  const fly = clamp((fl - 150) / 700);
+  const bx = 292 + 140 * fly, by = 62 - 40 * fly - 22 * Math.sin(fly * Math.PI);
+  const idle = c.reduced ? 0 : Math.sin(T / 260) * 0.6;
+  bird.setAttribute('transform', fl > 150 ? `translate(${bx} ${by}) rotate(${-14 * fly})` : `translate(292 ${61 + idle})`);
+  $('#wing').setAttribute('transform', fl > 150 ? `scale(1 ${(0.3 + Math.abs(Math.sin(T / 40))).toFixed(2)})` : '');
+  bird.setAttribute('opacity', fly >= 1 ? 0 : 1);
+}
+
+mount({
+  board: { cx: 292, cy: 150, R: 84 }, grip: G, drawPx: 44, nockRest: -6, arrowLen: 66, aimMax: 14,
+  embed: 0.42, pivot: 1.2, trailW: 5, ground: { x: 232, y: 298 }, groundEmbed: 0.8,
+  palette: {
+    confetti: ['--r4', '--r5', '--r3', '--tunic-l', '#ffffff'], spark: ['--r5', '#ffffff'],
+    chips: ['--straw', '--straw-d', '--r1'], dust: ['#ffffff'],
+  },
+  hooks: { frame, reset() { curE = ''; curM = ''; } },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+import { expect, type Page } from '@playwright/test';
+
+/** Pinned clock: local noon on 20 December 2026, so the daily puzzle and its number are stable. */
+export const TODAY = new Date(2026, 11, 20, 12);
+
+/** Opens today's daily puzzle. External fonts are blocked so runs do not depend on the network. */
+export async function openDaily(page: Page): Promise<void> {
+  await page.clock.setFixedTime(TODAY);
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
+  await page.goto('./');
+  await expect(page.locator('.meta')).toContainText('No. 5');
+  await expect(page.locator('h2').first()).toBeVisible();
+}
+
+export const lockButton = (page: Page) => page.getByRole('button', { name: /Lock in guess/ });
+export const nextButton = (page: Page) => page.getByRole('button', { name: /Next question|See results/ });
+export const unitToggle = (page: Page, name: 'US' | 'Metric') =>
+  page.getByRole('navigation', { name: 'Units' }).getByRole('button', { name });
+export const modeToggle = (page: Page, name: 'Daily' | 'Practice') =>
+  page.getByRole('navigation', { name: 'Game mode' }).getByRole('button', { name });
+
+/** The number shown in the readout, without thousands separators. */
+export async function readoutValue(page: Page): Promise<number> {
+  const text = (await page.locator('.readout output').textContent()) ?? '';
+  return Number(text.replace(/,/g, ''));
+}
+
+/** Locks the current question with the typed value, pressing Enter in the field. */
+export async function lockTyped(page: Page, value: string): Promise<void> {
+  const input = page.getByLabel('Or type a number');
+  await input.fill(value);
+  await input.press('Enter');
+  await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+  await expect(page.locator('.verdict')).toBeVisible();
+}
+
+/** Locks the current question with the slider's starting position. */
+export async function lockSlider(page: Page): Promise<void> {
+  await lockButton(page).click();
+  await expect(page.locator('.verdict')).toBeVisible();
+}
+
+/** Plays a whole round: lock each question and move on. Returns the total shown on the results screen. */
+export async function playRound(page: Page): Promise<number> {
+  for (let i = 0; i < 5; i++) {
+    await lockSlider(page);
+    await nextButton(page).click();
+  }
+  const total = Number(await page.locator('.big strong').textContent());
+  return total;
+}
+
+/** Waits for CSS animations (the pin drop, the bow) to finish, so contrast is measured on settled colours. */
+export async function settleAnimations(page: Page): Promise<void> {
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+}

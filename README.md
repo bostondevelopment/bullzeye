@@ -15,17 +15,29 @@ Open http://localhost:5173. Edits to components, styles, server code and `data/*
 
 ## Scripts
 
-| Script                 | What it does                                                     |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm run dev`          | Dev server with hot reload. The API runs over HTTP at `/api/v1`. |
-| `npm run build`        | Typecheck and production build into `dist/`                      |
-| `npm run preview`      | Serve the production build locally                               |
-| `npm test`             | Unit, contract and design-rule tests                             |
-| `npm run typecheck`    | TypeScript, strict mode                                          |
-| `npm run lint`         | Biome lint and format check                                      |
-| `npm run format`       | Biome: apply formatting and safe fixes                           |
-| `npm run check`        | Lint, typecheck and tests. Run this before a commit.             |
-| `npm run api:examples` | Regenerate `docs/api/examples/` from the live handler            |
+| Script                 | What it does                                                               |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`          | Dev server with hot reload. The API runs over HTTP at `/api/v1`.           |
+| `npm run build`        | Typecheck and production build into `dist/`                                |
+| `npm run preview`      | Serve the production build locally                                         |
+| `npm test`             | Unit, contract and design-rule tests                                       |
+| `npm run typecheck`    | TypeScript, strict mode                                                    |
+| `npm run lint`         | Biome lint and format check                                                |
+| `npm run format`       | Biome: apply formatting and safe fixes                                     |
+| `npm run check`        | Lint, typecheck and tests. Run this before a commit.                       |
+| `npm run api:examples` | Regenerate `docs/api/examples/` from the live handler                      |
+| `npm run e2e`          | Browser end-to-end tests against the production build (desktop and 360 px) |
+| `npm run e2e:ui`       | The same tests in Playwright's interactive runner                          |
+| `npm run e2e:install`  | One-time: install the Chromium browser for the e2e tests                   |
+| `npm run verify`       | `check` and `e2e` together, the same gate CI applies                       |
+
+## Browser tests
+
+The end-to-end suite (`tests/e2e/`, Playwright) plays the real game in Chromium, against the production build. Run `npm run e2e:install` once, then `npm run e2e`.
+
+The suite covers daily and practice play, guessing by slider, keyboard and typing, unit conversion, persistence across reloads, the 360 px layout, and axe accessibility checks on each screen. It pins the clock to 20 December 2026 and blocks external fonts, so runs are repeatable.
+
+Write a new browser test when a flow crosses screens or reaches the saved state. Put logic that needs no browser in a unit test.
 
 ## Project layout
 
@@ -64,7 +76,13 @@ Facts must be verified before publishing. Cite a source in the commit message.
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/pages.yml`. It runs `npm run check` and `npm run build`, then publishes `dist/` to GitHub Pages at https://bostondevelopment.github.io/bullzeye/. The static build runs the API in the page.
+`.github/workflows/pages.yml` runs on every push and pull request:
+
+1. **check**: lint, typecheck and unit tests.
+2. **e2e**: the browser suite against the production build. A failed run uploads the Playwright report and traces as artifacts.
+3. **deploy** (pushes to `main` only, after 1 and 2 both pass): publishes `dist/` to GitHub Pages at https://bostondevelopment.github.io/bullzeye/. The static build runs the API in the page.
+
+A change that fails any job does not reach the live site.
 
 ## Documentation
 
