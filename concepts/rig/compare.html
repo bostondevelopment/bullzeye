@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare: Concept A, V1 rig, V2 rig</title>
+<title>Compare: Concept A, V1, V2, V3</title>
 <style>
   body { margin: 0; font: 14px system-ui, sans-serif; background: #0f1720; color: #e8edf2; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; background: #17212c; position: sticky; top: 0; z-index: 2; }
@@ -11,17 +11,18 @@
   button { background: #243344; color: inherit; border: 1px solid #3a4d63; border-radius: 6px; padding: 5px 9px; cursor: pointer; }
   button[aria-pressed="true"] { background: #e8b33c; color: #1a1205; border-color: #e8b33c; }
   label { display: flex; align-items: center; gap: 6px; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; }
   figure { margin: 0; background: #17212c; border-radius: 8px; overflow: hidden; }
   figcaption { padding: 6px 10px; font-weight: 600; }
   figcaption small { font-weight: 400; opacity: .7; display: block; }
   iframe { width: 100%; height: 760px; border: 0; background: #fff; display: block; }
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1500px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Concept A · V1 rig · V2 rig</h1>
+  <h1>Concept A · V1 · V2 · V3</h1>
   <span id="tiers"></span>
   <label>Time <input id="t" type="range" min="0" max="2200" step="50" value="1500"> <output id="tv">1500</output> ms</label>
   <button id="dark" aria-pressed="false">Dark</button>
@@ -30,6 +31,7 @@
   <figure><figcaption>Concept A<small>flat-vector mascot, the original prototype</small></figcaption><iframe id="fa" title="Concept A"></iframe></figure>
   <figure><figcaption>V1 artwork rig (set “bully”)<small>approved kit, baked bent arm cut at the elbow</small></figcaption><iframe id="f1" title="V1 rig"></iframe></figure>
   <figure><figcaption>V2 artwork rig (set “bully2”)<small>kit V2 Batch 1: straight arms, hand poses, new arrow, closed eyes</small></figcaption><iframe id="f2" title="V2 rig"></iframe></figure>
+  <figure><figcaption>V3 artwork rig (set “bully3”)<small>kit V3: torso, outfit, legs, tail, quiver, feather, grip, arrow hole, reaction effects</small></figcaption><iframe id="f3" title="V3 rig"></iframe></figure>
 </div>
 <script>
 const TIERS = ['bull', 'inner', 'strong', 'outer', 'edge', 'miss'];
@@ -40,6 +42,7 @@ function load() {
   $('fa').src = `../a-mascot.html?${q}`;
   $('f1').src = `rig-preview.html?set=bully&${q}`;
   $('f2').src = `rig-preview.html?set=bully2&${q}`;
+  $('f3').src = `rig-preview.html?set=bully3&${q}`;
   document.querySelectorAll('#tiers button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === s.tier));
 }
 for (const t of TIERS) { const b = document.createElement('button'); b.textContent = t; b.dataset.t = t; b.onclick = () => { s.tier = t; load(); }; $('tiers').append(b); }

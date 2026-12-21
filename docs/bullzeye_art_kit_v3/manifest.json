@@ -1,0 +1,1059 @@
+{
+  "version": "3",
+  "status": "candidate kit, not production-ready",
+  "assets": [
+    {
+      "path": "batch_a/head_base.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        5,
+        50,
+        475,
+        445
+      ],
+      "native_size": [
+        470,
+        395
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/head_forelock.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        475,
+        150,
+        695,
+        305
+      ],
+      "native_size": [
+        220,
+        155
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/horn_near.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        690,
+        130,
+        825,
+        350
+      ],
+      "native_size": [
+        135,
+        220
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/ear_near.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        825,
+        230,
+        990,
+        375
+      ],
+      "native_size": [
+        165,
+        145
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/hat.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        975,
+        135,
+        1350,
+        420
+      ],
+      "native_size": [
+        375,
+        285
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/feather.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        1215,
+        95,
+        1536,
+        415
+      ],
+      "native_size": [
+        321,
+        320
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/torso.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        10,
+        485,
+        475,
+        920
+      ],
+      "native_size": [
+        465,
+        435
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/hem.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        455,
+        745,
+        770,
+        905
+      ],
+      "native_size": [
+        315,
+        160
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/leg_front.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        775,
+        525,
+        995,
+        935
+      ],
+      "native_size": [
+        220,
+        410
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/tail.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        995,
+        565,
+        1290,
+        890
+      ],
+      "native_size": [
+        295,
+        325
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/quiver.png",
+      "source": "a_high_resolution_png_like_game_asset_sheet_on_a_t.png",
+      "crop": [
+        1290,
+        450,
+        1536,
+        920
+      ],
+      "native_size": [
+        246,
+        470
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/eyes_open.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        15,
+        546,
+        85,
+        583
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_focus.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        95,
+        546,
+        165,
+        583
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_angry.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        175,
+        546,
+        245,
+        583
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_wide.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        250,
+        546,
+        320,
+        583
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_star.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        325,
+        546,
+        395,
+        583
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_sad.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        15,
+        610,
+        85,
+        647
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_dizzy.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        95,
+        610,
+        165,
+        647
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_happy.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        175,
+        610,
+        245,
+        647
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_closed.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        250,
+        610,
+        320,
+        647
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/eyes_happyclosed.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        325,
+        610,
+        395,
+        647
+      ],
+      "native_size": [
+        70,
+        37
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate; verify expression against spec; star/dizzy are not literal star/spiral pupils."
+    },
+    {
+      "path": "batch_a/brows_neutral.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        411,
+        548,
+        476,
+        575
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_focus.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        480,
+        548,
+        545,
+        575
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_angry.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        550,
+        548,
+        615,
+        575
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_wide.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        618,
+        548,
+        683,
+        575
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_sad.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        438,
+        615,
+        503,
+        642
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_happy.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        518,
+        615,
+        583,
+        642
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/brows_smug.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        597,
+        615,
+        662,
+        642
+      ],
+      "native_size": [
+        65,
+        27
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_a/mouth_flat.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        698,
+        546,
+        760,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_smile.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        766,
+        546,
+        828,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_grin.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        834,
+        546,
+        896,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_cheer.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        902,
+        546,
+        964,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_smirk.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        970,
+        546,
+        1032,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_gritted.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1038,
+        546,
+        1100,
+        591
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_o.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        718,
+        615,
+        780,
+        660
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_wobble.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        788,
+        615,
+        850,
+        660
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_press.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        858,
+        615,
+        920,
+        660
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_frown.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        928,
+        615,
+        990,
+        660
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_a/mouth_tongue.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        998,
+        615,
+        1060,
+        660
+      ],
+      "native_size": [
+        62,
+        45
+      ],
+      "status": "candidate",
+      "notes": "Expression candidate only; muzzle registration and expression must be verified."
+    },
+    {
+      "path": "batch_b/bow_limb_upper.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1230,
+        306,
+        1287,
+        475
+      ],
+      "native_size": [
+        57,
+        169
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/bow_limb_lower.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1300,
+        306,
+        1377,
+        475
+      ],
+      "native_size": [
+        77,
+        169
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/bow_riser.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1384,
+        340,
+        1437,
+        441
+      ],
+      "native_size": [
+        53,
+        101
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/paw_hook.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1040,
+        310,
+        1120,
+        373
+      ],
+      "native_size": [
+        80,
+        63
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/paw_grip_reference.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        960,
+        310,
+        1036,
+        373
+      ],
+      "native_size": [
+        76,
+        63
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/board_face.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        32,
+        704,
+        167,
+        835
+      ],
+      "native_size": [
+        135,
+        131
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/board_stand.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        200,
+        704,
+        385,
+        828
+      ],
+      "native_size": [
+        185,
+        124
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_b/arrow_hole.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1402,
+        565,
+        1525,
+        668
+      ],
+      "native_size": [
+        123,
+        103
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_c/env_day_sky.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        15,
+        880,
+        145,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_night_sky.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        686,
+        880,
+        816,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_day_far.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        146,
+        880,
+        276,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_night_far.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        817,
+        880,
+        947,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_day_mid_tree.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        277,
+        880,
+        407,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_night_mid_tree.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        948,
+        880,
+        1078,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_day_mid_fence.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        408,
+        880,
+        538,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_night_mid_fence.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1079,
+        880,
+        1209,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_day_ground.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        539,
+        880,
+        669,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_c/env_night_ground.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        1210,
+        880,
+        1340,
+        980
+      ],
+      "native_size": [
+        130,
+        100
+      ],
+      "status": "candidate",
+      "notes": "Small scenery reference only, not registered layer; do not upscale for production."
+    },
+    {
+      "path": "batch_d/fx_sweat_splash.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        420,
+        716,
+        489,
+        793
+      ],
+      "native_size": [
+        69,
+        77
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_sweat_drop.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        499,
+        735,
+        543,
+        790
+      ],
+      "native_size": [
+        44,
+        55
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_tear.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        499,
+        735,
+        543,
+        790
+      ],
+      "native_size": [
+        44,
+        55
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_anger.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        556,
+        718,
+        620,
+        790
+      ],
+      "native_size": [
+        64,
+        72
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_sparkle.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        775,
+        722,
+        824,
+        779
+      ],
+      "native_size": [
+        49,
+        57
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_exclaim_burst.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        832,
+        716,
+        904,
+        785
+      ],
+      "native_size": [
+        72,
+        69
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_stars_reference.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        683,
+        722,
+        771,
+        790
+      ],
+      "native_size": [
+        88,
+        68
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    },
+    {
+      "path": "batch_d/fx_speed_lines.png",
+      "source": "a_detailed_high_quality_game_art_asset_sheet_col.png",
+      "crop": [
+        625,
+        727,
+        681,
+        766
+      ],
+      "native_size": [
+        56,
+        39
+      ],
+      "status": "candidate",
+      "notes": "Candidate crop; background removal and registration required."
+    }
+  ],
+  "missing_exact_assets": [
+    "paw_grip_back",
+    "paw_grip_front",
+    "env_day_clouds",
+    "fx_stars_back",
+    "fx_stars_front",
+    "fx_question"
+  ],
+  "references": [
+    "batch_a/ref_bully_neutral.png",
+    "batch_a/ref_bully_head.png"
+  ],
+  "warning": "Crops are native resolution, not calibrated. Some contain baked checkerboard, attached parts, or wrong expressions. No claim of spec compliance."
+}

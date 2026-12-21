@@ -334,7 +334,7 @@ export function buildRig(root, m) {
     for (const [name, n] of Object.entries(faceSets.extra)) {
       const ex = f.extras?.[name] ?? { o: 0, dy: 0 };
       const mk = m.markers[n.part.anchor] ?? n.part.pos;
-      n.wrap.setAttribute('transform', `translate(${mk[0]} ${(mk[1] + (ex.dy ?? 0)).toFixed(2)}) rotate(${n.part.rot ?? 0}) scale(${n.part.scale ?? 1})`);
+      n.wrap.setAttribute('transform', `translate(${mk[0]} ${(mk[1] + (ex.dy ?? 0)).toFixed(2)}) rotate(${((n.part.rot ?? 0) + (ex.r ?? 0)).toFixed(2)}) scale(${n.part.scale ?? 1})`);
       n.wrap.setAttribute('opacity', ex.o ?? 0);
       n.wrap.style.display = (ex.o ?? 0) > 0.01 ? '' : 'none';
     }

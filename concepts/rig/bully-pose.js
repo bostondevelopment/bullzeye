@@ -12,9 +12,11 @@ function reactPose(c, G, F) {
   };
   const s = c.sinceImpact;
   const id = c.tier.id;
-  const o = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0, paw: 'relaxed' };
+  const o = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0, paw: 'relaxed', fx: {} };
   if (s < 0) return o;
   const beat = s < 130;
+  // reaction effects, painted extras that only sets with the matching parts show. o: opacity, dy: drop in u, r: degrees
+  const fade = (from, to, out) => clamp((s - from) / (to - from)) * (out ? 1 - clamp((s - out) / 350) : 1);
   if (id === 'bull') {
     o.e = beat ? 'wide' : 'happy'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'cheer'; o.paw = 'open';
     const j = Math.max(0, s - 100);
@@ -23,6 +25,7 @@ function reactPose(c, G, F) {
     o.bowPos = mix(G, 150, 100, r); o.bowRot = lerp(c.aim / D2R, -62, r);
     o.drawHand = mix(c.nock, 94, 96, r);
     o.tail = 18 * Math.sin(s / 70); o.headRot = -5 * r;
+    o.fx = { burst: { o: fade(120, 260, 1500) }, sparkle: { o: fade(220, 360, 1500) * (0.65 + 0.35 * Math.sin(s / 90)) } };
   } else if (id === 'inner') {
     o.e = beat ? 'wide' : 'open'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'grin';
     const j = Math.max(0, s - 100);
@@ -31,6 +34,7 @@ function reactPose(c, G, F) {
     o.bowPos = mix(G, 146, 132, r); o.bowRot = lerp(c.aim / D2R, -35, r);
     o.drawHand = mix(c.nock, 90, 188, r);
     o.tail = 10 * Math.sin(s / 90);
+    o.fx = { sparkle: { o: fade(260, 400, 1300) * (0.7 + 0.3 * Math.sin(s / 100)) } };
   } else if (id === 'strong') {
     o.e = beat ? 'wide' : 'open'; o.b = beat ? 'wide' : 'happy'; o.m = beat ? 'o' : 'smile';
     const r = easeOut(clamp((s - 100) / 300));
@@ -50,6 +54,7 @@ function reactPose(c, G, F) {
     o.bowPos = mix(G, 136, 222, r); o.bowRot = lerp(c.aim / D2R, 62, r);
     o.drawHand = mix(c.nock, 96, 206, r);
     o.headRot = 9 * r; o.bodyY = 3 * r; o.tail = -10 * r; o.lean = 2 * r;
+    o.sweat = clamp((s - 320) / 260);
   } else {
     o.e = beat ? 'wide' : 'squeeze'; o.b = beat ? 'wide' : 'sad'; o.m = beat ? 'o' : 'wobble'; o.paw = 'flat';
     const r = easeOut(clamp((s - 90) / 300));
@@ -58,6 +63,7 @@ function reactPose(c, G, F) {
     o.headRot = -7 * r; o.bodyY = 2 * r;
     o.sweat = clamp((s - 250) / 200);
     o.tail = -14 * r;
+    o.fx = { tear: { o: fade(520, 760), dy: 5 * fade(520, 1400) }, stars: { o: fade(380, 560), r: s * 0.12 } };
   }
   return o;
 }
@@ -71,7 +77,7 @@ export function makeFrame(rig, G, extras, layout = {}) {
     const T = c.t;
     const id = c.tier.id;
     const P = c.plan;
-    let p = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0, paw: 'relaxed' };
+    let p = { e: 'open', b: 'neutral', m: 'flat', hop: 0, headRot: 0, bowPos: null, bowRot: null, drawHand: null, tail: 0, sweat: 0, bodyY: 0, lean: 0, paw: 'relaxed', fx: {} };
     const look = { x: 0, y: 0 };
     const breathe = c.reduced ? 0 : Math.sin(T / 320);
     if (c.phase === 'ready') {
@@ -120,7 +126,7 @@ export function makeFrame(rig, G, extras, layout = {}) {
         feather: c.reduced ? 0 : 3.5 * Math.sin(T / 210) + (c.phase === 'flight' ? -6 : 0),
         tail: c.reduced ? 0 : p.tail + 3 * Math.sin(T / 400),
       },
-      face: { eye: p.e, brow: BROW[p.b] ?? p.b, mouth: p.m, look, extras: { sweat_drop: { o: p.sweat, dy: p.sweat * 14 } } },
+      face: { eye: p.e, brow: BROW[p.b] ?? p.b, mouth: p.m, look, extras: { sweat_drop: { o: p.sweat, dy: p.sweat * 14 }, ...p.fx } },
       bow: { x: gp.x + p.lean * k, y: gp.y, rot, draw: c.phase === 'react' ? 0 : c.d, wob: c.phase === 'react' ? 0 : c.wob },
       hand: { bow: { x: gp.x + p.lean * k, y: gp.y }, draw: dh },
       paw: { bow: 'grip', draw: drawPhase ? 'hook' : p.paw, bowRot: rot, drawRot: drawPhase ? c.aim / D2R : 0 },

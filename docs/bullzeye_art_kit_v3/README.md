@@ -1,0 +1,2 @@
+# BullzEye V3 candidate artwork kit
+Includes all four categories, source sheets, assembly references, guides and specification. This is NOT a complete production-ready set. Candidate crops retain native pixels and may contain baked backgrounds or attached components. Do not upscale or automatically replace V2. Head base has horns/ears; torso has sleeves; expressions are not registered; scenery is small and not layered; exact grip layers and several effects are missing. Use manifest and art-requests-v3.md to audit. The original hero is authoritative.

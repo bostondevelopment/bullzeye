@@ -41,7 +41,7 @@
       <h3>Arrow placement (display only; scoring is untouched)</h3>
       <div class="row" id="rings"></div>
       <h3>Overlays</h3>
-      <div class="row"><button class="sw small" id="tGauge" aria-pressed="true">Accuracy ring</button><button class="sw small" id="tDim" aria-pressed="true">Dimension line</button><button class="sw small" id="tDebug" aria-pressed="false">Skeleton</button><button class="sw small" id="dir" aria-pressed="false">Guess too high</button></div>
+      <div class="row"><button class="sw small" id="tGauge" aria-pressed="true">Accuracy ring</button><button class="sw small" id="tDim" aria-pressed="true">Dimension line</button><button class="sw small" id="tBands" aria-pressed="false">Ring bands</button><button class="sw small" id="tDebug" aria-pressed="false">Skeleton</button><button class="sw small" id="dir" aria-pressed="false">Guess too high</button></div>
       <div class="scrub">Scrub<input id="scrub" type="range" min="0" max="2400" value="0"></div>
       <p class="links" style="margin:12px 0 0"><a href="pivot-tool.html" id="toolLink">Pivot tool</a><a href="../a-mascot.html">Compare: concept A (vector)</a><a href="../index.html">All concepts</a></p>
     </div>
@@ -87,15 +87,22 @@ const MODES = {
   prototype: { label: 'Prototype table', fn: null },
   ...(ART ? { art: { label: 'Painted rings of this art set', fn: pw([[100, 0], [90, ART[0]], [75, ART[1]], [50, ART[2]], [25, ART[3]], [10, ART[4]], [0, 1.6]]) } } : {}),
 };
-const state = { mode: q.get('ring') in MODES ? q.get('ring') : ART ? 'art' : 'proposed', gauge: true, dim: true };
+const state = { mode: q.get('ring') in MODES ? q.get('ring') : ART ? 'art' : 'proposed', gauge: true, dim: true, bands: q.get('bands') === '1' };
 const radiusFn = (acc) => (MODES[state.mode].fn ? MODES[state.mode].fn(acc) : radiusFrac(acc));
-const ringName = (r) => (r < 0.05 ? 'centre spot' : r <= 0.22 ? 'gold' : r <= 0.44 ? 'red' : r <= 0.68 ? 'blue' : r <= 1.0 ? 'outer ring' : 'off the face');
+const ringName = (r) => { const E = state.mode === 'art' && ART ? ART : [0.22, 0.44, 0.68, 0.84, 1.0]; return r < 0.05 ? 'centre spot' : r <= E[0] ? 'gold' : r <= E[1] ? 'red' : r <= E[2] ? 'blue' : r <= E[E.length - 1] ? 'outer ring' : 'off the face'; };
 
 // ---- overlays inside the board group (they shake with it) ------------------------
 const BC = { cx: 292, cy: 150, R: 84 };
 const ov = el('g', {}, rig.layers.board);
 const guides = el('g', { opacity: 0.0 }, ov);
-for (const f of [0.14, 0.3, 0.5, 0.75, 1.0]) el('circle', { cx: BC.cx, cy: BC.cy, r: BC.R * f, fill: 'none', stroke: '#ff00aa', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, guides);
+// Ring bands: magenta dashes = where the ACTIVE mapping puts the score-band edges (accuracy 90, 75, 50, 25, 10);
+// cyan = the painted ring edges of this art set. When the two disagree the picture and the mapping do not match.
+const BAND_ACC = [90, 75, 50, 25, 10];
+function drawBands() {
+  guides.replaceChildren();
+  BAND_ACC.forEach((acc) => el('circle', { cx: BC.cx, cy: BC.cy, r: Math.max(0.5, radiusFn(acc) * BC.R), fill: 'none', stroke: '#ff00aa', 'stroke-width': 1.1, 'stroke-dasharray': '3 3' }, guides));
+  if (ART) ART.forEach((f) => el('circle', { cx: BC.cx, cy: BC.cy, r: f * BC.R, fill: 'none', stroke: '#00c8d8', 'stroke-width': 0.9 }, guides));
+}
 const crowd = el('circle', { cx: BC.cx, cy: BC.cy, r: 30, fill: 'none', stroke: 'var(--cr)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, ov);
 const gaugeG = el('g', { transform: `rotate(-90 ${BC.cx} ${BC.cy})` }, ov);
 el('circle', { cx: BC.cx, cy: BC.cy, r: 103, fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.12, 'stroke-width': 3 }, gaugeG);
@@ -110,7 +117,8 @@ const ratio = (acc) => 10 ** (0.2 * Math.log2(100 / acc));
 function overlays(c) {
   const P = c.plan;
   const s = c.sinceImpact;
-  guides.setAttribute('opacity', state.mode === 'current' ? 0.9 : 0);
+  if (state.bands !== guides._shown || state.mode !== guides._mode) { guides._shown = state.bands; guides._mode = state.mode; drawBands(); }
+  guides.setAttribute('opacity', state.bands ? 0.95 : 0);
   crowd.setAttribute('r', Math.max(3, radiusFn(CROWD_ACC) * BC.R));
   const circ = 2 * Math.PI * 103;
   const gk = s >= 0 ? (c.reduced ? 1 : easeOut(clamp((s - 140) / 760))) : 0;
@@ -168,7 +176,7 @@ for (const [id, v] of Object.entries(MODES)) {
   b.onclick = () => { state.mode = id; rings.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.mode === id)); window.__concept.play(); };
   rings.appendChild(b);
 }
-for (const [id, key] of [['#tGauge', 'gauge'], ['#tDim', 'dim']]) $(id).onclick = (e) => { state[key] = !state[key]; e.target.setAttribute('aria-pressed', state[key]); window.__concept.seek(window.__concept.state.t); };
+for (const [id, key] of [['#tGauge', 'gauge'], ['#tDim', 'dim'], ['#tBands', 'bands']]) $(id).onclick = (e) => { state[key] = !state[key]; e.target.setAttribute('aria-pressed', state[key]); window.__concept.seek(window.__concept.state.t); };
 $('#tDebug').onclick = (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); rig.setDebug(on); window.__concept.seek(window.__concept.state.t); };
 window.__rig = rig;
 </script>

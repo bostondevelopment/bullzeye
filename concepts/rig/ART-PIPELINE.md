@@ -19,7 +19,9 @@ Three kinds of file, kept apart so a rebuild never loses hand work.
 | `bully` | kit V1 (`docs/bullzeye_art_kit/`) | Approved art, bent arm cut at the elbow. |
 | `bully2` | kit V1 plus kit V2 (`docs/bullzeye_art_kit_v2/`) | Straight arms, new paws, arrow, closed eyes, bird flaps. Falls back to the V1 masters for anything it does not replace. |
 
-`concepts/rig/compare.html` shows Concept A, `bully` and `bully2` side by side with shared tier and time controls.
+| `bully3` | `bully2` plus kit V3 (`docs/bullzeye_art_kit_v3/`) | V3 torso (sleeves erased), hem, legs, tail, quiver, feather, riser, arrow-hole decal and reaction effects. V3 head, face, hat, paws, board and environment are rejected, see `docs/art-v3-integration.md`. |
+
+`concepts/rig/compare.html` shows Concept A, `bully`, `bully2` and `bully3` side by side with shared tier, time and dark controls.
 
 ## Rebuild
 
@@ -28,6 +30,8 @@ python3 -I scripts/artkit/extract.py       # source crops -> masters (only when 
 python3 -I scripts/artkit/build_bully.py   # masters + calibration.json -> WebP + manifest
 python3 -I scripts/artkit/extract2.py      # V2 kit -> art-src/bully2 masters
 python3 -I scripts/artkit/build_bully.py --v2   # bully2 set (its own calibration.json and manifest guard)
+python3 -I scripts/artkit/extract3.py      # V3 kit -> art-src/bully3 masters
+python3 -I scripts/artkit/build_bully3.py  # bully3 set = bully2 + accepted V3 parts (--only=a,b / --skip=a,b to toggle parts)
 ```
 
 Needs Python 3 with Pillow, NumPy and SciPy.
