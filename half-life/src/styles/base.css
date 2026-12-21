@@ -16,6 +16,7 @@ body {
 .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .mark { margin: 0; font-size: clamp(40px, 11vw, 56px); line-height: .9; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "wdth" 75; }
 .mark .bz { color: var(--you); font-weight: inherit; }
+.switches { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .modes { display: flex; border: 1.5px solid var(--ink); border-radius: 2px; overflow: hidden; }
 .modes button { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }

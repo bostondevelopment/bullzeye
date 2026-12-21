@@ -1,4 +1,4 @@
-import type { Store } from '../types';
+import type { Store, Sys } from '../types';
 import { shiftKey } from './dates';
 
 export const emptyStore = (): Store => ({ stats: { streak: 0, best: 0, played: 0, last: '' }, days: {} });
@@ -10,9 +10,10 @@ export function liveStreak(store: Store, today: string): number {
 }
 
 /** Records a guess for a daily puzzle. Finalises stats exactly once, when the fifth guess lands. */
-export function recordDaily(store: Store, dayKeyStr: string, guesses: number[], total: number, n = 5): void {
+export function recordDaily(store: Store, dayKeyStr: string, guesses: number[], total: number, n = 5, sysOf?: Sys[]): void {
   const day = (store.days[dayKeyStr] ||= { guesses: [] });
   day.guesses = guesses.slice();
+  if (sysOf) day.sys = sysOf.slice();
   if (guesses.length === n && !day.done) {
     const s = store.stats;
     s.streak = s.last === shiftKey(dayKeyStr, -1) ? s.streak + 1 : s.last === dayKeyStr ? s.streak : 1;

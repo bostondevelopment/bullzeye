@@ -1,0 +1,51 @@
+{
+  "burj": {
+    "prompt": "How tall is the Burj Khalifa, in feet?",
+    "unit": "ft", "truth": 2717, "e0": 1, "e1": 5
+  },
+  "everest": {
+    "prompt": "How high is Mount Everest above sea level, in feet?",
+    "unit": "ft", "truth": 29032, "e0": 2, "e1": 6,
+    "fact": "China and Nepal jointly announced 8,848.86 m, or 29,031.7 ft, in 2020."
+  },
+  "marathon": {
+    "prompt": "How long is a marathon, in miles?",
+    "unit": "mi", "truth": 26.22, "e0": 0, "e1": 3,
+    "fact": "The odd 385 yards comes from the 1908 London Olympics course, which ran from Windsor Castle to the stadium."
+  },
+  "earth": {
+    "prompt": "What is the average diameter of the Earth, in miles?",
+    "unit": "mi", "truth": 7918, "e0": 2, "e1": 6,
+    "fact": "Earth is about 26 miles wider across the equator than from pole to pole."
+  },
+  "moon": {
+    "prompt": "How far is the Moon from Earth on average, in miles?",
+    "unit": "mi", "truth": 238855, "e0": 3, "e1": 8
+  },
+  "light": {
+    "prompt": "How fast does light travel in a vacuum, in miles per second?",
+    "unit": "mi/s", "truth": 186282, "e0": 1, "e1": 7,
+    "fact": "The metre has been defined from this speed since 1983, so the US figure is an exact conversion, rounded."
+  },
+  "sun": {
+    "prompt": "How far is the Earth from the Sun on average, in miles?",
+    "unit": "mi", "truth": 92955807, "e0": 5, "e1": 10
+  },
+  "sound": {
+    "prompt": "How fast does sound travel in air at 20 degrees Celsius, in feet per second?",
+    "unit": "ft/s", "truth": 1125, "e0": 2, "e1": 4,
+    "fact": "That is about 767 mph. Sound moves faster in warmer air."
+  },
+  "fuji": {
+    "prompt": "How high is Mount Fuji, in feet?",
+    "unit": "ft", "truth": 12389, "e0": 3, "e1": 6
+  },
+  "kili": {
+    "prompt": "How high is Mount Kilimanjaro, in feet?",
+    "unit": "ft", "truth": 19340, "e0": 3, "e1": 6
+  },
+  "titanic": {
+    "prompt": "How long was the RMS Titanic, in feet?",
+    "unit": "ft", "truth": 883, "e0": 1, "e1": 4
+  }
+}
