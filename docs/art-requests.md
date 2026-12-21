@@ -22,6 +22,8 @@ Written after running the approved kit (`docs/bullzeye_art_kit/`) through the ri
 
 ## Batch 1: needed to validate the rig (generate first)
 
+> **Status.** Most of Batch 1 arrived in kit V2 and is integrated as the `bully2` set: arms, paws, arrow and closed eyes. Still open from this batch: separate bow limbs and riser, a hook paw with a string gap, far-side arms. See [art-v2-integration.md](art-v2-integration.md).
+
 These replace the parts I had to improvise. When they arrive the arm and hand animation can be judged properly.
 
 ### 1.1 Straight arm segments (2 images, plus 2 optional far-side variants)

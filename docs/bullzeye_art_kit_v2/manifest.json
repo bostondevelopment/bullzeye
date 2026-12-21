@@ -1,0 +1,402 @@
+{
+  "version": 2,
+  "status": "candidate crops, not calibrated production assets",
+  "assets": [
+    {
+      "file": "batch1_candidates/arm_upper.png",
+      "source": "sheet_a",
+      "source_box": [
+        15,
+        307,
+        137,
+        378
+      ],
+      "native_size": [
+        110,
+        64
+      ],
+      "requested_canvas": [
+        150,
+        78
+      ],
+      "notes": "Straight sleeve arm; check elbow overlap.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/arm_fore.png",
+      "source": "sheet_a",
+      "source_box": [
+        139,
+        310,
+        242,
+        380
+      ],
+      "native_size": [
+        95,
+        53
+      ],
+      "requested_canvas": [
+        150,
+        72
+      ],
+      "notes": "Straight wristband arm; check wrist cut.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_open.png",
+      "source": "sheet_a",
+      "source_box": [
+        247,
+        311,
+        325,
+        382
+      ],
+      "native_size": [
+        72,
+        56
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Open palm candidate.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_flat.png",
+      "source": "sheet_a",
+      "source_box": [
+        328,
+        308,
+        395,
+        381
+      ],
+      "native_size": [
+        60,
+        58
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Flat palm candidate.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_flat_alt.png",
+      "source": "sheet_a",
+      "source_box": [
+        397,
+        308,
+        466,
+        381
+      ],
+      "native_size": [
+        69,
+        65
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Alternate flat palm.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_relax.png",
+      "source": "sheet_a",
+      "source_box": [
+        470,
+        310,
+        538,
+        381
+      ],
+      "native_size": [
+        68,
+        53
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Relaxed hand candidate.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_hook.png",
+      "source": "sheet_a",
+      "source_box": [
+        540,
+        311,
+        620,
+        381
+      ],
+      "native_size": [
+        75,
+        52
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Hook candidate; verify string gap.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/paw_grip.png",
+      "source": "sheet_a",
+      "source_box": [
+        627,
+        311,
+        684,
+        381
+      ],
+      "native_size": [
+        50,
+        57
+      ],
+      "requested_canvas": [
+        130,
+        120
+      ],
+      "notes": "Closed fist candidate; grip channel not guaranteed.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/bow_riser.png",
+      "source": "sheet_a",
+      "source_box": [
+        91,
+        441,
+        123,
+        512
+      ],
+      "native_size": [
+        28,
+        66
+      ],
+      "requested_canvas": [
+        40,
+        100
+      ],
+      "notes": "Separate grip.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/arrow_flight.png",
+      "source": "sheet_a",
+      "source_box": [
+        182,
+        398,
+        334,
+        439
+      ],
+      "native_size": [
+        144,
+        29
+      ],
+      "requested_canvas": [
+        280,
+        60
+      ],
+      "notes": "Full arrow; below target resolution.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/bow_full_reference.png",
+      "source": "sheet_a",
+      "source_box": [
+        12,
+        390,
+        82,
+        554
+      ],
+      "native_size": [
+        59,
+        155
+      ],
+      "requested_canvas": null,
+      "notes": "Full bow with string; reference only.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/bow_limb_upper.png",
+      "source": "sheet_a",
+      "source_box": [
+        125,
+        392,
+        190,
+        473
+      ],
+      "native_size": [
+        62,
+        78
+      ],
+      "requested_canvas": [
+        90,
+        240
+      ],
+      "notes": "Approximate upper half from unstrung bow; needs cut calibration.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/bow_limb_lower.png",
+      "source": "sheet_a",
+      "source_box": [
+        125,
+        473,
+        190,
+        554
+      ],
+      "native_size": [
+        55,
+        76
+      ],
+      "requested_canvas": [
+        90,
+        240
+      ],
+      "notes": "Approximate lower half; needs cut calibration.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/eyes_closed_sad.png",
+      "source": "sheet_b",
+      "source_box": [
+        13,
+        297,
+        80,
+        331
+      ],
+      "native_size": [
+        62,
+        23
+      ],
+      "requested_canvas": null,
+      "notes": "Candidate expression; verify alignment and emotion.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/eyes_blink.png",
+      "source": "sheet_b",
+      "source_box": [
+        82,
+        297,
+        153,
+        331
+      ],
+      "native_size": [
+        57,
+        26
+      ],
+      "requested_canvas": null,
+      "notes": "Candidate expression; verify alignment.",
+      "vertical_flip": false
+    },
+    {
+      "file": "batch1_candidates/arrow_stuck.png",
+      "source": "sheet_a",
+      "source_box": [
+        182,
+        398,
+        247,
+        439
+      ],
+      "native_size": [
+        61,
+        29
+      ],
+      "requested_canvas": [
+        100,
+        60
+      ],
+      "notes": "Rear crop only; shaft cut and alignment require review.",
+      "vertical_flip": false
+    },
+    {
+      "file": "additional_candidates/board_stand_reference.png",
+      "source": "sheet_a",
+      "source_box": [
+        470,
+        395,
+        594,
+        542
+      ],
+      "native_size": [
+        122,
+        132
+      ],
+      "requested_canvas": null,
+      "notes": "Optional reference; not validated.",
+      "vertical_flip": false
+    },
+    {
+      "file": "additional_candidates/bird_1.png",
+      "source": "sheet_a",
+      "source_box": [
+        10,
+        945,
+        94,
+        1018
+      ],
+      "native_size": [
+        70,
+        56
+      ],
+      "requested_canvas": null,
+      "notes": "Optional reference; not validated.",
+      "vertical_flip": false
+    },
+    {
+      "file": "additional_candidates/bird_2.png",
+      "source": "sheet_a",
+      "source_box": [
+        100,
+        945,
+        184,
+        1018
+      ],
+      "native_size": [
+        73,
+        56
+      ],
+      "requested_canvas": null,
+      "notes": "Optional reference; not validated.",
+      "vertical_flip": false
+    },
+    {
+      "file": "additional_candidates/bird_3.png",
+      "source": "sheet_a",
+      "source_box": [
+        195,
+        945,
+        280,
+        1018
+      ],
+      "native_size": [
+        75,
+        57
+      ],
+      "requested_canvas": null,
+      "notes": "Optional reference; not validated.",
+      "vertical_flip": false
+    },
+    {
+      "file": "additional_candidates/bird_4.png",
+      "source": "sheet_a",
+      "source_box": [
+        286,
+        945,
+        372,
+        1018
+      ],
+      "native_size": [
+        73,
+        55
+      ],
+      "requested_canvas": null,
+      "notes": "Optional reference; not validated.",
+      "vertical_flip": false
+    }
+  ]
+}

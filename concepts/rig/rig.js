@@ -385,7 +385,10 @@ export function buildRig(root, m) {
       if (pe) {
         const hx = sol.hand.x + ox + b.x;
         const hy = sol.hand.y + oy + b.y;
-        pe.wrap.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${(prot + (pe.part.rot ?? 0)).toFixed(2)}) scale(${pe.part.scale ?? 1})`);
+        // `follow` paws trail their cuff back along the forearm; others use the pose's own rotation
+        const fa = deg(Math.atan2(sol.hand.y - sol.elbow.y, sol.hand.x - sol.elbow.x));
+        const pr = pe.part.follow ? fa + prot * (pe.part.followBias ?? 0) : prot;
+        pe.wrap.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${(pr + (pe.part.rot ?? 0)).toFixed(2)}) scale(${pe.part.scale ?? 1})`);
         pe.img.setAttribute('width', pe.part.size[0] / U);
         pe.img.setAttribute('height', pe.part.size[1] / U);
         pe.img.setAttribute('x', -pe.part.pivot[0] / U);

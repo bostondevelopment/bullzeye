@@ -1,0 +1,4 @@
+# BullzEye artwork kit V2
+Supplement to V1, not a replacement. Includes three new source sheets, approved hero, current technical specs, and individually named candidate PNG crops. Original alpha is retained with low-alpha haze removed. Native pixel sizes are preserved; no upscaling is represented as new detail.
+
+Batch 1 candidates cover all requested names, but several are approximate: bow halves are crops, grip and hook may not have correct openings, closed eyes require alignment, and embedded arrow is a rear crop. Many are below requested resolution. Inspect every crop for neighboring fragments and edge artifacts. The original sheets are available for recropping. Additional candidates are optional. No pivots or rig coordinates are calibrated. Do not overwrite V1 or production assets until tested.

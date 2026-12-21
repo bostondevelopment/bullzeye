@@ -1,6 +1,6 @@
 {
  "version": 2,
- "note": "Approved-art set built by scripts/artkit/build_bully.py from docs/bullzeye_art_kit. Calibrations are authored; refine in pivot-tool.html.",
+ "note": "Approved-art set built by scripts/artkit/build_bully.py from kit V1. Calibrations are authored; refine in pivot-tool.html.",
  "unit": 1.75,
  "stage": {
   "w": 400,

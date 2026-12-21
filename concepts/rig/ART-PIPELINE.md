@@ -11,11 +11,23 @@ Three kinds of file, kept apart so a rebuild never loses hand work.
 
 `.manifest.sha256` next to the manifest records what the build wrote.
 
+## Art sets
+
+| Set | Source | Notes |
+| --- | --- | --- |
+| `placeholder` | `art-src/placeholder/*.svg` | Original flat parts. Kept for comparison. |
+| `bully` | kit V1 (`docs/bullzeye_art_kit/`) | Approved art, bent arm cut at the elbow. |
+| `bully2` | kit V1 plus kit V2 (`docs/bullzeye_art_kit_v2/`) | Straight arms, new paws, arrow, closed eyes, bird flaps. Falls back to the V1 masters for anything it does not replace. |
+
+`concepts/rig/compare.html` shows Concept A, `bully` and `bully2` side by side with shared tier and time controls.
+
 ## Rebuild
 
 ```bash
 python3 -I scripts/artkit/extract.py       # source crops -> masters (only when source art changes)
 python3 -I scripts/artkit/build_bully.py   # masters + calibration.json -> WebP + manifest
+python3 -I scripts/artkit/extract2.py      # V2 kit -> art-src/bully2 masters
+python3 -I scripts/artkit/build_bully.py --v2   # bully2 set (its own calibration.json and manifest guard)
 ```
 
 Needs Python 3 with Pillow, NumPy and SciPy.

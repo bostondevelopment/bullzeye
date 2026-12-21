@@ -22,14 +22,19 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'concepts/rig/art-src/bully'
-OUT = ROOT / 'concepts/rig/art/bully'
+V2 = '--v2' in sys.argv  # build the 'bully2' set: V1 parts plus the V2 kit's Batch 1 replacements
+SET = 'bully2' if V2 else 'bully'
+SRC = ROOT / f'concepts/rig/art-src/{SET}'
+OUT = ROOT / f'concepts/rig/art/{SET}'
 U = 1.75  # source pixels per rig unit
 parts = {}
 
 
 def ld(n):
-    return Image.open(SRC / f'{n}.png').convert('RGBA')
+    f = SRC / f'{n}.png'
+    if not f.exists():  # the V2 set only holds its replacements; everything else comes from the V1 masters
+        f = ROOT / 'concepts/rig/art-src/bully' / f'{n}.png'
+    return Image.open(f).convert('RGBA')
 
 
 def save(fname, im):
@@ -76,10 +81,31 @@ MOUTH_MAP = {'flat': 1, 'press': 0, 'smile': 7, 'smirk': 4, 'cheer': 2, 'grin': 
              'tongue': 2}
 EYE_S, BROW_S, MOUTH_S = 0.8, 0.8, 0.85
 M_EYE, M_BROW, M_MOUTH = at_head(95, 62), at_head(95, 38), at_head(133, 88)
+def eye_pair(left, right, ref):
+    """Compose two separate closed-eye images into one pair canvas matching the V1 eye pair (centres from the reference pair)."""
+    al = np.array(ref)[..., 3] > 40
+    cols = np.where(al.any(0))[0]
+    gap = np.where(np.diff(cols) > 3)[0]
+    split = cols[gap[0]] + 1 if len(gap) else ref.width // 2
+    cl, cr = (cols[0] + split) / 2, (split + cols[-1]) / 2
+    k = 0.62
+    canvas = Image.new('RGBA', ref.size, (0, 0, 0, 0))
+    for im, cx in ((left, cl), (right, cr)):
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        canvas.alpha_composite(im, (round(cx - im.width / 2), round(ref.height / 2 - im.height / 2)))
+    return canvas
+
+
+V2EYES = ('closed', 'happyclosed')
+if V2:
+    ref = ld('eyes_r0c0')
+    save('eyes_closed.webp', eye_pair(ld('v2_eyes_closed_l'), ld('v2_eyes_closed_r'), ref))
+    save('eyes_happyclosed.webp', eye_pair(ld('v2_eyes_blink_l'), ld('v2_eyes_blink_r'), ref))
+    EYE_MAP.update({'blink': 'closed', 'closed': 'closed', 'happyclosed': 'happyclosed', 'squeeze': 'closed'})
 for k, v in EYE_MAP.items():
-    im = ld(f'eyes_{v}')
+    im = Image.open(OUT / f'eyes_{v}.webp').convert('RGBA') if (V2 and v in V2EYES) else ld(f'eyes_{v}')
     add(f'face_eye_{k}', 'head', im, (im.width / 2, im.height / 2), M_EYE, 6, scale=EYE_S, group='head', anchor='eye', face='eye',
-        file=f'eyes_{v}.webp' if (OUT / f'eyes_{v}.webp').exists() else None)
+        file=f'eyes_{v}.webp' if (OUT / f'eyes_{v}.webp').exists() or (V2 and v in V2EYES) else None)
 for k, v in BROW_MAP.items():
     im = ld(f'brows_{v}')
     add(f'face_brow_{k}', 'head', im, (im.width / 2, im.height / 2), M_BROW, 7, scale=BROW_S, group='head', anchor='brow', face='brow',
@@ -94,46 +120,71 @@ add('hat', 'head', hat, (hat.width / 2, hat.height / 2), at_head(86, -8), 8, rot
 fea = ld('feather')
 add('feather', 'head', fea, (86, 78), at_head(60, -14), 9, group='head/feather')
 
-# ---------------------------------------------------------------------------------------------- arms: cut the bent arm in two
-arm = ld('arm_b')
-S, E, W = np.array([45.0, 14.0]), np.array([50.0, 52.0]), np.array([38.0, 90.0])
-d_up = (E - S) / np.linalg.norm(E - S)
-d_fo = (W - E) / np.linalg.norm(W - E)
-d_mid = (W - S) / np.linalg.norm(W - S)
-RAMP = 5.0
+if V2:
+    # V2 kit: genuinely straight arm segments and hand poses, so no cut is needed. Sprites lie along +x.
+    # One scale for both segments so each bone keeps its 28 u length.
+    AU, AF = ld('v2_arm_upper'), ld('v2_arm_fore')
+    SH_X, EL_X = 35.0, 34.0  # joint x in the sprites (shoulder; elbow)
+    UP_END = AU.width - 22.0  # elbow joint inside the upper sprite so the forearm's round end covers its cut end
+    ARM2_S = 28.0 * U / (UP_END - SH_X)
+    for who, zb in (('draw', 1), ('bow', 3)):
+        add(f'arm_{who}_upper', 'arms', AU, (SH_X, AU.height / 2), (0, 0), zb, scale=round(ARM2_S, 3), rot=0, file='arm_upper.webp')
+        add(f'arm_{who}_fore', 'arms', AF, (EL_X, AF.height / 2), (0, 0), zb + 1, scale=round(ARM2_S, 3), rot=0, file='arm_fore.webp')
+    save('arm_upper.webp', AU)
+    save('arm_fore.webp', AF)
+
+    # paws: the hand point is the glove centre (so a fist wraps the riser); the cuff trails back along the forearm
+    PAW_MAP = {'grip': 'v2_paw_grip', 'hook': 'v2_paw_hook', 'relaxed': 'v2_paw_relax', 'fist': 'v2_paw_grip', 'open': 'v2_paw_open',
+               'flat': 'v2_paw_flat', 'point': 'v2_paw_point'}
+    PAW_NUDGE = {'hook': (8, 0)}
+    for k, v in PAW_MAP.items():
+        im = ld(v)
+        a = np.array(im)
+        ys, xs = np.nonzero((a[..., 3] > 128) & (a[..., 0] < 150))
+        dx, dy = PAW_NUDGE.get(k, (0, 0))
+        add(f'paw_{k}', 'paws', im, (xs.mean() + dx, ys.mean() + dy), (0, 0), 1, scale=round(ARM2_S, 3), paw=k, follow=True)
+else:
+    # ---------------------------------------------------------------------------------------------- arms: cut the bent arm in two
+    arm = ld('arm_b')
+    S, E, W = np.array([45.0, 14.0]), np.array([50.0, 52.0]), np.array([38.0, 90.0])
+    d_up = (E - S) / np.linalg.norm(E - S)
+    d_fo = (W - E) / np.linalg.norm(W - E)
+    d_mid = (W - S) / np.linalg.norm(W - S)
+    RAMP = 5.0
 
 
-def cut(img, keep_fn):
-    a = np.array(img).astype(np.float32)
-    yy, xx = np.mgrid[: a.shape[0], : a.shape[1]]
-    a[..., 3] *= np.clip(keep_fn(xx + 0.5, yy + 0.5), 0, 1)
-    out = Image.fromarray(a.astype(np.uint8))
-    bb = out.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-    return out.crop(bb), bb
+    def cut(img, keep_fn):
+        a = np.array(img).astype(np.float32)
+        yy, xx = np.mgrid[: a.shape[0], : a.shape[1]]
+        a[..., 3] *= np.clip(keep_fn(xx + 0.5, yy + 0.5), 0, 1)
+        out = Image.fromarray(a.astype(np.uint8))
+        bb = out.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+        return out.crop(bb), bb
 
 
-def side(xx, yy, p, d):  # signed distance along d from point p
-    return (xx - p[0]) * d[0] + (yy - p[1]) * d[1]
+    def side(xx, yy, p, d):  # signed distance along d from point p
+        return (xx - p[0]) * d[0] + (yy - p[1]) * d[1]
 
 
-upper, bbu = cut(arm, lambda x, y: 1 - (side(x, y, E, d_mid) + RAMP) / (2 * RAMP))
-fore, bbf = cut(arm, lambda x, y: np.minimum((side(x, y, E, d_mid) + RAMP) / (2 * RAMP), 1 - (side(x, y, W, d_fo) + 1) / 3))
-ARM_S = 28.0 / (np.linalg.norm(E - S) / U)  # arm sprite scale so the upper bone is 28 u
-for who, zb in (('draw', 1), ('bow', 3)):
-    ang_u = math.degrees(math.atan2(*(E - S)[::-1]))
-    ang_f = math.degrees(math.atan2(*(W - E)[::-1]))
-    add(f'arm_{who}_upper', 'arms', upper, (S[0] - bbu[0], S[1] - bbu[1]), (0, 0), zb, scale=round(ARM_S, 3), rot=round(-ang_u, 2),
-        file='arm_upper.webp' if who == 'bow' else 'arm_upper.webp')
-    add(f'arm_{who}_fore', 'arms', fore, (E[0] - bbf[0], E[1] - bbf[1]), (0, 0), zb + 1, scale=round(ARM_S, 3), rot=round(-ang_f, 2),
-        file='arm_fore.webp')
-save('arm_upper.webp', upper)
-save('arm_fore.webp', fore)
+    upper, bbu = cut(arm, lambda x, y: 1 - (side(x, y, E, d_mid) + RAMP) / (2 * RAMP))
+    fore, bbf = cut(arm, lambda x, y: np.minimum((side(x, y, E, d_mid) + RAMP) / (2 * RAMP), 1 - (side(x, y, W, d_fo) + 1) / 3))
+    ARM_S = 28.0 / (np.linalg.norm(E - S) / U)  # arm sprite scale so the upper bone is 28 u
+    for who, zb in (('draw', 1), ('bow', 3)):
+        ang_u = math.degrees(math.atan2(*(E - S)[::-1]))
+        ang_f = math.degrees(math.atan2(*(W - E)[::-1]))
+        add(f'arm_{who}_upper', 'arms', upper, (S[0] - bbu[0], S[1] - bbu[1]), (0, 0), zb, scale=round(ARM_S, 3), rot=round(-ang_u, 2),
+            file='arm_upper.webp' if who == 'bow' else 'arm_upper.webp')
+        add(f'arm_{who}_fore', 'arms', fore, (E[0] - bbf[0], E[1] - bbf[1]), (0, 0), zb + 1, scale=round(ARM_S, 3), rot=round(-ang_f, 2),
+            file='arm_fore.webp')
+    save('arm_upper.webp', upper)
+    save('arm_fore.webp', fore)
 
-# paws: all authored as fists / mitts, no open hand or flat hand exists in the kit
-PAW_MAP = {'grip': 'paw_f', 'hook': 'paw_a', 'relaxed': 'paw_b', 'fist': 'paw_c', 'open': 'paw_d', 'flat': 'paw_e'}
-for k, v in PAW_MAP.items():
-    im = ld(v)
-    add(f'paw_{k}', 'paws', im, (im.width * 0.38, im.height * 0.5), (0, 0), 1, scale=0.95, paw=k)
+    # paws: all authored as fists / mitts, no open hand or flat hand exists in the kit
+    PAW_MAP = {'grip': 'paw_f', 'hook': 'paw_a', 'relaxed': 'paw_b', 'fist': 'paw_c', 'open': 'paw_d', 'flat': 'paw_e'}
+    for k, v in PAW_MAP.items():
+        im = ld(v)
+        add(f'paw_{k}', 'paws', im, (im.width * 0.38, im.height * 0.5), (0, 0), 1, scale=0.95, paw=k)
+
 
 # ---------------------------------------------------------------------------------------------- bow, arrows
 bow = ld('bow')
@@ -146,14 +197,19 @@ add('bow_limb_lower', 'bow', bot, (53, 7), (0, 0), 2, scale=BS, role='limbLower'
 gw = ld('grip_wrap')
 add('bow_riser', 'bow', gw, (gw.width / 2, gw.height / 2), (0, 0), 3, scale=BS, role='riser')
 
-fl = ld('arrow_flight')
-add('arrow_flight', 'arrow', fl, (fl.width - 3, 14), (0, 0), 1, scale=0.91, role='flight')
-STUCK_X = 64
+if V2:
+    fl = ld('v2_arrow_flight')
+    SC, STUCK_X, tipy, FADE = 70 * U / fl.width, 112, fl.height / 2, 10.0  # keep the arrow 70 u long
+    add('arrow_flight', 'arrow', fl, (fl.width - 4, tipy), (0, 0), 1, scale=round(SC, 3), role='flight')
+else:
+    fl = ld('arrow_flight')
+    SC, STUCK_X, tipy, FADE = 0.91, 64, 14, 6.0
+    add('arrow_flight', 'arrow', fl, (fl.width - 3, 14), (0, 0), 1, scale=0.91, role='flight')
 st = fl.crop((0, 0, STUCK_X, fl.height))
 a = np.array(st).astype(np.float32)
-a[..., 3] *= np.clip((STUCK_X - np.arange(STUCK_X)) / 6.0, 0, 1)[None, :]
+a[..., 3] *= np.clip((STUCK_X - np.arange(STUCK_X)) / FADE, 0, 1)[None, :]
 st = Image.fromarray(a.astype(np.uint8))
-add('arrow_stuck', 'arrow', st, (STUCK_X - 1, 14), (0, 0), 2, scale=0.91, role='stuck')
+add('arrow_stuck', 'arrow', st, (STUCK_X - 1, tipy), (0, 0), 2, scale=round(SC, 3), role='stuck')
 
 # ---------------------------------------------------------------------------------------------- target, scenery
 tg = ld('target')
@@ -170,7 +226,7 @@ for tod in ('day', 'night'):
 # bird strip: five 40 u cells (sit, four flap frames); art has two bird poses
 CELL = int(40 * U)
 sheet = Image.new('RGBA', (CELL * 5, CELL), (0, 0, 0, 0))
-poses = [ld('bird_a'), ld('bird_b'), ld('bird_a'), ld('bird_b'), ld('bird_a')]
+poses = [ld('v2_bird_4')] + [ld(f'v2_bird_{i}') for i in (1, 2, 3, 4)] if V2 else [ld('bird_a'), ld('bird_b'), ld('bird_a'), ld('bird_b'), ld('bird_a')]
 for i, b in enumerate(poses):
     k = min((CELL - 6) / b.width, (CELL - 6) / b.height)
     b = b.resize((round(b.width * k), round(b.height * k)), Image.LANCZOS)
@@ -180,7 +236,7 @@ add('bird_sheet', 'bird', sheet, (0, 0), (292, 61), 1)
 # ---------------------------------------------------------------------------------------------- manifest
 manifest = {
     'version': 2,
-    'note': 'Approved-art set built by scripts/artkit/build_bully.py from docs/bullzeye_art_kit. Calibrations are authored; refine in pivot-tool.html.',
+    'note': 'Approved-art set built by scripts/artkit/build_bully.py' + (' --v2 from kit V1 + V2 Batch 1' if V2 else ' from kit V1') + '. Calibrations are authored; refine in pivot-tool.html.',
     'unit': U,
     'stage': {'w': 400, 'h': 330},
     'origin': [30, 50],
