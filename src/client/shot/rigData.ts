@@ -83,3 +83,14 @@ export function scaleCharacter(m: RigData, k: number): RigData {
   }
   return c;
 }
+
+/** A copy with the target, its stand, the rock beside it and the bird moved `d` stage units to the right. */
+export function shiftTarget(m: RigData, d: number): RigData {
+  if (d === 0) return m;
+  const c: RigData = structuredClone(m);
+  c.board.center = [c.board.center[0] + d, c.board.center[1]];
+  for (const p of Object.values(c.parts)) {
+    if (p.container === 'stand' || p.container === 'board' || p.container === 'bird') p.pos = [p.pos[0] + d, p.pos[1]];
+  }
+  return c;
+}

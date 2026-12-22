@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import type { Shot } from '../../domain/placement';
-import { Card, Progress } from '../components/chrome';
+import { Progress } from '../components/chrome';
 import { Legend } from '../components/legend';
 import { ShotScene } from '../components/ShotScene';
 
@@ -12,21 +12,28 @@ export interface PlayScreenProps {
   /** The arrow for this question has arrived. Kept by App, so the header score can wait for it too. */
   landed: boolean;
   onLand(turn: number): void;
-  /** What sits under the picture. `landed` says the arrow has arrived. */
+  /** What goes in the panel under the scene. `landed` says the arrow has arrived. */
   children(landed: boolean): ComponentChildren;
 }
 
-/** A question from start to finish. Bully's picture stays up the whole round; only the part below it changes. */
+/**
+ * A question from start to finish: the world (Bully, his target and the legend) above, and one panel below that holds the
+ * question and then its result. The world stays up the whole round and keeps its size; only the panel's content changes.
+ */
 export function PlayScreen(p: PlayScreenProps) {
   const { landed } = p;
   return (
-    <>
-      <Progress answered={p.answered} total={p.total} current={p.shot === null} />
-      <Card labelledBy="qh" class={p.shot ? 'play revealing' : 'play asking'}>
+    <section class={p.shot ? 'play revealing' : 'play asking'} aria-labelledby="qh">
+      <div class="arena">
         <ShotScene turn={p.answered} shot={p.shot} landed={landed} onLand={p.onLand} />
         <Legend hit={landed && p.shot ? p.shot.ring : null} perfect={p.shot?.perfect === true} />
-        {p.children(landed)}
-      </Card>
-    </>
+      </div>
+      <div class="panel-zone">
+        <div class="panel card">
+          <Progress answered={p.answered} total={p.total} current={p.shot === null} />
+          {p.children(landed)}
+        </div>
+      </div>
+    </section>
   );
 }

@@ -365,11 +365,21 @@ test.describe('layout of the reveal', () => {
     await openDaily(page);
     await lockSlider(page);
     await shotSettled(page);
-    const stage = await page.locator('.stage').boundingBox();
     const caption = await page.locator('.callout').boundingBox();
-    if (!stage || !caption) throw new Error('nothing drawn');
-    // the stand's feet end at 298, in a picture that runs from 4 to 306
-    expect(caption.y).toBeGreaterThanOrEqual(stage.y + (stage.height * 294) / 302 - 1);
+    if (!caption) throw new Error('nothing drawn');
+    // whether it hangs under the picture (small screens) or stands in the grass (large ones), it is clear of the target and its stand
+    const parts = await page
+      .locator('.scene image[href*="board_face"], .scene image[href*="stand_"]')
+      .evaluateAll((es) => es.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+    expect(parts.length).toBeGreaterThan(0);
+    for (const r of parts) {
+      const apart =
+        caption.x >= r.right ||
+        caption.x + caption.width <= r.left ||
+        caption.y >= r.bottom ||
+        caption.y + caption.height <= r.top;
+      expect(apart).toBe(true);
+    }
     const eyebrow = await page.locator('.eyebrow').boundingBox();
     expect(caption.y + caption.height).toBeLessThanOrEqual(eyebrow?.y ?? 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -424,5 +434,45 @@ test.describe('interface art', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Settings' })).toBeHidden();
     await expect(button).toBeFocused();
+  });
+});
+
+test.describe('the immersive layout', () => {
+  const inView = (page: Page, selector: string) =>
+    page.locator(selector).evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+    });
+
+  test('a laptop answers and reads the result without scrolling, with the archer and target far apart', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await openDaily(page);
+    await expect(shot(page)).toHaveAttribute('data-art', 'ready');
+    for (const s of ['.stage', 'h2', 'input[type=range]', '#lock']) expect(await inView(page, s)).toBe(true);
+    const box = await page.locator('.scene').getAttribute('viewBox');
+    const width = Number(box?.split(' ')[2]);
+    expect(width).toBeGreaterThan(700); // the scene widens instead of being stretched
+    await lockSlider(page);
+    await shotSettled(page);
+    expect(await page.evaluate(() => scrollY)).toBe(0); // nothing scrolled away from the shot
+    for (const s of ['.stage', '.scoreline', '.trio', '.rulerbox', '.fact', '.tier.on', '.actions.stay button']) {
+      expect(await inView(page, s)).toBe(true);
+    }
+  });
+
+  test('resizing during the flight still lands the same arrow', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openDaily(page);
+    await lockSlider(page);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await shotSettled(page);
+    const ring = await shot(page).getAttribute('data-ring');
+    expect(ring).toBeTruthy();
+    await expect(page.locator('.tier.on')).toHaveAttribute('data-ring', ring ?? '');
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await expect(shot(page)).toHaveAttribute('data-ring', ring ?? '');
+    await expect(page.locator('.scene .offby, .scene .cr').first()).toBeAttached();
   });
 });

@@ -2,7 +2,8 @@ import type { Shot } from '../../domain/placement';
 import { clamp, D2R, easeInOut, easeOut, el, lerp, type Point, rng } from './math';
 import { blend, createPoser, linger, type Moment } from './poses';
 import { buildRig, type Pose, type Rig } from './rig';
-import { RIG, type RigData, scaleCharacter, type Theme } from './rigData';
+import { RIG, type RigData, scaleCharacter, shiftTarget, type Theme } from './rigData';
+import { layoutFor } from './sceneLayout';
 
 export { loadArt } from './assets';
 
@@ -46,6 +47,8 @@ export interface SceneOptions {
   narrow: boolean;
   /** No movement: Bully stands still, and shots show their result at once. */
   reduced: boolean;
+  /** Width of the scene in stage units (400 to 800). Wider puts the target farther from Bully. */
+  width?: number;
 }
 
 export interface ShotOptions {
@@ -79,9 +82,16 @@ const RETURN = 420;
  */
 export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   const k = o.narrow ? RIG.mobile.charScale : 1;
-  const m = scaleCharacter(RIG, k);
+  const layout = layoutFor(o.width ?? 400, RIG.board.center[0]);
+  const m = shiftTarget(scaleCharacter(RIG, k), layout.shift);
   const root = el('g', {}, svg);
   const rig = buildRig(root, m, o.theme);
+  const { env } = layout;
+  if (env.scale !== 1)
+    rig.env.setAttribute(
+      'transform',
+      `translate(${env.x.toFixed(2)} ${env.y.toFixed(2)}) scale(${env.scale.toFixed(4)})`,
+    );
   const poser = createPoser(m, k);
   const tipX = m.bow.nockRest + m.bow.arrowLen;
 
@@ -155,7 +165,10 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
     wait,
     shoot(options) {
       shot?.destroy();
-      shot = startShot({ rig, m, poser, narrow: o.narrow, start: current, show }, options);
+      shot = startShot(
+        { rig, m, poser, narrow: o.narrow, shift: layout.shift, spread: layout.spread, start: current, show },
+        options,
+      );
       waited = 0;
       if (reduced) cancelAnimationFrame(raf);
       else run();
@@ -184,6 +197,9 @@ interface Stage {
   m: RigData;
   poser: ReturnType<typeof createPoser>;
   narrow: boolean;
+  /** How far the target was moved right, and how wide the scene is (0 to 1). */
+  shift: number;
+  spread: number;
   /** The pose the shot begins from. */
   start: Pose;
   show(p: Pose): void;
@@ -197,7 +213,7 @@ interface ShotRun {
 }
 
 /** One shot, from raising the bow to the settled result. */
-function startShot({ rig, m, poser, narrow, start, show }: Stage, o: ShotOptions): ShotRun {
+function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage, o: ShotOptions): ShotRun {
   const { shot } = o;
   const { grip, pose } = poser;
   const [cx, cy] = m.board.center;
@@ -208,7 +224,7 @@ function startShot({ rig, m, poser, narrow, start, show }: Stage, o: ShotOptions
   // ---- the shot
   const inGround = shot.ring === 'off' && !shot.high;
   const flyBy = shot.ring === 'off' && shot.high;
-  const hit = inGround ? GROUND : { x: cx + shot.x * R, y: cy + shot.y * R };
+  const hit = inGround ? { x: GROUND.x + shift, y: GROUND.y } : { x: cx + shot.x * R, y: cy + shot.y * R };
   const aim = clamp(Math.atan2(hit.y - grip.y, hit.x - grip.x), -14 * D2R, 14 * D2R);
   const dir = { x: Math.cos(aim), y: Math.sin(aim) };
   const tip = { x: grip.x + (nockX(1) + L) * dir.x, y: grip.y + (nockX(1) + L) * dir.y };
@@ -219,7 +235,8 @@ function startShot({ rig, m, poser, narrow, start, show }: Stage, o: ShotOptions
   const endLen = Math.hypot(hit.x - ctrl.x, hit.y - ctrl.y) || 1;
   const end = { x: (hit.x - ctrl.x) / endLen, y: (hit.y - ctrl.y) / endLen };
   const endAngle = Math.atan2(end.y, end.x);
-  const flight = flyBy ? FLIGHT * 1.45 : FLIGHT;
+  // a longer range takes a little longer, so the arrow is still easy to follow
+  const flight = (flyBy ? FLIGHT * 1.45 : FLIGHT) * (1 + 0.45 * spread);
   const past = flyBy ? 1.9 : 1; // how far along its path the arrow goes; above 1 it flies on past the target
   const impactAt = RELEASE + flight;
   const endAt = impactAt + SETTLE;
@@ -269,7 +286,7 @@ function startShot({ rig, m, poser, narrow, start, show }: Stage, o: ShotOptions
     const label = el(
       'text',
       {
-        x: Math.min(hit.x + 4, narrow ? 352 : 366),
+        x: Math.min(hit.x + 4, (narrow ? 352 : 366) + shift),
         y: hit.y + (hit.y < cy ? -12 : 20),
         'text-anchor': 'middle',
         class: 'offby',

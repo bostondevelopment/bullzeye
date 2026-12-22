@@ -25,45 +25,53 @@ export function RevealScreen(p: RevealScreenProps) {
   const { view: v, receipt: r, shot, landed } = p;
   const note = roundingNote(shot.accuracy);
   return (
-    <>
-      <p class="eyebrow">
-        Question {p.answered} of {p.total} · {p.question.short}
-      </p>
-      <h2 id="qh" tabIndex={-1}>
-        {p.presentation.prompt}
-      </h2>
+    <div class="reveal-grid">
+      <div class="q">
+        <p class="eyebrow">
+          Question {p.answered} of {p.total} · {p.question.short}
+        </p>
+        <h2 id="qh" tabIndex={-1}>
+          {p.presentation.prompt}
+        </h2>
+      </div>
       <div class={landed ? 'answer' : 'answer pending'}>
-        <p class="scoreline">
-          <CountUp to={r.score.total} run={landed} />
-          <span>
-            Accuracy {r.score.accuracy} · Crowd bonus {r.score.bonus}
-          </span>
-        </p>
-        <p class="verdict">
-          {verdict(v.guess, v.truth)} {crowdLine(shot)}
-        </p>
-        {note && <p class="note">{note}</p>}
-        <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} crowd={v.crowd} />
-        <dl class="trio">
-          <div class="t">
-            <dt>Truth</dt>
-            <dd>{fmt(v.truth)}</dd>
-          </div>
-          <div class="y">
-            <dt>You</dt>
-            <dd>{fmt(v.guess)}</dd>
-          </div>
-          <div class="c">
-            <dt>Crowd median</dt>
-            <dd>{fmt(v.crowd.median)}</dd>
-          </div>
-        </dl>
-        <p class="fact">{v.fact}</p>
+        <div class="score">
+          <p class="scoreline">
+            <CountUp to={r.score.total} run={landed} />
+            <span>
+              Accuracy {r.score.accuracy} · Crowd bonus {r.score.bonus}
+            </span>
+          </p>
+          <p class="verdict">
+            {verdict(v.guess, v.truth)} {crowdLine(shot)}
+          </p>
+          {note && <p class="note">{note}</p>}
+        </div>
+        <div class="rulerbox">
+          <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} crowd={v.crowd} />
+        </div>
+        <div class="side">
+          <dl class="trio">
+            <div class="t">
+              <dt>Truth</dt>
+              <dd>{fmt(v.truth)}</dd>
+            </div>
+            <div class="y">
+              <dt>You</dt>
+              <dd>{fmt(v.guess)}</dd>
+            </div>
+            <div class="c">
+              <dt>Crowd median</dt>
+              <dd>{fmt(v.crowd.median)}</dd>
+            </div>
+          </dl>
+          <p class="fact">{v.fact}</p>
+        </div>
       </div>
       <div class="actions stay">
         <Button onClick={p.onNext}>{p.answered >= p.total ? 'See results' : 'Next question'}</Button>
       </div>
-    </>
+    </div>
   );
 }
 

@@ -1,0 +1,4 @@
+# BullzEye V6 immersive layout supplement
+Reference contains the two supplied current screenshots and the previously approved wide visual direction. Layouts contains four proposed wireframes in PNG and editable self-contained SVG. The SVGs embed existing V5 scenery and V6 UI source images for context; they are design references, not production assets. Bully is a labeled placement proxy and target is schematic. No new calibrated sprites or widescreen background are supplied. The wide crop is provisional and must be checked against actual ground geometry. Use the existing production artwork rather than copying these mockups into the runtime bundle.
+
+Read CLAUDE_PROMPT.md and layout_contract.json. Coordinates are suggested normalized anchors, not fixed requirements. Desktop stage and panel heights should be derived from content and viewport. Mobile can scroll when necessary.

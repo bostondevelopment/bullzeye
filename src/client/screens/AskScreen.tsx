@@ -38,28 +38,34 @@ export function AskScreen(p: AskScreenProps) {
   };
 
   return (
-    <>
-      <p class="eyebrow">
-        Question {p.index + 1} of {p.total}
-      </p>
-      <h2 id="qh" tabIndex={-1}>
-        {p.presentation.prompt}
-      </h2>
-      <div class="readout">
-        <output aria-live="polite">{fmt(sig3(p.estimate))}</output>
-        <span class="unit">{p.presentation.unit}</span>
+    <div class="ask-grid">
+      <div class="q">
+        <p class="eyebrow">
+          Question {p.index + 1} of {p.total}
+        </p>
+        <h2 id="qh" tabIndex={-1}>
+          {p.presentation.prompt}
+        </h2>
       </div>
-      <p class="words">{words(p.estimate)}</p>
-      <AskRuler
-        ruler={p.presentation.ruler}
-        position={position}
-        label={`Your estimate in ${p.presentation.unit}`}
-        onChange={(position) => {
-          setText('');
-          setError(null);
-          p.onSlider(position);
-        }}
-      />
+      <div class="guess">
+        <div class="readout">
+          <output aria-live="polite">{fmt(sig3(p.estimate))}</output>
+          <span class="unit">{p.presentation.unit}</span>
+        </div>
+        <p class="words">{words(p.estimate)}</p>
+      </div>
+      <div class="rulerbox">
+        <AskRuler
+          ruler={p.presentation.ruler}
+          position={position}
+          label={`Your estimate in ${p.presentation.unit}`}
+          onChange={(position) => {
+            setText('');
+            setError(null);
+            p.onSlider(position);
+          }}
+        />
+      </div>
       <div class="entry">
         <label for="typed">Or type a number</label>
         <div class="entryrow">
@@ -93,6 +99,6 @@ export function AskScreen(p: AskScreenProps) {
           {error ?? p.notice ?? ''}
         </p>
       </div>
-    </>
+    </div>
   );
 }

@@ -47,7 +47,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const layers: Record<string, SVGElement> = {};
   for (const name of [...m.layers.filter((l) => l !== 'fx')]) layers[name] = el('g', {}, root);
   // One flat translucent wash at night, under the effects, so character and scenery share the same light.
-  const wash = el('rect', { x: -400, y: 0, width: 1200, height: 330, fill: m.nightWash.color }, root);
+  const wash = el('rect', { x: -1000, y: -200, width: 3000, height: 800, fill: m.nightWash.color }, root);
   wash.setAttribute('opacity', String(m.nightWash.opacity));
   const fx = el('g', {}, root);
   const layer = (name: string) => layers[name] as SVGElement;
@@ -295,6 +295,8 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     apply,
     arrow,
     board: layer('board'),
+    /** The scenery layer, so a wide scene can scale it to cover. */
+    env: layer('env'),
     fx,
     /** The other theme's images must already be loaded. */
     setTheme(t: Theme) {

@@ -15,7 +15,8 @@
       "!**/bullzeye_art_kit_v4",
       "!**/bullzeye_art_kit_v5",
       "!**/bullzeye_art_kit_v6",
-      "!**/bullzeye_art_kit_v6_chatgpt"
+      "!**/bullzeye_art_kit_v6_chatgpt",
+      "!**/bullzeye_v6_immersive"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },

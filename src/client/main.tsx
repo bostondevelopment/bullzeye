@@ -18,4 +18,9 @@ if (import.meta.env.VITE_COMPARE) {
     document.documentElement.dataset.skin = skin;
   }
 }
+// When a phone's keyboard opens it shrinks the visible area: keep the field being typed in, and the button after it, in sight.
+window.visualViewport?.addEventListener('resize', () => {
+  const field = document.activeElement;
+  if (field instanceof HTMLInputElement && field.type !== 'range') field.scrollIntoView({ block: 'center' });
+});
 render(<App api={createAppApi()} />, root);

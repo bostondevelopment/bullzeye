@@ -2,8 +2,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { describeShot, type Shot } from '../../domain/placement';
 import { loadShot, type ShotModule, shotIfReady } from '../shot/loader';
 import type { Scene } from '../shot/scene';
+import { layoutFor, MAX_WIDTH, MIN_WIDTH } from '../shot/sceneLayout';
 import { useMedia, useReducedMotion, useTheme } from '../state/useMedia';
 import { PlainTarget } from './target';
+
+/** The scene's width in stage units for a stage of this shape, in steps of 20 so small resizes do not rebuild it. */
+export function sceneWidthFor(w: number, h: number): number {
+  if (!(w > 0 && h > 0)) return MIN_WIDTH;
+  const units = (302 * w) / h;
+  return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(units / 20) * 20));
+}
+/** A resize settles for this long before the scene is rebuilt at its new width. */
+const RESIZE_MS = 160;
 
 /** How long a shot waits for art that is still downloading before it uses the plain target instead. */
 const PATIENCE_MS = 1200;
@@ -28,6 +38,8 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
   const [mod, setMod] = useState<ShotModule | null>(() => shotIfReady(theme) ?? null);
   const [plain, setPlain] = useState(false);
   const [settledTurn, setSettledTurn] = useState(0);
+  /** Scene width in stage units, measured from the stage; null until measured. */
+  const [width, setWidth] = useState<number | null>(null);
   const onLand = useRef(props.onLand);
   onLand.current = props.onLand;
 
@@ -70,17 +82,39 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
     onLand.current(turn);
   }, [plain, asking, turn]);
 
-  // Build the scene. Crossing the phone breakpoint rebuilds it.
+  // Measure the stage now, and again (after a pause) whenever it changes shape.
   useLayoutEffect(() => {
-    if (!mod || plain || !svg.current) return;
+    const box = stage.current;
+    if (!box) return;
+    const measure = () => {
+      const r = box.getBoundingClientRect();
+      setWidth(sceneWidthFor(r.width, r.height));
+    };
+    measure();
+    if (typeof ResizeObserver !== 'function') return;
+    let timer = 0;
+    const watch = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(measure, RESIZE_MS);
+    });
+    watch.observe(box);
+    return () => {
+      clearTimeout(timer);
+      watch.disconnect();
+    };
+  }, []);
+
+  // Build the scene. Crossing the phone breakpoint, or a new width, rebuilds it; a shot in flight then shows its result.
+  useLayoutEffect(() => {
+    if (!mod || plain || !svg.current || width === null) return;
     const drawable = shotIfReady(theme) ? theme : theme === 'day' ? 'night' : 'day';
-    const s = mod.createScene(svg.current, { theme: drawable, narrow, reduced });
+    const s = mod.createScene(svg.current, { theme: drawable, narrow, reduced, width });
     scene.current = s;
     return () => {
       scene.current = null;
       s.destroy();
     };
-  }, [mod, narrow, plain]);
+  }, [mod, narrow, plain, width]);
 
   // Wait, or shoot. Runs after the build above, so a rebuilt scene picks up where the old one was.
   const latest = useRef<Scene | null>(null);
@@ -101,7 +135,7 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
       onImpact: () => onLand.current(turn),
       onSettled: () => setSettledTurn(turn),
     });
-  }, [mod, narrow, plain, asking, turn]);
+  }, [mod, narrow, plain, width, asking, turn]);
 
   // After typing on a phone the page may be scrolled past the picture.
   useLayoutEffect(() => {
@@ -147,7 +181,15 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
           <PlainTarget shot={shot} label={label} />
         ) : (
           // biome-ignore lint/a11y/useKeyWithClickEvents: a shortcut for the Skip button beside it
-          <svg ref={svg} class="scene" viewBox="0 4 400 302" role="img" aria-label={label} onClick={skip} />
+          <svg
+            ref={svg}
+            class="scene"
+            viewBox={`${layoutFor(width ?? MIN_WIDTH).x0.toFixed(2)} 4 ${width ?? MIN_WIDTH} 302`}
+            preserveAspectRatio="xMidYMax slice"
+            role="img"
+            aria-label={label}
+            onClick={skip}
+          />
         )}
         {(state === 'playing' || state === 'waiting') && !landed && (
           <button type="button" class="skip" onClick={skip}>

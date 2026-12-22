@@ -41,7 +41,7 @@ export function App(props: { api: GameApi }) {
   return (
     <>
       <div class="backdrop" aria-hidden="true" />
-      <div class="wrap">
+      <div class={s.phase === 'ask' || s.phase === 'reveal' ? 'wrap playing' : 'wrap'}>
         <header class="top">
           <Logo />
           <Signs score={shownScore} streak={game.streak} />

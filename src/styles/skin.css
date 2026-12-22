@@ -171,14 +171,6 @@
   border-radius: 22px;
   box-shadow: 0 10px 28px var(--panel-shadow);
 }
-.card .shot {
-  margin-bottom: 36px;
-  border-radius: 6px 6px 0 0;
-  overflow: visible;
-}
-.card .stage {
-  border-radius: 6px 6px 0 0;
-}
 
 /* the accuracy legend: a wooden tray of medals. The ring the arrow hit lights up in gold */
 .legend-tray {
@@ -487,22 +479,6 @@
   font-weight: 800;
 }
 
-/* while answering the question comes first: the legend arrives with the shot, unless the screen is tall enough for both */
-.card.asking .legend-tray {
-  display: none;
-}
-.card.asking .shot {
-  margin-bottom: 16px;
-}
-@media (min-width: 561px) and (min-height: 1040px) {
-  .card.asking .legend-tray {
-    display: grid;
-  }
-  .card.asking .shot {
-    margin-bottom: 36px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tier.on .medal,
   .tier.on::after {
@@ -573,9 +549,6 @@
   /* the eyebrow already says which question this is */
   .progress {
     display: none;
-  }
-  .stage {
-    --below: 460px;
   }
   .tl-k {
     font-size: 11px;
