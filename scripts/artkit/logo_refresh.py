@@ -30,7 +30,7 @@ def webp(src, name, width):
 
 
 # Masters, kept exactly as delivered.
-masters = ['logo.png', 'logo-no-tagline.png', 'mark.png', 'social.png']
+masters = ['logo.png', 'logo-no-tagline.png', 'mark.png']
 for m in masters:
     shutil.copyfile(f'{KIT}/{m}', f'{MAST}/{m}')
 
@@ -45,9 +45,10 @@ for src, name, w in jobs:
     size, b = webp(src, name, w)
     print(f'ui_{name}.webp  {size[0]}x{size[1]}  {b:,} bytes')
 
-# Browser icons and the sharing card are served as they are, from public/.
+# Browser icons are served as they are, from public/. The sharing card is not here: it comes
+# from the social-preview kit, whose optimised JPEG is the one public card (see index.html).
 # 16 and 48 are not copied: favicon.ico already carries both, and a second, competing set of
 # links for the same sizes is how browsers end up picking the wrong one.
-for f in ['favicon.ico', 'mark-32.png', 'apple-touch-icon.png', 'social.png']:
+for f in ['favicon.ico', 'mark-32.png', 'apple-touch-icon.png']:
     shutil.copyfile(f'{KIT}/{f}', f'{PUB}/{f}')
     print(f'public/{f}  {os.path.getsize(f"{PUB}/{f}"):,} bytes')

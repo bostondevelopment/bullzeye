@@ -1,0 +1,26 @@
+{
+  "brand": "BullzEye",
+  "tagline": "Aim to Be Right",
+  "assets": [
+    {
+      "file": "social-preview-master.png",
+      "role": "master",
+      "width": 1200,
+      "height": 630,
+      "mode": "RGB",
+      "mime_type": "image/png",
+      "bytes": 1401100,
+      "sha256": "de59db5b154393708f6adc8d7ee35c2548fea6ae4317b0fcf5a8b6040bf2d1b1"
+    },
+    {
+      "file": "bullzeye-social-v1.jpg",
+      "role": "recommended_public_preview",
+      "width": 1200,
+      "height": 630,
+      "mode": "RGB",
+      "mime_type": "image/jpeg",
+      "bytes": 407090,
+      "sha256": "c6d88bbe01edf9e5539575ace59352918d374796d7160b8ee24eb8bc3834fb88"
+    }
+  ]
+}

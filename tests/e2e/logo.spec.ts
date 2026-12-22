@@ -66,6 +66,8 @@ test.describe('the painted sign', () => {
   });
 });
 
+/* The sharing card and the rest of the unfurl metadata are covered in metadata.spec.ts, which
+   reads the document over HTTP the way the apps that unfurl links do. */
 test.describe('the sign away from the page', () => {
   test('the browser icons are declared once each and are really there', async ({ page }) => {
     await openDaily(page);
@@ -77,16 +79,5 @@ test.describe('the sign away from the page', () => {
       const res = await page.request.get(icon.href);
       expect(res.status(), `${icon.href} should be served`).toBe(200);
     }
-  });
-
-  test('a shared link carries the sharing card, at an address a crawler can resolve', async ({ page }) => {
-    await openDaily(page);
-    const meta = async (sel: string) => page.locator(sel).first().getAttribute('content');
-    // Absolute, because a crawler has no page to resolve a relative one against.
-    expect(await meta('meta[property="og:image"]')).toMatch(/^https:\/\/.+\/social\.png$/);
-    expect(await meta('meta[property="og:image:width"]')).toBe('1200');
-    expect(await meta('meta[property="og:image:height"]')).toBe('630');
-    expect(await meta('meta[property="og:image:alt"]')).toContain('Aim to Be Right');
-    expect(await meta('meta[name="twitter:card"]')).toBe('summary_large_image');
   });
 });

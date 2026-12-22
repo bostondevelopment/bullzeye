@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BullzEye</title>
-    <meta name="description" content="A daily estimation game: five questions with a number for an answer, and Bully the archer shoots for each guess." />
+    <title>BullzEye — Aim to Be Right</title>
+    <meta name="description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
+    <link rel="canonical" href="https://bostondevelopment.github.io/bullzeye/" />
 
     <!--
       Icons are relative, so they resolve under the project Pages path (/bullzeye/) as well as at
@@ -15,16 +16,33 @@
     <link rel="icon" href="mark-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
 
-    <!-- Sharing. The image has to be absolute: a crawler resolves it against nothing. -->
-    <meta property="og:title" content="BullzEye" />
-    <meta property="og:description" content="A daily estimation game: five questions, one arrow each. How close can you get?" />
+    <!--
+      How the link unfurls in Slack, Messages, LinkedIn and the rest.
+
+      These have to be in the document as it is served: the apps that read them do not run the
+      page's JavaScript, and they never see a #fragment, so the entry document carries the lot.
+      The addresses are absolute and spelled out rather than built from the base path, because a
+      crawler has no page to resolve a relative one against. There is one card, the optimised
+      JPEG; the PNG it came from is kept as a master under docs/art-v6/masters and is deliberately
+      not served, so nothing can pick the wrong one.
+    -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BullzEye" />
+    <meta property="og:title" content="BullzEye — Aim to Be Right" />
+    <meta property="og:description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
     <meta property="og:url" content="https://bostondevelopment.github.io/bullzeye/" />
-    <meta property="og:image" content="https://bostondevelopment.github.io/bullzeye/social.png" />
+    <meta property="og:image" content="https://bostondevelopment.github.io/bullzeye/bullzeye-social-v1.jpg" />
+    <meta property="og:image:secure_url" content="https://bostondevelopment.github.io/bullzeye/bullzeye-social-v1.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bully, a bull archer in a green cap, drawing a bow beside a target on the range, under the BullzEye sign reading Aim to Be Right" />
+    <meta property="og:image:alt" content="Bully the bull archer stands beside a large target with a bullseye hit in a sunny woodland range, beneath the BullzEye logo." />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BullzEye — Aim to Be Right" />
+    <meta name="twitter:description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
+    <meta name="twitter:image" content="https://bostondevelopment.github.io/bullzeye/bullzeye-social-v1.jpg" />
+    <meta name="twitter:image:alt" content="Bully the bull archer stands beside a large target with a bullseye hit in a sunny woodland range, beneath the BullzEye logo." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
