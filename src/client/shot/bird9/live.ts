@@ -98,13 +98,7 @@ export function repertoireFor(side: Side, at: Point): Repertoire {
  * landing and the whole flight set managed to sit unplayed outside the lab.
  */
 export function warmWaves(side: Side, rep: Repertoire): string[][] {
-  return [
-    GROUPS.perch(side),
-    GROUPS.idle(side),
-    GROUPS.shuffle(),
-    framesOf(rep.leaving),
-    framesOf(rep.returning),
-  ];
+  return [GROUPS.perch(side), GROUPS.idle(side), GROUPS.shuffle(), framesOf(rep.leaving), framesOf(rep.returning)];
 }
 
 export function buildLiveBird(parent: Element, at: Point, side: Side = 'right'): LiveBird {

@@ -16,13 +16,13 @@ Nothing has been deployed.
 
 All 87 supplied files were checked against `manifest.json` before anything was built.
 
-| Check | Result |
-| --- | --- |
-| Files present | 87 / 87 |
-| SHA-256 vs manifest | 87 / 87 match |
-| Canvas sizes and alpha bounds vs manifest | all match |
-| Frames touching a canvas edge (clipping) | **0** |
-| V7 flight PNGs byte-identical to the approved set | **28 / 28** |
+| Check                                             | Result        |
+| ------------------------------------------------- | ------------- |
+| Files present                                     | 87 / 87       |
+| SHA-256 vs manifest                               | 87 / 87 match |
+| Canvas sizes and alpha bounds vs manifest         | all match     |
+| Frames touching a canvas edge (clipping)          | **0**         |
+| V7 flight PNGs byte-identical to the approved set | **28 / 28**   |
 
 The 28 retained V7 flight frames are genuinely untouched — byte-for-byte identical to
 `docs/bullzeye_bird_v8/retained_v7/flight/`. No V9 sprite was redrawn, mirrored, cut out of a
@@ -30,13 +30,13 @@ reference sheet, or substituted.
 
 ### Accepted and shipping (68 frames)
 
-| Set | Frames | Note |
-| --- | --- | --- |
-| `perch/*` | 8 | left and right, plus rear |
-| `look/*` | 8 | head turns and blinks |
-| `takeoff/{left,right}/*` | 10 | crouch, open, push, lift, climb |
-| `landing/{left,right}/*` | 10 | approach, brake, reach, contact, settle |
-| `flight/<yaw>/<phase>` | 32 | the untouched V7 set, 8 yaws × 4 wing phases |
+| Set                      | Frames | Note                                         |
+| ------------------------ | ------ | -------------------------------------------- |
+| `perch/*`                | 8      | left and right, plus rear                    |
+| `look/*`                 | 8      | head turns and blinks                        |
+| `takeoff/{left,right}/*` | 10     | crouch, open, push, lift, climb              |
+| `landing/{left,right}/*` | 10     | approach, brake, reach, contact, settle      |
+| `flight/<yaw>/<phase>`   | 32     | the untouched V7 set, 8 yaws × 4 wing phases |
 
 ### Rejected for runtime use
 
@@ -93,13 +93,13 @@ ask to be drawn larger:
 - the two systems reconciled by a measured **bridge factor of 1.0311** (from the 13 frames that
   show both landmarks), with a family median for the remaining 12.
 
-| Measure | Value |
-| --- | --- |
-| Frames calibrated | 68 |
-| `bodyScale` straying more than 2% from the reference | **0** |
-| Frames with a measured foot anchor | 66 |
-| Frames with a measured torso anchor | 68 |
-| Registered on the toes / on the body | 22 / 46 |
+| Measure                                              | Value   |
+| ---------------------------------------------------- | ------- |
+| Frames calibrated                                    | 68      |
+| `bodyScale` straying more than 2% from the reference | **0**   |
+| Frames with a measured foot anchor                   | 66      |
+| Frames with a measured torso anchor                  | 68      |
+| Registered on the toes / on the body                 | 22 / 46 |
 
 Airborne frames are registered on the **head** (eye centroid) where an eye is visible rather than on
 the body centroid, because the centroid wanders as the wings open and close — that alone was causing
@@ -206,15 +206,15 @@ because the fix is to the HUD.
 All measured on this machine, from the production build. No real-device or network figures are
 claimed, because none were measured.
 
-| | |
-| --- | --- |
-| Masters supplied | 34.2 MB (sprites alone 25 MB) |
-| Shipped sprites | **1.1 MB**, 68 WebP files |
-| Sprite metadata chunk | 37.99 kB raw / **8.28 kB gzip**, lazy |
-| Bird code chunk | 3.09 kB raw / **1.33 kB gzip**, lazy |
-| Main bundle | 176.82 kB raw / **54.46 kB gzip** |
-| Lab chunk | 11.11 kB raw / 4.02 kB gzip, lazy |
-| Lab stylesheet | 3.04 kB raw / 1.00 kB gzip, lazy |
+|                          |                                            |
+| ------------------------ | ------------------------------------------ |
+| Masters supplied         | 34.2 MB (sprites alone 25 MB)              |
+| Shipped sprites          | **1.1 MB**, 68 WebP files                  |
+| Sprite metadata chunk    | 37.99 kB raw / **8.28 kB gzip**, lazy      |
+| Bird code chunk          | 3.09 kB raw / **1.33 kB gzip**, lazy       |
+| Main bundle              | 176.82 kB raw / **54.46 kB gzip**          |
+| Lab chunk                | 11.11 kB raw / 4.02 kB gzip, lazy          |
+| Lab stylesheet           | 3.04 kB raw / 1.00 kB gzip, lazy           |
 | Added to the first paint | **nothing** — the bird is fetched after it |
 
 A bundling problem was found and fixed along the way: the sprites were small enough that Vite was
@@ -224,15 +224,15 @@ inlining them as base64 into a chunk, 97 kB gzip on the critical path. They are 
 
 ## 7. What was run
 
-| | |
-| --- | --- |
-| Biome lint | clean on every file touched |
-| `tsc --noEmit` | 0 errors |
-| New unit tests | **61 passing** (43 motion and registration, 18 edge cases) |
-| Whole unit suite | **334 passing**, 24 files, nothing failing |
-| Playwright, whole suite | **194 passing** |
-| Playwright, bird integration | **10 passing** in the desktop project |
-| Production build | succeeds |
+|                              |                                                            |
+| ---------------------------- | ---------------------------------------------------------- |
+| Biome lint                   | clean on every file touched                                |
+| `tsc --noEmit`               | 0 errors                                                   |
+| New unit tests               | **61 passing** (43 motion and registration, 18 edge cases) |
+| Whole unit suite             | **334 passing**, 24 files, nothing failing                 |
+| Playwright, whole suite      | **194 passing**                                            |
+| Playwright, bird integration | **10 passing** in the desktop project                      |
+| Production build             | succeeds                                                   |
 
 The new tests cover: frame coverage for every sequence and all 8 yaws × 4 phases; planted poses
 having real foot anchors; every frame drawing within 18–80 units; wingbeat independence and cadence
@@ -272,8 +272,8 @@ In `docs/bird-v9-compare/`, with its own README: both birds, in the real game, o
 at the same instant, at 1440 × 900, 1024 × 700 and 375 × 812. Perched stills, the idle loop and the
 departure as animations, and a four-moment strip of the takeoff.
 
-The capture freezes the page's clock and steps it one 84 ms beat at a time, so frame *n* on the left
-and frame *n* on the right are genuinely the same moment, and the animations play back at the rate
+The capture freezes the page's clock and steps it one 84 ms beat at a time, so frame _n_ on the left
+and frame _n_ on the right are genuinely the same moment, and the animations play back at the rate
 they were shot at. `scripts/art/compare-birds.mjs` takes the frames, `scripts/art/compose-birds.py`
 lays them out; the raw bursts are about 100 MB and are not kept.
 

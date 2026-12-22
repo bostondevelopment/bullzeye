@@ -2,16 +2,16 @@
 
 Both birds, in the real game, on the same question, at the same instant.
 
-The capture freezes the page's clock and steps it one 84 ms beat at a time, so frame *n* on the
-left and frame *n* on the right are the same moment of the same round, and the animations play
+The capture freezes the page's clock and steps it one 84 ms beat at a time, so frame _n_ on the
+left and frame _n_ on the right are the same moment of the same round, and the animations play
 back at exactly the rate they were shot at. Nothing is staged: these are screenshots of the
 production build.
 
-| | perched | idling | the departure | four moments of it |
-|---|---|---|---|---|
+|            | perched                                    | idling                               | the departure                        | four moments of it                         |
+| ---------- | ------------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------------ |
 | 1440 × 900 | [desktop-perched.png](desktop-perched.png) | [desktop-idle.gif](desktop-idle.gif) | [desktop-away.gif](desktop-away.gif) | [desktop-contact.png](desktop-contact.png) |
-| 1024 × 700 | [narrow-perched.png](narrow-perched.png) | [narrow-idle.gif](narrow-idle.gif) | [narrow-away.gif](narrow-away.gif) | [narrow-contact.png](narrow-contact.png) |
-| 375 × 812 | [mobile-perched.png](mobile-perched.png) | [mobile-idle.gif](mobile-idle.gif) | [mobile-away.gif](mobile-away.gif) | [mobile-contact.png](mobile-contact.png) |
+| 1024 × 700 | [narrow-perched.png](narrow-perched.png)   | [narrow-idle.gif](narrow-idle.gif)   | [narrow-away.gif](narrow-away.gif)   | [narrow-contact.png](narrow-contact.png)   |
+| 375 × 812  | [mobile-perched.png](mobile-perched.png)   | [mobile-idle.gif](mobile-idle.gif)   | [mobile-away.gif](mobile-away.gif)   | [mobile-contact.png](mobile-contact.png)   |
 
 The perched and idle pictures are framed tight on the target, so the contact point can be judged.
 The departure is framed wide, because the bird leaves to the right and clean off the stage.

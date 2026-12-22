@@ -1,6 +1,6 @@
 # How each requested asset will be used
 
-`01_what_to_draw.md` says *what* to draw. This says *what the game does with it* — the motion
+`01_what_to_draw.md` says _what_ to draw. This says _what the game does with it_ — the motion
 it takes part in, how long it is on screen, how big it actually is, and what is checked when it
 lands. Read it before starting: several of the requirements below only make sense once you know
 the sprite is on screen for a tenth of a second.
@@ -11,10 +11,10 @@ the sprite is on screen for a tenth of a second.
 
 Measured in the running game on 22 Dec 2026, not calculated.
 
-| | Scene | Pixels per stage unit | Head assembly on screen | Eye overlay on screen |
-|---|---|---|---|---|
-| **Phone** (375 px wide) | 339 × 255 CSS px | 0.848 (×1.15 character scale = 0.975) | **117 × 136 px** | ~38 × 27 px |
-| **Desktop** (1024 px wide) | 1024 × 492 CSS px | 1.652 | **194 × 224 px** | 65 × 46 px |
+|                            | Scene             | Pixels per stage unit                 | Head assembly on screen | Eye overlay on screen |
+| -------------------------- | ----------------- | ------------------------------------- | ----------------------- | --------------------- |
+| **Phone** (375 px wide)    | 339 × 255 CSS px  | 0.848 (×1.15 character scale = 0.975) | **117 × 136 px**        | ~38 × 27 px           |
+| **Desktop** (1024 px wide) | 1024 × 492 CSS px | 1.652                                 | **194 × 224 px**        | 65 × 46 px            |
 
 On a 2× or 3× phone screen those become 234 or 351 device pixels wide. Drawing at the requested
 **5 px per stage unit** (a ~511 px-wide head) leaves comfortable headroom at every density and
@@ -30,8 +30,8 @@ costs download size and nothing else.
 
 ### What the gesture is
 
-While the player is taking their time over an answer, Bully glances at the camera: *are you going
-to shoot or not?* Today the game fakes it by sliding the eye sprite and tilting the whole head a
+While the player is taking their time over an answer, Bully glances at the camera: _are you going
+to shoot or not?_ Today the game fakes it by sliding the eye sprite and tilting the whole head a
 few degrees, because every head asset is drawn at one angle. It reads as "he looked over", and
 that is the most the present art can honestly do. These five assets replace the fake with a real
 turn.
@@ -40,31 +40,31 @@ turn.
 
 The gesture is **1500 ms**, start to finish:
 
-| Time | What is on screen |
-|---|---|
-| 0 ms | `20_master_head.png`, the normal three-quarter view |
-| 0 → 260 ms | turn out: three-quarter → **25°** → **front** |
-| 260 → 1180 ms | held on the **front** head |
+| Time           | What is on screen                                    |
+| -------------- | ---------------------------------------------------- |
+| 0 ms           | `20_master_head.png`, the normal three-quarter view  |
+| 0 → 260 ms     | turn out: three-quarter → **25°** → **front**        |
+| 260 → 1180 ms  | held on the **front** head                           |
 | 620 ms, 855 ms | **blink**, 95 ms each — front eyes closed, then open |
-| 1180 → 1500 ms | turn back: front → **25°** → three-quarter |
+| 1180 → 1500 ms | turn back: front → **25°** → three-quarter           |
 
 Two consequences, and they drive most of the requirements:
 
-* **The 25° head is a transition frame, on screen for roughly 130 ms each way.** It exists so the
+- **The 25° head is a transition frame, on screen for roughly 130 ms each way.** It exists so the
   turn does not pop. It will never be looked at. Do not lavish detail on it; do make sure its
   silhouette sits convincingly between the other two, because a bad in-between frame is more
   noticeable than no in-between frame at all.
-* **The front head is held for nearly a second**, at 117 px wide on a phone, with the player
+- **The front head is held for nearly a second**, at 117 px wide on a phone, with the player
   staring straight at it. That one is the hero. It is the only new asset that gets real scrutiny.
 
 ### What drives what, in code
 
-| Asset | Driven by | Mechanism |
-|---|---|---|
+| Asset                               | Driven by         | Mechanism                                                                        |
+| ----------------------------------- | ----------------- | -------------------------------------------------------------------------------- |
 | `head_front.png`, `head_turn25.png` | the glance driver | swapped into the `head` layer, which rotates about the **neck marker (70, 122)** |
-| `face_eye_front_*.png` | `pose.face.eye` | the existing `'open' / 'blink'` channel, one sprite holding **both** eyes |
-| `face_mouth_front_flat.png` | `pose.face.mouth` | the existing mouth channel |
-| `face_brow_raised.png` | `pose.face.brow` | the existing brow channel |
+| `face_eye_front_*.png`              | `pose.face.eye`   | the existing `'open' / 'blink'` channel, one sprite holding **both** eyes        |
+| `face_mouth_front_flat.png`         | `pose.face.mouth` | the existing mouth channel                                                       |
+| `face_brow_raised.png`              | `pose.face.brow`  | the existing brow channel                                                        |
 
 The game drives blink, brow and mouth **independently of head angle** — he can blink mid-turn, and
 he does. So the face cannot be baked into the head sprites. Deliver the heads with **no eyes, brow
@@ -115,20 +115,20 @@ nearer than about 30° to front, so items 1 and 2 need it whether it ships separ
 
 ## 4. Delivery rules
 
-* **PNG masters, transparent, no matte.** We generate the WebP derivatives in the build; do not
+- **PNG masters, transparent, no matte.** We generate the WebP derivatives in the build; do not
   supply WebP. Masters are kept as the source of truth.
-* **No baked shadows, glows or outlines.** Parts are composited plain over one another and the
+- **No baked shadows, glows or outlines.** Parts are composited plain over one another and the
   layer order does the work. A baked shadow will show up as a hard edge against the part it was
   drawn over.
-* **No night variants.** Night is one flat translucent wash laid over the finished scene, so every
+- **No night variants.** Night is one flat translucent wash laid over the finished scene, so every
   part is drawn once, for day.
-* **Match the live masters' colour**, not a screenshot. `04_palette.md` and
+- **Match the live masters' colour**, not a screenshot. `04_palette.md` and
   `15_palette_swatches.png` list the dominant colours sampled straight from the shipped art —
   fur `#D66D26`, hat `#222A08` / `#57611E`, horn `#FAD69E`, feather `#DF2B0A`.
-* **Do not work from the earlier concept kit.** Twenty-two of its twenty-nine runtime candidates
+- **Do not work from the earlier concept kit.** Twenty-two of its twenty-nine runtime candidates
   were rejected, the heads because they are a different design rather than a different angle.
   `01_what_to_draw.md` explains why in detail.
-* Suggested filenames are in the gap list and are what the code will expect.
+- Suggested filenames are in the gap list and are what the code will expect.
 
 ---
 
@@ -151,11 +151,11 @@ Anything that fails is reported back with the measurement that failed, not with 
 
 ---
 
-## 6. What is *not* wanted
+## 6. What is _not_ wanted
 
-* **No dust or effects art.** The seven dust and grit sprites from the earlier kit were accepted
+- **No dust or effects art.** The seven dust and grit sprites from the earlier kit were accepted
   and are in use.
-* **No hoof.** The front leg is now split into thigh, shank and hoof from the existing
+- **No hoof.** The front leg is now split into thigh, shank and hoof from the existing
   the front leg master and bent with IK; it reads at phone size. Item 8 in the gap list is conditional
   and currently not expected to be needed.
-* **Nothing in the scenery, target, stand, bow, arms, tail or bird.**
+- **Nothing in the scenery, target, stand, bow, arms, tail or bird.**

@@ -9,13 +9,13 @@ automatic fallback if the head art fails to load. `?impatience=0` silences the l
 
 Measured in the running game with everything on, one question, hands off the ruler:
 
-| gesture | fires at | evidence |
-|---|---|---|
-| shoulder loosen | 5311 ms | shoulder leaves its marker (98, 134), travels 1.12 u |
-| hoof scrape | 10161 ms | 6 split pieces, painted legs hidden, dust peaks at 3 |
-| camera glance | 15441 ms | base → 25° → front (1080 ms) → 25° → base |
-| bullseye stomp | on a perfect shot | legs split, `dust_stomp` on, 4 puffs, restored clean |
-| ear flick | idle, ~6.5 s into the loop | ear rotates −5.49° to +7.83° |
+| gesture         | fires at                   | evidence                                             |
+| --------------- | -------------------------- | ---------------------------------------------------- |
+| shoulder loosen | 5311 ms                    | shoulder leaves its marker (98, 134), travels 1.12 u |
+| hoof scrape     | 10161 ms                   | 6 split pieces, painted legs hidden, dust peaks at 3 |
+| camera glance   | 15441 ms                   | base → 25° → front (1080 ms) → 25° → base            |
+| bullseye stomp  | on a perfect shot          | legs split, `dust_stomp` on, 4 puffs, restored clean |
+| ear flick       | idle, ~6.5 s into the loop | ear rotates −5.49° to +7.83°                         |
 
 The ear flick is not new code. The idle has always written `rot.ear = 8 * flick` and the
 expressions have always turned the ear; none of it could be seen, because the ear was painted into
@@ -25,15 +25,15 @@ Reduced motion still holds: full escalation forced, nothing moved, ear pinned at
 
 ## Accepted
 
-| Asset | Shipped as | Weight |
-|---|---|---|
-| `head_front.png` (supplement) | `head_front.webp` | 53.2 KiB, 0.996 bpp |
-| `head_turn25.png` (supplement) | `head_turn25.webp` | 49.8 KiB, 0.932 bpp |
-| `feather_front.png` | `feather_front.webp` | 10.2 KiB |
-| 6 eye states, front and 25° | `face_eye_{front,turn25}_{open,half,closed}.webp` | 1.5–4.9 KiB each |
-| 4 brows | `face_brow_{front,turn25}_{neutral,raised}.webp` | 1.3–1.5 KiB each |
-| `face_mouth_front_flat.png` | `face_mouth_front_flat.webp`, hung at both views' markers | 1.3 KiB |
-| `ear_near.png`, `head_no_near_ear.png` | `ear_near.webp`, `head_no_ear.webp` | 38.4 KiB |
+| Asset                                  | Shipped as                                                | Weight              |
+| -------------------------------------- | --------------------------------------------------------- | ------------------- |
+| `head_front.png` (supplement)          | `head_front.webp`                                         | 53.2 KiB, 0.996 bpp |
+| `head_turn25.png` (supplement)         | `head_turn25.webp`                                        | 49.8 KiB, 0.932 bpp |
+| `feather_front.png`                    | `feather_front.webp`                                      | 10.2 KiB            |
+| 6 eye states, front and 25°            | `face_eye_{front,turn25}_{open,half,closed}.webp`         | 1.5–4.9 KiB each    |
+| 4 brows                                | `face_brow_{front,turn25}_{neutral,raised}.webp`          | 1.3–1.5 KiB each    |
+| `face_mouth_front_flat.png`            | `face_mouth_front_flat.webp`, hung at both views' markers | 1.3 KiB             |
+| `ear_near.png`, `head_no_near_ear.png` | `ear_near.webp`, `head_no_ear.webp`                       | 38.4 KiB            |
 
 Glance total **180 KiB**; ear split a further **44 KiB**. Both load deferred and non-fatally
 alongside the character, exactly like the fidget art: if they never arrive, the pupil slide and the
@@ -68,11 +68,11 @@ whole painted head carry on and nothing fails.
 
 Head mass, opaque alpha > 128, rasterised at 0.25 stage units:
 
-| | width | centroid x | crown y | area |
-|---|---|---|---|---|
-| live `head+hat+horns` | 98.00 u | 71.78 | 31.75 | 6868 u² |
-| 25° assembly | 97.25 u | 71.63 | 29.75 | 6885 u² |
-| front assembly | 105.25 u | 69.52 | 28.75 | 7162 u² |
+|                       | width    | centroid x | crown y | area    |
+| --------------------- | -------- | ---------- | ------- | ------- |
+| live `head+hat+horns` | 98.00 u  | 71.78      | 31.75   | 6868 u² |
+| 25° assembly          | 97.25 u  | 71.63      | 29.75   | 6885 u² |
+| front assembly        | 105.25 u | 69.52      | 28.75   | 7162 u² |
 
 - **The 25° is within 0.8% of live on every axis** — width 0.75 u, centroid 0.15 u, area 0.3%.
 - **The front is 7.4% wider**, which is the artist's disclosed 7%, and it is the second ear becoming
@@ -86,12 +86,12 @@ Head mass, opaque alpha > 128, rasterised at 0.25 stage units:
 
 Calibrated markers added to `rig.json`, all derived and verified:
 
-| marker | stage, relative to origin |
-|---|---|
-| `eyeFront` / `eyeTurn25` | (69.946, 75.954) / (83.346, 76.354) |
-| `mouthFront` / `mouthTurn25` | (69.946, 113.554) / (89.946, 113.554) |
-| `featherFront` / `featherTurn25` | (50.346, 48.354) / (52.346, 48.154) |
-| `ear` | **(50.64, 80.36)**, replacing the placeholder (50, 100) |
+| marker                           | stage, relative to origin                               |
+| -------------------------------- | ------------------------------------------------------- |
+| `eyeFront` / `eyeTurn25`         | (69.946, 75.954) / (83.346, 76.354)                     |
+| `mouthFront` / `mouthTurn25`     | (69.946, 113.554) / (89.946, 113.554)                   |
+| `featherFront` / `featherTurn25` | (50.346, 48.354) / (52.346, 48.154)                     |
+| `ear`                            | **(50.64, 80.36)**, replacing the placeholder (50, 100) |
 
 The front eye and mouth anchors land at x ≈ 69.95, directly over the neck pivot at x = 70 — the
 registration is internally consistent for a symmetric front view.
@@ -118,11 +118,11 @@ had a frame ago. Verified: no frame ever shows both feathers.
 
 Every interrupt restores the painted head within one frame:
 
-| interrupt | turned head cleared after |
-|---|---|
-| Lock in | 18 ms |
-| Shot | < 16 ms |
-| New question | < 16 ms |
+| interrupt    | turned head cleared after |
+| ------------ | ------------------------- |
+| Lock in      | 18 ms                     |
+| Shot         | < 16 ms                   |
+| New question | < 16 ms                   |
 
 This found one real defect. `blend` took the head from whichever pose was nearer, so a shot fired
 mid-turn kept the turned head through the first 35% of the transition — the stale frame the brief

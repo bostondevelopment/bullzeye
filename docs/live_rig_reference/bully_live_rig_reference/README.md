@@ -48,7 +48,7 @@ They are **not** composites assembled by hand, and they are not upscaled screens
 Density is **5 physical pixels per stage unit**. That is exactly native for the parts drawn at the
 rig's 0.35 scale — head, hat, both horns, feather, both legs, tail — which are the pieces new art
 has to match. The hem, torso and quiver are denser masters and come out slightly downsampled. The
-eye and brow overlays are *less* dense (3.36 px/unit) and are therefore upsampled about 1.5× in the
+eye and brow overlays are _less_ dense (3.36 px/unit) and are therefore upsampled about 1.5× in the
 composites, so they look softer there than they really are: **judge overlay sharpness from the
 originals in `art/`, never from `assembled/`.** Exact figures are in the manifest.
 
@@ -62,12 +62,12 @@ renders do not. It is shown in `screenshots/` and not duplicated in `assembled/`
 
 Found while preparing this export, and worth knowing before drawing:
 
-* **The ear cannot move.** It is painted into `head.webp`. The rig has an `ear` marker, a
+- **The ear cannot move.** It is painted into `head.webp`. The rig has an `ear` marker, a
   `head/ear` group path and a live `pose.rot.ear` channel that the idle animates — but no part
   belongs to that group, so the channel moves nothing.
-* **There is no far ear** anywhere in the art.
-* **There is only one brow**, `face_brow_sad`. There is no neutral or raised brow.
-* **Every eye sprite holds both eyes**, with the far eye foreshortened to 0.60 of the near one.
+- **There is no far ear** anywhere in the art.
+- **There is only one brow**, `face_brow_sad`. There is no neutral or raised brow.
+- **Every eye sprite holds both eyes**, with the far eye foreshortened to 0.60 of the near one.
   Looking around is done by sliding that whole sprite, not by moving pupils within it.
 
 ## Provenance
