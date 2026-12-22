@@ -236,22 +236,47 @@ test.describe('a tab in the background', () => {
   });
 });
 
-/** Switches to practice and waits for its first question, flushing the stopped clock as it goes. */
-async function startPractice(page: Page): Promise<void> {
+/**
+ * Switches to practice, waits for its first question, and reports what its countdown reads.
+ *
+ * The clock has to run for this, unlike `nextQuestion`: opening the settings panel, pressing
+ * Practice and closing it again are real interactions, and Preact answers them in frames that a
+ * stopped clock never hands out. So real time passes here -- on a loaded machine, more than a
+ * second of it -- and the practice countdown has already begun to tick by the time the clock is
+ * stopped again.
+ *
+ * `windUp` cannot rescue that, and asking it to was the bug. It only ever winds forward, so a
+ * countdown that has genuinely started can never be brought back to 0:30; it would spend its
+ * whole budget of 200 steps and fail with the plaque reading 0:25. That is what failed both
+ * tests below about one run in five, and only under load, which is why it looked like weather.
+ *
+ * So this waits for the practice question itself -- the badge under the header, as modes.spec
+ * does -- and hands back whatever the countdown reads, for the tests to say what they mean.
+ */
+async function startPractice(page: Page): Promise<number> {
   await page.clock.resume();
   await choose(page, modeToggle(page, 'Practice'));
+  await expect(page.locator('.meta')).toContainText('Practice round');
   await expect(page.locator('h2').first()).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 500));
-  await windUp(page);
+  await page.clock.runFor(100); // the frame Preact needs, as everywhere else in this file
+  await expect(emblem(page)).toHaveAttribute('data-running', 'yes');
+  return secondsShown(page);
 }
 
 test.describe('practice is timed too', () => {
   test('starts a fresh countdown on a practice question', async ({ page }) => {
     await openTimed(page);
-    await startPractice(page);
+    // Run the daily most of the way down first, so a practice question that merely carried on
+    // with what was left of it would be unmistakable. Reading 0:30 on its own never showed this:
+    // the daily reads 0:30 at the start too, so the old assertion passed either way.
+    await tickTo(page, 8);
+
+    const shown = await startPractice(page);
 
     await expect(emblem(page)).toBeVisible();
-    await expect(clockFace(page)).toHaveText('0:30');
+    expect(shown, 'practice should start its own countdown, not inherit the 8s left on the daily').toBeGreaterThan(20);
+    expect(shown).toBeLessThanOrEqual(30);
     await expect(emblem(page)).toHaveAttribute('data-running', 'yes');
   });
 
