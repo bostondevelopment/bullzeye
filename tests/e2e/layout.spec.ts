@@ -56,7 +56,10 @@ test.describe('the guess field says what it takes', () => {
           Number.parseFloat(cs.borderRightWidth);
         const ctx = document.createElement('canvas').getContext('2d');
         if (!ctx) throw new Error('no canvas context');
-        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        // The hint is drawn in its own face, not the mono one the typed number uses, so measure
+        // it with the pseudo-element's styles rather than the field's.
+        const ph = getComputedStyle(el, '::placeholder');
+        ctx.font = `${ph.fontWeight} ${ph.fontSize} ${ph.fontFamily}`;
         return {
           hint: el.placeholder,
           needs: Math.ceil(ctx.measureText(el.placeholder).width),
