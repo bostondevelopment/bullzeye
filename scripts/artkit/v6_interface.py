@@ -55,8 +55,10 @@ def webp(im, name, width=None, q=88):
     im.save(f'{RUN}/ui_{name}.webp', 'WEBP', quality=q, method=6, alpha_quality=95)
     return im.size
 
+# The logo is not here: it comes from the designer's own kit, through logo_refresh.py, which owns
+# docs/art-v6/masters/logo.png and ui_logo.webp. Listing it here as well would mean a rerun of this
+# script quietly put the old "Bully's Archery Range" artwork back.
 jobs = {
-    'logo': (f'{G}/ui/logo.png', None),
     'sign_score': (f'{G}/ui/score_panel.png', None),
     'sign_streak': (f'{G}/ui/streak_panel.png', None),
     'tray': (f'{G}/ui/legend_panel.png', None),

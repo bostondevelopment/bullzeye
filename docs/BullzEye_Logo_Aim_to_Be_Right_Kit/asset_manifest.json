@@ -1,0 +1,177 @@
+{
+  "name": "BullzEye",
+  "tagline": "Aim to Be Right",
+  "version": "1.0-logo-refresh",
+  "assets": {
+    "logo.png": {
+      "role": "full_wordmark",
+      "width": 1058,
+      "height": 476,
+      "ratio": 2.222689,
+      "alpha": true,
+      "bytes": 641574,
+      "sha256": "e282379772caedd2f65d3b67208433cf807b24d6518a332e8436b19102ebaf0c"
+    },
+    "logo-no-tagline.png": {
+      "role": "compact_wordmark",
+      "width": 1058,
+      "height": 376,
+      "ratio": 2.81383,
+      "alpha": true,
+      "bytes": 486157,
+      "sha256": "695d34dd9025c8195bb768aa982ba98e2d7e89af75baafcff8d9061fe41f10a2"
+    },
+    "mark.png": {
+      "role": "standalone_target",
+      "width": 512,
+      "height": 512,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 263820,
+      "sha256": "ae3418338f08bb60144a18372cac9ae959b443406fb077595b852a270fa3c0dc"
+    },
+    "mark-16.png": {
+      "role": "favicon_png",
+      "width": 16,
+      "height": 16,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 1157,
+      "sha256": "3a28bef16e0142bf440aee74500e5a668fe7cdb75b1dc93ef73454de1c09f39a"
+    },
+    "mark-32.png": {
+      "role": "favicon_png",
+      "width": 32,
+      "height": 32,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 2762,
+      "sha256": "d72e10c5109f073444695a98781854e522ce271ae46adc1e72cc396a285caf41"
+    },
+    "mark-48.png": {
+      "role": "favicon_png",
+      "width": 48,
+      "height": 48,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 4961,
+      "sha256": "2641771ebbd333c8a290b36f8809fff10c16435a9322113de4a5e29bc1de6805"
+    },
+    "mark-180.png": {
+      "role": "transparent_icon_alternate",
+      "width": 180,
+      "height": 180,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 42511,
+      "sha256": "639b767116ae942eb8b261fa4619c43ebbdbb771b5dab315f684223230a72a1d"
+    },
+    "mark-192.png": {
+      "role": "manifest_any_icon",
+      "width": 192,
+      "height": 192,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 47455,
+      "sha256": "65c1bc50b13c7a244b8fd1f34a6b795f6430325937ee322f1e9d6093f2bd2557"
+    },
+    "favicon.ico": {
+      "role": "favicon_ico",
+      "width": 48,
+      "height": 48,
+      "ratio": 1.0,
+      "alpha": true,
+      "bytes": 15086,
+      "sha256": "491a137252940ddce7a490ca6a524bdd1d768d778861ae5417c706fef621bcf3",
+      "embedded_sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    "apple-touch-icon.png": {
+      "role": "apple_touch_icon",
+      "width": 180,
+      "height": 180,
+      "ratio": 1.0,
+      "alpha": false,
+      "bytes": 29752,
+      "sha256": "02e53ec135374e003a24c4768e94b8b076040a2ca43691662465951e925f9787"
+    },
+    "app-icon-512.png": {
+      "role": "manifest_any_icon",
+      "width": 512,
+      "height": 512,
+      "ratio": 1.0,
+      "alpha": false,
+      "bytes": 162760,
+      "sha256": "7b94af9ee438416e3079ce240c01e6af63a5737ab9be0a4ba2fc25a6fc6bedf5"
+    },
+    "icon-maskable-512.png": {
+      "role": "manifest_maskable_icon",
+      "width": 512,
+      "height": 512,
+      "ratio": 1.0,
+      "alpha": false,
+      "bytes": 90594,
+      "sha256": "d913ea14131b043204ea491c699889a08db3eb35fb8110e99c6106e67f4061b8"
+    },
+    "social.png": {
+      "role": "open_graph_social_card",
+      "width": 1200,
+      "height": 630,
+      "ratio": 1.904762,
+      "alpha": false,
+      "bytes": 1261957,
+      "sha256": "11ae8834a9471fb1f65bfe6c8893cc96b93b5301a3ac8a82e75249fc33c9eaf8"
+    },
+    "qa-size-proof.png": {
+      "role": "qa_reference",
+      "width": 1050,
+      "height": 1008,
+      "ratio": 1.041667,
+      "alpha": false,
+      "bytes": 241833,
+      "sha256": "6178b5c25ba52f7dcd72ab6b6dc27812cb4c888dbd9c842248d202d63fd36543"
+    }
+  },
+  "recommended_slot_width_css_px": {
+    "full_min": 138,
+    "compact_min": 82,
+    "target_mark_render_size": 32
+  },
+  "logo_preservation": {
+    "source_canvas": [
+      529,
+      238
+    ],
+    "output_canvas": [
+      1058,
+      476
+    ],
+    "source_resampled_2x": true,
+    "alpha_channel_unchanged": true,
+    "visible_change_bounds_xyxy": [
+      182,
+      272,
+      840,
+      401
+    ]
+  },
+  "usage_notes": [
+    "Use available logo-slot width, not viewport width, for variant choice.",
+    "Use compact natural aspect ratio centered in the existing full logo slot.",
+    "Mark requires a 32px square if possible; allow narrow safe hide fallback.",
+    "Maskable variant is intentionally inset; do not mark other transparent icons maskable.",
+    "Social scene is new illustrative marketing art, not a change to live game scenery."
+  ]
+}

@@ -9,7 +9,8 @@
       "!**/reference",
       "!**/concepts",
       "!**/compare",
-      "!docs/bullzeye_*"
+      "!docs/bullzeye_*",
+      "!docs/BullzEye_*"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },

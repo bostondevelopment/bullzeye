@@ -518,19 +518,20 @@
 }
 
 /*
- * Under 320px the wordmark steps aside.
+ * Under 290px even the bare target has to go.
  *
- * Narrower than this the header wants more width than there is: the signs hold `max-content` so
- * they cannot be crushed under their own lettering, and the countdown emblem has a floor of its
- * own because below it the time stops being readable. So the signs slid leftwards over the logo
- * instead -- 13px of it at 300, 56px at 240.
+ * From 320 down the sign is the target alone at 32px square, which skin.css selects. Below 290
+ * there is no longer room for even that: the signs hold `max-content` so they cannot be crushed
+ * under their own lettering, the countdown emblem has a floor of its own because below it the
+ * time stops being readable, and so the signs begin to slide leftwards over the mark -- measured,
+ * at 285. So it is removed, and the header keeps the four pieces that do a job.
  *
- * Everything else up here does a job. The wordmark is the one piece that is only decoration, and
- * by this width it is 56px across and barely legible anyway; the name is still in the tab title
- * and in the heading read to screen readers. No phone is this narrow -- 320 is the smallest ever
- * shipped -- but a desktop window at 400% zoom is, and that is a real way to read a page.
+ * The square mark earns 30px of this: the wordmark had to go at 320, the mark holds to 290. No
+ * phone is this narrow -- 320 is the smallest ever shipped -- but a desktop window at 400% zoom
+ * is, and that is a real way to read a page.
  */
-@media (max-width: 319px) {
+
+@media (max-width: 289px) {
   .brand {
     display: none;
   }

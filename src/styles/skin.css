@@ -5,6 +5,8 @@
  */
 :root {
   --art-logo: url("../client/ui/art/ui_logo.webp");
+  --art-logo-compact: url("../client/ui/art/ui_logo_compact.webp");
+  --art-mark: url("../client/ui/art/ui_mark.webp");
   --art-sign-score: url("../client/ui/art/ui_sign_score.webp");
   --art-sign-streak: url("../client/ui/art/ui_sign_streak.webp");
   --art-tray: url("../client/ui/art/ui_tray.webp");
@@ -50,12 +52,52 @@
   align-items: center;
   gap: 12px;
 }
+/**
+ * The painted sign, in whichever of its three forms the space allows.
+ *
+ * Which one is decided here and nowhere else. The slot's width is set by the layout, breakpoint by
+ * breakpoint; this maps that width to the artwork that survives it:
+ *
+ *   >= 138px   the full sign, wordmark over the ribbon reading "Aim to Be Right"
+ *   57-137px   the same sign with the ribbon removed and the wood closed up underneath
+ *   <= 56px    the target alone, as a 32px square
+ *
+ * The ribbon is the first thing to go because it is the first thing to become unreadable: the old
+ * logo kept its tagline all the way down to 56px wide, where it was a smudge.
+ *
+ * The box keeps the full sign's 529:238 shape for the first two, and `contain` centres the shorter
+ * compact artwork inside it, so swapping them moves nothing else in the header. Only the mark,
+ * which is square and wants to be bigger than a 56px-wide slot would leave it, resizes the box.
+ *
+ * Holding the three in custom properties costs nothing: a url() sitting unused in a variable is
+ * never fetched, so a page still asks for exactly one of them.
+ */
 .brand {
   margin: 0;
   width: clamp(132px, 30vw, 200px);
   aspect-ratio: 529 / 238;
-  background: var(--art-logo) center / contain no-repeat;
+  --brand-art: var(--art-logo);
+  background: var(--brand-art) center / contain no-repeat;
   filter: drop-shadow(0 3px 3px var(--panel-shadow));
+}
+@media (max-width: 767px) {
+  .brand {
+    --brand-art: var(--art-logo-compact);
+  }
+}
+/*
+ * `.top > .brand` rather than `.brand`, because the slot's width is set in four places across
+ * three stylesheets and timer.css, which has the last word, sizes it again under 440px. The mark
+ * is square and has to win all of them. `min-width` because the sign is a grid item, so it would
+ * otherwise be squeezed below 32px by the signs beside it before they began to overlap it.
+ */
+@media (max-width: 320px) {
+  .top > .brand {
+    --brand-art: var(--art-mark);
+    width: 32px;
+    min-width: 32px;
+    aspect-ratio: 1;
+  }
 }
 .signs {
   display: flex;
