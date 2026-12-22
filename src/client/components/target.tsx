@@ -74,24 +74,12 @@ function Arrow(props: { x: number; y: number }) {
   );
 }
 
-/** The crowd median as a dashed teal ring. An arrow inside it beat the crowd. */
-function CrowdRing(props: { radius: number }) {
-  const ring = { cx: C, cy: C, r: Math.max(4, props.radius * R), fill: 'none' };
-  return (
-    <g class="cring">
-      <circle {...ring} stroke="var(--ring-white)" stroke-width={4} opacity={0.55} />
-      <circle {...ring} stroke="var(--crowd)" stroke-width={2.5} stroke-dasharray="5 4" />
-    </g>
-  );
-}
-
 /** The picture without Bully: used when the artwork cannot load in time. Same rings, same landing point. */
 export function PlainTarget(props: { shot: Shot | null; label: string }) {
   const { shot } = props;
   return (
     <svg class="plain" viewBox={viewBox(shot ? [shot] : [])} focusable="false" role="img" aria-label={props.label}>
       <VectorFace />
-      {shot && shot.crowdRadius !== null && <CrowdRing radius={shot.crowdRadius} />}
       {shot && <Arrow {...at(shot)} />}
     </svg>
   );

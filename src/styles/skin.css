@@ -70,7 +70,16 @@
   align-items: baseline;
   justify-content: center;
   gap: 6px;
-  min-width: 0;
+  /*
+   * Never narrower than its own lettering.
+   *
+   * These are border-image frames with a lot of border -- the streak's flame alone is 52px of
+   * left border -- and `box-sizing: border-box`, so a sign squeezed to its flex basis has almost
+   * no inner width left. With `min-width: 0` the score could be crushed to 100px with 52px of
+   * room for 99px of text, and the words simply sat on top of the painted wood. `max-content`
+   * includes the border and padding here, so the frame always has room for what is written in it.
+   */
+  min-width: max-content;
   color: var(--sign-ink);
   text-shadow: 0 2px 0 var(--sign-shadow);
   font-variation-settings: "wdth" 85;
@@ -82,21 +91,22 @@
   border-radius: 10px;
 }
 .sign .k {
-  font: 800 12px / 1 var(--font-display);
+  font: 800 clamp(10px, 0.78vw, 12px) / 1 var(--font-display);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sign-label);
 }
 .sign b {
-  font: 800 28px / 1 var(--font-display);
+  font: 800 clamp(19px, 1.85vw, 28px) / 1 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 .sign .u {
-  font: 700 13px / 1 var(--font-display);
+  font: 700 clamp(10px, 0.9vw, 13px) / 1 var(--font-display);
   color: var(--sign-label);
 }
 .sign.score {
   flex: 0 1 172px;
+  justify-content: space-between;
   border-width: 16px 20px;
   border-image: var(--art-sign-score) var(--slice-score) / 16px 20px stretch;
   padding: 2px 4px;

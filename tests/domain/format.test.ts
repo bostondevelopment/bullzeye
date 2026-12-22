@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { edge, fmt, parseNum, tickLabel, verdict, words } from '../../src/domain/format';
+import { edge, fmt, parseNum, tickLabel, words } from '../../src/domain/format';
 
 describe('parseNum', () => {
   it.each([
@@ -23,18 +23,6 @@ describe('words', () => {
     expect(words(100e6)).toBe('approx 100 million');
     expect(words(10e9)).toBe('approx 10 billion');
     expect(words(1e6)).toBe('approx 1 million');
-  });
-});
-
-describe('verdict', () => {
-  it('spot on within 0.5%', () => expect(verdict(206.5, 206)).toBe('Spot on.'));
-  it('percentage under x1.2', () => {
-    expect(verdict(226.6, 206)).toBe('10% too high.');
-    expect(verdict(185.4, 206)).toBe('10% too low.');
-  });
-  it('multiple otherwise', () => {
-    expect(verdict(412, 206)).toBe('×2.0 too high.');
-    expect(verdict(20.6, 206)).toBe('×10 too low.');
   });
 });
 

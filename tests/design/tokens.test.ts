@@ -27,7 +27,7 @@ describe('design tokens', () => {
 
   it('defines the light and dark palettes in tokens.css', () => {
     const css = readFileSync(TOKENS, 'utf8');
-    for (const token of ['--paper', '--surface', '--ink', '--muted', '--rule', '--you', '--crowd']) {
+    for (const token of ['--paper', '--surface', '--ink', '--muted', '--rule', '--you', '--accent']) {
       expect(css, token).toContain(token);
     }
     expect(css).toMatch(/prefers-color-scheme: dark|data-theme="dark"/);

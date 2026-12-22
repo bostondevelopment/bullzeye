@@ -5,7 +5,6 @@
     "scoringVersion": "normalized-v2",
     "halfLife": 0.2,
     "maxAccuracy": 100,
-    "maxBonus": 50,
     "sliderSignificantFigures": 3,
     "typedMaxSignificantFigures": 6,
     "maxGuessOutsideRulerDecades": 2,
@@ -13,22 +12,19 @@
     "truthMaxFraction": 0.95
   },
   "ratings": [
-    { "minTotal": 650, "label": "Isotope grade" },
-    { "minTotal": 500, "label": "Sharp" },
-    { "minTotal": 350, "label": "Steady" },
-    { "minTotal": 200, "label": "Warming up" },
+    { "minTotal": 425, "label": "Isotope grade" },
+    { "minTotal": 325, "label": "Sharp" },
+    { "minTotal": 225, "label": "Steady" },
+    { "minTotal": 125, "label": "Warming up" },
     { "minTotal": 0, "label": "Decayed" }
   ],
   "shareSquares": [
-    { "minAccuracy": 80, "square": "🟩" },
-    { "minAccuracy": 50, "square": "🟨" },
-    { "minAccuracy": 20, "square": "🟧" },
-    { "minAccuracy": 0, "square": "🟥" }
-  ],
-  "crowdModel": {
-    "biasBase": 0.08,
-    "biasPerHard": 0.3,
-    "spreadBase": 0.18,
-    "spreadPerHard": 0.35
-  }
+    { "minAccuracy": 100, "square": "🎯" },
+    { "minAccuracy": 90, "square": "🟨" },
+    { "minAccuracy": 80, "square": "🟥" },
+    { "minAccuracy": 50, "square": "🟦" },
+    { "minAccuracy": 20, "square": "🟪" },
+    { "minAccuracy": 10, "square": "⬜" },
+    { "minAccuracy": 0, "square": "⬛" }
+  ]
 }

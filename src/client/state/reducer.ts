@@ -8,7 +8,7 @@ import type {
   ScoringRulesDTO,
 } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
-import { sig3 } from '../../domain/crowd';
+import { sig3 } from '../../domain/format';
 import { fromPosition } from '../../domain/scale';
 import { convertBetween } from '../../domain/units';
 

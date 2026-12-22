@@ -1,7 +1,6 @@
 import type { GuessReceipt, GuessRequest, PuzzleRef } from '../contracts/api';
 import type { UnitSystem } from '../contracts/banks';
 import { ApiError } from '../contracts/errors';
-import { simulateCrowd } from '../domain/crowd';
 import { scoreGuess } from '../domain/score';
 import type { LoadedBank } from './bank';
 import { placedRuler, puzzleQuestionIds } from './puzzles';
@@ -43,25 +42,12 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
 
   const truth: GuessReceipt['truth'] = { metric: answer.truths.metric.value };
   const fact: GuessReceipt['fact'] = { metric: answer.truths.metric.fact };
-  const crowd: GuessReceipt['crowd'] = {
-    metric: simulateCrowd(
-      { id: question.id, hard: question.hard, truth: answer.truths.metric.value },
-      ref.key,
-      bank.scoring.crowdModel,
-    ),
-  };
   if (answer.truths.us) {
     truth.us = answer.truths.us.value;
     fact.us = answer.truths.us.fact;
-    crowd.us = simulateCrowd(
-      { id: question.id, hard: question.hard, truth: answer.truths.us.value },
-      ref.key,
-      bank.scoring.crowdModel,
-    );
   }
   const truthInSystem = truth[system] ?? answer.truths.metric.value;
-  const crowdInSystem = crowd[system] ?? crowd.metric;
-  const score = scoreGuess(ruler, truthInSystem, accepted, crowdInSystem.median, bank.rules);
+  const score = scoreGuess(ruler, truthInSystem, accepted, bank.rules);
 
   return {
     ref,
@@ -69,7 +55,6 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
     guess: { value: accepted, system, outsideRuler },
     truth,
     fact,
-    crowd,
     score,
   };
 }

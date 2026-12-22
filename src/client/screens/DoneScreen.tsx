@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { GuessReceipt, QuestionDTO, ScoringRulesDTO } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
-import { fmt, verdict } from '../../domain/format';
+import { fmt } from '../../domain/format';
 import { ringName } from '../../domain/placement';
 import { ratingFor } from '../../domain/score';
 import { buildShareText } from '../../domain/share';
@@ -26,7 +26,7 @@ export function DoneScreen(p: DoneScreenProps) {
   const [copyMessage, setCopyMessage] = useState('');
   const total = p.receipts.reduce((sum, r) => sum + r.score.total, 0);
   const daily = p.mode === 'daily';
-  const head = daily ? `BullzEye No. ${p.puzzleNumber ?? ''}` : 'BullzEye practice';
+  const head = daily ? `No. ${p.puzzleNumber ?? ''}` : 'practice';
   const shareText = buildShareText(p.receipts, p.rules, head, daily ? p.streak : null);
   const views = p.receipts.map((r, i) => revealViewOf(r, p.questions[i] as QuestionDTO, p.system));
   const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r) }));
@@ -60,16 +60,17 @@ export function DoneScreen(p: DoneScreenProps) {
       <ul class="rows">
         {p.receipts.map((r, i) => {
           const v = views[i];
-          if (!v) return null;
+          const offBy = shots[i]?.shot.offBy;
+          if (!v || offBy === undefined) return null;
           return (
             <li key={r.questionId}>
               <span class="n">{p.questions[i]?.short}</span>
               <span class="p">{r.score.total}</span>
               <span class="d">
-                Truth {fmt(v.truth)} · You {fmt(v.guess)} · {verdict(v.guess, v.truth).replace(/\.$/, '')}
+                Truth {fmt(v.truth)} · You {fmt(v.guess)} · {offBy}
               </span>
               <span class="bar" aria-hidden="true">
-                <i style={`width:${Math.min(100, r.score.total / 1.5)}%`} />
+                <i style={`width:${Math.min(100, r.score.total)}%`} />
               </span>
             </li>
           );
@@ -97,7 +98,7 @@ export function DoneScreen(p: DoneScreenProps) {
             </>
           )}
         </div>
-        <p class="msg" role="status" style="color:var(--crowd-ink)">
+        <p class="msg" role="status" style="color:var(--accent-ink)">
           {copyMessage}
         </p>
       </div>

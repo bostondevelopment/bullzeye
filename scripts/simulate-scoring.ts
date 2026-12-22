@@ -4,7 +4,7 @@
  *
  * Unlike the supplied `docs/bullzeye_scoring/simulate.py` (which invents a synthetic, span-blind
  * question set), this drives the actual shipped bank through the actual domain code
- * (`placeRuler`, `scale.ts`, `score.ts`), so the numbers reflect real spans and real `hard` values.
+ * (`placeRuler`, `scale.ts`, `score.ts`), so the numbers reflect real spans.
  *
  * One-off calibration tool, not wired into `npm run check`. Run with:
  *   npx tsx scripts/simulate-scoring.ts
@@ -18,7 +18,6 @@ import { loadBank } from '../src/server/bank';
 
 const bank = loadBank();
 const { truthMinFraction, truthMaxFraction, maxAccuracy } = bank.scoring.scoring;
-const { crowdModel } = bank.scoring;
 
 /** Old (pre-normalized-v2) formula: absolute log10 decades, ignoring the ruler's span entirely. */
 const OLD_HALF_LIFE_DECADES = 0.2;
@@ -52,12 +51,6 @@ const strategies: Strategy[] = [
     // the natural error shape for someone estimating an order of magnitude from general knowledge.
     name: 'informed (+/-0.15 decades)',
     guess: (_ruler, truth, rng) => truth * 10 ** (normal(rng) * 0.15),
-  },
-  {
-    // The simulated crowd median itself (same model real puzzles use for the crowd ring/bonus),
-    // at a representative `hard` of 0.3.
-    name: 'crowd median (hard=0.3)',
-    guess: (_ruler, truth, rng) => truth * 10 ** (normal(rng) * (crowdModel.biasBase + crowdModel.biasPerHard * 0.3)),
   },
 ];
 

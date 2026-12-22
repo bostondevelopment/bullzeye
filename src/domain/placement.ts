@@ -1,8 +1,7 @@
-import { verdict } from './format';
 import { rngFor } from './rng';
 
 /**
- * Where a guess lands on the target, and what that is called. The arrow, the crowd ring, Bully's reaction, the wording and the
+ * Where a guess lands on the target, and what that is called. The arrow, Bully's reaction, the wording and the
  * results board all come from here, so they cannot disagree. Display only: nothing here changes a score.
  * Accuracy is always the unrounded value (see `exactAccuracy` in score.ts). Radii are fractions of the painted face.
  */
@@ -65,16 +64,39 @@ const REACTIONS: Record<Ring, Reaction> = {
   white: 'edge',
   off: 'miss',
 };
+/**
+ * Bully's reaction caption and `OFF_BY` below are shown together (one over the scene, one on the
+ * target/results) and must read as the same verdict at a glance, so each ring's pair shares a word
+ * or a plain degree of alarm -- never a mild caption next to a harsh offBy, or the reverse.
+ */
 const CAPTIONS: Record<Ring, string> = {
   gold: 'So close!',
   red: 'Nice shot',
   blue: 'On the board',
-  navy: 'A bit wide',
-  white: 'Barely!',
+  navy: 'Way wide',
+  white: 'Wildly wide',
   off: 'Whoops…',
 };
 
-export type CrowdResult = 'beat' | 'level' | 'behind';
+/**
+ * How far off, in arrow-shooting words -- never numbers or ratios, so the same words fit any
+ * question's scale. Keyed by ring (closeness) and by which way the guess flew.
+ */
+const OFF_BY: Record<Ring, { high: string; low: string }> = {
+  gold: { high: 'Nearly spot on', low: 'Nearly spot on' },
+  red: { high: 'A touch too high', low: 'A touch too low' },
+  blue: { high: 'A bit too high', low: 'A bit too low' },
+  navy: { high: 'Way too high', low: 'Way too low' },
+  white: { high: 'Wildly too high', low: 'Wildly too low' },
+  off: { high: 'Yikes, way too high', low: 'Yikes, way too low' },
+};
+
+/** The fun, ruler-free version of "how far off": same words for the same accuracy, on any question. */
+export function offByText(accuracy: number, high: boolean): string {
+  if (isPerfect(accuracy)) return 'Dead center';
+  const ring = ringFor(accuracy);
+  return OFF_BY[ring][high ? 'high' : 'low'];
+}
 
 export interface ShotInput {
   key: string;
@@ -82,8 +104,6 @@ export interface ShotInput {
   guess: number;
   truth: number;
   accuracy: number;
-  crowdAccuracy: number;
-  bonus: number;
 }
 
 export interface Shot {
@@ -96,11 +116,8 @@ export interface Shot {
   x: number;
   y: number;
   high: boolean;
-  /** Short label beside the arrow, the same words as the verdict. */
+  /** Short label beside the arrow, also shown on the reveal and results screens. */
   offBy: string;
-  /** Radius of the crowd ring, or null when the crowd median is off the target. */
-  crowdRadius: number | null;
-  crowd: CrowdResult;
 }
 
 export function shotFor(p: ShotInput): Shot {
@@ -119,9 +136,7 @@ export function shotFor(p: ShotInput): Shot {
     x: r * Math.sin(drift),
     y: (high ? -1 : 1) * r * Math.cos(drift),
     high,
-    offBy: verdict(p.guess, p.truth).replace(/\.$/, ''),
-    crowdRadius: ringFor(p.crowdAccuracy) === 'off' ? null : radiusFor(p.crowdAccuracy),
-    crowd: p.bonus > 0 ? 'beat' : p.accuracy >= p.crowdAccuracy ? 'level' : 'behind',
+    offBy: offByText(p.accuracy, high),
   };
 }
 
@@ -129,27 +144,11 @@ export function shotFor(p: ShotInput): Shot {
 export function describeShot(s: Shot): string {
   const side = s.high ? 'above' : 'below';
   const miss = s.high ? 'flying over it' : 'dropping below it';
-  const arrow = s.perfect
+  return s.perfect
     ? 'Bullseye. Your arrow hit the exact centre.'
     : s.ring === 'off'
       ? `Your arrow missed the target, ${miss}.`
       : `Your arrow landed in the ${ringName(s.ring)}, ${side} the bullseye.`;
-  const crowd =
-    s.crowdRadius === null
-      ? 'The crowd median missed the target.'
-      : s.crowd === 'beat'
-        ? 'You landed inside the crowd ring.'
-        : s.crowd === 'level'
-          ? 'You are level with the crowd ring.'
-          : 'You landed outside the crowd ring.';
-  return `${arrow} ${crowd}`;
-}
-
-/** How the guess compares with the crowd, for the result line. */
-export function crowdLine(s: Shot): string {
-  if (s.crowd === 'beat') return 'You beat the crowd median.';
-  if (s.crowd === 'level') return s.perfect ? 'The crowd nailed it too.' : 'You and the crowd median were level.';
-  return s.crowdRadius === 0 ? 'The crowd nailed it.' : 'The crowd median was closer.';
 }
 
 /**

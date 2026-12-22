@@ -3,7 +3,7 @@ import { TIERS } from './legend';
 
 /**
  * Questions and answers about how the game works. The figures follow data/scoring.json (accuracy halves every 0.2
- * of the ruler's width; up to 100 accuracy and 50 bonus) and the rings in domain/placement.ts.
+ * of the ruler's width; up to 100 per question) and the rings in domain/placement.ts.
  */
 const ENTRIES: { q: string; a: ComponentChildren }[] = [
   {
@@ -16,11 +16,7 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
   },
   {
     q: 'How is my accuracy worked out?',
-    a: 'Your score depends on how close your guess lands to the correct answer on the ruler, not on the numbers themselves. A perfect guess scores 100. Landing a fifth of the ruler\u2019s width away scores about 50; half the ruler away scores about 18.',
-  },
-  {
-    q: 'What is the bonus?',
-    a: 'After each guess you see how a crowd of other players guessed. If you are closer than the crowd’s middle guess, you earn a bonus of up to 50 points: the closer you are, the more you get. For now the crowd is simulated.',
+    a: 'Your score depends on how close your guess lands to the correct answer on the ruler, not on the numbers themselves. Every guess gets its own score on a smooth scale \u2014 there\u2019s no grouping, so landing closer always earns more. A perfect guess scores 100; a fifth of the ruler\u2019s width away scores about 50; half the ruler away scores about 18.',
   },
   {
     q: 'What do the rings mean?',

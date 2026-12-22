@@ -61,8 +61,8 @@ test.describe('reactions', () => {
       says: 'On the board',
       heard: 'light blue ring',
     },
-    { name: 'navy', guess: guessFor(35), ring: 'navy', reaction: 'edge', says: 'A bit wide', heard: 'navy ring' },
-    { name: 'white', guess: guessFor(15), ring: 'white', reaction: 'edge', says: 'Barely!', heard: 'white ring' },
+    { name: 'navy', guess: guessFor(35), ring: 'navy', reaction: 'edge', says: 'Way wide', heard: 'navy ring' },
+    { name: 'white', guess: guessFor(15), ring: 'white', reaction: 'edge', says: 'Wildly wide', heard: 'white ring' },
     { name: 'high miss', guess: missGuess(true), ring: 'off', reaction: 'miss', says: 'Whoops…', heard: 'flying over' },
     {
       name: 'low miss',

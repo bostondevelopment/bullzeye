@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PresentationDTO, QuestionDTO } from '../../contracts/api';
-import { sig3 } from '../../domain/crowd';
-import { fmt, parseNum, words } from '../../domain/format';
+import { fmt, parseNum, sig3, words } from '../../domain/format';
 import { toPosition } from '../../domain/scale';
 import { Button } from '../components/chrome';
 import { AskRuler } from '../components/ruler';

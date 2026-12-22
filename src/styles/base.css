@@ -14,14 +14,36 @@ body {
   font-variation-settings: "wdth" 100;
   -webkit-text-size-adjust: 100%;
 }
+/**
+ * The page: a reading column down the middle, but a header that spans the window.
+ *
+ * The 720px cap used to sit here, on the whole page, which put the header in it too. A header is
+ * not reading matter, and squeezed into 720px it had nowhere to go: the signs need about 520px
+ * next to a 200px logo and a 58px button, so the score overflowed its track and was drawn under
+ * the logo at every width from 620 up -- while six hundred pixels of window sat empty either
+ * side of it. So the cap moved off the page and on to the three blocks that are reading matter,
+ * and the header now spreads across the top the way the playing one does.
+ */
 .wrap {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  max-width: 720px;
   margin: 0 auto;
   padding: 12px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap > #app {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+/*
+ * Left-aligned inside the column rather than centred in it, so it is offset by the column's own
+ * left edge instead of being given automatic margins on both sides.
+ */
+.wrap > .meta {
+  margin-left: max(0px, calc((100% - 720px) / 2));
+  margin-right: auto;
 }
 /* for screen readers only */
 .vh {
@@ -59,10 +81,6 @@ textarea {
   outline-offset: 2px;
 }
 
-/* The picture, the question and the button should share one screen, so the header is short and the small print sits below. */
-.foot {
-  order: 2;
-}
 @media (max-width: 560px) {
   .wrap {
     padding-top: 8px;

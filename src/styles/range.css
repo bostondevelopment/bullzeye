@@ -156,9 +156,6 @@
 .stuck {
   animation: thunk 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-.cring {
-  animation: fadein 0.5s ease 0.15s backwards;
-}
 @keyframes thunk {
   from {
     opacity: 0;
@@ -176,7 +173,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stuck,
-  .cring,
   .shot .scene {
     animation: none;
   }

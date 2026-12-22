@@ -79,9 +79,6 @@ describe('banks', () => {
 
   it('scoring bank exposes only the public rules to clients', () => {
     const bank = loadBank();
-    expect(Object.keys(bank.rules)).not.toContain('crowdModel');
-    expect(bank.rules.maxTotal).toBe(
-      scoring.questionsPerPuzzle * (scoring.scoring.maxAccuracy + scoring.scoring.maxBonus),
-    );
+    expect(bank.rules.maxTotal).toBe(scoring.questionsPerPuzzle * scoring.scoring.maxAccuracy);
   });
 });

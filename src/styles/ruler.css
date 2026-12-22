@@ -51,15 +51,8 @@
   position: relative;
   height: 36px;
 }
-.rowD {
-  position: relative;
-  height: 0;
-}
 .ruler.reveal .rowA {
   height: 56px;
-}
-.ruler.reveal .rowD {
-  height: 30px;
 }
 
 input[type="range"] {
@@ -174,59 +167,15 @@ input[type="range"]:active {
   border: 2px solid var(--surface);
   z-index: 3;
 }
-.band {
-  position: absolute;
-  top: 11px;
-  height: 14px;
-  left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--p1));
-  width: calc((100% - 2 * var(--pad)) * (var(--p2) - var(--p1)));
-  min-width: 4px;
-  border: 1.5px solid var(--crowd);
-  background: color-mix(in srgb, var(--crowd) 24%, transparent);
-  animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
-}
-.med {
-  position: absolute;
-  top: 5px;
-  height: 26px;
-  width: 3px;
-  margin-left: -1.5px;
-  left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--p));
-  background: var(--crowd);
-  animation: grow 0.6s ease 0.35s backwards;
-}
-.clabel {
-  position: absolute;
-  top: 4px;
-  left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--p));
-  transform: translateX(-50%);
-  font: 600 12px / 1.2 var(--font-mono);
-  color: var(--crowd-ink);
-  white-space: nowrap;
-}
-.clabel.l {
-  transform: translateX(calc(-1 * var(--pad)));
-}
-.clabel.r {
-  transform: translateX(calc(-100% + var(--pad)));
-}
 @keyframes drop {
   from {
     opacity: 0;
     transform: translateY(-12px);
   }
 }
-@keyframes grow {
-  from {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .pin,
-  .band,
-  .med {
+  .pin {
     animation: none;
   }
 }

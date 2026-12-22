@@ -376,17 +376,8 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     return Math.atan2(a * (ctrl.y - tip.y) + b * (hit.y - ctrl.y), a * (ctrl.x - tip.x) + b * (hit.x - ctrl.x));
   };
 
-  // ---- marks on the target: crowd ring, accuracy arc, distance label
+  // ---- marks on the target: accuracy arc, distance label
   const marks = el('g', {}, rig.board);
-  if (shot.crowdRadius !== null) {
-    const r = Math.max(3, shot.crowdRadius * R);
-    el('circle', { cx, cy, r, fill: 'none', stroke: '#f7f0dc', 'stroke-width': 4, opacity: 0.55 }, marks);
-    el(
-      'circle',
-      { cx, cy, r, fill: 'none', stroke: 'var(--crowd)', 'stroke-width': 2.4, 'stroke-dasharray': '5 4', class: 'cr' },
-      marks,
-    );
-  }
   const arcR = m.board.rimRadius + 5;
   const arcG = el('g', { transform: `rotate(-90 ${cx} ${cy})`, opacity: 0 }, marks);
   el(

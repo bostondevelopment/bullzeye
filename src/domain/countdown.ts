@@ -2,7 +2,7 @@
  * The countdown's rules, with no clock and no DOM in them, so they can be read and tested on their own.
  *
  * The timer exists to keep a question an estimate rather than a lookup. It is pressure, not scoring:
- * nothing here feeds the score, the crowd bonus, the rings or the streak.
+ * nothing here feeds the score, the rings or the streak.
  */
 
 export interface CountdownConfig {

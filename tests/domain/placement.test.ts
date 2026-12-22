@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { verdict } from '../../src/domain/format';
 import {
   BANDS,
-  crowdLine,
   describeShot,
+  offByText,
   RIM,
   radiusFor,
   ringFor,
@@ -17,16 +16,11 @@ import { loadBank } from '../../src/server/bank';
 
 const { rules } = loadBank();
 const ruler: RulerBounds = { scale: 'log', min: 1, max: 1e6 };
-/** A one-decade ruler: `halfLife` (a fraction of the ruler) then equals the old absolute `halfLifeDecades`,
- * so this is the one span `verdict`'s fixed, ruler-independent SPOT_ON ratio still lines up with exactly. */
-const oneDecadeRuler: RulerBounds = { scale: 'log', min: 100, max: 1000 };
 const input = (over: Partial<ShotInput>): ShotInput => ({
   key: 'q',
   guess: 120,
   truth: 100,
   accuracy: 75,
-  crowdAccuracy: 60,
-  bonus: 10,
   ...over,
 });
 
@@ -63,17 +57,18 @@ describe('ring boundaries', () => {
     for (let a = 0.05; a <= 100; a += 0.05) expect(radiusFor(a)).toBeLessThanOrEqual(radiusFor(a - 0.05));
   });
 
-  it('rings agree with the share squares', () => {
-    const square = { gold: 80, red: 80, blue: 50, navy: 20, white: 0, off: 0 } as const;
-    for (let a = 0; a <= 100; a++) {
-      expect(squareFor(a, rules.shareSquares)).toBe(squareFor(square[ringFor(a)], rules.shareSquares));
+  it('rings agree with the share squares, except a perfect 100 gets its own bullseye', () => {
+    const representative = { gold: 95, red: 85, blue: 60, navy: 30, white: 15, off: 5 } as const;
+    for (let a = 0; a < 100; a++) {
+      expect(squareFor(a, rules.shareSquares)).toBe(squareFor(representative[ringFor(a)], rules.shareSquares));
     }
+    expect(squareFor(100, rules.shareSquares)).not.toBe(squareFor(99, rules.shareSquares));
   });
 });
 
 describe('perfect answers', () => {
   it('land on the exact centre with the biggest celebration', () => {
-    const s = shotFor(input({ guess: 100, accuracy: 100, bonus: 50 }));
+    const s = shotFor(input({ guess: 100, accuracy: 100 }));
     expect([Math.abs(s.x), Math.abs(s.y), s.reaction, s.caption]).toEqual([0, 0, 'bull', 'Bullseye!']);
     expect(describeShot(s)).toContain('exact centre');
   });
@@ -81,19 +76,32 @@ describe('perfect answers', () => {
     expect(shotFor(input({ accuracy: 99.5 })).perfect).toBe(true);
     expect(shotFor(input({ accuracy: 99.49 })).reaction).toBe('inner');
   });
-  it('"Spot on" is said only when 100 is shown, on a one-decade ruler', () => {
-    for (let ratio = 1; ratio < 1.01; ratio += 0.0001) {
-      const s = scoreGuess(oneDecadeRuler, 1000, 1000 * ratio, 1500, rules);
-      expect(verdict(1000 * ratio, 1000) === 'Spot on.').toBe(s.accuracy === 100);
+  it('"Dead center" depends only on accuracy, never on the ruler or the raw numbers', () => {
+    // Unlike the old ratio-based wording, the same accuracy always says the same thing,
+    // on a cramped ruler or a sprawling one, since it never looks at guess/truth directly.
+    const narrow = scoreGuess({ scale: 'log', min: 100, max: 1000 }, 1000, 1001, rules);
+    const wide = scoreGuess(ruler, 1000, 1000.000001, rules);
+    expect(narrow.accuracy).toBe(100);
+    expect(wide.accuracy).toBe(100);
+    expect(offByText(narrow.accuracy, true)).toBe('Dead center');
+    expect(offByText(wide.accuracy, true)).toBe('Dead center');
+  });
+});
+
+describe('offByText', () => {
+  it('never mentions a number or a ratio', () => {
+    for (const accuracy of [100, 95, 85, 60, 30, 15, 5]) {
+      for (const high of [true, false]) expect(offByText(accuracy, high)).not.toMatch(/[0-9%×]/);
     }
   });
-  it('a wide-span ruler can show 100 before the (ruler-independent) "Spot on" text agrees', () => {
-    // Known, expected divergence: `verdict`'s SPOT_ON ratio is fixed, but `halfLife` is now a fraction of
-    // the ruler, so a six-decade ruler accepts a much looser ratio as "100" than a one-decade ruler does.
-    const ratio = 1.01;
-    const wide = scoreGuess(ruler, 1000, 1000 * ratio, 1e9, rules);
-    expect(wide.accuracy).toBe(100);
-    expect(verdict(1000 * ratio, 1000)).not.toBe('Spot on.');
+  it('says which way it flew, except when it is dead center', () => {
+    expect(offByText(100, true)).toBe('Dead center');
+    expect(offByText(100, false)).toBe('Dead center');
+    expect(offByText(60, true)).not.toBe(offByText(60, false));
+  });
+  it('gets more alarmed the farther off it is', () => {
+    const order = [95, 85, 60, 30, 15, 5].map((a) => offByText(a, true));
+    expect(new Set(order).size).toBe(order.length);
   });
 });
 
@@ -125,27 +133,6 @@ describe('direction', () => {
   it('is the same on every visit', () => expect(shotFor(input({}))).toEqual(shotFor(input({}))));
 });
 
-describe('the crowd ring', () => {
-  it('a beaten crowd is always farther out than the arrow', () => {
-    for (let c = 10; c < 100; c += 3) {
-      for (let a = c + 0.5; a <= 100; a += 3) {
-        const s = shotFor(input({ accuracy: a, crowdAccuracy: c }));
-        expect(Math.hypot(s.x, s.y)).toBeLessThan(s.crowdRadius ?? 0);
-      }
-    }
-  });
-  it('is not drawn when the crowd median misses the target', () => {
-    const s = shotFor(input({ accuracy: 8, crowdAccuracy: 5 }));
-    expect(s.crowdRadius).toBeNull();
-    expect(describeShot(s)).toContain('crowd median missed');
-  });
-  it('never says the crowd was closer when the arrow is inside the ring', () => {
-    const s = shotFor(input({ accuracy: 60.1, crowdAccuracy: 60, bonus: 0 }));
-    expect(s.crowd).toBe('level');
-    expect(crowdLine(s)).toContain('level');
-  });
-});
-
 describe('rounding', () => {
   it('explains a score that rounds up into the next ring', () => {
     expect(roundingNote(79.6)).toBe('Accuracy was 79.6, rounded up to 80, so the arrow is in the light blue ring.');
@@ -157,7 +144,7 @@ describe('rounding', () => {
   });
   it('the exact accuracy rounds to the scored accuracy', () => {
     for (let ratio = 1; ratio < 30; ratio *= 1.07) {
-      const s = scoreGuess(ruler, 100, 100 * ratio, 1e9, rules);
+      const s = scoreGuess(ruler, 100, 100 * ratio, rules);
       expect(Math.round(exactAccuracy(s.distance ?? 0, rules))).toBe(s.accuracy);
     }
   });

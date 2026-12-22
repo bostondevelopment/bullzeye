@@ -6,7 +6,7 @@ import { validateRuler } from '../../src/domain/scale';
 import { exactAccuracy, legacyExactAccuracy, ratingFor, scoreGuess, squareFor } from '../../src/domain/score';
 import { loadBank } from '../../src/server/bank';
 
-const params = { halfLife: 0.2, maxAccuracy: 100, maxBonus: 50 };
+const params = { halfLife: 0.2, maxAccuracy: 100 };
 const logRuler: RulerBounds = { scale: 'log', min: 1, max: 1e6 };
 
 describe('exactAccuracy (pure, ruler-agnostic)', () => {
@@ -28,9 +28,7 @@ describe('exactAccuracy (pure, ruler-agnostic)', () => {
   for (const v of vectors.valid) {
     it(`matches the supplied vector: ${v.scale} ${v.min}..${v.max}, answer ${v.answer}, guess ${v.guess}`, () => {
       const ruler: RulerBounds = { scale: v.scale as 'linear' | 'log', min: v.min, max: v.max };
-      // A valid, far-off crowd median so the bonus stays 0 and total === accuracy; never negative for a log ruler.
-      const crowdMedian = v.scale === 'log' ? v.max * 1e6 : v.max + 1e6;
-      const score = scoreGuess(ruler, v.answer, v.guess, crowdMedian, { ...params, halfLife: vectors.half_life });
+      const score = scoreGuess(ruler, v.answer, v.guess, { ...params, halfLife: vectors.half_life });
       expect(score.accuracy).toBe(v.score);
       expect(ringFor(score.accuracy)).toBe(v.ring === 'light_blue' ? 'blue' : v.ring === 'miss' ? 'off' : v.ring);
     });
@@ -56,22 +54,24 @@ describe('exactAccuracy (pure, ruler-agnostic)', () => {
 
 describe('scoreGuess', () => {
   const truth = 206;
-  it('exact guess gives accuracy 100', () => expect(scoreGuess(logRuler, truth, 206, 300, params).accuracy).toBe(100));
-  it('max per question is 150 with a far-off crowd', () =>
-    expect(scoreGuess(logRuler, truth, 206, 1e9, params).total).toBe(150));
-  it('bonus is 0 when worse than the crowd', () =>
-    expect(scoreGuess(logRuler, truth, 2060, 220, params).bonus).toBe(0));
-  it('bonus is 0 when the crowd is exact', () => expect(scoreGuess(logRuler, truth, 206, 206, params).bonus).toBe(0));
+  it('exact guess gives accuracy 100', () => expect(scoreGuess(logRuler, truth, 206, params).accuracy).toBe(100));
+  it('max per question is 100', () => expect(scoreGuess(logRuler, truth, 206, params).total).toBe(100));
+  it('total is always the accuracy', () => {
+    for (const guess of [206, 2060, 20.6, 1e5]) {
+      const s = scoreGuess(logRuler, truth, guess, params);
+      expect(s.total).toBe(s.accuracy);
+    }
+  });
   it('reports a normalized distance, scale-independent for an equal fraction of two different spans', () => {
     const narrow: RulerBounds = { scale: 'log', min: 100, max: 1000 }; // 1 decade
     const wide: RulerBounds = { scale: 'log', min: 1, max: 1e6 }; // 6 decades
-    const aNarrow = scoreGuess(narrow, 300, 300 * 10 ** 0.2, 1e9, params); // 20% of the narrow span
-    const aWide = scoreGuess(wide, 300, 300 * 10 ** 1.2, 1e9, params); // 20% of the wide span
+    const aNarrow = scoreGuess(narrow, 300, 300 * 10 ** 0.2, params); // 20% of the narrow span
+    const aWide = scoreGuess(wide, 300, 300 * 10 ** 1.2, params); // 20% of the wide span
     expect(aNarrow.distance).toBeCloseTo(aWide.distance, 6);
     expect(aNarrow.accuracy).toBe(aWide.accuracy);
   });
   it('carries the current scoring version', () =>
-    expect(scoreGuess(logRuler, truth, 206, 300, params).scoringVersion).toBe('normalized-v2'));
+    expect(scoreGuess(logRuler, truth, 206, params).scoringVersion).toBe('normalized-v2'));
 });
 
 describe('legacyExactAccuracy matches the frozen pre-normalized-v2 formula', () => {
@@ -86,17 +86,31 @@ describe('ratings and squares come from the score bank', () => {
   const bank = loadBank();
   it('maps totals to ratings', () => {
     const r = bank.rules.ratings;
-    expect([650, 500, 350, 200, 0].map((t) => ratingFor(t, r))).toEqual([
+    expect([425, 325, 225, 125, 0].map((t) => ratingFor(t, r))).toEqual([
       'Isotope grade',
       'Sharp',
       'Steady',
       'Warming up',
       'Decayed',
     ]);
-    expect(ratingFor(649, r)).toBe('Sharp');
+    expect(ratingFor(424, r)).toBe('Sharp');
   });
-  it('maps accuracy to share squares', () => {
+  it('maps accuracy to share squares, one per ring plus a bullseye for a perfect 100', () => {
     const s = bank.rules.shareSquares;
-    expect([100, 80, 79, 50, 20, 0].map((a) => squareFor(a, s))).toEqual(['🟩', '🟩', '🟨', '🟨', '🟧', '🟥']);
+    expect([100, 99, 90, 89, 80, 79, 50, 49, 20, 19, 10, 9, 0].map((a) => squareFor(a, s))).toEqual([
+      '🎯',
+      '🟨',
+      '🟨',
+      '🟥',
+      '🟥',
+      '🟦',
+      '🟦',
+      '🟪',
+      '🟪',
+      '⬜',
+      '⬜',
+      '⬛',
+      '⬛',
+    ]);
   });
 });

@@ -11,9 +11,7 @@ export interface RevealView {
   guess: number;
   truth: number;
   fact: string;
-  crowd: { median: number; lo: number; hi: number };
   score: ScoreDTO;
-  beatCrowd: boolean;
 }
 
 export function revealViewOf(receipt: GuessReceipt, question: QuestionDTO, shown: UnitSystem): RevealView {
@@ -24,9 +22,7 @@ export function revealViewOf(receipt: GuessReceipt, question: QuestionDTO, shown
     guess: convertBetween(receipt.guess.value, receipt.guess.system, system, factor),
     truth: receipt.truth[system] ?? receipt.truth.metric,
     fact: receipt.fact[system] ?? receipt.fact.metric,
-    crowd: receipt.crowd[system] ?? receipt.crowd.metric,
     score: receipt.score,
-    beatCrowd: receipt.score.bonus > 0,
   };
 }
 
@@ -38,13 +34,10 @@ export function revealViewOf(receipt: GuessReceipt, question: QuestionDTO, shown
 export function shotOf(receipt: GuessReceipt): Shot {
   const { score, guess, truth } = receipt;
   const accuracy = score.exactAccuracy ?? legacyExactAccuracy(score.errorDecades ?? 0);
-  const crowdAccuracy = score.exactCrowdAccuracy ?? legacyExactAccuracy(score.crowdErrorDecades ?? 0);
   return shotFor({
     key: receipt.questionId,
     guess: guess.value,
     truth: truth[guess.system] ?? truth.metric,
     accuracy,
-    crowdAccuracy,
-    bonus: score.bonus,
   });
 }

@@ -1,6 +1,6 @@
 /**
  * The one place that knows how a ruler maps real values to a 0..1 position and back. Rendering,
- * dragging, keyboard input, scoring and the crowd all read a ruler through this, so they can never disagree.
+ * dragging, keyboard input and scoring all read a ruler through this, so they can never disagree.
  */
 export type Scale = 'linear' | 'log';
 

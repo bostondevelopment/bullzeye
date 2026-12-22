@@ -4,7 +4,6 @@ import { type RulerBounds, toPosition } from './scale';
 export interface ScoringParams {
   halfLife: number;
   maxAccuracy: number;
-  maxBonus: number;
 }
 
 /** A receipt from before normalized scoring shipped. Frozen: never read from live config. */
@@ -27,44 +26,23 @@ export function legacyExactAccuracy(errorDecades: number): number {
 }
 
 /** What `scoreGuess` always fills in, as opposed to the wire type, where they are optional for old receipts. */
-export type FreshScoreDTO = Omit<
-  ScoreDTO,
-  'distance' | 'crowdDistance' | 'exactAccuracy' | 'exactCrowdAccuracy' | 'scoringVersion'
-> & {
+export type FreshScoreDTO = Omit<ScoreDTO, 'distance' | 'exactAccuracy' | 'scoringVersion'> & {
   distance: number;
-  crowdDistance: number;
   exactAccuracy: number;
-  exactCrowdAccuracy: number;
   scoringVersion: string;
 };
 
-/**
- * Scores one guess against a specific ruler. Accuracy halves every `halfLife` fraction of the ruler's width.
- * Bonus is earned for landing closer to the truth's position than the crowd median's.
- */
-export function scoreGuess(
-  ruler: RulerBounds,
-  truth: number,
-  guess: number,
-  crowdMedian: number,
-  params: ScoringParams,
-): FreshScoreDTO {
+/** Scores one guess against a specific ruler. Accuracy halves every `halfLife` fraction of the ruler's width. */
+export function scoreGuess(ruler: RulerBounds, truth: number, guess: number, params: ScoringParams): FreshScoreDTO {
   const pTruth = toPosition(truth, ruler);
   const distance = Math.abs(toPosition(guess, ruler) - pTruth);
-  const crowdDistance = Math.abs(toPosition(crowdMedian, ruler) - pTruth);
   const exact = exactAccuracy(distance, params);
-  const exactCrowd = exactAccuracy(crowdDistance, params);
   const accuracy = Math.round(exact);
-  const share = crowdDistance > 0 ? Math.max(0, Math.min(1, 1 - distance / crowdDistance)) : 0;
-  const bonus = crowdDistance > 0 ? Math.round(params.maxBonus * share) : 0;
   return {
     accuracy,
-    bonus,
-    total: accuracy + bonus,
+    total: accuracy,
     distance,
-    crowdDistance,
     exactAccuracy: exact,
-    exactCrowdAccuracy: exactCrowd,
     scoringVersion: SCORING_VERSION,
   };
 }

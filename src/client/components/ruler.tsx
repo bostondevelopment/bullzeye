@@ -75,33 +75,17 @@ export function AskRuler(props: {
   );
 }
 
-/** Reveal ruler: crowd band and median, your pin, and the truth pin on one scale. */
-export function RevealRuler(props: {
-  ruler: RulerDTO;
-  truth: number;
-  guess: number;
-  crowd: { median: number; lo: number; hi: number };
-}) {
+/** Reveal ruler: your pin and the truth pin on one scale. */
+export function RevealRuler(props: { ruler: RulerDTO; truth: number; guess: number }) {
   const { ruler } = props;
   const pos = (v: number) => Math.max(0, Math.min(1, toPosition(v, ruler)));
   const pT = pos(props.truth);
   const pY = pos(props.guess);
-  const pM = pos(props.crowd.median);
-  const p1 = pos(props.crowd.lo);
-  const p2 = pos(props.crowd.hi);
   return (
     <div class="ruler reveal">
       <div class="rowA" />
       <Axis ruler={ruler} />
-      <div class="rowC">
-        <div class="band" style={`--p1:${p1};--p2:${p2}`} />
-        <div class="med" style={`--p:${pM}`} />
-      </div>
-      <div class="rowD">
-        <span class={`clabel${edge(pM)}`} style={`--p:${pM}`}>
-          Crowd {fmt(props.crowd.median)}
-        </span>
-      </div>
+      <div class="rowC" />
       <div class={`pin truth${edge(pT)}`} style={`--p:${pT}`}>
         <span class="chip">Answer {fmt(props.truth)}</span>
       </div>

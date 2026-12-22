@@ -54,27 +54,16 @@ export const GuessRequestSchema = z.object({
 });
 export type GuessRequest = z.infer<typeof GuessRequestSchema>;
 
-export const CrowdDTOSchema = z.object({
-  median: z.number().positive(),
-  lo: z.number().positive(),
-  hi: z.number().positive(),
-});
-export type CrowdDTO = z.infer<typeof CrowdDTOSchema>;
-
 export const ScoreDTOSchema = z.object({
   accuracy: z.number().int().min(0),
-  bonus: z.number().int().min(0),
   total: z.number().int().min(0),
   /** Normalized position error, 0 at the answer's own spot on the ruler. Absent on pre-`normalized-v2` receipts. */
   distance: z.number().min(0).optional(),
-  crowdDistance: z.number().min(0).optional(),
   /** Unrounded accuracy, so re-rendering a stored receipt never disagrees with its own rounded score. */
   exactAccuracy: z.number().optional(),
-  exactCrowdAccuracy: z.number().optional(),
   scoringVersion: z.string().optional(),
   /** Pre-`normalized-v2` error in log10 decades. Kept only so old stored receipts still parse. */
   errorDecades: z.number().min(0).optional(),
-  crowdErrorDecades: z.number().min(0).optional(),
 });
 export type ScoreDTO = z.infer<typeof ScoreDTOSchema>;
 
@@ -86,7 +75,6 @@ export const GuessReceiptSchema = z.object({
   guess: z.object({ value: z.number().positive(), system: UnitSystemSchema, outsideRuler: z.boolean() }),
   truth: z.object({ metric: z.number().positive(), us: z.number().positive().optional() }),
   fact: z.object({ metric: z.string(), us: z.string().optional() }),
-  crowd: z.object({ metric: CrowdDTOSchema, us: CrowdDTOSchema.optional() }),
   score: ScoreDTOSchema,
 });
 export type GuessReceipt = z.infer<typeof GuessReceiptSchema>;
@@ -97,7 +85,6 @@ export const ScoringRulesDTOSchema = z.object({
   /** Fraction of the ruler's width (0..1) that halves the score. Not decades: scale-independent. */
   halfLife: z.number().positive(),
   maxAccuracy: z.number().positive(),
-  maxBonus: z.number().min(0),
   maxTotal: z.number().positive(),
   scoringVersion: z.string(),
   ratings: z.array(z.object({ minTotal: z.number(), label: z.string() })),

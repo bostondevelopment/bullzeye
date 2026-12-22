@@ -23,11 +23,10 @@ describe('GET routes', () => {
     expect(await r.json()).toEqual({ status: 'ok' });
   });
 
-  it('scoring rules match the contract and hide the crowd model', async () => {
+  it('scoring rules match the contract', async () => {
     const r = await call('GET', `${API_BASE}/scoring`);
     const body = await r.json();
     expect(ScoringRulesDTOSchema.parse(body)).toBeTruthy();
-    expect(body).not.toHaveProperty('crowdModel');
   });
 
   it('daily puzzle matches the contract and contains no answers', async () => {
@@ -38,7 +37,7 @@ describe('GET routes', () => {
     expect(puzzle.ref).toEqual({ mode: 'daily', key: DAY });
     expect(puzzle.questions).toHaveLength(5);
     const text = JSON.stringify(body);
-    expect(text).not.toMatch(/"truths"|"truth"|"fact"|"crowd"/);
+    expect(text).not.toMatch(/"truths"|"truth"|"fact"/);
   });
 
   it('daily puzzle is deterministic for a date', async () => {
@@ -54,7 +53,7 @@ describe('GET routes', () => {
 });
 
 describe('POST answers', () => {
-  it('returns a receipt that reveals the truth and the crowd', async () => {
+  it('returns a receipt that reveals the truth', async () => {
     const puzzle = PuzzleDTOSchema.parse(await (await call('GET', `${API_BASE}/puzzles/daily/${DAY}`)).json());
     const q = puzzle.questions.find((x) => x.presentations.us) ?? puzzle.questions[0];
     if (!q) throw new Error('no question');

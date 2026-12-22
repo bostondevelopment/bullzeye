@@ -204,8 +204,19 @@
     max-width: none;
     padding: 0;
   }
+  /*
+   * The immersive scene is full-bleed, so it opts out of the reading column.
+   *
+   * The 720px cap lives on `.wrap > #app` now rather than on the page, and without this the
+   * scene was held to 720px and pinned to the left: the target, and the accuracy tray under it,
+   * ended up 600px left of the countdown that is supposed to stand over them.
+   */
   .playing #app {
     margin: 0;
+    max-width: none;
+  }
+  .playing .meta {
+    margin-inline: 0;
   }
   /* the header floats over the sky */
   .playing .top {
@@ -230,14 +241,16 @@
   .playing .meta {
     position: absolute;
     z-index: 6;
-    top: calc(max(12px, env(safe-area-inset-top, 0px)) + clamp(170px, 15vw, 230px) * 0.45 + 8px);
+    /*
+     * Clear of the logo, whose height is its width over its 529:238 aspect -- about 0.45 of it.
+     * The 18px is margin, not decoration: the logo is centred against the countdown, which is the
+     * taller of the two, so its box sits lower than the header's padding alone would put it, and
+     * 8px left the two touching at 1280 to 1440.
+     */
+    top: calc(max(12px, env(safe-area-inset-top, 0px)) + clamp(170px, 15vw, 230px) * 0.45 + 18px);
     left: max(26px, env(safe-area-inset-left, 0px));
     margin: 0;
     pointer-events: none;
-  }
-  .playing .foot {
-    align-self: center;
-    width: min(720px, calc(100% - 32px));
   }
 
   .play {
@@ -351,22 +364,104 @@
 }
 
 /*
- * ---------- narrow immersive windows: keep the HUD off the target ----------
+ * The countdown stands over the middle of the scene.
  *
- * The header floats over the sky, and in a row the three signs are about 530 px across: wider
- * than the gap between the logo and the target, so the streak sign ends up over the top of the
- * board. Whatever is standing up there -- the bird -- is behind it.
+ * The accuracy tray sits on the centre line and the countdown belongs directly above it. Two
+ * things were pulling it right. The header's middle column is the space left between the logo and
+ * the settings button, and the logo is far the wider of the two, so the middle of that column sits
+ * about 86px right of the middle of the window. And inside it the three signs were centred as a
+ * group, which only centres the countdown if the score and the streak are the same width, and
+ * they are not.
  *
- * The score and the streak go into a column, the way the phone header already does, and the group
- * sits against the left of its row instead of in the middle of it. That is about 340 px, left of
- * the target at every width in this range.
+ * So the header's outer columns are made equal, which puts the signs block on the centre line,
+ * and the signs themselves become three columns with the countdown in the middle one and equal
+ * tracks either side. The countdown then lands on the middle of the window at any width, and the
+ * streak moves away from the target and from the bird perched on it.
  *
- * From 1280 px the target has shifted far enough right that a row of three clears the bird on its
- * own, and three signs abreast is the better-looking header, so this only applies below that.
+ * This replaces a rule that stacked the score over the streak between 900 and 1279px to stop a
+ * row of three running over the board. Two things made it unnecessary: the signs now take their
+ * width from their lettering rather than a fixed basis, so the row is much shorter than the 530px
+ * it was, and the stacked pair reached down into the practice-round line and overlapped it.
+ */
+/*
+ * Wide enough for one line: the countdown in the middle of the window, a sign either side.
+ *
+ * The outer tracks are made equal so the middle one is centred on the window rather than on
+ * whatever is left over between a wide logo and a small button. 900 is where this starts to fit:
+ * the three signs want 439px and the logo 200, and centring means room for that logo on both
+ * sides, so 2x200 + 439 + the gaps is 863 against 868 of header at 900.
+ */
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  /*
+   * Hard against the right edge. The button sits in the right-hand track, but a track is not a
+   * position: left to itself it sat at that track's start, which at 1920 left it six hundred
+   * pixels short of the corner, hanging off the end of the streak instead of in the top right of
+   * the page.
+   */
+  .top > .iconbtn {
+    justify-self: end;
+  }
+  /*
+   * Room for the countdown to be centred. The outer tracks are only equal while the logo fits
+   * inside one of them; at 900 a 200px logo does not, and it shoved the middle track 36px right.
+   */
+  .brand {
+    width: clamp(132px, 19vw, 200px);
+  }
+  .signs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    justify-content: center;
+    align-items: center;
+  }
+  .signs .sign.score {
+    justify-self: end;
+  }
+  .signs .sign.streak {
+    justify-self: start;
+  }
+}
+
+/*
+ * Between 900 and 1280 the score sits over the streak, against the logo.
+ *
+ * A row of three cannot clear the target here. The signs are held to the left, so the row's right
+ * edge is fixed at about 734px, while the bird perched on the board slides left as the window
+ * narrows -- down to 624px at 900. Below about 1100 the streak is simply drawn over the bird, and
+ * no amount of centring moves it, so the pair goes into a column and the row becomes short enough
+ * to clear the board at every width in the range.
+ *
+ * The practice-round line is then pushed below the header. That line is normally tucked under the
+ * logo, but a stacked pair reaches further down than the logo does, and the two overlapped -- the
+ * fault visible in the original report.
  */
 @media (min-width: 900px) and (max-width: 1279px) and (min-height: 540px) {
+  /*
+   * The countdown stands over the target; the stack hangs off its left.
+   *
+   * Sharing a track with the stack pushed the countdown 91px right of the target it is supposed
+   * to stand over, because the pair was centred, not the countdown. Taking the stack out of flow
+   * leaves the countdown alone in the middle track, so the two outer tracks are equal again and
+   * it lands on the middle of the window -- and the stack ends up further from the bird than
+   * before, not nearer.
+   */
   .playing .signs {
-    justify-content: flex-start;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .playing .signs .sign-stack {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 10px);
+    transform: translateY(-50%);
+  }
+  /* A little narrower, so the hanging stack clears it. */
+  .playing .brand {
+    width: clamp(132px, 17vw, 200px);
   }
   .playing .signs .sign-stack {
     display: flex;
@@ -377,10 +472,47 @@
   }
   /*
    * A sign's `flex: 0 1 <n>px` is its width in a row and would be its height in a column, which
-   * stretches the painted wood into a plank. Both signs take their height from their lettering
-   * and their width from the wider of the two, as they do in the phone header.
+   * stretches the painted wood into a plank. Both take their height from their lettering and
+   * their width from the wider of the two, as they do in the phone header.
    */
   .playing .signs .sign-stack .sign {
     flex: none;
+  }
+  .playing .meta {
+    top: calc(max(12px, env(safe-area-inset-top, 0px)) + 126px);
+  }
+}
+
+/*
+ * Too narrow for one line of three: the score sits over the streak, with the countdown beside
+ * the pair -- the phone's arrangement, at a size that suits the room.
+ *
+ * Three signs in a row need 439px, which with a logo and a button does not fit under about 900.
+ * Giving them a second line of their own fitted, but a header that grows a row is worse than one
+ * that rearranges: the stack is as wide as the wider of the two rather than the sum, so the
+ * whole header stays on one line from 561 up, and keeps the shape it already has on a phone.
+ */
+@media (min-width: 561px) and (max-width: 899px) {
+  .signs {
+    justify-content: center;
+  }
+  .signs .sign.score,
+  .signs .sign.streak {
+    flex: none;
+    justify-content: flex-start;
+  }
+  .signs .sign .k {
+    margin-right: auto;
+  }
+}
+
+/*
+ * One logo rule across both arrangements, so it does not jump at the 900 boundary where they
+ * change over. The 20vw ceiling is what leaves the wide header's outer tracks equal at 900,
+ * which is what lets the countdown sit on the middle of the window there.
+ */
+@media (min-width: 561px) and (max-width: 1279px) {
+  .brand {
+    width: clamp(120px, 18vw, 200px);
   }
 }

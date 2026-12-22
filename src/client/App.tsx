@@ -135,10 +135,6 @@ export function App(props: { api: GameApi }) {
         <main id="app" ref={mainRef}>
           <Body game={game} api={props.api} landed={landed} onLand={setLandedAt} expired={expired} clock={bullyClock} />
         </main>
-        <p class="foot">
-          Crowd figures are simulated for now. They stand in for the guesses of other players until there are enough
-          real ones.
-        </p>
       </div>
     </>
   );

@@ -8,9 +8,8 @@
   --rule: #d6c094;
   --you: #b8321a;
   --on-you: #ffffff;
-  --crowd: #0a7a84;
-  --crowd-ink: #07646d;
-  --on-crowd: #ffffff;
+  --accent: #0a7a84;
+  --accent-ink: #07646d;
   --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --pad: 10px;
@@ -56,9 +55,8 @@
     --rule: #3b4459;
     --you: #ff8a5c;
     --on-you: #1a0e06;
-    --crowd: #3cc0cb;
-    --crowd-ink: #6fd6de;
-    --on-crowd: #0b1520;
+    --accent: #3cc0cb;
+    --accent-ink: #6fd6de;
     --focus: #7cc4ff;
     --focus-halo: #0c1322;
     --veil: rgb(10 16 30 / 0.45);
@@ -77,9 +75,8 @@
   --rule: #3b4459;
   --you: #ff8a5c;
   --on-you: #1a0e06;
-  --crowd: #3cc0cb;
-  --crowd-ink: #6fd6de;
-  --on-crowd: #0b1520;
+  --accent: #3cc0cb;
+  --accent-ink: #6fd6de;
   --focus: #7cc4ff;
   --focus-halo: #0c1322;
   --veil: rgb(10 16 30 / 0.45);

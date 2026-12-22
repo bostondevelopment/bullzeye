@@ -246,6 +246,26 @@
   }
 }
 
+/* The same grouping as the phone header, one size up, from 561 to the width where three fit in a row. */
+@media (min-width: 561px) and (max-width: 899px) {
+  .signs {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .signs .sign-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .signs .laurel-timer {
+    --lt-w: clamp(100px, 15vw, 128px);
+    flex: 0 0 auto;
+  }
+}
+
 /*
  * Narrow phones. A second header row would push Lock in guess off a short screen, so the row stays
  * one row and the logo and the signs' lettering give up what the emblem needs to stay readable.

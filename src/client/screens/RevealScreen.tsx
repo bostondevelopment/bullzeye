@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { GuessReceipt, PresentationDTO, QuestionDTO } from '../../contracts/api';
-import { fmt, verdict } from '../../domain/format';
-import { crowdLine, roundingNote, type Shot } from '../../domain/placement';
+import { fmt } from '../../domain/format';
+import { roundingNote, type Shot } from '../../domain/placement';
 import { Button } from '../components/chrome';
 import { RevealRuler } from '../components/ruler';
 import type { RevealView } from '../state/selectors';
@@ -38,17 +38,13 @@ export function RevealScreen(p: RevealScreenProps) {
         <div class="score">
           <p class="scoreline">
             <CountUp to={r.score.total} run={landed} />
-            <span>
-              Accuracy {r.score.accuracy} · Crowd bonus {r.score.bonus}
-            </span>
+            <span>Accuracy {r.score.accuracy}</span>
           </p>
-          <p class="verdict">
-            {verdict(v.guess, v.truth)} {crowdLine(shot)}
-          </p>
+          <p class="verdict">{shot.offBy}.</p>
           {note && <p class="note">{note}</p>}
         </div>
         <div class="rulerbox">
-          <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} crowd={v.crowd} />
+          <RevealRuler ruler={p.presentation.ruler} truth={v.truth} guess={v.guess} />
         </div>
         <div class="side">
           <dl class="trio">
@@ -59,10 +55,6 @@ export function RevealScreen(p: RevealScreenProps) {
             <div class="y">
               <dt>You</dt>
               <dd>{fmt(v.guess)}</dd>
-            </div>
-            <div class="c">
-              <dt>Crowd median</dt>
-              <dd>{fmt(v.crowd.median)}</dd>
             </div>
           </dl>
           <p class="fact">{v.fact}</p>

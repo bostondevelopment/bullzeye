@@ -64,7 +64,7 @@ export const AnswerBankSchema = z.object({
 });
 export type AnswerBank = z.infer<typeof AnswerBankSchema>;
 
-/** data/scoring.json: the score bank. Rules and the crowd model. */
+/** data/scoring.json: the score bank. */
 export const ScoringBankSchema = z.object({
   schemaVersion: z.literal(1),
   questionsPerPuzzle: z.number().int().positive(),
@@ -73,7 +73,6 @@ export const ScoringBankSchema = z.object({
     /** Fraction of the ruler's width (0..1) that halves the score. */
     halfLife: z.number().positive(),
     maxAccuracy: z.number().positive(),
-    maxBonus: z.number().min(0),
     sliderSignificantFigures: z.number().int().min(1),
     typedMaxSignificantFigures: z.number().int().min(1),
     maxGuessOutsideRulerDecades: z.number().min(0),
@@ -83,11 +82,5 @@ export const ScoringBankSchema = z.object({
   }),
   ratings: z.array(z.object({ minTotal: z.number(), label: z.string().min(1) })).min(1),
   shareSquares: z.array(z.object({ minAccuracy: z.number(), square: z.string().min(1) })).min(1),
-  crowdModel: z.object({
-    biasBase: z.number().min(0),
-    biasPerHard: z.number().min(0),
-    spreadBase: z.number().positive(),
-    spreadPerHard: z.number().min(0),
-  }),
 });
 export type ScoringBank = z.infer<typeof ScoringBankSchema>;
