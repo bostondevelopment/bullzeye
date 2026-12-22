@@ -276,11 +276,38 @@ h2:focus {
 }
 
 @media (max-width: 560px) {
+  /*
+   * On a phone the field and the button stay on one line, whatever the button is written in.
+   *
+   * A wrapped button costs about 59px of height, and the picture, the question, the ruler and
+   * the button have to share a screen that can be as short as 660px. Whether it wrapped came
+   * down to how wide the button's lettering happened to be: the display face falls back to
+   * Arial Narrow where that exists and to something much wider where it does not, which is why
+   * this fitted on one machine and not on another. So neither of them may push the other on to
+   * a line of its own -- the button gives up width instead, and wraps its own two words if it
+   * must, which costs a third of what the row costs.
+   */
+  .entryrow {
+    flex-wrap: nowrap;
+  }
   .entryrow input {
-    flex-basis: 120px;
+    /*
+     * 150, not 120. Shrinking only happens to the extent the line needs it, so the field never
+     * claimed more than its basis even where the button had width to spare -- which left the
+     * hint a single pixel of room at 320px in the widest fallback. Asking for more up front, and
+     * letting the button yield, gives the hint somewhere to be.
+     */
+    flex-basis: 150px;
     font-size: 16px;
   }
   .entryrow .btn {
+    /*
+     * The button gives way first. With both of them shrinking at the same rate the field came
+     * down to a single pixel more than its hint needed in the widest fallback; the button has
+     * two words it can stack, and the field has nowhere to put a hint that does not fit.
+     */
+    min-width: 0;
+    flex-shrink: 4;
     padding-inline: 16px;
   }
 }
