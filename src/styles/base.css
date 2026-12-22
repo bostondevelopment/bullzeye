@@ -33,20 +33,12 @@ body {
   white-space: nowrap;
 }
 
-.sub,
 .meta {
   width: fit-content;
   max-width: 100%;
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 86%, transparent);
   box-shadow: 0 1px 3px var(--panel-shadow);
-}
-.sub {
-  margin: 10px 0 0;
-  padding: 4px 14px;
-  color: var(--ink);
-  font-size: 15px;
-  text-wrap: pretty;
 }
 .meta {
   margin: 8px 0 10px;
@@ -68,12 +60,8 @@ textarea {
 }
 
 /* The picture, the question and the button should share one screen, so the header is short and the small print sits below. */
-.sub,
 .foot {
   order: 2;
-}
-.sub {
-  margin-top: 16px;
 }
 @media (max-width: 560px) {
   .wrap {

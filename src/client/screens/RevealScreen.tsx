@@ -53,7 +53,7 @@ export function RevealScreen(p: RevealScreenProps) {
         <div class="side">
           <dl class="trio">
             <div class="t">
-              <dt>Truth</dt>
+              <dt>Answer</dt>
               <dd>{fmt(v.truth)}</dd>
             </div>
             <div class="y">

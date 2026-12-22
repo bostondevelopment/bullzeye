@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { UnitSystem } from '../../contracts/banks';
 import { type Option, Segmented, SYSTEM_OPTIONS } from './chrome';
+import { Faq } from './faq';
 
 export type Mode = 'daily' | 'practice';
 export type ThemeChoice = 'auto' | 'light' | 'dark';
@@ -48,7 +49,7 @@ function saveTheme(choice: ThemeChoice): void {
   applyTheme(choice);
 }
 
-/** The wooden settings button and the panel it opens: game mode, units and day or night. */
+/** The wooden settings button and the panel it opens: game mode, units, day or night, and a link to the FAQ. */
 export function Settings(props: {
   mode: Mode;
   system: UnitSystem;
@@ -58,14 +59,22 @@ export function Settings(props: {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [faq, setFaq] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>(savedTheme);
+  const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
+    if (!open) setFaq(false); // it opens on the settings again
   }, [open]);
+  // each page starts at its top, with focus on its first control
+  useEffect(() => {
+    if (open) body.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
+    body.current?.scrollTo?.({ top: 0 });
+  }, [faq, open]);
 
   return (
     <>
@@ -91,45 +100,63 @@ export function Settings(props: {
           if (e.target === dialog.current) setOpen(false); // a click on the backdrop
         }}
       >
-        <div class="sheet-body">
+        <div class="sheet-body" ref={body}>
           {/* not a heading: the page's tests and focus rules look for its one h2 */}
           <p id="settings-title" class="sheet-title">
-            Settings
+            {faq ? 'How it works' : 'Settings'}
           </p>
-          <div class="field">
-            <span class="field-k">Game</span>
-            <Segmented
-              label="Game mode"
-              options={MODE_OPTIONS}
-              value={props.mode}
-              onChange={(m) => {
-                props.onMode(m);
-                setOpen(false);
-              }}
-            />
-            <p class="field-note">Practice rounds do not count toward your streak.</p>
-          </div>
-          <div class="field">
-            <span class="field-k">Units</span>
-            <Segmented label="Units" options={SYSTEM_OPTIONS} value={props.system} onChange={props.onSystem} />
-          </div>
-          <div class="field">
-            <span class="field-k">Look</span>
-            <Segmented
-              label="Day or night"
-              options={THEME_OPTIONS}
-              value={theme}
-              onChange={(t) => {
-                setTheme(t);
-                saveTheme(t);
-              }}
-            />
-          </div>
-          <div class="sheet-actions">
-            <button type="button" class="btn" onClick={() => setOpen(false)}>
-              Done
-            </button>
-          </div>
+          {faq ? (
+            <>
+              <Faq />
+              <div class="sheet-actions">
+                <button type="button" class="btn" data-autofocus onClick={() => setFaq(false)}>
+                  Back
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="field">
+                <span class="field-k">Game</span>
+                <Segmented
+                  label="Game mode"
+                  options={MODE_OPTIONS}
+                  value={props.mode}
+                  onChange={(m) => {
+                    props.onMode(m);
+                    setOpen(false);
+                  }}
+                />
+                <p class="field-note">Practice rounds do not count toward your streak.</p>
+              </div>
+              <div class="field">
+                <span class="field-k">Units</span>
+                <Segmented label="Units" options={SYSTEM_OPTIONS} value={props.system} onChange={props.onSystem} />
+              </div>
+              <div class="field">
+                <span class="field-k">Look</span>
+                <Segmented
+                  label="Day or night"
+                  options={THEME_OPTIONS}
+                  value={theme}
+                  onChange={(t) => {
+                    setTheme(t);
+                    saveTheme(t);
+                  }}
+                />
+              </div>
+              <div class="field">
+                <button type="button" class="linkbtn" onClick={() => setFaq(true)}>
+                  How it works: scoring, rings and more
+                </button>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="btn" onClick={() => setOpen(false)}>
+                  Done
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </dialog>
     </>

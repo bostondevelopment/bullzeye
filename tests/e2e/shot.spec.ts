@@ -435,6 +435,33 @@ test.describe('interface art', () => {
     await expect(page.getByRole('dialog', { name: 'Settings' })).toBeHidden();
     await expect(button).toBeFocused();
   });
+
+  test('Settings links to a FAQ that explains scoring, and Back returns to the settings', async ({ page }) => {
+    await openDaily(page);
+    await expect(page.getByText(/log scale|halves your score/)).toHaveCount(0); // the explanation lives in the FAQ now
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('button', { name: /How it works/ }).click();
+    const faq = page.getByRole('dialog', { name: 'How it works' });
+    await expect(faq).toBeVisible();
+    await expect(faq).toContainText('halves for every 1.6 times');
+    await expect(faq.getByRole('listitem')).toHaveCount(6);
+    await expect(faq.getByText('How it works', { exact: true })).toBeInViewport(); // opens at its top
+    await page.getByRole('button', { name: 'Back' }).click();
+    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    // closing from the FAQ opens on the settings next time
+    await page.getByRole('button', { name: /How it works/ }).click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  });
+
+  test('the result calls the true value the Answer', async ({ page }) => {
+    await openDaily(page);
+    await lockTyped(page, guessFor(85, false));
+    await expect(page.locator('.trio .t dt')).toHaveText('Answer');
+    await expect(page.locator('.pin.truth .chip')).toContainText('Answer');
+    await expect(page.getByText(/^Truth\b/)).toHaveCount(0);
+  });
 });
 
 test.describe('the immersive layout', () => {

@@ -47,7 +47,6 @@ export function App(props: { api: GameApi }) {
           <Signs score={shownScore} streak={game.streak} />
           <Settings mode={s.mode} system={s.system} onMode={game.start} onSystem={game.setSystem} />
         </header>
-        <p class="sub">Five estimates on a log scale. Every 1.6 times you miss by halves your score.</p>
         <p class="meta">{meta}</p>
         <main id="app" ref={mainRef}>
           <Body game={game} api={props.api} landed={landed} onLand={setLandedAt} />

@@ -84,7 +84,7 @@ export function RevealRuler(props: {
         </span>
       </div>
       <div class={`pin truth${edge(pT)}`} style={`--p:${pT}`}>
-        <span class="chip">Truth {fmt(props.truth)}</span>
+        <span class="chip">Answer {fmt(props.truth)}</span>
       </div>
       <div class={`pin you${edge(pY)}`} style={`--p:${pY}`}>
         <span class="chip">You {fmt(props.guess)}</span>

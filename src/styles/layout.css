@@ -235,7 +235,6 @@
     margin: 0;
     pointer-events: none;
   }
-  .playing .sub,
   .playing .foot {
     align-self: center;
     width: min(720px, calc(100% - 32px));
