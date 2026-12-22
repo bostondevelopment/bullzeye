@@ -4,10 +4,12 @@ import type {
   PuzzleDTO,
   PuzzleMode,
   QuestionDTO,
+  RulerDTO,
   ScoringRulesDTO,
 } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
 import { sig3 } from '../../domain/crowd';
+import { fromPosition } from '../../domain/scale';
 import { convertBetween } from '../../domain/units';
 
 export type Phase = 'loading' | 'ask' | 'reveal' | 'done' | 'error';
@@ -80,11 +82,35 @@ export const totalOf = (receipts: GuessReceipt[]) => receipts.reduce((sum, r) =>
 
 /* ---- reducer ---- */
 
-const midpointValue = (minExp: number, maxExp: number) => sig3(10 ** (minExp + (maxExp - minExp) / 2));
+const midpointValue = (ruler: RulerDTO) => sig3(fromPosition(0.5, ruler));
 
-/** Puts the estimate on the question's ruler, clamped, in the system it is shown in. */
-function clampTo(value: number, minExp: number, maxExp: number): number {
-  return Math.min(10 ** maxExp, Math.max(10 ** minExp, value));
+/** How far a guess may go past either end of the ruler. Set by the scoring bank. */
+const slackOf = (s: GameState) => s.rules?.input.maxGuessOutsideRulerDecades ?? 0;
+
+/**
+ * Keeps an estimate within the slack past the ruler's ends. Inside the slack it is kept as typed and
+ * scored as typed; past it, it is moved to the limit and the player is told why.
+ * `slack` is a number of decades for a log ruler, past either end; for linear it is that many ruler-widths.
+ */
+function fitEstimate(value: number, ruler: RulerDTO, slack: number): { value: number; notice: string | null } {
+  const { min, max } = ruler;
+  const [lo, hi] =
+    ruler.scale === 'log'
+      ? [min / 10 ** slack, max * 10 ** slack]
+      : [min - slack * (max - min), max + slack * (max - min)];
+  const range = `${min.toLocaleString('en-US')} to ${max.toLocaleString('en-US')}`;
+  const fitted = Math.min(hi, Math.max(lo, value));
+  if (fitted !== value) {
+    return {
+      value: Number(fitted.toPrecision(6)),
+      notice: `The ruler runs from ${range}, and guesses can go only so far past it, so your guess was moved to ${sig3(fitted).toLocaleString('en-US')}.`,
+    };
+  }
+  const outside = value < min || value > max;
+  return {
+    value,
+    notice: outside ? `The ruler runs from ${range}. Your guess is past it, so it will be scored as typed.` : null,
+  };
 }
 
 export function gameReducer(s: GameState, a: Action): GameState {
@@ -97,14 +123,14 @@ export function gameReducer(s: GameState, a: Action): GameState {
       const answered = a.receipts.length;
       const q = a.puzzle.questions[answered];
       const sys = q ? effectiveSystem(q, s.system) : 'metric';
-      const { minExp, maxExp } = q ? presentationOf(q, sys).ruler : { minExp: 0, maxExp: 1 };
+      const ruler = q ? presentationOf(q, sys).ruler : ({ scale: 'linear', min: 0, max: 1 } as const);
       return {
         ...s,
         phase: answered >= n ? 'done' : 'ask',
         puzzle: a.puzzle,
         rules: a.rules,
         receipts: a.receipts,
-        estimate: q ? { value: midpointValue(minExp, maxExp), system: sys } : null,
+        estimate: q ? { value: midpointValue(ruler), system: sys } : null,
         submitting: false,
         notice: null,
         error: null,
@@ -119,35 +145,27 @@ export function gameReducer(s: GameState, a: Action): GameState {
       if (!q || !s.estimate) return { ...s, system: a.system, notice: null };
       const to = effectiveSystem(q, a.system);
       const factor = q.presentations.us?.fromMetric ?? 1;
-      const { minExp, maxExp } = presentationOf(q, to).ruler;
+      const ruler = presentationOf(q, to).ruler;
       const converted = convertBetween(s.estimate.value, s.estimate.system, to, factor);
-      return {
-        ...s,
-        system: a.system,
-        estimate: { value: clampTo(converted, minExp, maxExp), system: to },
-        notice: null,
-      };
+      const fit = fitEstimate(converted, ruler, slackOf(s));
+      return { ...s, system: a.system, estimate: { value: fit.value, system: to }, notice: fit.notice };
     }
 
     case 'setSlider': {
       const q = currentQuestion(s);
       if (!q || !s.estimate) return s;
-      const { minExp, maxExp } = presentationOf(q, s.estimate.system).ruler;
+      const ruler = presentationOf(q, s.estimate.system).ruler;
       const t = Math.min(1, Math.max(0, a.position));
-      const value = sig3(10 ** (minExp + t * (maxExp - minExp)));
+      const value = sig3(fromPosition(t, ruler));
       return { ...s, estimate: { ...s.estimate, value }, notice: null };
     }
 
     case 'setTyped': {
       const q = currentQuestion(s);
       if (!q || !s.estimate) return s;
-      const { minExp, maxExp } = presentationOf(q, s.estimate.system).ruler;
-      const clamped = clampTo(a.value, minExp, maxExp);
-      const notice =
-        clamped !== a.value
-          ? `The ruler runs from ${(10 ** minExp).toLocaleString('en-US')} to ${(10 ** maxExp).toLocaleString('en-US')}, so your guess was moved to ${sig3(clamped).toLocaleString('en-US')}.`
-          : null;
-      return { ...s, estimate: { ...s.estimate, value: Number(clamped.toPrecision(6)) }, notice };
+      const ruler = presentationOf(q, s.estimate.system).ruler;
+      const fit = fitEstimate(a.value, ruler, slackOf(s));
+      return { ...s, estimate: { ...s.estimate, value: fit.value }, notice: fit.notice };
     }
 
     case 'submitting':
@@ -167,8 +185,8 @@ export function gameReducer(s: GameState, a: Action): GameState {
       const q = s.puzzle?.questions[s.receipts.length];
       if (!q) return s;
       const sys = effectiveSystem(q, s.system);
-      const { minExp, maxExp } = presentationOf(q, sys).ruler;
-      return { ...s, phase: 'ask', estimate: { value: midpointValue(minExp, maxExp), system: sys }, notice: null };
+      const ruler = presentationOf(q, sys).ruler;
+      return { ...s, phase: 'ask', estimate: { value: midpointValue(ruler), system: sys }, notice: null };
     }
   }
 }

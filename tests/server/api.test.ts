@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { API_BASE, GuessReceiptSchema, PuzzleDTOSchema, ScoringRulesDTOSchema } from '../../src/contracts/api';
+import { toPosition } from '../../src/domain/scale';
 import { createApi } from '../../src/server/api';
 import { loadBank } from '../../src/server/bank';
 
@@ -101,19 +102,22 @@ describe('POST answers', () => {
     expect((await r.json()).error.code).toBe('guess_out_of_range');
   });
 
-  it('clamps a guess slightly outside the ruler and says so', async () => {
+  it('scores a guess slightly past the ruler as typed, and flags it', async () => {
     const puzzle = PuzzleDTOSchema.parse(await (await call('GET', `${API_BASE}/puzzles/daily/${DAY}`)).json());
     const q = puzzle.questions[0];
     if (!q) throw new Error('no question');
-    const { minExp, maxExp } = q.presentations.metric.ruler;
+    const ruler = q.presentations.metric.ruler;
+    const typed = ruler.max * 3;
     const r = await call('POST', `${API_BASE}/puzzles/daily/${DAY}/answers`, {
       questionId: q.id,
-      guess: { value: 10 ** maxExp * 3, system: 'metric' },
+      guess: { value: typed, system: 'metric' },
     });
     const receipt = GuessReceiptSchema.parse(await r.json());
-    expect(receipt.guess.clamped).toBe(true);
-    expect(receipt.guess.value).toBe(10 ** maxExp);
-    expect(minExp).toBeLessThan(maxExp);
+    expect(receipt.guess.outsideRuler).toBe(true);
+    expect(receipt.guess.value).toBeCloseTo(typed, -(Math.floor(Math.log10(typed)) - 5));
+    const expectedDistance = Math.abs(toPosition(typed, ruler) - toPosition(receipt.truth.metric, ruler));
+    expect(receipt.score.distance).toBeCloseTo(expectedDistance, 5);
+    expect(receipt.score.scoringVersion).toBe('normalized-v2');
   });
 });
 

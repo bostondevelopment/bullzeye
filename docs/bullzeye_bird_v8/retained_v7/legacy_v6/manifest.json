@@ -1,0 +1,1262 @@
+[
+  {
+    "file": "poses/neutral.png",
+    "size": [
+      92,
+      85
+    ],
+    "source_box": [
+      17,
+      145,
+      109,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/look_left_candidate.png",
+    "size": [
+      88,
+      85
+    ],
+    "source_box": [
+      109,
+      145,
+      197,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/center.png",
+    "size": [
+      87,
+      85
+    ],
+    "source_box": [
+      197,
+      145,
+      284,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/look_right.png",
+    "size": [
+      85,
+      85
+    ],
+    "source_box": [
+      284,
+      145,
+      369,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/chirp.png",
+    "size": [
+      80,
+      85
+    ],
+    "source_box": [
+      369,
+      145,
+      449,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/alert.png",
+    "size": [
+      76,
+      85
+    ],
+    "source_box": [
+      449,
+      145,
+      525,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "poses/crouch.png",
+    "size": [
+      92,
+      85
+    ],
+    "source_box": [
+      525,
+      145,
+      617,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/000_deg.png",
+    "size": [
+      64,
+      85
+    ],
+    "source_box": [
+      647,
+      145,
+      711,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/045_deg.png",
+    "size": [
+      72,
+      85
+    ],
+    "source_box": [
+      711,
+      145,
+      783,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/090_deg.png",
+    "size": [
+      69,
+      85
+    ],
+    "source_box": [
+      783,
+      145,
+      852,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/135_deg.png",
+    "size": [
+      75,
+      85
+    ],
+    "source_box": [
+      852,
+      145,
+      927,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/180_deg.png",
+    "size": [
+      74,
+      85
+    ],
+    "source_box": [
+      927,
+      145,
+      1001,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/225_deg.png",
+    "size": [
+      66,
+      85
+    ],
+    "source_box": [
+      1001,
+      145,
+      1067,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/270_deg.png",
+    "size": [
+      70,
+      85
+    ],
+    "source_box": [
+      1067,
+      145,
+      1137,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "turnaround/315_deg.png",
+    "size": [
+      78,
+      85
+    ],
+    "source_box": [
+      1137,
+      145,
+      1215,
+      230
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/01.png",
+    "size": [
+      67,
+      66
+    ],
+    "source_box": [
+      17,
+      343,
+      84,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/02.png",
+    "size": [
+      66,
+      66
+    ],
+    "source_box": [
+      84,
+      343,
+      150,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/03.png",
+    "size": [
+      66,
+      66
+    ],
+    "source_box": [
+      150,
+      343,
+      216,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/04.png",
+    "size": [
+      68,
+      66
+    ],
+    "source_box": [
+      216,
+      343,
+      284,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/05.png",
+    "size": [
+      66,
+      66
+    ],
+    "source_box": [
+      284,
+      343,
+      350,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/06.png",
+    "size": [
+      68,
+      66
+    ],
+    "source_box": [
+      350,
+      343,
+      418,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/07.png",
+    "size": [
+      67,
+      66
+    ],
+    "source_box": [
+      418,
+      343,
+      485,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/08.png",
+    "size": [
+      67,
+      66
+    ],
+    "source_box": [
+      485,
+      343,
+      552,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/left_to_right/09.png",
+    "size": [
+      70,
+      66
+    ],
+    "source_box": [
+      552,
+      343,
+      622,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/01.png",
+    "size": [
+      62,
+      66
+    ],
+    "source_box": [
+      646,
+      343,
+      708,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/02.png",
+    "size": [
+      66,
+      66
+    ],
+    "source_box": [
+      708,
+      343,
+      774,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/03.png",
+    "size": [
+      66,
+      66
+    ],
+    "source_box": [
+      774,
+      343,
+      840,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/04.png",
+    "size": [
+      65,
+      66
+    ],
+    "source_box": [
+      840,
+      343,
+      905,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/05.png",
+    "size": [
+      67,
+      66
+    ],
+    "source_box": [
+      905,
+      343,
+      972,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/06.png",
+    "size": [
+      65,
+      66
+    ],
+    "source_box": [
+      972,
+      343,
+      1037,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/07.png",
+    "size": [
+      63,
+      66
+    ],
+    "source_box": [
+      1037,
+      343,
+      1100,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/08.png",
+    "size": [
+      60,
+      66
+    ],
+    "source_box": [
+      1100,
+      343,
+      1160,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "head_turn/right_to_left/09.png",
+    "size": [
+      57,
+      66
+    ],
+    "source_box": [
+      1160,
+      343,
+      1217,
+      409
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/01_sit.png",
+    "size": [
+      84,
+      79
+    ],
+    "source_box": [
+      17,
+      513,
+      101,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/02_alert.png",
+    "size": [
+      89,
+      79
+    ],
+    "source_box": [
+      101,
+      513,
+      190,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/03_crouch.png",
+    "size": [
+      87,
+      79
+    ],
+    "source_box": [
+      190,
+      513,
+      277,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/04_push.png",
+    "size": [
+      88,
+      79
+    ],
+    "source_box": [
+      277,
+      513,
+      365,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/05_launch.png",
+    "size": [
+      86,
+      79
+    ],
+    "source_box": [
+      365,
+      513,
+      451,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/06_air_up.png",
+    "size": [
+      84,
+      79
+    ],
+    "source_box": [
+      451,
+      513,
+      535,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "takeoff/07_rise.png",
+    "size": [
+      86,
+      79
+    ],
+    "source_box": [
+      535,
+      513,
+      621,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/01_approach.png",
+    "size": [
+      97,
+      79
+    ],
+    "source_box": [
+      646,
+      513,
+      743,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/02_brake.png",
+    "size": [
+      96,
+      79
+    ],
+    "source_box": [
+      743,
+      513,
+      839,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/03_lower.png",
+    "size": [
+      95,
+      79
+    ],
+    "source_box": [
+      839,
+      513,
+      934,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/04_touchdown.png",
+    "size": [
+      94,
+      79
+    ],
+    "source_box": [
+      934,
+      513,
+      1028,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/05_settle.png",
+    "size": [
+      95,
+      79
+    ],
+    "source_box": [
+      1028,
+      513,
+      1123,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "landing/06_sit.png",
+    "size": [
+      93,
+      79
+    ],
+    "source_box": [
+      1123,
+      513,
+      1216,
+      592
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/01.png",
+    "size": [
+      77,
+      59
+    ],
+    "source_box": [
+      17,
+      684,
+      94,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/02.png",
+    "size": [
+      75,
+      59
+    ],
+    "source_box": [
+      94,
+      684,
+      169,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/03.png",
+    "size": [
+      77,
+      59
+    ],
+    "source_box": [
+      169,
+      684,
+      246,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/04.png",
+    "size": [
+      76,
+      59
+    ],
+    "source_box": [
+      246,
+      684,
+      322,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/05.png",
+    "size": [
+      75,
+      59
+    ],
+    "source_box": [
+      322,
+      684,
+      397,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/06.png",
+    "size": [
+      76,
+      59
+    ],
+    "source_box": [
+      397,
+      684,
+      473,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/07.png",
+    "size": [
+      77,
+      59
+    ],
+    "source_box": [
+      473,
+      684,
+      550,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/right/08.png",
+    "size": [
+      71,
+      59
+    ],
+    "source_box": [
+      550,
+      684,
+      621,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/01.png",
+    "size": [
+      70,
+      59
+    ],
+    "source_box": [
+      646,
+      684,
+      716,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/02.png",
+    "size": [
+      71,
+      59
+    ],
+    "source_box": [
+      716,
+      684,
+      787,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/03.png",
+    "size": [
+      72,
+      59
+    ],
+    "source_box": [
+      787,
+      684,
+      859,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/04.png",
+    "size": [
+      71,
+      59
+    ],
+    "source_box": [
+      859,
+      684,
+      930,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/05.png",
+    "size": [
+      72,
+      59
+    ],
+    "source_box": [
+      930,
+      684,
+      1002,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/06.png",
+    "size": [
+      71,
+      59
+    ],
+    "source_box": [
+      1002,
+      684,
+      1073,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/07.png",
+    "size": [
+      71,
+      59
+    ],
+    "source_box": [
+      1073,
+      684,
+      1144,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "flight/left/08.png",
+    "size": [
+      74,
+      59
+    ],
+    "source_box": [
+      1144,
+      684,
+      1218,
+      743
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/neutral.png",
+    "size": [
+      62,
+      79
+    ],
+    "source_box": [
+      576,
+      841,
+      638,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/chirp.png",
+    "size": [
+      64,
+      79
+    ],
+    "source_box": [
+      638,
+      841,
+      702,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/happy.png",
+    "size": [
+      64,
+      79
+    ],
+    "source_box": [
+      702,
+      841,
+      766,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/alert.png",
+    "size": [
+      65,
+      79
+    ],
+    "source_box": [
+      766,
+      841,
+      831,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/curious.png",
+    "size": [
+      63,
+      79
+    ],
+    "source_box": [
+      831,
+      841,
+      894,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "expressions/sleepy.png",
+    "size": [
+      64,
+      79
+    ],
+    "source_box": [
+      894,
+      841,
+      958,
+      920
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/head_neutral.png",
+    "size": [
+      81,
+      83
+    ],
+    "source_box": [
+      1250,
+      151,
+      1331,
+      234
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/head_chirp.png",
+    "size": [
+      87,
+      83
+    ],
+    "source_box": [
+      1340,
+      151,
+      1427,
+      234
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/head_happy.png",
+    "size": [
+      89,
+      83
+    ],
+    "source_box": [
+      1430,
+      151,
+      1519,
+      234
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/wing_left_extended.png",
+    "size": [
+      77,
+      77
+    ],
+    "source_box": [
+      1248,
+      240,
+      1325,
+      317
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/wing_left_raised.png",
+    "size": [
+      58,
+      77
+    ],
+    "source_box": [
+      1327,
+      240,
+      1385,
+      317
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/wing_right_raised.png",
+    "size": [
+      61,
+      77
+    ],
+    "source_box": [
+      1386,
+      240,
+      1447,
+      317
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/wing_right_extended.png",
+    "size": [
+      73,
+      77
+    ],
+    "source_box": [
+      1448,
+      240,
+      1521,
+      317
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/tail_a.png",
+    "size": [
+      76,
+      66
+    ],
+    "source_box": [
+      1250,
+      350,
+      1326,
+      416
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/tail_b.png",
+    "size": [
+      71,
+      66
+    ],
+    "source_box": [
+      1348,
+      350,
+      1419,
+      416
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/tail_c.png",
+    "size": [
+      87,
+      66
+    ],
+    "source_box": [
+      1433,
+      350,
+      1520,
+      416
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/body.png",
+    "size": [
+      92,
+      85
+    ],
+    "source_box": [
+      1243,
+      430,
+      1335,
+      515
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/belly.png",
+    "size": [
+      80,
+      73
+    ],
+    "source_box": [
+      1343,
+      441,
+      1423,
+      514
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/tail_fanned.png",
+    "size": [
+      84,
+      65
+    ],
+    "source_box": [
+      1435,
+      447,
+      1519,
+      512
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/foot_a.png",
+    "size": [
+      57,
+      45
+    ],
+    "source_box": [
+      1260,
+      523,
+      1317,
+      568
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/foot_b.png",
+    "size": [
+      57,
+      45
+    ],
+    "source_box": [
+      1327,
+      523,
+      1384,
+      568
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/beak_closed.png",
+    "size": [
+      55,
+      37
+    ],
+    "source_box": [
+      1395,
+      530,
+      1450,
+      567
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/beak_open.png",
+    "size": [
+      61,
+      45
+    ],
+    "source_box": [
+      1457,
+      526,
+      1518,
+      571
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/eye_a.png",
+    "size": [
+      37,
+      39
+    ],
+    "source_box": [
+      1254,
+      575,
+      1291,
+      614
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/eye_b.png",
+    "size": [
+      36,
+      39
+    ],
+    "source_box": [
+      1295,
+      575,
+      1331,
+      614
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/eye_c.png",
+    "size": [
+      35,
+      39
+    ],
+    "source_box": [
+      1337,
+      575,
+      1372,
+      614
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/eye_closed_a.png",
+    "size": [
+      58,
+      35
+    ],
+    "source_box": [
+      1380,
+      579,
+      1438,
+      614
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  },
+  {
+    "file": "parts/eye_closed_b.png",
+    "size": [
+      64,
+      35
+    ],
+    "source_box": [
+      1445,
+      579,
+      1509,
+      614
+    ],
+    "registration": "candidate; calibrate body or foot anchor before use"
+  }
+]

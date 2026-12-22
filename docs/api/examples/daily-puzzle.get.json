@@ -13,89 +13,96 @@
     "number": 5,
     "questions": [
       {
-        "id": "titanic",
-        "short": "Titanic length",
+        "id": "mtngasherbrumi",
+        "short": "Gasherbrum I",
         "presentations": {
           "metric": {
-            "prompt": "How long was the RMS Titanic, in metres?",
+            "prompt": "How high is Gasherbrum I above sea level, in metres?",
             "unit": "m",
             "ruler": {
-              "minExp": 1,
-              "maxExp": 5
+              "scale": "log",
+              "min": 3.3927745365724613,
+              "max": 33927.745365724586
             }
           },
           "us": {
-            "prompt": "How long was the RMS Titanic, in feet?",
+            "prompt": "How high is Gasherbrum I above sea level, in feet?",
             "unit": "ft",
             "ruler": {
-              "minExp": 1,
-              "maxExp": 4
+              "scale": "log",
+              "min": 56.517637556688726,
+              "max": 565176.375566887
             },
-            "fromMetric": 3.28084
+            "fromMetric": 3.280839895013123
           }
         }
       },
       {
-        "id": "piano",
-        "short": "Piano keys",
+        "id": "universe",
+        "short": "Age of universe",
         "presentations": {
           "metric": {
-            "prompt": "How many keys does a standard piano have?",
-            "unit": "keys",
+            "prompt": "How old is the universe, in years?",
+            "unit": "years",
             "ruler": {
-              "minExp": 0,
-              "maxExp": 3
+              "scale": "log",
+              "min": 333638377.09098315,
+              "max": 333638377090983.1
             }
           }
         }
       },
       {
-        "id": "sun",
-        "short": "Distance to Sun",
+        "id": "bbcapfenwaypark",
+        "short": "Bbcap Fenway Park",
         "presentations": {
           "metric": {
-            "prompt": "How far is the Earth from the Sun on average, in kilometres?",
+            "prompt": "What is the seating capacity of Fenway Park, home of the Boston Red Sox, in Boston?",
+            "unit": "count",
+            "ruler": {
+              "scale": "log",
+              "min": 2943.784403315309,
+              "max": 294378.4403315306
+            }
+          }
+        }
+      },
+      {
+        "id": "moon",
+        "short": "Distance to Moon",
+        "presentations": {
+          "metric": {
+            "prompt": "How far is the Moon from Earth on average, in kilometres?",
             "unit": "km",
             "ruler": {
-              "minExp": 5,
-              "maxExp": 10
+              "scale": "log",
+              "min": 2711.127860590116,
+              "max": 271112786.05901134
             }
           },
           "us": {
-            "prompt": "How far is the Earth from the Sun on average, in miles?",
+            "prompt": "How far is the Moon from Earth on average, in miles?",
             "unit": "mi",
             "ruler": {
-              "minExp": 5,
-              "maxExp": 10
+              "scale": "log",
+              "min": 175.83567785690838,
+              "max": 17583567.785690837
             },
             "fromMetric": 0.621371
           }
         }
       },
       {
-        "id": "earthage",
-        "short": "Age of Earth",
+        "id": "un",
+        "short": "UN members",
         "presentations": {
           "metric": {
-            "prompt": "How old is the Earth, in years?",
-            "unit": "years",
+            "prompt": "How many member states does the United Nations have?",
+            "unit": "states",
             "ruler": {
-              "minExp": 6,
-              "maxExp": 12
-            }
-          }
-        }
-      },
-      {
-        "id": "bones",
-        "short": "Human bones",
-        "presentations": {
-          "metric": {
-            "prompt": "How many bones does an adult human have?",
-            "unit": "bones",
-            "ruler": {
-              "minExp": 1,
-              "maxExp": 4
+              "scale": "log",
+              "min": 0.1276865050764243,
+              "max": 1276.865050764243
             }
           }
         }

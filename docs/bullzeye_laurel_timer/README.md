@@ -1,0 +1,1 @@
+Start with references/approved.png and IMPLEMENTATION_PROMPT.md. PNG/WebP shells are extracted from generated artboard, with approximate alpha masks and a painted-over numeral area. Sand references are unregistered crops. Preview is a functional countdown/state demo, not production code. No game repository was available for integration testing.

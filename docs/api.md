@@ -44,8 +44,8 @@ Examples are in `docs/api/examples/`. They are real output from the handler, reg
 
 - `truth` and `fact`: keyed by system. The US entry is present only if the question has a US version.
 - `crowd`: the simulated crowd, `median`, `lo`, `hi`, keyed by system.
-- `score`: `accuracy`, `bonus`, `total`, and the error in decades for you and the crowd. Scored in the system of the guess.
-- `guess.clamped`: true if the value was moved onto the ruler.
+- `score`: `accuracy`, `bonus`, `total`, and `distance`/`crowdDistance`, the normalized position error (0..1, scale-independent) for you and the crowd. Scored in the system of the guess. `errorDecades`/`crowdErrorDecades` are kept, optional, only so receipts stored before `scoringVersion: "normalized-v2"` still parse.
+- `guess.outsideRuler`: true if the value lies past an end of the ruler. It is scored as typed, up to the scoring slack (`maxGuessOutsideRulerDecades`) past either end; further out it is rejected with `guess_out_of_range`.
 
 ## Errors
 

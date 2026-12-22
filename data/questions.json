@@ -2,6 +2,66 @@
   "schemaVersion": 1,
   "questions": [
     {
+      "id": "bbcapdodgerstadium",
+      "short": "Bbcap Dodger Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Dodger Stadium, home of the Los Angeles Dodgers, in Los Angeles?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bbcapfenwaypark",
+      "short": "Bbcap Fenway Park",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Fenway Park, home of the Boston Red Sox, in Boston?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bbcaporaclepark",
+      "short": "Bbcap Oracle Park",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Oracle Park, home of the San Francisco Giants, in San Francisco?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bbcapwrigleyfield",
+      "short": "Bbcap Wrigley Field",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Wrigley Field, home of the Chicago Cubs, in Chicago?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bbcapyankeestadium",
+      "short": "Bbcap Yankee Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Yankee Stadium, home of the New York Yankees, in New York City?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
       "id": "bones",
       "short": "Human bones",
       "hard": 0.3,
@@ -9,25 +69,7 @@
         "metric": {
           "prompt": "How many bones does an adult human have?",
           "unit": "bones",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 4
-          }
-        }
-      }
-    },
-    {
-      "id": "un",
-      "short": "UN members",
-      "hard": 0.25,
-      "presentations": {
-        "metric": {
-          "prompt": "How many member states does the United Nations have?",
-          "unit": "states",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 4
-          }
+          "span": 3
         }
       }
     },
@@ -39,253 +81,13 @@
         "metric": {
           "prompt": "How tall is the Burj Khalifa, in metres?",
           "unit": "m",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 5
-          }
+          "span": 4
         },
         "us": {
           "prompt": "How tall is the Burj Khalifa, in feet?",
           "unit": "ft",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 5
-          },
+          "span": 4,
           "fromMetric": 3.28084
-        }
-      }
-    },
-    {
-      "id": "everest",
-      "short": "Mount Everest",
-      "hard": 0.4,
-      "presentations": {
-        "metric": {
-          "prompt": "How high is Mount Everest above sea level, in metres?",
-          "unit": "m",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          }
-        },
-        "us": {
-          "prompt": "How high is Mount Everest above sea level, in feet?",
-          "unit": "ft",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          },
-          "fromMetric": 3.28084
-        }
-      }
-    },
-    {
-      "id": "marathon",
-      "short": "Marathon length",
-      "hard": 0.4,
-      "presentations": {
-        "metric": {
-          "prompt": "How long is a marathon, in metres?",
-          "unit": "m",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          }
-        },
-        "us": {
-          "prompt": "How long is a marathon, in miles?",
-          "unit": "mi",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 3
-          },
-          "fromMetric": 0.000621371
-        }
-      }
-    },
-    {
-      "id": "earth",
-      "short": "Earth diameter",
-      "hard": 0.6,
-      "presentations": {
-        "metric": {
-          "prompt": "What is the average diameter of the Earth, in kilometres?",
-          "unit": "km",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 7
-          }
-        },
-        "us": {
-          "prompt": "What is the average diameter of the Earth, in miles?",
-          "unit": "mi",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          },
-          "fromMetric": 0.621371
-        }
-      }
-    },
-    {
-      "id": "moon",
-      "short": "Distance to Moon",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "How far is the Moon from Earth on average, in kilometres?",
-          "unit": "km",
-          "ruler": {
-            "minExp": 3,
-            "maxExp": 8
-          }
-        },
-        "us": {
-          "prompt": "How far is the Moon from Earth on average, in miles?",
-          "unit": "mi",
-          "ruler": {
-            "minExp": 3,
-            "maxExp": 8
-          },
-          "fromMetric": 0.621371
-        }
-      }
-    },
-    {
-      "id": "light",
-      "short": "Speed of light",
-      "hard": 0.6,
-      "presentations": {
-        "metric": {
-          "prompt": "How fast does light travel in a vacuum, in kilometres per second?",
-          "unit": "km/s",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 7
-          }
-        },
-        "us": {
-          "prompt": "How fast does light travel in a vacuum, in miles per second?",
-          "unit": "mi/s",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 7
-          },
-          "fromMetric": 0.621371
-        }
-      }
-    },
-    {
-      "id": "year",
-      "short": "Seconds in a year",
-      "hard": 0.7,
-      "presentations": {
-        "metric": {
-          "prompt": "How many seconds are in a 365-day year?",
-          "unit": "seconds",
-          "ruler": {
-            "minExp": 4,
-            "maxExp": 10
-          }
-        }
-      }
-    },
-    {
-      "id": "sun",
-      "short": "Distance to Sun",
-      "hard": 0.6,
-      "presentations": {
-        "metric": {
-          "prompt": "How far is the Earth from the Sun on average, in kilometres?",
-          "unit": "km",
-          "ruler": {
-            "minExp": 5,
-            "maxExp": 10
-          }
-        },
-        "us": {
-          "prompt": "How far is the Earth from the Sun on average, in miles?",
-          "unit": "mi",
-          "ruler": {
-            "minExp": 5,
-            "maxExp": 10
-          },
-          "fromMetric": 0.621371
-        }
-      }
-    },
-    {
-      "id": "universe",
-      "short": "Age of universe",
-      "hard": 0.65,
-      "presentations": {
-        "metric": {
-          "prompt": "How old is the universe, in years?",
-          "unit": "years",
-          "ruler": {
-            "minExp": 6,
-            "maxExp": 12
-          }
-        }
-      }
-    },
-    {
-      "id": "eiffel",
-      "short": "Eiffel Tower steps",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "How many steps lead to the top of the Eiffel Tower?",
-          "unit": "steps",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 6
-          }
-        }
-      }
-    },
-    {
-      "id": "elements",
-      "short": "Periodic table",
-      "hard": 0.2,
-      "presentations": {
-        "metric": {
-          "prompt": "How many elements are on the periodic table?",
-          "unit": "elements",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 3
-          }
-        }
-      }
-    },
-    {
-      "id": "teeth",
-      "short": "Adult teeth",
-      "hard": 0.2,
-      "presentations": {
-        "metric": {
-          "prompt": "How many teeth does a full set of adult human teeth have?",
-          "unit": "teeth",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 4
-          }
-        }
-      }
-    },
-    {
-      "id": "piano",
-      "short": "Piano keys",
-      "hard": 0.3,
-      "presentations": {
-        "metric": {
-          "prompt": "How many keys does a standard piano have?",
-          "unit": "keys",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 3
-          }
         }
       }
     },
@@ -297,33 +99,102 @@
         "metric": {
           "prompt": "How many chromosomes are in a typical human body cell?",
           "unit": "chromosomes",
-          "ruler": {
-            "minExp": 0,
-            "maxExp": 4
-          }
+          "span": 4
         }
       }
     },
     {
-      "id": "sound",
-      "short": "Speed of sound",
+      "id": "day",
+      "short": "Seconds in a day",
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in metres per second?",
-          "unit": "m/s",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 5
-          }
+          "prompt": "How many seconds are in one day of 24 hours?",
+          "unit": "seconds",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "dino",
+      "short": "Dinosaur extinction",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years ago did the non-bird dinosaurs die out?",
+          "unit": "years",
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "earth",
+      "short": "Earth diameter",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the average diameter of the Earth, in kilometres?",
+          "unit": "km",
+          "span": 6
         },
         "us": {
-          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in feet per second?",
-          "unit": "ft/s",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 4
-          },
+          "prompt": "What is the average diameter of the Earth, in miles?",
+          "unit": "mi",
+          "span": 4,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "earthage",
+      "short": "Age of Earth",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How old is the Earth, in years?",
+          "unit": "years",
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "eiffel",
+      "short": "Eiffel Tower steps",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many steps lead to the top of the Eiffel Tower?",
+          "unit": "steps",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "elements",
+      "short": "Periodic table",
+      "hard": 0.2,
+      "presentations": {
+        "metric": {
+          "prompt": "How many elements are on the periodic table?",
+          "unit": "elements",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "everest",
+      "short": "Mount Everest",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Everest above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Mount Everest above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
           "fromMetric": 3.28084
         }
       }
@@ -336,18 +207,12 @@
         "metric": {
           "prompt": "How high is Mount Fuji, in metres?",
           "unit": "m",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          }
+          "span": 4
         },
         "us": {
           "prompt": "How high is Mount Fuji, in feet?",
           "unit": "ft",
-          "ruler": {
-            "minExp": 3,
-            "maxExp": 6
-          },
+          "span": 3,
           "fromMetric": 3.28084
         }
       }
@@ -360,34 +225,481 @@
         "metric": {
           "prompt": "How high is Mount Kilimanjaro, in metres?",
           "unit": "m",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 6
-          }
+          "span": 4
         },
         "us": {
           "prompt": "How high is Mount Kilimanjaro, in feet?",
           "unit": "ft",
-          "ruler": {
-            "minExp": 3,
-            "maxExp": 6
-          },
+          "span": 3,
           "fromMetric": 3.28084
         }
       }
     },
     {
-      "id": "day",
-      "short": "Seconds in a day",
+      "id": "light",
+      "short": "Speed of light",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast does light travel in a vacuum, in kilometres per second?",
+          "unit": "km/s",
+          "span": 6
+        },
+        "us": {
+          "prompt": "How fast does light travel in a vacuum, in miles per second?",
+          "unit": "mi/s",
+          "span": 6,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "marathon",
+      "short": "Marathon length",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is a marathon, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How long is a marathon, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.000621371
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "short": "Distance to Moon",
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How many seconds are in one day of 24 hours?",
-          "unit": "seconds",
-          "ruler": {
-            "minExp": 2,
-            "maxExp": 7
-          }
+          "prompt": "How far is the Moon from Earth on average, in kilometres?",
+          "unit": "km",
+          "span": 5
+        },
+        "us": {
+          "prompt": "How far is the Moon from Earth on average, in miles?",
+          "unit": "mi",
+          "span": 5,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "mtnannapurnai",
+      "short": "Annapurna I",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Annapurna I above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Annapurna I above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "mtnbroadpeak",
+      "short": "Broad Peak",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Broad Peak above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Broad Peak above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "mtnchooyu",
+      "short": "Cho Oyu",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Cho Oyu above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Cho Oyu above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtndhaulagirii",
+      "short": "Dhaulagiri I",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Dhaulagiri I above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Dhaulagiri I above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "mtngasherbrumi",
+      "short": "Gasherbrum I",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Gasherbrum I above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Gasherbrum I above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtngasherbrumii",
+      "short": "Gasherbrum Ii",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Gasherbrum II above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Gasherbrum II above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "mtnk2",
+      "short": "K2",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is K2 above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is K2 above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtnkangchenjunga",
+      "short": "Kangchenjunga",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Kangchenjunga above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Kangchenjunga above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtnlhotse",
+      "short": "Lhotse",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Lhotse above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Lhotse above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtnmakalu",
+      "short": "Makalu",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Makalu above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Makalu above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtnmanaslu",
+      "short": "Manaslu",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Manaslu above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Manaslu above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "mtnnangaparbat",
+      "short": "Nanga Parbat",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Nanga Parbat above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Nanga Parbat above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "mtnshishapangma",
+      "short": "Shishapangma",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Shishapangma above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Shishapangma above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "oly2008",
+      "short": "Oly 2008",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes took part in the 2008 Summer Olympics?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oly2012",
+      "short": "Oly 2012",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes took part in the 2012 Summer Olympics?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oly2016",
+      "short": "Oly 2016",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes took part in the 2016 Summer Olympics?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oly2021",
+      "short": "Oly 2021",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes took part in the 2020 Summer Olympics?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oly2024",
+      "short": "Oly 2024",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes took part in the 2024 Summer Olympics?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "piano",
+      "short": "Piano keys",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many keys does a standard piano have?",
+          "unit": "keys",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "popbrazil",
+      "short": "Brazil",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Brazil as of 2026-07?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "popegypt",
+      "short": "Egypt",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Egypt as of 2026?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "popjapan",
+      "short": "Japan",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Japan as of 2024-10?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "popnigeria",
+      "short": "Nigeria",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Nigeria as of 2021-06?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "popunitedkingdom",
+      "short": "United Kingdom",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of United Kingdom as of 2021?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "sound",
+      "short": "Speed of sound",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in metres per second?",
+          "unit": "m/s",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How fast does sound travel in air at 20 degrees Celsius, in feet per second?",
+          "unit": "ft/s",
+          "span": 2,
+          "fromMetric": 3.28084
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "short": "Distance to Sun",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How far is the Earth from the Sun on average, in kilometres?",
+          "unit": "km",
+          "span": 5
+        },
+        "us": {
+          "prompt": "How far is the Earth from the Sun on average, in miles?",
+          "unit": "mi",
+          "span": 5,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "teeth",
+      "short": "Adult teeth",
+      "hard": 0.2,
+      "presentations": {
+        "metric": {
+          "prompt": "How many teeth does a full set of adult human teeth have?",
+          "unit": "teeth",
+          "span": 4
         }
       }
     },
@@ -399,49 +711,49 @@
         "metric": {
           "prompt": "How long was the RMS Titanic, in metres?",
           "unit": "m",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 5
-          }
+          "span": 4
         },
         "us": {
           "prompt": "How long was the RMS Titanic, in feet?",
           "unit": "ft",
-          "ruler": {
-            "minExp": 1,
-            "maxExp": 4
-          },
+          "span": 3,
           "fromMetric": 3.28084
         }
       }
     },
     {
-      "id": "earthage",
-      "short": "Age of Earth",
-      "hard": 0.6,
+      "id": "un",
+      "short": "UN members",
+      "hard": 0.25,
       "presentations": {
         "metric": {
-          "prompt": "How old is the Earth, in years?",
-          "unit": "years",
-          "ruler": {
-            "minExp": 6,
-            "maxExp": 12
-          }
+          "prompt": "How many member states does the United Nations have?",
+          "unit": "states",
+          "span": 4
         }
       }
     },
     {
-      "id": "dino",
-      "short": "Dinosaur extinction",
+      "id": "universe",
+      "short": "Age of universe",
       "hard": 0.65,
       "presentations": {
         "metric": {
-          "prompt": "How many years ago did the non-bird dinosaurs die out?",
+          "prompt": "How old is the universe, in years?",
           "unit": "years",
-          "ruler": {
-            "minExp": 4,
-            "maxExp": 10
-          }
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "year",
+      "short": "Seconds in a year",
+      "hard": 0.7,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds are in a 365-day year?",
+          "unit": "seconds",
+          "span": 6
         }
       }
     }

@@ -18,8 +18,8 @@ Non-goals for v1: accounts, leaderboards, an archive of past days, monetisation.
 ## 2. Game rules
 
 1. **Daily puzzle.** Five questions chosen deterministically from the date (local date, `YYYY-MM-DD`). Everyone on the same date gets the same five, in the same order.
-2. **Each question** has a numeric true answer, a unit, and a ruler range of whole decades (10^e0 to 10^e1).
-3. **Guessing.** The player drags a slider (log-mapped) or types a number. Typed input accepts `1200`, `1,200`, `1.2k`, `3.5m`, `13.8b`, `1t`. Out-of-range typed values are clamped to the ruler and the player is told.
+2. **Each question** has a numeric true answer, a unit, and a ruler span of 1 to 6 whole decades, placed around the answer for each puzzle.
+3. **Guessing.** The player drags a slider (log-mapped) or types a number. Typed input accepts `1200`, `1,200`, `1.2k`, `3.5m`, `13.8b`, `1t`. Typed values past the ruler's end are scored as typed, up to `maxGuessOutsideRulerDecades` decades past either end; beyond that they are moved to the limit. The player is told either way.
 4. **Lock in.** After locking, the reveal shows the truth, the player's guess, and the crowd median plus its middle 50% band, all on the same ruler. It also shows a one-line fact.
 5. **Practice mode.** Random seed, unlimited rounds, never touches streak or best score.
 6. **Streak.** Completing a daily puzzle on consecutive local dates increments the streak. Missing a day resets it to 1 on the next completion.
@@ -29,20 +29,22 @@ Non-goals for v1: accounts, leaderboards, an archive of past days, monetisation.
 
 ## 3. Scoring (exact formulas)
 
-Let `truth` be the true answer, `guess` the player's value, `crowdMed` the crowd median.
+Score depends on where a guess lands **on the ruler**, not on the numbers themselves. Every ruler, linear or log, maps a value to a position `p` from 0 to 1 (`src/domain/scale.ts`); log does it by `log(value)`, linear directly. Let `truth` be the true answer, `guess` the player's value, `crowdMed` the crowd median, all mapped to positions `pT`, `pG`, `pC` on that question's ruler.
 
 ```
-HALF = 0.2                         // decades of error that halve the score (10^0.2 = 1.585)
-e    = |log10(guess / truth)|
-ce   = |log10(crowdMed / truth)|
-acc   = round(100 * 0.5 ^ (e / HALF))                         // 0..100
-bonus = ce > 0 ? round(50 * clamp(1 - e / ce, 0, 1)) : 0      // 0..50
+HALF = 0.2                         // fraction of the ruler's width that halves the score
+d    = |pG - pT|
+cd   = |pC - pT|
+acc   = round(100 * 0.5 ^ (d / HALF))                         // 0..100
+bonus = cd > 0 ? round(50 * clamp(1 - d / cd, 0, 1)) : 0      // 0..50
 total = acc + bonus                                           // 0..150 per question
 ```
 
 - Maximum per day: 5 x 150 = **750**.
-- Reference values (bones, truth 206): exact guess gives acc 100; x1.585 off gives 50; x10 off gives 3; 10% off gives 87.
+- Reference values: an exact guess gives acc 100; landing a fifth of the ruler's width away gives 50; a tenth gives 71; half the ruler away gives 18.
+- Every question today is a log ruler, so `d` and `cd` are each a log10 error divided by that question's span in decades — the same visual miss scores the same whether the span is 2 decades or 6, which was not true of the old decades-only formula.
 - Guesses from the slider are rounded to **3 significant figures**. Typed guesses keep up to 6 significant figures so an exact answer can score a perfect 100.
+- `scoringVersion: "normalized-v2"` is recorded on every new receipt and in `data/scoring.json`, so a receipt scored under the previous decades-only formula is never silently rescored.
 
 **Ratings** by daily total: `>=650` Isotope grade, `>=500` Sharp, `>=350` Steady, `>=200` Warming up, otherwise Decayed.
 
@@ -107,7 +109,7 @@ Store the bank as `src/data/questions.json`. Authoring rules for new questions:
 
 - The answer must be stable (no population, prices, records that change).
 - The answer must be a single number with an agreed definition. Put the definition in the prompt.
-- Choose `e0` and `e1` so the truth is **not** in the middle of the ruler. Keep the ruler to 6 decades or fewer so tick labels fit on a 360 px screen.
+- Each question stores only its span (`span`, 1 to 6 decades). The ruler is placed around the answer per puzzle, with the answer between `truthMinFraction` and `truthMaxFraction` of its width. Keep spans to 6 decades or fewer so tick labels fit on a 360 px screen.
 - Target 60+ questions before launch so repeats are rare. Avoid two questions in the bank with near-identical answers.
 
 ---
@@ -227,8 +229,8 @@ Define `interface CrowdSource { get(q, seed): Promise<{ median:number; lo:number
 
 **Data validation (runs on every build)**
 
-- Every `e0 < e1`, ruler spans 6 decades or fewer, and `10^e0 <= truth <= 10^e1`.
-- Truth sits between 15% and 85% of the ruler length (not dead centre, not at an edge).
+- Every span is 1 to 6 decades.
+- Placed rulers keep the truth between `truthMinFraction` and `truthMaxFraction` of the ruler length (not dead centre, not at an edge).
 - Unique ids; every question has a non-empty `fact`.
 
 **Manual / browser**

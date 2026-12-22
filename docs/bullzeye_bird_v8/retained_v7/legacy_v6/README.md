@@ -1,0 +1,2 @@
+# Bird expansion candidate kit
+90 individual transparent PNG candidates, original design sheet, four historical V2 bird references, manifest and implementation prompt. Crops are native sheet resolution (typically 60–95 px), not 512 px masters. Background removal is approximate. Flight camera glances require testing layered heads; no dedicated painted airborne glance sequence is supplied. Direction labels and pivots require visual calibration. Preserve production art where superior.

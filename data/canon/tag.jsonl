@@ -1,0 +1,12 @@
+{"id":"era-2020s","type":"era","scheme":"taxonomy","ref":"2020-2029","label":"2020s"}
+{"id":"place-boston","type":"place","scheme":"taxonomy","ref":"us.ma.boston","label":"Boston"}
+{"id":"place-chicago","type":"place","scheme":"taxonomy","ref":"us.il.chicago","label":"Chicago"}
+{"id":"place-los-angeles","type":"place","scheme":"taxonomy","ref":"us.ca.los-angeles","label":"Los Angeles"}
+{"id":"place-nyc","type":"place","scheme":"taxonomy","ref":"us.ny.nyc","label":"New York City"}
+{"id":"place-san-francisco","type":"place","scheme":"taxonomy","ref":"us.ca.san-francisco","label":"San Francisco"}
+{"id":"topic-arts-music","type":"topic","scheme":"taxonomy","ref":"arts.music","label":"Music"}
+{"id":"topic-awards-grammy","type":"topic","scheme":"taxonomy","ref":"awards.grammy","label":"Grammy Awards"}
+{"id":"topic-geo-mountain","type":"topic","scheme":"taxonomy","ref":"geo.mountain","label":"Mountains"}
+{"id":"topic-geo-population","type":"topic","scheme":"taxonomy","ref":"geo.population","label":"Population"}
+{"id":"topic-sport-baseball","type":"topic","scheme":"taxonomy","ref":"sport.baseball","label":"Baseball"}
+{"id":"topic-sport-olympics","type":"topic","scheme":"taxonomy","ref":"sport.olympics","label":"Olympics"}

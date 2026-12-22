@@ -1,0 +1,141 @@
+{
+  "schema": "bullzeye-camera-glance-feather-amendment/v1",
+  "applyTo": "bullzeye-camera-glance-art/v1",
+  "mergeInstructions": "Replace the two head PNGs and matching guides; retain prior view calibration except add featherAttachment and derived stage marker. Add feather definition. No face or ear edits.",
+  "units": {
+    "rigUnit": 1.75,
+    "structuralPxPerStageUnit": 5,
+    "structuralScale": 0.35,
+    "headGroupStageMarkerRelativeToOrigin": [
+      70,
+      122
+    ],
+    "origin": [
+      30,
+      50
+    ],
+    "sourceAssemblyCanvas": [
+      618,
+      708
+    ],
+    "sourceAssemblyPivot": [
+      338.27,
+      616.23
+    ]
+  },
+  "views": {
+    "front": {
+      "head": "sprites/head/head_front.png",
+      "guides": "sprites/head/head_front_guides.png",
+      "canvas": [
+        618,
+        708
+      ],
+      "neck": [
+        338.27,
+        616.23
+      ],
+      "featherAttachment": [
+        240,
+        248
+      ],
+      "stageMarkersRelativeToOrigin": {
+        "feather": [
+          50.346,
+          48.354
+        ]
+      }
+    },
+    "turn25": {
+      "head": "sprites/head/head_turn25.png",
+      "guides": "sprites/head/head_turn25_guides.png",
+      "canvas": [
+        618,
+        708
+      ],
+      "neck": [
+        338.27,
+        616.23
+      ],
+      "featherAttachment": [
+        250,
+        247
+      ],
+      "stageMarkersRelativeToOrigin": {
+        "feather": [
+          52.346,
+          48.154
+        ]
+      }
+    }
+  },
+  "feather": {
+    "group": "head/feather",
+    "rotationChannel": "pose.rot.feather",
+    "layerOrder": "behind the flattened alternate head, above body; hat masks quill",
+    "baseline": {
+      "asset": "existing live rig feather",
+      "canvas": [
+        257,
+        230
+      ],
+      "pivot": [
+        245.9,
+        226.4
+      ],
+      "stageMarkerRelativeToOrigin": [
+        54.77,
+        48.14
+      ],
+      "scale": 0.35
+    },
+    "turn25": {
+      "asset": "reuse baseline live rig feather",
+      "canvas": [
+        257,
+        230
+      ],
+      "pivot": [
+        245.9,
+        226.4
+      ],
+      "scale": 0.35,
+      "stageMarkerRelativeToOrigin": [
+        52.346,
+        48.154
+      ]
+    },
+    "front": {
+      "asset": "sprites/feather/feather_front.png",
+      "guides": "sprites/feather/feather_front_guides.png",
+      "canvas": [
+        257,
+        230
+      ],
+      "pivot": [
+        196.5,
+        226.4
+      ],
+      "scale": 0.35,
+      "pxPerUnit": 5,
+      "stageMarkerRelativeToOrigin": [
+        50.346,
+        48.354
+      ]
+    },
+    "idleSwayDegrees": [
+      -3.5,
+      3.5
+    ],
+    "fullRangeDegrees": [
+      -9.5,
+      6
+    ],
+    "phasePolicy": "preserve existing current rotation and clock continuously; switch image + pivot + marker, not local phase"
+  },
+  "notes": [
+    "Artist-selected quill attachment; derived stage markers are proposed, verify in actual rig.",
+    "Head guides add quill dot at attachment, not an independent head pivot.",
+    "Original lower head shape unchanged; see QA_NOTES.md for neck coverage measurements."
+  ]
+}

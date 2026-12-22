@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { niceDate, puzzleNo } from '../domain/dates';
+import { legacyExactAccuracy } from '../domain/score';
 import type { GameApi } from './api/gameApi';
 import { Button, Logo, Signs } from './components/chrome';
+import { LaurelTimer } from './components/LaurelTimer';
+import type { SceneClock } from './components/ShotScene';
 import { Settings } from './components/settings';
 import { AskScreen } from './screens/AskScreen';
 import { DoneScreen } from './screens/DoneScreen';
@@ -10,6 +13,7 @@ import { RevealScreen } from './screens/RevealScreen';
 import { liveStreak } from './state/progress';
 import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './state/reducer';
 import { revealViewOf, shotOf } from './state/selectors';
+import { useCountdown } from './state/useCountdown';
 import { messageOf, useGame } from './state/useGame';
 
 export function App(props: { api: GameApi }) {
@@ -25,6 +29,80 @@ export function App(props: { api: GameApi }) {
   const shownScore = revealing && !landed ? total - revealing.score.total : total;
   // A new round starts with no arrow in.
   useEffect(() => setLandedAt(0), [s.mode, s.puzzle]);
+
+  /**
+   * The question on screen, which during a reveal is the one just answered rather than the one
+   * coming. Keying the clock to it holds the emblem still through the reveal -- a question that ran
+   * out keeps its 0:00 and its red laurels while the arrow flies -- and resets it on the next one.
+   */
+  const shown = s.phase === 'reveal' ? answered - 1 : answered;
+  const clockKey = `${s.mode}:${s.puzzle?.ref.key ?? ''}:${shown}`;
+  /**
+   * Which question ran out, rather than whether one did. Clearing a flag would be an effect, and a
+   * child's effects run before its parent's, so the next question's controls would read a flag still
+   * set from the last one and loose an arrow the moment they appeared. Naming the question instead
+   * makes "this one is out of time" true or false in the render itself, with nothing to clear.
+   */
+  const [expiredKey, setExpiredKey] = useState<string | null>(null);
+  /**
+   * The countdown runs whenever a question is open and still accepting a guess -- in practice as well
+   * as in the daily, so practice is practice for the real thing -- and never while the puzzle loads,
+   * while a guess is in flight, during the shot, or on the reveal and the results.
+   */
+  const liveKey = useRef(clockKey);
+  liveKey.current = clockKey;
+  const onExpire = useCallback(() => setExpiredKey(liveKey.current), []);
+  const clock = useCountdown({ key: clockKey, running: s.phase === 'ask' && !s.submitting, onExpire });
+  /**
+   * When the guess last moved on the question now open, and whether it has moved at all.
+   *
+   * Kept in a ref and compared during the render rather than in an effect: it has to be true at the
+   * moment Bully reads it, and an effect would leave it a frame behind. The question's own opening
+   * value is not a move -- a new question starts untouched, however the ruler happens to be set.
+   */
+  const aim = useRef<{ key: string; value: number | undefined; at: number | null }>({
+    key: clockKey,
+    value: s.estimate?.value,
+    at: null,
+  });
+  if (aim.current.key !== clockKey) aim.current = { key: clockKey, value: s.estimate?.value, at: null };
+  else if (aim.current.value !== s.estimate?.value)
+    aim.current = { key: clockKey, value: s.estimate?.value, at: performance.now() };
+
+  /**
+   * How well the round has gone so far, 0 to 1, which is all Bully is told about the score.
+   *
+   * Read only: it colours one expression and can change nothing. Below half accuracy he gets
+   * nothing; a round averaging 90% buys the full measure.
+   */
+  const swagger = s.receipts.length
+    ? Math.max(
+        0,
+        Math.min(
+          1,
+          (s.receipts.reduce(
+            (t, r) => t + (r.score.exactAccuracy ?? legacyExactAccuracy(r.score.errorDecades ?? 0)),
+            0,
+          ) /
+            s.receipts.length -
+            50) /
+            40,
+        ),
+      )
+    : 0;
+
+  /**
+   * The same clock, as Bully reads it while he waits, together with what the player is doing. A
+   * modal over the game stops it: he should not be fidgeting behind a dialog they are busy with.
+   */
+  const bullyClock = (): SceneClock => ({
+    elapsedMs: clock.elapsedMs(),
+    totalMs: clock.totalMs,
+    running: clock.running && !document.querySelector('dialog[open]'),
+    sinceAimMs: aim.current.at === null ? Number.POSITIVE_INFINITY : performance.now() - aim.current.at,
+    swagger,
+  });
+  const expired = expiredKey === clockKey;
 
   // Move focus to the new heading after each screen change.
   useEffect(() => {
@@ -44,12 +122,18 @@ export function App(props: { api: GameApi }) {
       <div class={s.phase === 'ask' || s.phase === 'reveal' ? 'wrap playing' : 'wrap'}>
         <header class="top">
           <Logo />
-          <Signs score={shownScore} streak={game.streak} />
+          <Signs
+            score={shownScore}
+            streak={game.streak}
+            timer={
+              <LaurelTimer seconds={clock.seconds} state={clock.state} running={clock.running} innerRef={clock.ref} />
+            }
+          />
           <Settings mode={s.mode} system={s.system} onMode={game.start} onSystem={game.setSystem} />
         </header>
         <p class="meta">{meta}</p>
         <main id="app" ref={mainRef}>
-          <Body game={game} api={props.api} landed={landed} onLand={setLandedAt} />
+          <Body game={game} api={props.api} landed={landed} onLand={setLandedAt} expired={expired} clock={bullyClock} />
         </main>
         <p class="foot">
           Crowd figures are simulated for now. They stand in for the guesses of other players until there are enough
@@ -60,7 +144,16 @@ export function App(props: { api: GameApi }) {
   );
 }
 
-function Body(props: { game: ReturnType<typeof useGame>; api: GameApi; landed: boolean; onLand(turn: number): void }) {
+function Body(props: {
+  game: ReturnType<typeof useGame>;
+  api: GameApi;
+  landed: boolean;
+  onLand(turn: number): void;
+  /** The countdown has reached zero on the open question: AskScreen takes the shot with what it has. */
+  expired: boolean;
+  /** The answer clock as Bully reads it while he waits, read fresh each frame. */
+  clock: () => SceneClock;
+}) {
   const { game } = props;
   const s = game.state;
   const puzzle = s.puzzle;
@@ -92,6 +185,7 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi; landed: b
     if (!q || estimate === undefined) return null;
     return (
       <PlayScreen
+        clock={props.clock}
         answered={s.receipts.length}
         total={puzzle.questions.length}
         shot={null}
@@ -108,6 +202,7 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi; landed: b
             estimate={estimate}
             notice={s.notice}
             submitting={s.submitting}
+            expired={props.expired}
             onSlider={game.setSlider}
             onTyped={game.setTyped}
             onLock={game.lockIn}
@@ -123,9 +218,10 @@ function Body(props: { game: ReturnType<typeof useGame>; api: GameApi; landed: b
     const q = puzzle.questions[i];
     if (!receipt || !q) return null;
     const view = revealViewOf(receipt, q, s.system);
-    const shot = shotOf(receipt, s.rules);
+    const shot = shotOf(receipt);
     return (
       <PlayScreen
+        clock={props.clock}
         answered={s.receipts.length}
         total={puzzle.questions.length}
         shot={shot}

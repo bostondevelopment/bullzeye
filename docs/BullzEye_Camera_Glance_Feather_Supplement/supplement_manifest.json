@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "path": "sprites/feather/feather_front.png",
+      "dimensions": [
+        257,
+        230
+      ],
+      "sha256": "dc045b359cf2483efb369b016594f4d98dcc5b5dceeebf8fc2ced8b2f0c5ba22",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/feather/feather_front_guides.png",
+      "dimensions": [
+        257,
+        230
+      ],
+      "sha256": "41b50dd2f24c279d5c53801bf57af22d4cb64aeaec321238512dc29aaf801a02",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/head/head_front.png",
+      "dimensions": [
+        618,
+        708
+      ],
+      "sha256": "1561b091db2252431870bd88353cb7ff2c036e5a45c2caad5674311fdc5fa78f",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/head/head_front_guides.png",
+      "dimensions": [
+        618,
+        708
+      ],
+      "sha256": "88be4d7222580e0962dfbb9a6e99f5e91eda7beb97981caa9964a3b586157a21",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/head/head_turn25.png",
+      "dimensions": [
+        618,
+        708
+      ],
+      "sha256": "de03d7a9587b76f81f82213c3b4840863ed6a4376bbf58d1ba6af6227519626a",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/head/head_turn25_guides.png",
+      "dimensions": [
+        618,
+        708
+      ],
+      "sha256": "22aaeedc671852e9cb2573cbdc320a5010f19e2070c6c5190362dbbd2a0286d0",
+      "kind": "guide"
+    }
+  ],
+  "candidateCount": 3,
+  "guideCount": 3,
+  "validation": "RGBA/dimensions, 8 dots on each head guide, 1 dot on quill guide, identical visible head pixels below y234 verified"
+}

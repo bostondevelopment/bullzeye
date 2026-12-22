@@ -1,0 +1,16 @@
+{
+  "durationSeconds": 30,
+  "warningSeconds": 10,
+  "urgentSeconds": 5,
+  "desktopWidth": 160,
+  "mobileWidth": 100,
+  "states": [
+    "normal",
+    "warning",
+    "urgent"
+  ],
+  "digits": "live text",
+  "timeout": "submit current valid guess once",
+  "practice": "untimed",
+  "note": "30 seconds chosen to match approved screenshot; confirm if desired."
+}

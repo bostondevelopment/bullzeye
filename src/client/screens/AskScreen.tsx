@@ -1,7 +1,8 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PresentationDTO, QuestionDTO } from '../../contracts/api';
 import { sig3 } from '../../domain/crowd';
-import { fmt, parseNum, rulerPosition, words } from '../../domain/format';
+import { fmt, parseNum, words } from '../../domain/format';
+import { toPosition } from '../../domain/scale';
 import { Button } from '../components/chrome';
 import { AskRuler } from '../components/ruler';
 
@@ -13,6 +14,8 @@ export interface AskScreenProps {
   estimate: number;
   notice: string | null;
   submitting: boolean;
+  /** The countdown has run out. The guess on screen goes in as it stands. */
+  expired: boolean;
   onSlider(position: number): void;
   onTyped(value: number): void;
   onLock(): void;
@@ -22,8 +25,7 @@ export interface AskScreenProps {
 export function AskScreen(p: AskScreenProps) {
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const { minExp, maxExp } = p.presentation.ruler;
-  const position = rulerPosition(p.estimate, minExp, maxExp);
+  const position = Math.max(0, Math.min(1, toPosition(p.estimate, p.presentation.ruler)));
 
   const commitTyped = (): boolean => {
     if (!text.trim()) return true;
@@ -36,6 +38,20 @@ export function AskScreen(p: AskScreenProps) {
     p.onTyped(n);
     return true;
   };
+
+  /**
+   * Out of time: Bully looses the arrow on whatever the player has. A number half typed into the box
+   * counts if it reads as a number, and is ignored if it does not, which leaves the last guess the
+   * player actually made -- the slider's, or the last one they committed. Locking is guarded against
+   * being asked twice, so a click that lands on the same moment as the deadline still fires one shot.
+   */
+  const shotTaken = useRef(false);
+  useEffect(() => {
+    if (!p.expired || shotTaken.current) return;
+    shotTaken.current = true;
+    commitTyped();
+    p.onLock();
+  });
 
   return (
     <div class="ask-grid">

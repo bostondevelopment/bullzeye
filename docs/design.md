@@ -37,10 +37,10 @@ Body text must reach 4.5:1 contrast in both themes.
 
 ## The ruler
 
-- Major ticks at each decade, with labels 1, 10, 100, 1k, 10k, 100k, 1M, 10M, 100M, 1B, 10B, 100B, 1T.
-- Minor ticks at 2 to 9 inside each decade, like log paper.
-- At most six decades per ruler, so labels fit on a 360 px screen.
-- The true answer must sit between 15% and 85% of the ruler. The bank check enforces this.
+- Log (every question today): major ticks at each decade, with labels 1, 10, 100, 1k, 10k, 100k, 1M, 10M, 100M, 1B, 10B, 100B, 1T, and minor ticks at 2 to 9 inside each decade, like log paper. At most six decades per ruler, so labels fit on a 360 px screen.
+- Linear (schema-supported, unused so far): six major ticks at the five equal sections, no minor ticks.
+- Log rulers are placed around the answer for each puzzle, so the answer lands at a seeded point anywhere from 5% to 95% of the ruler (`src/domain/ruler.ts`). Questions store only the ruler's width in decades (`span`); a linear question would give fixed `min`/`max` instead.
+- Scoring never sees decades or a span directly: every ruler, whatever its scale or width, is read as a 0..1 position by `src/domain/scale.ts`, and the score depends only on how far the guess's position is from the answer's.
 - Tick positions use `left = pad + (100% - 2 * pad) * p` with `pad = 10px`, so they line up with the thumb centre.
 
 ## Motion

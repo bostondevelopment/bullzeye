@@ -3,9 +3,9 @@
     "method": "POST",
     "path": "/api/v1/puzzles/daily/2026-12-20/answers",
     "body": {
-      "questionId": "titanic",
+      "questionId": "mtngasherbrumi",
       "guess": {
-        "value": 316.2277660168379,
+        "value": 5651.763755668871,
         "system": "us"
       }
     }
@@ -16,38 +16,41 @@
       "mode": "daily",
       "key": "2026-12-20"
     },
-    "questionId": "titanic",
+    "questionId": "mtngasherbrumi",
     "guess": {
-      "value": 316.228,
+      "value": 5651.76,
       "system": "us",
-      "clamped": false
+      "outsideRuler": false
     },
     "truth": {
-      "metric": 269,
-      "us": 883
+      "metric": 8080,
+      "us": 26509
     },
     "fact": {
-      "metric": "She sank in 1912 on her maiden voyage, after hitting an iceberg.",
-      "us": "She sank in 1912 on her maiden voyage, after hitting an iceberg."
+      "metric": "Source: Wikidata: mountain elevations (P2044), Wikidata.",
+      "us": "Source: Wikidata: mountain elevations (P2044), Wikidata."
     },
     "crowd": {
       "metric": {
-        "median": 298,
-        "lo": 167.1514578427359,
-        "hi": 531.6339030441555
+        "median": 17300,
+        "lo": 10267.284078918692,
+        "hi": 29291.59888946214
       },
       "us": {
-        "median": 979,
-        "lo": 548.6793207254118,
-        "hi": 1745.1031092490307
+        "median": 56900,
+        "lo": 33685.078421789076,
+        "hi": 96100.37066345944
       }
     },
     "score": {
-      "accuracy": 21,
+      "accuracy": 56,
       "bonus": 0,
-      "total": 21,
-      "errorDecades": 0.4459603822346333,
-      "crowdErrorDecades": 0.044821988225569216
+      "total": 56,
+      "distance": 0.16780240843234612,
+      "crowdDistance": 0.08292973031499684,
+      "exactAccuracy": 55.90262592766083,
+      "exactCrowdAccuracy": 75.02021737617888,
+      "scoringVersion": "normalized-v2"
     }
   }
 }

@@ -13,39 +13,57 @@
     "number": null,
     "questions": [
       {
-        "id": "eiffel",
-        "short": "Eiffel Tower steps",
+        "id": "kili",
+        "short": "Kilimanjaro",
         "presentations": {
           "metric": {
-            "prompt": "How many steps lead to the top of the Eiffel Tower?",
-            "unit": "steps",
+            "prompt": "How high is Mount Kilimanjaro, in metres?",
+            "unit": "m",
             "ruler": {
-              "minExp": 1,
-              "maxExp": 6
+              "scale": "log",
+              "min": 8.804688586697647,
+              "max": 88046.88586697652
+            }
+          },
+          "us": {
+            "prompt": "How high is Mount Kilimanjaro, in feet?",
+            "unit": "ft",
+            "ruler": {
+              "scale": "log",
+              "min": 115.96181388260257,
+              "max": 115961.81388260245
+            },
+            "fromMetric": 3.28084
+          }
+        }
+      },
+      {
+        "id": "universe",
+        "short": "Age of universe",
+        "presentations": {
+          "metric": {
+            "prompt": "How old is the universe, in years?",
+            "unit": "years",
+            "ruler": {
+              "scale": "log",
+              "min": 74637.485531204,
+              "max": 74637485531.20384
             }
           }
         }
       },
       {
-        "id": "burj",
-        "short": "Burj Khalifa",
+        "id": "bbcapyankeestadium",
+        "short": "Bbcap Yankee Stadium",
         "presentations": {
           "metric": {
-            "prompt": "How tall is the Burj Khalifa, in metres?",
-            "unit": "m",
+            "prompt": "What is the seating capacity of Yankee Stadium, home of the New York Yankees, in New York City?",
+            "unit": "count",
             "ruler": {
-              "minExp": 1,
-              "maxExp": 5
+              "scale": "log",
+              "min": 9914.138918146158,
+              "max": 991413.8918146148
             }
-          },
-          "us": {
-            "prompt": "How tall is the Burj Khalifa, in feet?",
-            "unit": "ft",
-            "ruler": {
-              "minExp": 1,
-              "maxExp": 5
-            },
-            "fromMetric": 3.28084
           }
         }
       },
@@ -57,45 +75,34 @@
             "prompt": "How long is a marathon, in metres?",
             "unit": "m",
             "ruler": {
-              "minExp": 2,
-              "maxExp": 6
+              "scale": "log",
+              "min": 562.4397415465496,
+              "max": 5624397.415465496
             }
           },
           "us": {
             "prompt": "How long is a marathon, in miles?",
             "unit": "mi",
             "ruler": {
-              "minExp": 0,
-              "maxExp": 3
+              "scale": "log",
+              "min": 14.74626383901635,
+              "max": 14746.263839016367
             },
             "fromMetric": 0.000621371
           }
         }
       },
       {
-        "id": "elements",
-        "short": "Periodic table",
+        "id": "bones",
+        "short": "Human bones",
         "presentations": {
           "metric": {
-            "prompt": "How many elements are on the periodic table?",
-            "unit": "elements",
+            "prompt": "How many bones does an adult human have?",
+            "unit": "bones",
             "ruler": {
-              "minExp": 0,
-              "maxExp": 3
-            }
-          }
-        }
-      },
-      {
-        "id": "un",
-        "short": "UN members",
-        "presentations": {
-          "metric": {
-            "prompt": "How many member states does the United Nations have?",
-            "unit": "states",
-            "ruler": {
-              "minExp": 0,
-              "maxExp": 4
+              "scale": "log",
+              "min": 70.56396891854436,
+              "max": 70563.96891854428
             }
           }
         }

@@ -1,0 +1,762 @@
+[
+  {
+    "file": "contact_candidates/takeoff_right/01.png",
+    "size": [
+      131,
+      96
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/02.png",
+    "size": [
+      162,
+      87
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/03.png",
+    "size": [
+      155,
+      86
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/04.png",
+    "size": [
+      153,
+      81
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/05.png",
+    "size": [
+      161,
+      97
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/06.png",
+    "size": [
+      162,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/07.png",
+    "size": [
+      161,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/08.png",
+    "size": [
+      161,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/09.png",
+    "size": [
+      161,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/10.png",
+    "size": [
+      162,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_right/11.png",
+    "size": [
+      118,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/01.png",
+    "size": [
+      129,
+      67
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/02.png",
+    "size": [
+      131,
+      65
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/03.png",
+    "size": [
+      151,
+      66
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/04.png",
+    "size": [
+      125,
+      70
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/05.png",
+    "size": [
+      119,
+      76
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/06.png",
+    "size": [
+      115,
+      82
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/07.png",
+    "size": [
+      158,
+      88
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/08.png",
+    "size": [
+      161,
+      111
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/09.png",
+    "size": [
+      161,
+      111
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/10.png",
+    "size": [
+      162,
+      88
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_right/11.png",
+    "size": [
+      136,
+      87
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/01.png",
+    "size": [
+      140,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/02.png",
+    "size": [
+      162,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/03.png",
+    "size": [
+      154,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/04.png",
+    "size": [
+      126,
+      84
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/05.png",
+    "size": [
+      158,
+      98
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/06.png",
+    "size": [
+      162,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/07.png",
+    "size": [
+      161,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/08.png",
+    "size": [
+      161,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/09.png",
+    "size": [
+      161,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/10.png",
+    "size": [
+      162,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/takeoff_left/11.png",
+    "size": [
+      141,
+      107
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/01.png",
+    "size": [
+      146,
+      73
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/02.png",
+    "size": [
+      162,
+      79
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/03.png",
+    "size": [
+      161,
+      88
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/04.png",
+    "size": [
+      149,
+      67
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/05.png",
+    "size": [
+      115,
+      71
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/06.png",
+    "size": [
+      112,
+      80
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/07.png",
+    "size": [
+      158,
+      98
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/08.png",
+    "size": [
+      161,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/09.png",
+    "size": [
+      161,
+      106
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/10.png",
+    "size": [
+      162,
+      87
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/landing_left/11.png",
+    "size": [
+      131,
+      83
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/01.png",
+    "size": [
+      174,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/02.png",
+    "size": [
+      171,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/03.png",
+    "size": [
+      170,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/04.png",
+    "size": [
+      169,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/05.png",
+    "size": [
+      169,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/06.png",
+    "size": [
+      169,
+      115
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_right/07.png",
+    "size": [
+      168,
+      114
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/01.png",
+    "size": [
+      169,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/02.png",
+    "size": [
+      172,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/03.png",
+    "size": [
+      170,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/04.png",
+    "size": [
+      170,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/05.png",
+    "size": [
+      171,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_right/06.png",
+    "size": [
+      199,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/01.png",
+    "size": [
+      168,
+      101
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/02.png",
+    "size": [
+      166,
+      101
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/03.png",
+    "size": [
+      167,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/04.png",
+    "size": [
+      169,
+      101
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/05.png",
+    "size": [
+      170,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_right/06.png",
+    "size": [
+      162,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/01.png",
+    "size": [
+      170,
+      99
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/02.png",
+    "size": [
+      168,
+      97
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/03.png",
+    "size": [
+      168,
+      103
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/04.png",
+    "size": [
+      170,
+      101
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/05.png",
+    "size": [
+      169,
+      98
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_right/06.png",
+    "size": [
+      164,
+      99
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/01.png",
+    "size": [
+      151,
+      103
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/02.png",
+    "size": [
+      136,
+      99
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/03.png",
+    "size": [
+      158,
+      99
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/04.png",
+    "size": [
+      158,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/05.png",
+    "size": [
+      158,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/06.png",
+    "size": [
+      158,
+      98
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/07.png",
+    "size": [
+      158,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/idle_left/08.png",
+    "size": [
+      141,
+      100
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/01.png",
+    "size": [
+      155,
+      104
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/02.png",
+    "size": [
+      152,
+      105
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/03.png",
+    "size": [
+      154,
+      104
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/04.png",
+    "size": [
+      155,
+      104
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/05.png",
+    "size": [
+      156,
+      105
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/blink_left/06.png",
+    "size": [
+      154,
+      105
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/01.png",
+    "size": [
+      154,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/02.png",
+    "size": [
+      154,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/03.png",
+    "size": [
+      154,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/04.png",
+    "size": [
+      157,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/05.png",
+    "size": [
+      159,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/fluff_left/06.png",
+    "size": [
+      158,
+      102
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/01.png",
+    "size": [
+      164,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/02.png",
+    "size": [
+      162,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/03.png",
+    "size": [
+      159,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/04.png",
+    "size": [
+      160,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/05.png",
+    "size": [
+      162,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  },
+  {
+    "file": "contact_candidates/hop_left/06.png",
+    "size": [
+      166,
+      89
+    ],
+    "status": "contact reference; may contain rim; not registered"
+  }
+]

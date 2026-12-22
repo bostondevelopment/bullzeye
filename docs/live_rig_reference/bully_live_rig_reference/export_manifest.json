@@ -1,0 +1,993 @@
+{
+  "generatedAt": "2026-12-22T05:09:12.511Z",
+  "sourceCommit": "1748756bc8156e38b92ecbcb4f34de5e722d3662",
+  "sourceCommitSubject": "Move the scoring explanation into an FAQ and call the truth the Answer",
+  "workingTreeDirty": true,
+  "baselineNote": "The working tree carries uncommitted laurel-timer and bird work, so the baseline screenshots show the game as it stood in that tree, not a clean checkout of sourceCommit. git status reports every exported art file and rig.json clean at sourceCommit. Assembled renders are day only: night is a colour wash over the same art, so it adds nothing for an artist.",
+  "pxPerUnit": 5,
+  "densityNote": "5 physical pixels per stage unit. That is exactly native for the structural parts drawn at the rig's 0.35 scale: head, hat, both horns, feather, both legs, tail and the mouth_flat/smirk/press overlays. The hem (5.18), torso (5.68) and quiver (5.95) are denser masters and come out downsampled by up to 16%. The eye and brow overlays (3.36 px/unit native) and face_mouth_smile (3.04) are LESS dense than the composite and are upsampled about 1.49x and 1.65x respectively; they look softer in the assembled renders than they are. Every individual master in art/ is supplied as untouched original bytes at its true resolution, so judge overlay sharpness from those, not from the composites.",
+  "exportedArtFilesClean": true,
+  "panels": [
+    {
+      "name": "idle_full_character",
+      "canvas": "character",
+      "viewBox": [
+        15.059995651245117,
+        48.754032135009766,
+        222.73179626464844,
+        263.7459716796875
+      ],
+      "pixels": [
+        1114,
+        1319
+      ],
+      "markers": {
+        "neck": [
+          424.7,
+          616.23
+        ],
+        "shoulderDraw": [
+          284.7,
+          681.23
+        ],
+        "shoulderBow": [
+          564.7,
+          676.23
+        ],
+        "tail": [
+          284.7,
+          936.23
+        ],
+        "ear": [
+          324.7,
+          506.23
+        ],
+        "feather": [
+          348.55,
+          246.93
+        ],
+        "eye": [
+          534.35,
+          404.28
+        ],
+        "brow": [
+          534.35,
+          404.28
+        ],
+        "mouth": [
+          587.2,
+          578.73
+        ],
+        "sweat": [
+          406.5,
+          382.13
+        ],
+        "blush": [
+          524.7,
+          556.23
+        ],
+        "tear": [
+          486.05,
+          444.63
+        ],
+        "anger": [
+          656.5,
+          336.68
+        ],
+        "sparkle": [
+          679.25,
+          382.13
+        ],
+        "burst": [
+          591.2,
+          191.78
+        ],
+        "halo": [
+          423.55,
+          166.23
+        ]
+      },
+      "note": "Whole character in the production idle at t=0: bow, arrow on the string, contact shadow."
+    },
+    {
+      "name": "idle_head_open",
+      "canvas": "head",
+      "viewBox": [
+        32.345703125,
+        48.754032135009766,
+        123.56584167480469,
+        141.69102478027344
+      ],
+      "pixels": [
+        618,
+        708
+      ],
+      "markers": {
+        "neck": [
+          338.27,
+          616.23
+        ],
+        "shoulderDraw": [
+          198.27,
+          681.23
+        ],
+        "shoulderBow": [
+          478.27,
+          676.23
+        ],
+        "tail": [
+          198.27,
+          936.23
+        ],
+        "ear": [
+          238.27,
+          506.23
+        ],
+        "feather": [
+          262.12,
+          246.93
+        ],
+        "eye": [
+          447.92,
+          404.28
+        ],
+        "brow": [
+          447.92,
+          404.28
+        ],
+        "mouth": [
+          500.77,
+          578.73
+        ],
+        "sweat": [
+          320.07,
+          382.13
+        ],
+        "blush": [
+          438.27,
+          556.23
+        ],
+        "tear": [
+          399.62,
+          444.63
+        ],
+        "anger": [
+          570.07,
+          336.68
+        ],
+        "sparkle": [
+          592.82,
+          382.13
+        ],
+        "burst": [
+          504.77,
+          191.78
+        ],
+        "halo": [
+          337.12,
+          166.23
+        ]
+      },
+      "note": "Assembled head alone: head, hat, feather, both horns, ear, eye and mouth overlays."
+    },
+    {
+      "name": "idle_head_blink",
+      "canvas": "head",
+      "viewBox": [
+        32.345703125,
+        48.754032135009766,
+        123.56584167480469,
+        141.69102478027344
+      ],
+      "pixels": [
+        618,
+        708
+      ],
+      "markers": {
+        "neck": [
+          338.27,
+          616.23
+        ],
+        "shoulderDraw": [
+          198.27,
+          681.23
+        ],
+        "shoulderBow": [
+          478.27,
+          676.23
+        ],
+        "tail": [
+          198.27,
+          936.23
+        ],
+        "ear": [
+          238.27,
+          506.23
+        ],
+        "feather": [
+          262.12,
+          246.93
+        ],
+        "eye": [
+          447.92,
+          404.28
+        ],
+        "brow": [
+          447.92,
+          404.28
+        ],
+        "mouth": [
+          500.77,
+          578.73
+        ],
+        "sweat": [
+          320.07,
+          382.13
+        ],
+        "blush": [
+          438.27,
+          556.23
+        ],
+        "tear": [
+          399.62,
+          444.63
+        ],
+        "anger": [
+          570.07,
+          336.68
+        ],
+        "sparkle": [
+          592.82,
+          382.13
+        ],
+        "burst": [
+          504.77,
+          191.78
+        ],
+        "halo": [
+          337.12,
+          166.23
+        ]
+      },
+      "note": "Same canvas and anchors, the live blink eye swapped in."
+    },
+    {
+      "name": "idle_head_look_toward_viewer",
+      "canvas": "head",
+      "viewBox": [
+        32.345703125,
+        48.754032135009766,
+        123.56584167480469,
+        141.69102478027344
+      ],
+      "pixels": [
+        618,
+        708
+      ],
+      "markers": {
+        "neck": [
+          338.27,
+          616.23
+        ],
+        "shoulderDraw": [
+          198.27,
+          681.23
+        ],
+        "shoulderBow": [
+          478.27,
+          676.23
+        ],
+        "tail": [
+          198.27,
+          936.23
+        ],
+        "ear": [
+          238.27,
+          506.23
+        ],
+        "feather": [
+          262.12,
+          246.93
+        ],
+        "eye": [
+          447.92,
+          404.28
+        ],
+        "brow": [
+          447.92,
+          404.28
+        ],
+        "mouth": [
+          500.77,
+          578.73
+        ],
+        "sweat": [
+          320.07,
+          382.13
+        ],
+        "blush": [
+          438.27,
+          556.23
+        ],
+        "tear": [
+          399.62,
+          444.63
+        ],
+        "anger": [
+          570.07,
+          336.68
+        ],
+        "sparkle": [
+          592.82,
+          382.13
+        ],
+        "burst": [
+          504.77,
+          191.78
+        ],
+        "halo": [
+          337.12,
+          166.23
+        ]
+      },
+      "note": "Same canvas, the live pupil offset pulled back toward the viewer. The head itself does not turn."
+    },
+    {
+      "name": "idle_lower_body",
+      "canvas": "lower",
+      "viewBox": [
+        15.059995651245117,
+        134.41653442382812,
+        143.3800048828125,
+        178.08346557617188
+      ],
+      "pixels": [
+        717,
+        890
+      ],
+      "markers": {
+        "neck": [
+          424.7,
+          187.92
+        ],
+        "shoulderDraw": [
+          284.7,
+          252.92
+        ],
+        "shoulderBow": [
+          564.7,
+          247.92
+        ],
+        "tail": [
+          284.7,
+          507.92
+        ],
+        "ear": [
+          324.7,
+          77.92
+        ],
+        "feather": [
+          348.55,
+          -181.38
+        ],
+        "eye": [
+          534.35,
+          -24.03
+        ],
+        "brow": [
+          534.35,
+          -24.03
+        ],
+        "mouth": [
+          587.2,
+          150.42
+        ],
+        "sweat": [
+          406.5,
+          -46.18
+        ],
+        "blush": [
+          524.7,
+          127.92
+        ],
+        "tear": [
+          486.05,
+          16.32
+        ],
+        "anger": [
+          656.5,
+          -91.63
+        ],
+        "sparkle": [
+          679.25,
+          -46.18
+        ],
+        "burst": [
+          591.2,
+          -236.53
+        ],
+        "halo": [
+          423.55,
+          -262.08
+        ]
+      },
+      "note": "Tail, both legs, hem, torso, quiver and contact shadow, in the calibrated idle."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4363,
+      "sha256": "c438aae95dc0cd5e1f888fe5aef183249fc6a2749fb18e26ca74ea3a4d981fde",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "doc"
+    },
+    {
+      "path": "art/src/client/shot/art/arm_fore.webp",
+      "bytes": 3802,
+      "sha256": "90f5b7808bd11ab652436f43c906a1872964ae87abe60f5d6915e70fa9fd0a48",
+      "width": 143,
+      "height": 68,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.571
+    },
+    {
+      "path": "art/src/client/shot/art/arm_upper.webp",
+      "bytes": 4444,
+      "sha256": "35850ee50fac575683fa02b247f8f356078d500d8c47012899fb3af5ae62037b",
+      "width": 157,
+      "height": 93,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.571
+    },
+    {
+      "path": "art/src/client/shot/art/bow_limb_lower.webp",
+      "bytes": 3552,
+      "sha256": "8052dd3a35685f0413a2be7a0f01d2c0d3f3a35045d2b9dcd1eb90dd72f502c2",
+      "width": 152,
+      "height": 217,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.35
+    },
+    {
+      "path": "art/src/client/shot/art/bow_limb_upper.webp",
+      "bytes": 3748,
+      "sha256": "9dfd9e9b7049e2cbd4adc2c48cfe738a346ef7e70ef44f0c34b25bac2d6b59b0",
+      "width": 170,
+      "height": 229,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.35
+    },
+    {
+      "path": "art/src/client/shot/art/bow_riser.webp",
+      "bytes": 2530,
+      "sha256": "89a13fa9c5106f833dda0ce279df12970c5eb77e0f4ed2a0a808084525810414",
+      "width": 41,
+      "height": 94,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.9
+    },
+    {
+      "path": "art/src/client/shot/art/face_brow_sad.webp",
+      "bytes": 1998,
+      "sha256": "f7bfc39b8089420c2a352d41441dbac0e234803c1de05826e2f7bf4192266ba5",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_burst.webp",
+      "bytes": 2960,
+      "sha256": "b50811487af0115a3a3049a72ecff287b9bb4b08e731b557b9fb522f8e303d7a",
+      "width": 78,
+      "height": 76,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 4.588
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_blink.webp",
+      "bytes": 2318,
+      "sha256": "ca526840521bc84893c4cb3694356d5d534aebb4831018058de5ee5b0666601b",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_bright.webp",
+      "bytes": 4086,
+      "sha256": "2e87d7e39542edec2757515405c62c7ff651ef5a135446136c4c103404e3b860",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_focus.webp",
+      "bytes": 3210,
+      "sha256": "b90d7da14cfe79a91cbfabb0f6c43e96c30c1de0520ff4728fcfc5a2f7de7a70",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_happy.webp",
+      "bytes": 2338,
+      "sha256": "8e4ee4c0c8802d7736ee75fcf9923e46396e40793d98fe8f8d117df4b5284f29",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_open.webp",
+      "bytes": 3368,
+      "sha256": "3b85e40d5e8451d06374179d75270210ced24c25fdded1c261681f8951c5ad72",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_sad.webp",
+      "bytes": 2382,
+      "sha256": "0b9c9234a218d1dcbfa59fee59d593aaff5cec52df59e50864fec73fbb513836",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_squeeze.webp",
+      "bytes": 1158,
+      "sha256": "2e947f4cfc571c22735c95985108055c30c2e8137100aea9947da4b5495a5044",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_eye_wide.webp",
+      "bytes": 4124,
+      "sha256": "65aac257d4913286e344ae4b08343b95ff029661d217101cc4331bf3729aead4",
+      "width": 130,
+      "height": 92,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.359
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_cheer.webp",
+      "bytes": 1724,
+      "sha256": "3d79f1c9f69568a5b1f8219ccc111aa00a2df7e445e7a33e1c8d5e80edd03c76",
+      "width": 55,
+      "height": 32,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.514
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_flat.webp",
+      "bytes": 2512,
+      "sha256": "2b8fad01445cef8a8564fa95d3f7ea1800b75b32bfec37b83f2ac06c9759591a",
+      "width": 115,
+      "height": 40,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_frown.webp",
+      "bytes": 594,
+      "sha256": "716ad1a8137a0a77164485d96d9f90d9a5793a8f59420034fc906580bdf2bc14",
+      "width": 36,
+      "height": 12,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.588
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_grin.webp",
+      "bytes": 1544,
+      "sha256": "249e2ca2a78b79fa60fda362ff6c86a5febb6930890f6a0febadcfedd6965afe",
+      "width": 57,
+      "height": 22,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.75
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_o.webp",
+      "bytes": 614,
+      "sha256": "7eaa61fe0a29b0cd8178d907531c7fe79358628d74954b23c7fb94e50b351cb3",
+      "width": 15,
+      "height": 20,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.444
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_press.webp",
+      "bytes": 2512,
+      "sha256": "2b8fad01445cef8a8564fa95d3f7ea1800b75b32bfec37b83f2ac06c9759591a",
+      "width": 115,
+      "height": 40,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_smile.webp",
+      "bytes": 946,
+      "sha256": "7eeaba1f5d08c64b1f33bb83cb8c12a659fd5150dbf6de26f93f33727ff4ee6b",
+      "width": 61,
+      "height": 17,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.035
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_smirk.webp",
+      "bytes": 2512,
+      "sha256": "2b8fad01445cef8a8564fa95d3f7ea1800b75b32bfec37b83f2ac06c9759591a",
+      "width": 115,
+      "height": 40,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/face_mouth_wobble.webp",
+      "bytes": 1376,
+      "sha256": "ded97c5e1ab6df48f348568e5a32c5a80307ff3c3bcd704f52ccad35fd94e61f",
+      "width": 52,
+      "height": 22,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.839
+    },
+    {
+      "path": "art/src/client/shot/art/face_sparkle.webp",
+      "bytes": 1314,
+      "sha256": "6f4e2a56618fabc2b495f22ff836f235a75fa1cc5265919a680decdacd2473ac",
+      "width": 55,
+      "height": 68,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.928
+    },
+    {
+      "path": "art/src/client/shot/art/face_stars.webp",
+      "bytes": 2310,
+      "sha256": "2b2398f2e541cc71e015429852c9728297c98d4bcdcdf1aafdbd9c48ee46f611",
+      "width": 83,
+      "height": 66,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 2.441
+    },
+    {
+      "path": "art/src/client/shot/art/face_sweat_drop.webp",
+      "bytes": 1528,
+      "sha256": "3a65147ab8f16e36552292f538677aa4d3b8b6169c87b186cf1c99293ed16e60",
+      "width": 35,
+      "height": 46,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/face_tear.webp",
+      "bytes": 1312,
+      "sha256": "7b87a13187c2cac5f1afea89b43d6204bcc83c1732858dec59b105c1e4b7c9b5",
+      "width": 30,
+      "height": 39,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/feather.webp",
+      "bytes": 11184,
+      "sha256": "504d7e9cd5e2c76ee3a1925338d8d660b611f219debe14fd768cf3bfb47c9aed",
+      "width": 257,
+      "height": 230,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/hat.webp",
+      "bytes": 13370,
+      "sha256": "a2203bf9563b0d6ef586068edd4fcd8806426788fcd3eced17e2dadd2767678f",
+      "width": 398,
+      "height": 205,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/head.webp",
+      "bytes": 31162,
+      "sha256": "1e7120fae9705f455024c4ffb7876a0b6577bfaff474fb420bc539cfa506c9f7",
+      "width": 511,
+      "height": 483,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/hem.webp",
+      "bytes": 15958,
+      "sha256": "9d8f22efcb6c3f35b264142e682ea679d6eb5ea93e7ffdc475feb54b0da84852",
+      "width": 311,
+      "height": 144,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5.184
+    },
+    {
+      "path": "art/src/client/shot/art/horn_far.webp",
+      "bytes": 3644,
+      "sha256": "2d5e0273f64f9bcdd17c3fbe8cebf7f7e7dbe910b625c9d860db4bff97c72bf2",
+      "width": 91,
+      "height": 103,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/horn_near.webp",
+      "bytes": 5300,
+      "sha256": "d66404677b131252cace0ffe2e27d90f785f902f57932c190dfcb95d66415fb7",
+      "width": 117,
+      "height": 133,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/leg_back.webp",
+      "bytes": 26178,
+      "sha256": "3d3d631895d015413f42dd6f9dbafd26eb0d45a15b55ffc08273304aa88bbaaf",
+      "width": 215,
+      "height": 395,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/leg_front.webp",
+      "bytes": 28666,
+      "sha256": "e54e663c8455a381631ef21e020504872bad5d46e5a696f6efd493800bc66bec",
+      "width": 215,
+      "height": 395,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/paw_grip.webp",
+      "bytes": 3032,
+      "sha256": "b2ce2b03f0d41414309cc1a02f23b2d93d6b82ac5e52fa157032e9cd191bcf70",
+      "width": 90,
+      "height": 73,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.571
+    },
+    {
+      "path": "art/src/client/shot/art/paw_relaxed.webp",
+      "bytes": 2734,
+      "sha256": "4c7111566f9df00d1c42e4f1616619fd3dd3a1aeb45952e0443442f9e6806919",
+      "width": 93,
+      "height": 67,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 3.571
+    },
+    {
+      "path": "art/src/client/shot/art/quiver.webp",
+      "bytes": 32920,
+      "sha256": "fa1a4918beb4984ff7653e4c0484758b51fbf2046622eb089fbd41b850c2b7af",
+      "width": 229,
+      "height": 452,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5.948
+    },
+    {
+      "path": "art/src/client/shot/art/tail.webp",
+      "bytes": 20748,
+      "sha256": "5a3361486cb54393015cfb9f902d96b6edd1ef8837eb5ca8c3b570f57e1ddb00",
+      "width": 290,
+      "height": 313,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5
+    },
+    {
+      "path": "art/src/client/shot/art/torso.webp",
+      "bytes": 41674,
+      "sha256": "56793d43c4a875cdf3b181410c1d684ce9340744ac20ba1858fed9175e89d8ba",
+      "width": 453,
+      "height": 422,
+      "hasAlpha": true,
+      "kind": "original-master",
+      "nativePxPerUnit": 5.68
+    },
+    {
+      "path": "assembled/idle_full_character.png",
+      "bytes": 1147077,
+      "sha256": "f11afe372efeeb6f0987230ae264cf18d8c259d698a1c177cdc9944a5910088e",
+      "width": 1114,
+      "height": 1319,
+      "hasAlpha": true,
+      "kind": "assembled-render"
+    },
+    {
+      "path": "assembled/idle_head_blink.png",
+      "bytes": 340278,
+      "sha256": "6fb9c6bab624011bbf6fe1b01655abd276efd0652951c0f8349ef6f68f52db0e",
+      "width": 618,
+      "height": 708,
+      "hasAlpha": true,
+      "kind": "assembled-render"
+    },
+    {
+      "path": "assembled/idle_head_look_toward_viewer.png",
+      "bytes": 343787,
+      "sha256": "324a4272c1cddfabef5510e2a7baa1f6cedd537e657e4cfea80bfa3924b73a62",
+      "width": 618,
+      "height": 708,
+      "hasAlpha": true,
+      "kind": "assembled-render"
+    },
+    {
+      "path": "assembled/idle_head_open.png",
+      "bytes": 343510,
+      "sha256": "35cce3015a6ba06647c9da526225811154fd36cf2718ae78d77df1893f23b430",
+      "width": 618,
+      "height": 708,
+      "hasAlpha": true,
+      "kind": "assembled-render"
+    },
+    {
+      "path": "assembled/idle_lower_body.png",
+      "bytes": 645470,
+      "sha256": "cfdf9daf3708c26e90832f7a4a1c1c2a30aa32e0e6f7cd4fdea5cc03cfbab022",
+      "width": 717,
+      "height": 890,
+      "hasAlpha": true,
+      "kind": "assembled-render"
+    },
+    {
+      "path": "gaps/artist_gap_list.md",
+      "bytes": 4805,
+      "sha256": "762e89e892fbe9708031a8bb9d5760a449f587a5537cb705d9539f0f4dd6a81f",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "doc"
+    },
+    {
+      "path": "geometry/panel_boxes.json",
+      "bytes": 6343,
+      "sha256": "0af7a8f0138c63d260fa2d6faf9c13d0cab8e1d2c809a1372efb63f6d67c61bd",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "geometry"
+    },
+    {
+      "path": "geometry/rig.json",
+      "bytes": 16944,
+      "sha256": "ca311dc8c8c3eb688295f13e0d41b1dc689fed0f256bc9c0385d1cc9da94ecca",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "geometry"
+    },
+    {
+      "path": "geometry/rig_geometry.md",
+      "bytes": 9389,
+      "sha256": "a70014e79514db6953f3876756ebbb9a90ae69af98118806c62f9bd0781a5d23",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "doc"
+    },
+    {
+      "path": "palette/head_readability_strip.png",
+      "bytes": 272687,
+      "sha256": "9feac05c498d66886f35bc320e82698b74ec2d38068f623d0f4fd9333090f18a",
+      "width": 1097,
+      "height": 583,
+      "hasAlpha": false,
+      "kind": "reference-render"
+    },
+    {
+      "path": "palette/palette.md",
+      "bytes": 3338,
+      "sha256": "c119f1859d79c29b4657021ac4600c6dd59da3e59401fca281ac7cdf946eb9fc",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "doc"
+    },
+    {
+      "path": "palette/palette_from_live_masters.png",
+      "bytes": 94360,
+      "sha256": "4b9edc13995519a117a180264c0a357c2c7c718a7d58846af5f52619dbd1b7f2",
+      "width": 954,
+      "height": 1390,
+      "hasAlpha": false,
+      "kind": "reference-render"
+    },
+    {
+      "path": "screenshots/baseline_day_desktop.png",
+      "bytes": 1337110,
+      "sha256": "c8dbecc130a204329e589dcbfb91ed5a8a9696b9badeb8d862d2f1baa966e9d6",
+      "width": 1280,
+      "height": 900,
+      "hasAlpha": false,
+      "kind": "screenshot"
+    },
+    {
+      "path": "screenshots/baseline_day_phone.png",
+      "bytes": 313374,
+      "sha256": "0395263773376b941ec79470582498a787e53e3c75420deb2f29e5c19c159b91",
+      "width": 375,
+      "height": 812,
+      "hasAlpha": false,
+      "kind": "screenshot"
+    },
+    {
+      "path": "screenshots/baseline_night_desktop.png",
+      "bytes": 1174596,
+      "sha256": "53cd0c59b0b81f65cd866874a888afdc97cc73c35a6460fc4f15d3a2f6b1f5ab",
+      "width": 1280,
+      "height": 900,
+      "hasAlpha": false,
+      "kind": "screenshot"
+    },
+    {
+      "path": "screenshots/baseline_night_phone.png",
+      "bytes": 285188,
+      "sha256": "fc186d56b924448c34106b499f94c0137b51a977c068a7223c0da87acde31b7d",
+      "width": 375,
+      "height": 812,
+      "hasAlpha": false,
+      "kind": "screenshot"
+    },
+    {
+      "path": "usage/how_the_new_art_is_used.md",
+      "bytes": 8439,
+      "sha256": "d22fde80c05fcb133c2cf52caa9eadede02a4ab08e03b40e054bf9cb5b450427",
+      "width": null,
+      "height": null,
+      "hasAlpha": null,
+      "kind": "doc"
+    }
+  ],
+  "omitted": [],
+  "addendum": "usage/ and palette/ were added after the first export. The palette figures and the readability strip are derived from files already in this archive; the on-screen pixel sizes in usage/ were measured in the running game at 375 px and 1024 px wide."
+}

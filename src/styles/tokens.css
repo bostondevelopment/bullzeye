@@ -24,6 +24,9 @@
   --gold-glow: rgb(255 196 64 / 0.75);
   --sign-ink: #fff3d2;
   --sign-label: #ffd77a;
+  /* the countdown's digits, warming as its time runs out; painted signs, so the same by day and night */
+  --clock-ink-warning: #ffe9b8;
+  --clock-ink-urgent: #ffe3cd;
   --sign-shadow: #2a1204;
   --btn-ink: #3a1a04;
   --focus: #1b6fd6;

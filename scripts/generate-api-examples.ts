@@ -52,12 +52,15 @@ const main = async () => {
 
   // Pick a question from the day's puzzle that has a US variant, so the example is valid.
   const puzzle = daily.response as {
-    questions: { id: string; presentations: { us?: { ruler: { minExp: number; maxExp: number } } } }[];
+    questions: {
+      id: string;
+      presentations: { us?: { ruler: { scale: 'linear' | 'log'; min: number; max: number } } };
+    }[];
   };
   const q = puzzle.questions.find((x) => x.presentations.us);
   if (!q?.presentations.us) throw new Error('no US question in the example puzzle');
-  const { minExp, maxExp } = q.presentations.us.ruler;
-  const mid = 10 ** (minExp + (maxExp - minExp) / 2);
+  const { scale, min, max } = q.presentations.us.ruler;
+  const mid = scale === 'log' ? Math.sqrt(min * max) : (min + max) / 2;
 
   write(
     'daily-answer.post.json',

@@ -29,11 +29,13 @@ test.describe('guessing', () => {
     await expect(page.locator('.verdict')).toHaveCount(0);
   });
 
-  test('a typed value beyond the ruler is moved onto it and the player is told', async ({ page }) => {
+  test('a typed value past the ruler is scored as typed, or moved to the limit, and the player is told', async ({
+    page,
+  }) => {
     await openDaily(page);
     await page.getByLabel('Or type a number').fill('999t');
     await page.getByLabel('Or type a number').press('Tab');
-    await expect(page.locator('p.msg')).toContainText('was moved to');
+    await expect(page.locator('p.msg')).toContainText(/scored as typed|was moved to/);
   });
 
   test('Enter in the field locks the guess from the keyboard alone', async ({ page }) => {

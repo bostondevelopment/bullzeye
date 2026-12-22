@@ -1,7 +1,7 @@
-import type { GuessReceipt, QuestionDTO, ScoreDTO, ScoringRulesDTO } from '../../contracts/api';
+import type { GuessReceipt, QuestionDTO, ScoreDTO } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
 import { type Shot, shotFor } from '../../domain/placement';
-import { exactAccuracy } from '../../domain/score';
+import { legacyExactAccuracy } from '../../domain/score';
 import { convertBetween } from '../../domain/units';
 import { effectiveSystem } from './reducer';
 
@@ -30,15 +30,21 @@ export function revealViewOf(receipt: GuessReceipt, question: QuestionDTO, shown
   };
 }
 
-/** Where a stored guess lands. Uses the units it was submitted in, so switching units never moves an arrow. */
-export function shotOf(receipt: GuessReceipt, rules: ScoringRulesDTO): Shot {
+/**
+ * Where a stored guess lands. Uses the units it was submitted in, so switching units never moves an arrow.
+ * Always uses the unrounded accuracy stored on the receipt itself (or, for a receipt from before
+ * `normalized-v2`, the frozen legacy formula) — never the live scoring rules, which may have since changed.
+ */
+export function shotOf(receipt: GuessReceipt): Shot {
   const { score, guess, truth } = receipt;
+  const accuracy = score.exactAccuracy ?? legacyExactAccuracy(score.errorDecades ?? 0);
+  const crowdAccuracy = score.exactCrowdAccuracy ?? legacyExactAccuracy(score.crowdErrorDecades ?? 0);
   return shotFor({
     key: receipt.questionId,
     guess: guess.value,
     truth: truth[guess.system] ?? truth.metric,
-    accuracy: exactAccuracy(score.errorDecades, rules),
-    crowdAccuracy: exactAccuracy(score.crowdErrorDecades, rules),
+    accuracy,
+    crowdAccuracy,
     bonus: score.bonus,
   });
 }

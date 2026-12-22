@@ -4,19 +4,36 @@ import { z } from 'zod';
 export const UnitSystemSchema = z.enum(['metric', 'us']);
 export type UnitSystem = z.infer<typeof UnitSystemSchema>;
 
-/** Ruler spans 10^minExp to 10^maxExp. Whole decades, at most six. */
-export const RulerSchema = z
-  .object({ minExp: z.number().int(), maxExp: z.number().int() })
-  .refine((r) => r.minExp < r.maxExp && r.maxExp - r.minExp <= 6, 'ruler must span 1 to 6 whole decades');
-
-/** How a question reads in one unit system. Holds no answer. */
-export const PresentationSchema = z.object({
-  prompt: z.string().min(1),
-  unit: z.string().min(1),
-  ruler: RulerSchema,
-  /** Multiply a metric value by this to get the US value. Only on US presentations. */
-  fromMetric: z.number().positive().optional(),
-});
+/**
+ * How a question reads in one unit system. Holds no answer.
+ * The ruler itself is not stored: for a log presentation it is placed around the truth for each puzzle
+ * (see domain/ruler.ts and `span`, its width in decades). A linear presentation instead gives fixed
+ * `min`/`max` bounds directly, since there is no magnitude to hide.
+ * `scale` defaults to `log` so every presentation already in the bank parses unchanged.
+ */
+export const PresentationSchema = z
+  .object({
+    prompt: z.string().min(1),
+    unit: z.string().min(1),
+    scale: z.enum(['linear', 'log']).default('log'),
+    span: z.number().int().min(1).max(6).optional(),
+    min: z.number().finite().optional(),
+    max: z.number().finite().optional(),
+    /** Multiply a metric value by this to get the US value. Only on US presentations. */
+    fromMetric: z.number().positive().optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (p.scale === 'log' && p.span === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'a log presentation needs span', path: ['span'] });
+    }
+    if (p.scale === 'linear') {
+      if (p.min === undefined || p.max === undefined) {
+        ctx.addIssue({ code: 'custom', message: 'a linear presentation needs min and max', path: ['min'] });
+      } else if (p.min >= p.max) {
+        ctx.addIssue({ code: 'custom', message: 'min must be less than max', path: ['min'] });
+      }
+    }
+  });
 
 /** data/questions.json: what players see. */
 export const QuestionBankSchema = z.object({
@@ -52,12 +69,17 @@ export const ScoringBankSchema = z.object({
   schemaVersion: z.literal(1),
   questionsPerPuzzle: z.number().int().positive(),
   scoring: z.object({
-    halfLifeDecades: z.number().positive(),
+    scoringVersion: z.string(),
+    /** Fraction of the ruler's width (0..1) that halves the score. */
+    halfLife: z.number().positive(),
     maxAccuracy: z.number().positive(),
     maxBonus: z.number().min(0),
     sliderSignificantFigures: z.number().int().min(1),
     typedMaxSignificantFigures: z.number().int().min(1),
     maxGuessOutsideRulerDecades: z.number().min(0),
+    /** The truth lands between these fractions of the ruler's width, at a seeded point per puzzle. */
+    truthMinFraction: z.number().min(0),
+    truthMaxFraction: z.number().max(1),
   }),
   ratings: z.array(z.object({ minTotal: z.number(), label: z.string().min(1) })).min(1),
   shareSquares: z.array(z.object({ minAccuracy: z.number(), square: z.string().min(1) })).min(1),

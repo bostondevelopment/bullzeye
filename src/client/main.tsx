@@ -3,6 +3,7 @@ import '../styles/main.css';
 import { App } from './App';
 import { createAppApi } from './api';
 import { applyTheme, savedTheme } from './components/settings';
+import { TimerQaScreen } from './screens/TimerQaScreen';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -23,4 +24,39 @@ window.visualViewport?.addEventListener('resize', () => {
   const field = document.activeElement;
   if (field instanceof HTMLInputElement && field.type !== 'range') field.scrollIntoView({ block: 'center' });
 });
-render(<App api={createAppApi()} />, root);
+// #timer-qa shows every countdown state side by side. It is only reachable by typing the hash.
+if (location.hash === '#timer-qa') {
+  document.title = 'BullzEye — countdown QA';
+  render(<TimerQaScreen />, root);
+} else if (location.hash === '#bird-lab') {
+  // The bird's motion lab: every sequence on demand, with the anchors drawn. Hash only, like the
+  // countdown's page above, so a player never meets it -- and fetched only then, so the calibration
+  // table and the lab's own code stay out of the bundle everybody else downloads.
+  document.title = 'BullzEye — bird motion lab';
+  void Promise.all([import('../styles/bird-lab.css'), import('./screens/BirdLabScreen')]).then(([, mod]) =>
+    render(<mod.BirdLabScreen />, root),
+  );
+} else if (location.hash === '#bully-lab') {
+  // Bully's impatience lab: every gesture on demand, slowed down or stepped a frame at a time, with
+  // the ground line and his joints drawn over him. Hash only, and fetched only then, so none of it
+  // reaches the bundle a player downloads.
+  document.title = 'BullzEye \u2014 Bully impatience lab';
+  void Promise.all([import('../styles/bully-lab.css'), import('./screens/BullyLabScreen')]).then(([, mod]) =>
+    render(<mod.BullyLabScreen />, root),
+  );
+} else if (location.hash === '#live-export') {
+  // The live rig alone on a transparent page, one panel per composite, so an artist can be given the
+  // real thing rather than a screenshot. scripts/art/export-live-rig.ts photographs it. Hash only,
+  // and fetched only then, so none of it reaches the bundle a player downloads.
+  document.title = 'BullzEye — live rig export';
+  document.documentElement.style.background = 'transparent';
+  document.body.style.background = 'transparent';
+  void import('./shot/export/LiveExportScreen').then((mod) =>
+    render(
+      <mod.LiveExportScreen theme={new URLSearchParams(location.search).get('theme') === 'night' ? 'night' : 'day'} />,
+      root,
+    ),
+  );
+} else {
+  render(<App api={createAppApi()} />, root);
+}

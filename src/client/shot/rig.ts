@@ -5,6 +5,15 @@ import { D2R, el, ik, type Point } from './math';
 import type { Part, RigData, Theme } from './rigData';
 
 const deg = (r: number) => r / D2R;
+
+/**
+ * Which head he is wearing. `base` is the painted 3/4 head the game has always drawn, built from
+ * its own hat, horns and fur. The other two are single flattened assemblies, used only while he
+ * turns to look at the player: they carry hat, horns, both ears, muzzle and ring together, and
+ * they carry no eyes, brow or mouth, so the face overlays stay live channels at every angle.
+ */
+export type HeadView = 'base' | 'turn25' | 'front';
+
 /** The marker each part group turns about. */
 const GROUP_MARKER: Record<string, string> = {
   head: 'neck',
@@ -12,6 +21,16 @@ const GROUP_MARKER: Record<string, string> = {
   'head/feather': 'feather',
   tail: 'tail',
 };
+
+/**
+ * One leg, bent. The ankle is a point in the stage, like the hands, so a hoof put on the ground
+ * stays there while the body breathes over it. `pitch` turns the hoof about that ankle, in degrees,
+ * positive digging the toe into the dirt.
+ */
+export interface LegPose {
+  ankle: Point;
+  pitch: number;
+}
 
 /** One frame of the character. Points are in stage units. */
 export interface Pose {
@@ -44,6 +63,27 @@ export interface Pose {
    */
   nearFront: number;
   shadow: { rx: number; o: number };
+  /**
+   * Shifts each shoulder off its calibrated marker, in stage units, so he can roll them. The arms
+   * are solved from wherever the shoulder ends up, and the torso is broad enough that a couple of
+   * units never opens a gap.
+   */
+  shoulder: { bow: Point; draw: Point };
+  /**
+   * The legs, while one of them is pawing the dirt. `null` -- which is every pose but the scrape --
+   * leaves the two calibrated planted legs exactly as they have always been drawn, so nothing that
+   * does not care about legs has to say anything about them.
+   *
+   * When it is set, BOTH legs are drawn from their split pieces, the supporting one simply held at
+   * its resting ankle. Pinning it in the stage is what keeps its hoof on its ground mark while the
+   * body leans away.
+   */
+  legs: { near: LegPose; far: LegPose } | null;
+  /**
+   * Which way his head is facing. Every pose but the camera glance leaves this `base`, so nothing
+   * that does not care about the glance has to say anything about it.
+   */
+  headView: HeadView;
 }
 
 interface Node {
@@ -67,9 +107,19 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const defs = el('defs', {}, root);
   const layers: Record<string, SVGElement> = {};
   for (const name of [...m.layers.filter((l) => l !== 'fx')]) layers[name] = el('g', { 'data-layer': name }, root);
+  /**
+   * Dirt he kicks up, in two groups: the cloud behind his legs, and the odd fleck that escapes over
+   * him. Both are direct children of the root rather than of the body, so a puff dropped on the
+   * ground stays on the ground while he breathes and leans over it.
+   */
+  const dustBack = el('g', { 'data-layer': 'dustBack' });
+  root.insertBefore(dustBack, layers.body as SVGElement);
   // One flat translucent wash at night, under the effects, so character and scenery share the same light.
   const wash = el('rect', { x: -1000, y: -200, width: 3000, height: 800, fill: m.nightWash.color }, root);
   wash.setAttribute('opacity', String(m.nightWash.opacity));
+  // Over the character but still under the wash, so night grades the grit with everything else.
+  const dustFront = el('g', { 'data-layer': 'dustFront' });
+  root.insertBefore(dustFront, wash);
   const fx = el('g', {}, root);
   const layer = (name: string) => layers[name] as SVGElement;
 
@@ -218,6 +268,54 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     }
   }
 
+  /**
+   * Each leg exists twice over: the calibrated planted sprite the game has always drawn, and the
+   * same picture cut into thigh, shank and hoof so a hoof can be lifted. Only one form shows at a
+   * time, and at rest the pieces recompose into the sprite, so the change-over cannot be seen.
+   */
+  const LEG_SIDES = ['near', 'far'] as const;
+  const legWhole = { near: nodes.leg_front, far: nodes.leg_back };
+  const legPieces = {
+    near: { thigh: nodes.leg_near_thigh, shank: nodes.leg_near_shank, hoof: nodes.leg_near_hoof },
+    far: { thigh: nodes.leg_far_thigh, shank: nodes.leg_far_shank, hoof: nodes.leg_far_hoof },
+  };
+  let legsSplit = false;
+  for (const side of LEG_SIDES) {
+    for (const n of Object.values(legPieces[side])) n?.wrap.setAttribute('display', 'none');
+  }
+
+  /**
+   * The head he turns with. The four painted pieces below are what the assembly stands in for, so
+   * exactly one of the two is ever on screen -- never a second nose ring or a ghost horn. The
+   * glance art starts hidden and, if its files never arrive, simply stays that way.
+   */
+  const baseHead = [nodes.head, nodes.hat, nodes.horn_near, nodes.horn_far];
+  const assembly: Record<Exclude<HeadView, 'base'>, Node | undefined> = {
+    turn25: nodes.head_turn25,
+    front: nodes.head_front,
+  };
+  let headShown: HeadView = 'base';
+  /**
+   * The near ear, cut off the painted head so it can flick. Off by default and switched on its
+   * own: it is a separate piece of art from the glance and stands or falls separately. While it
+   * is on, the earless base stands in for the head -- never both, or he grows a second ear.
+   */
+  let earSplit = false;
+  const setEarSplit = (on: boolean) => {
+    // The ear draws over the healed base, which is the order its cut was checked in: the root
+    // overlaps the fur it was lifted off, so behind the head it would disappear entirely.
+    if (on === earSplit || !nodes.head_no_ear || !nodes.ear_near) return;
+    earSplit = on;
+    if (headShown === 'base') {
+      nodes.head?.wrap.setAttribute('display', on ? 'none' : '');
+      nodes.head_no_ear.wrap.setAttribute('display', on ? '' : 'none');
+    }
+    nodes.ear_near.wrap.setAttribute('display', on ? '' : 'none');
+  };
+  for (const n of Object.values(nodes)) {
+    if (n.part.role === 'glance') n.wrap.setAttribute('display', 'none');
+  }
+
   // bird: on the target's rim, with a life of its own while it waits
   const birdPart = m.parts.bird_sheet as Part;
   const bird = buildBird(layer('bird'), defs, urlOf(birdPart.file), birdPart.pos);
@@ -260,14 +358,37 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     const b = pose.body;
     const tf = `translate(${(ox + b.x).toFixed(2)} ${(oy + b.y).toFixed(2)})`;
     for (const g of Object.values(inner)) g.setAttribute('transform', tf);
+    // The head he is wearing. Swapping is all-or-nothing: the painted pieces go together and the
+    // assembly comes in whole, so no frame can show one of each.
+    if (pose.headView !== headShown) {
+      const alt = pose.headView !== 'base';
+      for (const n of baseHead) n?.wrap.setAttribute('display', alt ? 'none' : '');
+      // The assemblies carry both ears already, so the split pieces stand down for the turn.
+      if (earSplit) {
+        nodes.head?.wrap.setAttribute('display', 'none');
+        nodes.head_no_ear?.wrap.setAttribute('display', alt ? 'none' : '');
+        nodes.ear_near?.wrap.setAttribute('display', alt ? 'none' : '');
+      }
+      assembly.turn25?.wrap.setAttribute('display', pose.headView === 'turn25' ? '' : 'none');
+      assembly.front?.wrap.setAttribute('display', pose.headView === 'front' ? '' : 'none');
+      // Face on, the live plume is foreshortened to nothing, so a painted frontal one takes over.
+      // At 25 degrees the live feather still reads, and keeping it there means only one swap.
+      nodes.feather?.wrap.setAttribute('display', pose.headView === 'front' ? 'none' : '');
+      nodes.feather_front?.wrap.setAttribute('display', pose.headView === 'front' ? '' : 'none');
+      headShown = pose.headView;
+    }
+
     const turn: Record<string, number> = {
       head: pose.rot.head,
       'head/ear': pose.rot.ear,
       'head/feather': pose.rot.feather,
       tail: pose.rot.tail,
     };
+    // The quill sits at a different place on each head, and the plume must turn about its own
+    // quill, not the one it had a frame ago.
+    const quill = pose.headView === 'front' ? 'featherFront' : pose.headView === 'turn25' ? 'featherTurn25' : 'feather';
     for (const [path, { g }] of Object.entries(groups)) {
-      const [mx, my] = mark(GROUP_MARKER[path] ?? 'neck');
+      const [mx, my] = mark(path === 'head/feather' ? quill : (GROUP_MARKER[path] ?? 'neck'));
       g.setAttribute('transform', `rotate(${(turn[path] ?? 0).toFixed(2)} ${mx} ${my})`);
     }
 
@@ -279,7 +400,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     }
     const eye = faces.eye[pose.face.eye];
     if (eye) {
-      const [ex, ey] = mark('eye');
+      const [ex, ey] = mark(eye.part.anchor ?? 'eye');
       const { look } = pose.face;
       eye.wrap.setAttribute(
         'transform',
@@ -335,10 +456,67 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     const d = `M${nu[0].toFixed(1)},${nu[1].toFixed(1)} L${nx.toFixed(1)},${(w.wob * 5).toFixed(1)} L${nl[0].toFixed(1)},${nl[1].toFixed(1)}`;
     for (const s of strings) s.setAttribute('d', d);
 
+    const st = (p: Point) => ({ x: p.x + ox + b.x, y: p.y + oy + b.y });
+
+    // legs: the planted pair, or the split pieces bent round a lifted hoof
+    const split = pose.legs !== null;
+    if (split !== legsSplit) {
+      for (const side of LEG_SIDES) {
+        legWhole[side]?.wrap.setAttribute('display', split ? 'none' : '');
+        for (const n of Object.values(legPieces[side])) n?.wrap.setAttribute('display', split ? '' : 'none');
+      }
+      legsSplit = split;
+    }
+    if (pose.legs) {
+      for (const side of LEG_SIDES) {
+        const leg = pose.legs[side];
+        const big = side === 'near' ? 'Near' : 'Far';
+        const [hx, hy] = mark(`hip${big}`);
+        const [kx, ky] = mark(`knee${big}`);
+        const [ax, ay] = mark(`ankle${big}`);
+        const hip = { x: hx, y: hy };
+        // Bone lengths are read off the markers, which the phone's larger character already scales,
+        // so there is no second copy of the leg's length to keep in step.
+        const thigh = Math.hypot(kx - hx, ky - hy);
+        const shank = Math.hypot(ax - kx, ay - ky);
+        // The ankle is given in the stage, so a hoof set down on the dirt stays there while he breathes.
+        const target = { x: leg.ankle.x - ox - b.x, y: leg.ankle.y - oy - b.y };
+        // -1 takes the knee forward, toward the target, the way a foot comes up to scuff the ground.
+        //
+        // Not the shared `ik`, which pulls a fully stretched limb half a unit short of its target to
+        // keep the solve away from its degenerate case. An arm never notices; a standing leg is at
+        // full stretch all the time, so that half unit would lift every hoof off the dirt and make
+        // the split leg sit higher than the painted one it replaces. At or past full stretch the leg
+        // is simply straight and the ankle is exactly where it was asked to be.
+        const reach = Math.hypot(target.x - hip.x, target.y - hip.y);
+        const sol =
+          reach >= thigh + shank - 0.5
+            ? {
+                elbow: {
+                  x: hip.x + ((target.x - hip.x) * thigh) / reach,
+                  y: hip.y + ((target.y - hip.y) * thigh) / reach,
+                },
+                hand: target,
+              }
+            : ik(hip, target, thigh, shank, -1);
+        placeBone(legPieces[side].thigh, hip, sol.elbow);
+        placeBone(legPieces[side].shank, sol.elbow, sol.hand);
+        const hoof = legPieces[side].hoof;
+        if (hoof) {
+          hoof.wrap.setAttribute(
+            'transform',
+            `translate(${sol.hand.x.toFixed(2)} ${sol.hand.y.toFixed(2)}) rotate(${(leg.pitch + hoof.part.rot).toFixed(2)}) scale(${hoof.part.scale})`,
+          );
+        }
+        solved[`leg${big}`] = { shoulder: st(hip), elbow: st(sol.elbow), hand: st(sol.hand), target: leg.ankle };
+      }
+    }
+
     // arms reach for their hand targets
     for (const side of ['bow', 'draw'] as const) {
       const [sx, sy] = mark(side === 'bow' ? 'shoulderBow' : 'shoulderDraw');
-      const shoulder = { x: sx, y: sy };
+      const off = pose.shoulder[side];
+      const shoulder = { x: sx + off.x, y: sy + off.y };
       const target = { x: pose.hand[side].x - ox - b.x, y: pose.hand[side].y - oy - b.y };
       const sol = ik(shoulder, target, m.bones.upper, m.bones.fore, pose.bend[side]);
       placeBone(nodes[`arm_${side}_upper`], shoulder, sol.elbow);
@@ -348,7 +526,6 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
         placeBone(nodes.arm_draw_upper_front, shoulder, sol.elbow);
         placeBone(nodes.arm_draw_fore_front, sol.elbow, sol.hand);
       }
-      const st = (p: Point) => ({ x: p.x + ox + b.x, y: p.y + oy + b.y });
       solved[side] = { shoulder: st(shoulder), elbow: st(sol.elbow), hand: st(sol.hand), target: pose.hand[side] };
       const want = pose.paw[side];
       for (const [k, g] of Object.entries(paws[side])) g.setAttribute('display', k === want ? '' : 'none');
@@ -371,7 +548,10 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   }
 
   return {
+    dustBack,
+    dustFront,
     apply,
+    setEarSplit,
     joints: () => solved,
     arrow,
     board: layer('board'),

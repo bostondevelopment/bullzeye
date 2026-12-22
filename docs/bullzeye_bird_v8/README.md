@@ -1,0 +1,1 @@
+V8 contact animation supplement. 95 individual candidate crops plus original sheets and complete retained V7. Crops are not production-ready transparent bird-only sprites; target rim and occasional label or neighbor fragments may remain. See implementation prompt.

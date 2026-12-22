@@ -1,0 +1,51 @@
+Real bank: 27 questions, 300 placements each.
+
+=== Overall, by strategy: old (absolute 0.2 decades) vs new halfLife candidates ===
+
+-- uniform-on-ruler (n=8100) --
+  old decades      mean  14.6  median   2.3  p10   0.0  p90  51.9   gold 2%  red 2%  blue 7%  navy 14%  white 9%  off 66%
+  new hl=0.10     mean  26.0  median  15.0  p10   1.1  p90  70.8   gold 3%  red 4%  blue 14%  navy 23%  white 15%  off 42%
+  new hl=0.15     mean  35.6  median  28.2  p10   4.9  p90  79.4   gold 4%  red 5%  blue 20%  navy 31%  white 17%  off 23%
+  new hl=0.20     mean  43.2  median  38.7  p10  10.4  p90  84.1   gold 6%  red 7%  blue 26%  navy 35%  white 17%  off 9%
+  new hl=0.25     mean  49.4  median  46.8  p10  16.4  p90  87.1   gold 8%  red 9%  blue 30%  navy 38%  white 14%  off 2%
+  new hl=0.30     mean  54.5  median  53.1  p10  22.2  p90  89.1   gold 9%  red 11%  blue 34%  navy 39%  white 7%  off 0%
+
+-- always-midpoint (n=8100) --
+  old decades      mean  16.7  median   5.0  p10   0.2  p90  55.2   gold 2%  red 2%  blue 8%  navy 16%  white 12%  off 61%
+  new hl=0.10     mean  30.7  median  20.7  p10   6.1  p90  73.7   gold 3%  red 4%  blue 16%  navy 28%  white 23%  off 26%
+  new hl=0.15     mean  42.1  median  35.0  p10  15.5  p90  81.6   gold 5%  red 6%  blue 23%  navy 44%  white 22%  off 0%
+  new hl=0.20     mean  50.7  median  45.5  p10  24.7  p90  85.8   gold 7%  red 7%  blue 30%  navy 56%  white 0%  off 0%
+  new hl=0.25     mean  57.2  median  53.3  p10  32.6  p90  88.5   gold 8%  red 10%  blue 37%  navy 45%  white 0%  off 0%
+  new hl=0.30     mean  62.2  median  59.2  p10  39.3  p90  90.3   gold 10%  red 12%  blue 44%  navy 34%  white 0%  off 0%
+
+-- informed (+/-0.15 decades) (n=8100) --
+  old decades      mean  69.2  median  70.6  p10  42.6  p90  93.5   gold 16%  red 17%  blue 49%  navy 18%  white 0%  off 0%
+  new hl=0.10     mean  82.0  median  84.7  p10  63.7  p90  96.9   gold 33%  red 29%  blue 35%  navy 3%  white 0%  off 0%
+  new hl=0.15     mean  87.3  median  89.5  p10  74.0  p90  97.9   gold 48%  red 32%  blue 19%  navy 1%  white 0%  off 0%
+  new hl=0.20     mean  90.2  median  92.0  p10  79.8  p90  98.5   gold 60%  red 30%  blue 10%  navy 0%  white 0%  off 0%
+  new hl=0.25     mean  92.0  median  93.6  p10  83.5  p90  98.8   gold 70%  red 24%  blue 6%  navy 0%  white 0%  off 0%
+  new hl=0.30     mean  93.3  median  94.6  p10  86.0  p90  99.0   gold 78%  red 19%  blue 3%  navy 0%  white 0%  off 0%
+
+-- crowd median (hard=0.3) (n=8100) --
+  old decades      mean  66.1  median  67.4  p10  37.8  p90  92.9   gold 14%  red 15%  blue 47%  navy 23%  white 1%  off 0%
+  new hl=0.10     mean  79.9  median  82.7  p10  59.3  p90  96.5   gold 30%  red 28%  blue 38%  navy 4%  white 0%  off 0%
+  new hl=0.15     mean  85.8  median  88.1  p10  70.6  p90  97.7   gold 43%  red 32%  blue 25%  navy 1%  white 0%  off 0%
+  new hl=0.20     mean  89.0  median  91.0  p10  77.0  p90  98.2   gold 55%  red 31%  blue 14%  navy 0%  white 0%  off 0%
+  new hl=0.25     mean  91.0  median  92.7  p10  81.1  p90  98.6   gold 65%  red 27%  blue 8%  navy 0%  white 0%  off 0%
+  new hl=0.30     mean  92.4  median  93.9  p10  84.0  p90  98.8   gold 72%  red 23%  blue 5%  navy 0%  white 0%  off 0%
+
+=== Span sensitivity: the old bug, and how halfLife=0.20 compares, by span (uniform-on-ruler) ===
+
+  span 2 decades (n=900): old mean  25.8 median  14.2   |   new(0.20) mean  43.0 median  37.7
+  span 3 decades (n=900): old mean  20.2 median   7.0   |   new(0.20) mean  44.6 median  41.1
+  span 4 decades (n=3300): old mean  13.9 median   2.4   |   new(0.20) mean  43.4 median  39.4
+  span 5 decades (n=1200): old mean  12.0 median   1.1   |   new(0.20) mean  44.5 median  40.5
+  span 6 decades (n=1800): old mean   9.0 median   0.2   |   new(0.20) mean  41.5 median  35.9
+
+=== Span sensitivity: informed guesser (+/-0.15 decades), by span ===
+
+  span 2 decades (n=900): old mean  69.9 median  72.1   |   new(0.20) mean  82.8 median  84.9
+  span 3 decades (n=900): old mean  68.9 median  70.3   |   new(0.20) mean  87.5 median  88.9
+  span 4 decades (n=3300): old mean  69.2 median  70.8   |   new(0.20) mean  90.5 median  91.7
+  span 5 decades (n=1200): old mean  68.7 median  69.9   |   new(0.20) mean  92.2 median  93.1
+  span 6 decades (n=1800): old mean  69.1 median  70.4   |   new(0.20) mean  93.5 median  94.3

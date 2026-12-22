@@ -3,12 +3,13 @@ import { createGameApi } from '../../src/client/api/gameApi';
 import { localTransport } from '../../src/client/api/transports';
 import { type GameState, gameReducer, initialState } from '../../src/client/state/reducer';
 import type { GuessReceipt, PuzzleDTO, ScoringRulesDTO } from '../../src/contracts/api';
+import { fromPosition } from '../../src/domain/scale';
 
 /** A guess in the middle of a question's metric ruler, so it is always in range. */
-const midGuess = (q: PuzzleDTO['questions'][number]) => {
-  const { minExp, maxExp } = q.presentations.metric.ruler;
-  return 10 ** ((minExp + maxExp) / 2);
-};
+const midGuess = (q: PuzzleDTO['questions'][number]) => fromPosition(0.5, q.presentations.metric.ruler);
+
+/** The ruler the reducer shows a question on, which is US when the question has a US version (the default). */
+const shownRuler = (q: PuzzleDTO['questions'][number]) => (q.presentations.us ?? q.presentations.metric).ruler;
 
 const DAY = '2026-12-20';
 
@@ -50,21 +51,32 @@ describe('estimate', () => {
     const s = await readyState();
     const q = s.puzzle?.questions[0];
     if (!q) throw new Error('no question');
-    const { minExp, maxExp } = q.presentations.us?.ruler ?? q.presentations.metric.ruler;
+    const ruler = shownRuler(q);
     const mid = gameReducer(s, { type: 'setSlider', position: 0.5 });
-    expect(mid.estimate?.value).toBeCloseTo(10 ** ((minExp + maxExp) / 2), -1);
+    expect(Math.abs((mid.estimate?.value ?? 0) / fromPosition(0.5, ruler) - 1)).toBeLessThan(0.005);
     const low = gameReducer(s, { type: 'setSlider', position: -5 });
-    expect(low.estimate?.value).toBeCloseTo(10 ** minExp, 6);
+    expect(Math.abs((low.estimate?.value ?? 0) / ruler.min - 1)).toBeLessThan(0.005);
   });
 
-  it('typed guesses outside the ruler are moved onto it, with a notice', async () => {
+  it('typed guesses past the ruler but within the slack are kept and scored as typed', async () => {
     const s = await readyState();
-    const t = gameReducer(s, { type: 'setTyped', value: 1e30 });
     const q = s.puzzle?.questions[0];
-    if (!q || !t.estimate) throw new Error('no estimate');
-    const { maxExp } = (t.estimate.system === 'us' && q.presentations.us ? q.presentations.us : q.presentations.metric)
-      .ruler;
-    expect(t.estimate.value).toBe(10 ** maxExp);
+    if (!q) throw new Error('no question');
+    const ruler = shownRuler(q);
+    const past = ruler.max * 10;
+    const t = gameReducer(s, { type: 'setTyped', value: past });
+    expect(Math.abs((t.estimate?.value ?? 0) / past - 1)).toBeLessThan(1e-5);
+    expect(t.notice).toMatch(/scored as typed/);
+  });
+
+  it('typed guesses beyond the slack are moved to its limit, with a notice', async () => {
+    const s = await readyState();
+    const q = s.puzzle?.questions[0];
+    if (!q || !s.rules) throw new Error('no question');
+    const ruler = shownRuler(q);
+    const slack = s.rules.input.maxGuessOutsideRulerDecades;
+    const t = gameReducer(s, { type: 'setTyped', value: 1e30 });
+    expect(Math.log10(t.estimate?.value ?? Number.NaN)).toBeCloseTo(Math.log10(ruler.max) + slack, 4);
     expect(t.notice).toMatch(/was moved/);
   });
 });

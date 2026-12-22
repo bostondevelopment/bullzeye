@@ -1,5 +1,11 @@
 import type { Shot } from '../../domain/placement';
+import { glanceArtReady } from './assets';
 import { birdIdle } from './bird';
+import { createImpatience, type Impatience, impatienceEnabled } from './impatience';
+import { createStomp } from './impatience/celebrate';
+
+export { impatienceEnabled };
+
 import { clamp, D2R, easeInOut, easeOut, el, lerp, type Point, rng } from './math';
 import { blend, createPoser, linger, type Moment } from './poses';
 import { buildRig, type Pose, type Rig } from './rig';
@@ -42,6 +48,23 @@ interface Particle {
   dust: boolean;
 }
 
+/** What the scene needs to know about the answer clock. It only ever reads it. */
+export interface SceneClock {
+  elapsedMs: number;
+  totalMs: number;
+  running: boolean;
+  /**
+   * How long since the player last moved their guess, in ms; `Infinity` if they have not touched
+   * it at all on this question. Bully reads this so he never cuts in mid-aim.
+   */
+  sinceAimMs: number;
+  /**
+   * How well the round is going so far, 0 to 1, which buys him a little swagger in the glance.
+   * Decoration only: it is read, never written, and nothing he does changes a score.
+   */
+  swagger: number;
+}
+
 export interface SceneOptions {
   theme: Theme;
   /** Small screens draw the character larger. */
@@ -50,6 +73,11 @@ export interface SceneOptions {
   reduced: boolean;
   /** Width of the scene in stage units (400 to 800). Wider puts the target farther from Bully. */
   width?: number;
+  /**
+   * The answer clock, read once a frame. Given one, Bully grows visibly restless as it runs down.
+   * He only ever reads it: nothing he does here can change what is left or what the question scores.
+   */
+  clock?: (() => SceneClock) | undefined;
 }
 
 export interface ShotOptions {
@@ -69,6 +97,14 @@ export interface Scene {
   skip(): void;
   setTheme(theme: Theme): void;
   setReduced(reduced: boolean): void;
+  /** His restlessness, for the lab to drive by hand. */
+  readonly impatience: Impatience;
+  /** Draws the near ear as its own flicking piece instead of baked into the head. */
+  setEarSplit(on: boolean): void;
+  /** Lab only: runs the idle clock at `x` real time. 0 holds the frame where it is. */
+  setTimeScale(x: number): void;
+  /** Lab only: advances the idle by exactly `ms`, however the clock is set. */
+  step(ms: number): void;
   destroy(): void;
 }
 
@@ -104,16 +140,50 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   let birdClock = 0;
   let raf = 0;
   let last = 0;
+  let timeScale = 1;
+
+  const imp = createImpatience({ dustBack: rig.dustBack, dustFront: rig.dustFront, at: poser.at, k });
+  // The idle has always flicked his ear and the expressions have always turned it; until the ear
+  // is its own piece none of that shows, because it is painted into the head. Switch it on as
+  // soon as the art is there, and simply leave it painted on if it never arrives.
+  void glanceArtReady().then((ok) => {
+    if (ok) rig.setEarSplit(true);
+  });
+  const stomp = createStomp({ dustBack: rig.dustBack, dustFront: rig.dustFront, at: poser.at, k });
+  /** Set while the shot on screen earned a celebration, and cleared once it has had it. */
+  let cheer = false;
+  // A tab put in the background freezes the frame loop, so a gesture would otherwise come back
+  // half-played with its dust hanging in the air. Dropping it on the way out is cheaper than
+  // catching it up, and the schedule's window keeps him from making up for lost time on return.
+  const onHidden = () => {
+    if (document.visibilityState !== 'hidden') return;
+    imp.cancel();
+    stomp.cancel();
+  };
+  document.addEventListener('visibilitychange', onHidden);
 
   const show = (p: Pose) => {
     current = p;
     rig.apply(p);
   };
-  function renderIdle() {
+  function renderIdle(dt = 0) {
     const u = from ? easeInOut(clamp(waited / RETURN)) : 1;
     if (u >= 1) from = null;
-    const p = poser.idle(waited, reduced);
-    show(from ? blend(from, p, u) : p);
+    let p = poser.idle(waited, reduced);
+    if (from) p = blend(from, p, u);
+    // Reduced motion gets the plain idle: the whole point of these gestures is movement, so there
+    // is no quieter version of them worth showing.
+    if (!reduced && o.clock) {
+      const c = o.clock();
+      const mk = (name: 'shoulderBow' | 'shoulderDraw') => {
+        const [mx, my] = m.markers[name] ?? [0, 0];
+        return { x: mx + m.origin[0] + p.body.x, y: my + m.origin[1] + p.body.y };
+      };
+      const sh = { bow: mk('shoulderBow'), draw: mk('shoulderDraw') };
+      imp.setSwagger(c.swagger);
+      p = imp.frame(p, dt, { ...c, busy: false }, sh);
+    }
+    show(p);
     const { bow } = current;
     const a = bow.rot * D2R;
     rig.arrow.setAttribute(
@@ -132,16 +202,23 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   function tick(now: number) {
     raf = requestAnimationFrame(tick);
     // Real time, so a slow phone drops frames instead of stretching the shot. A long pause (a hidden tab) counts as one step.
-    const dt = clamp(now - last, 0, 100);
-    if ((!shot || shot.settled) && dt < IDLE_FRAME) return;
+    const real = clamp(now - last, 0, 100);
+    if ((!shot || shot.settled) && real < IDLE_FRAME) return;
     last = now;
+    const dt = real * timeScale;
+    if (dt === 0) return;
     birdClock += dt;
     if (!shot) {
       waited += dt;
-      renderIdle();
+      renderIdle(dt);
     } else if (shot.settled) {
       waited += dt;
-      rig.apply(linger(current, waited));
+      if (cheer) {
+        cheer = false;
+        stomp.start();
+      }
+      // Over the reaction, never instead of it: the arms, face and bow are the shot's to hold.
+      rig.apply(stomp.frame(linger(current, waited), dt));
     } else {
       shot.step(dt);
       waited = 0;
@@ -149,6 +226,10 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   }
 
   function wait() {
+    // A fresh question, so he is allowed to be impatient all over again.
+    imp.reset();
+    stomp.cancel();
+    cheer = false;
     if (shot) {
       shot.destroy();
       shot = null;
@@ -167,6 +248,12 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   return {
     wait,
     shoot(options) {
+      // The shot owns him from here: anything he was doing to pass the time goes, dust and all.
+      imp.cancel();
+      stomp.cancel();
+      // A bullseye earns a stamp once the arrow has settled. Not on a scene rebuilt onto a result
+      // that was already shown, or he would celebrate again every time the window is resized.
+      cheer = !reduced && options.shot.perfect && !options.still;
       shot?.destroy();
       shot = startShot(
         {
@@ -192,12 +279,31 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
       if (v === reduced) return;
       reduced = v;
       if (v) {
+        imp.cancel();
+        stomp.cancel();
+        cheer = false;
         cancelAnimationFrame(raf);
         if (shot) shot.finish();
         else wait();
       } else run();
     },
+    impatience: imp,
+    setEarSplit(on) {
+      rig.setEarSplit(on);
+    },
+    setTimeScale(x) {
+      timeScale = Math.max(0, x);
+    },
+    step(ms) {
+      if (shot) return;
+      waited += ms;
+      birdClock += ms;
+      renderIdle(ms);
+    },
     destroy() {
+      document.removeEventListener('visibilitychange', onHidden);
+      imp.destroy();
+      stomp.destroy();
       cancelAnimationFrame(raf);
       shot?.destroy();
       root.remove();

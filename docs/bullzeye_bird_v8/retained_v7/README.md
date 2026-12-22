@@ -1,0 +1,1 @@
+V7 partial candidate supplement. 28 directional flight PNGs, four reversal folders (rear incomplete), original V6 archive contents, generated reference posters and actual contact sheet. No newly registered modular parts or true rear flight sprites. See implementation prompt.

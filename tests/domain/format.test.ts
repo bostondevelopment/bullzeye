@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { edge, fmt, parseNum, rulerPosition, tickLabel, verdict, words } from '../../src/domain/format';
+import { edge, fmt, parseNum, tickLabel, verdict, words } from '../../src/domain/format';
 
 describe('parseNum', () => {
   it.each([
@@ -41,11 +41,6 @@ describe('verdict', () => {
 describe('labels and ruler', () => {
   it('tickLabel', () => expect([0, 1, 3, 6, 9, 12].map(tickLabel)).toEqual(['1', '10', '1k', '1M', '1B', '1T']));
   it('fmt', () => expect(fmt(1234567)).toBe('1,234,567'));
-  it('rulerPosition clamps to 0..1', () => {
-    expect(rulerPosition(1, 0, 4)).toBe(0);
-    expect(rulerPosition(1e4, 0, 4)).toBe(1);
-    expect(rulerPosition(100, 0, 4)).toBeCloseTo(0.5, 6);
-  });
   it('edge nudges labels near the ends', () => {
     expect(edge(0.05)).toBe(' l');
     expect(edge(0.95)).toBe(' r');

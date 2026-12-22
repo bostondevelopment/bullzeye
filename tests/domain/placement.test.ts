@@ -11,10 +11,15 @@ import {
   type ShotInput,
   shotFor,
 } from '../../src/domain/placement';
+import type { RulerBounds } from '../../src/domain/scale';
 import { exactAccuracy, scoreGuess, squareFor } from '../../src/domain/score';
 import { loadBank } from '../../src/server/bank';
 
 const { rules } = loadBank();
+const ruler: RulerBounds = { scale: 'log', min: 1, max: 1e6 };
+/** A one-decade ruler: `halfLife` (a fraction of the ruler) then equals the old absolute `halfLifeDecades`,
+ * so this is the one span `verdict`'s fixed, ruler-independent SPOT_ON ratio still lines up with exactly. */
+const oneDecadeRuler: RulerBounds = { scale: 'log', min: 100, max: 1000 };
 const input = (over: Partial<ShotInput>): ShotInput => ({
   key: 'q',
   guess: 120,
@@ -76,11 +81,19 @@ describe('perfect answers', () => {
     expect(shotFor(input({ accuracy: 99.5 })).perfect).toBe(true);
     expect(shotFor(input({ accuracy: 99.49 })).reaction).toBe('inner');
   });
-  it('"Spot on" is said only when 100 is shown', () => {
+  it('"Spot on" is said only when 100 is shown, on a one-decade ruler', () => {
     for (let ratio = 1; ratio < 1.01; ratio += 0.0001) {
-      const s = scoreGuess(1000, 1000 * ratio, 1500, rules);
+      const s = scoreGuess(oneDecadeRuler, 1000, 1000 * ratio, 1500, rules);
       expect(verdict(1000 * ratio, 1000) === 'Spot on.').toBe(s.accuracy === 100);
     }
+  });
+  it('a wide-span ruler can show 100 before the (ruler-independent) "Spot on" text agrees', () => {
+    // Known, expected divergence: `verdict`'s SPOT_ON ratio is fixed, but `halfLife` is now a fraction of
+    // the ruler, so a six-decade ruler accepts a much looser ratio as "100" than a one-decade ruler does.
+    const ratio = 1.01;
+    const wide = scoreGuess(ruler, 1000, 1000 * ratio, 1e9, rules);
+    expect(wide.accuracy).toBe(100);
+    expect(verdict(1000 * ratio, 1000)).not.toBe('Spot on.');
   });
 });
 
@@ -144,8 +157,8 @@ describe('rounding', () => {
   });
   it('the exact accuracy rounds to the scored accuracy', () => {
     for (let ratio = 1; ratio < 30; ratio *= 1.07) {
-      const s = scoreGuess(100, 100 * ratio, 150, rules);
-      expect(Math.round(exactAccuracy(s.errorDecades, rules))).toBe(s.accuracy);
+      const s = scoreGuess(ruler, 100, 100 * ratio, 1e9, rules);
+      expect(Math.round(exactAccuracy(s.distance ?? 0, rules))).toBe(s.accuracy);
     }
   });
 });

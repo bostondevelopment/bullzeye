@@ -7,10 +7,11 @@
   "status": 200,
   "body": {
     "questionsPerPuzzle": 5,
-    "halfLifeDecades": 0.2,
+    "halfLife": 0.2,
     "maxAccuracy": 100,
     "maxBonus": 50,
-    "maxTotal": 150,
+    "maxTotal": 750,
+    "scoringVersion": "normalized-v2",
     "ratings": [
       {
         "minTotal": 650,

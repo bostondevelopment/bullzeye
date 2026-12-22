@@ -1,0 +1,32 @@
+{"id":"country-brazil","kind":"place","label":"Brazil","extIds":[{"scheme":"wikidata","value":"Q155"}]}
+{"id":"country-egypt","kind":"place","label":"Egypt","extIds":[{"scheme":"wikidata","value":"Q79"}]}
+{"id":"country-japan","kind":"place","label":"Japan","extIds":[{"scheme":"wikidata","value":"Q17"}]}
+{"id":"country-nigeria","kind":"place","label":"Nigeria","extIds":[{"scheme":"wikidata","value":"Q1033"}]}
+{"id":"country-united-kingdom","kind":"place","label":"United Kingdom","extIds":[{"scheme":"wikidata","value":"Q145"}]}
+{"id":"mountain-annapurna-i","kind":"mountain","label":"Annapurna I","extIds":[{"scheme":"wikidata","value":"Q16466024"}]}
+{"id":"mountain-broad-peak","kind":"mountain","label":"Broad Peak","extIds":[{"scheme":"wikidata","value":"Q180996"}]}
+{"id":"mountain-cho-oyu","kind":"mountain","label":"Cho Oyu","extIds":[{"scheme":"wikidata","value":"Q170089"}]}
+{"id":"mountain-dhaulagiri-i","kind":"mountain","label":"Dhaulagiri I","extIds":[{"scheme":"wikidata","value":"Q165440"}]}
+{"id":"mountain-gasherbrum-i","kind":"mountain","label":"Gasherbrum I","extIds":[{"scheme":"wikidata","value":"Q187138"}]}
+{"id":"mountain-gasherbrum-ii","kind":"mountain","label":"Gasherbrum II","extIds":[{"scheme":"wikidata","value":"Q186853"}]}
+{"id":"mountain-k2","kind":"mountain","label":"K2","extIds":[{"scheme":"wikidata","value":"Q43512"}]}
+{"id":"mountain-kangchenjunga","kind":"mountain","label":"Kangchenjunga","extIds":[{"scheme":"wikidata","value":"Q82019"}]}
+{"id":"mountain-lhotse","kind":"mountain","label":"Lhotse","extIds":[{"scheme":"wikidata","value":"Q168702"}]}
+{"id":"mountain-makalu","kind":"mountain","label":"Makalu","extIds":[{"scheme":"wikidata","value":"Q169986"}]}
+{"id":"mountain-manaslu","kind":"mountain","label":"Manaslu","extIds":[{"scheme":"wikidata","value":"Q170070"}]}
+{"id":"mountain-mount-everest","kind":"mountain","label":"Mount Everest","extIds":[{"scheme":"wikidata","value":"Q513"}]}
+{"id":"mountain-nanga-parbat","kind":"mountain","label":"Nanga Parbat","extIds":[{"scheme":"wikidata","value":"Q130736"}]}
+{"id":"mountain-shishapangma","kind":"mountain","label":"Shishapangma","extIds":[{"scheme":"wikidata","value":"Q105124"}]}
+{"id":"olympics-2008","kind":"event","label":"2008 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8567"}]}
+{"id":"olympics-2012","kind":"event","label":"2012 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8577"}]}
+{"id":"olympics-2016","kind":"event","label":"2016 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8613"}]}
+{"id":"olympics-2021","kind":"event","label":"2020 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q181278"}]}
+{"id":"olympics-2024","kind":"event","label":"2024 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q995653"}]}
+{"id":"person-alison-krauss","kind":"person","label":"Alison Krauss","extIds":[{"scheme":"wikidata","value":"Q371782"}]}
+{"id":"person-beyonc","kind":"person","label":"Beyoncé","extIds":[{"scheme":"wikidata","value":"Q36153"}]}
+{"id":"person-quincy-jones","kind":"person","label":"Quincy Jones","extIds":[{"scheme":"wikidata","value":"Q193645"}]}
+{"id":"stadium-dodger-stadium","kind":"building","label":"Dodger Stadium","extIds":[{"scheme":"wikidata","value":"Q247420"}]}
+{"id":"stadium-fenway-park","kind":"building","label":"Fenway Park","extIds":[{"scheme":"wikidata","value":"Q49136"}]}
+{"id":"stadium-oracle-park","kind":"building","label":"Oracle Park","extIds":[{"scheme":"wikidata","value":"Q298585"}]}
+{"id":"stadium-wrigley-field","kind":"building","label":"Wrigley Field","extIds":[{"scheme":"wikidata","value":"Q1052807"}]}
+{"id":"stadium-yankee-stadium","kind":"building","label":"Yankee Stadium","extIds":[{"scheme":"wikidata","value":"Q753529"}]}

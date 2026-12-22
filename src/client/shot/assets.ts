@@ -30,12 +30,39 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   return p;
 }
 
-/** Loads the art for one theme. Rejects if any file fails, because a half-drawn bull is worse than the plain target. */
+/**
+ * Resolves true once every fidget sprite has decoded, false if any of them would not.
+ *
+ * The gestures are decoration over an idle that works without them, so a leg piece that will not
+ * load must cost him a gesture and nothing else. `loadArt` therefore waits on the character but
+ * only watches the fidget art, and the controller asks here before it tries to paw.
+ */
+/** Roles the character can do without: they are awaited apart and may simply never arrive. */
+const SPARE = ['impatience', 'glance'] as const;
+type Spare = (typeof SPARE)[number];
+
+const spare: Record<Spare, Promise<boolean>> = {
+  impatience: Promise.resolve(false),
+  glance: Promise.resolve(false),
+};
+
+/** Whether the split legs and dust arrived, so he can scrape the dirt and stamp on a bullseye. */
+export const fidgetArtReady = (): Promise<boolean> => spare.impatience;
+/** Whether the turned head assemblies arrived, so the glance can be a real head turn. */
+export const glanceArtReady = (): Promise<boolean> => spare.glance;
+
+/** Loads the art for one theme. Rejects if any of the character fails, because a half-drawn bull is worse than the plain target. */
 export async function loadArt(theme: Theme): Promise<void> {
-  const files = new Set(
-    Object.values(RIG.parts)
-      .filter((p) => !p.theme || p.theme === theme)
-      .map((p) => p.file),
-  );
-  await Promise.all([...files].map((f) => loadImage(urlOf(f))));
+  const wanted = Object.values(RIG.parts).filter((p) => !p.theme || p.theme === theme);
+  const role = (p: (typeof wanted)[number]) => SPARE.find((r) => r === p.role);
+  const core = new Set(wanted.filter((p) => !role(p)).map((p) => p.file));
+  // Started together, awaited apart: the spare pieces download alongside the character rather
+  // than after it, but only the character can hold the scene up or fail it.
+  for (const r of SPARE) {
+    const files = new Set(wanted.filter((p) => role(p) === r).map((p) => p.file));
+    spare[r] = Promise.all([...files].map((f) => loadImage(urlOf(f))))
+      .then(() => true)
+      .catch(() => false);
+  }
+  await Promise.all([...core].map((f) => loadImage(urlOf(f))));
 }

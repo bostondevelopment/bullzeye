@@ -1,0 +1,23 @@
+# Supplemental prompt — camera glance Amendment 1: independent feather
+
+I am providing TWO ZIPs: the existing `BullzEye_Camera_Glance_Live_Rig_Kit.zip` and the new feather-separation supplement. Use the original kit and its implementation prompt **except where this supplement overrides it**. Do not unpack the older baked-feather heads on top of the new files.
+
+Start with the amendment `reference/A0_READ_THIS_FIRST_amendment.md`, the supplement README, `registration_patch.json`, and `QA_NOTES.md`. The supplement implements your correction: the feather must remain a separately rotating sprite. The two replacement structural heads were cut from the previously delivered registered heads; their pixels below the hat seam and previous facial/neck registration are unchanged.
+
+## Adopt these supplement files
+- Replace `sprites/head/head_front.png` and `sprites/head/head_turn25.png` and their matching `*_guides.png` from the original kit with the supplement versions. Both are still 618 × 708, with original head/neck pivot (338.27, 616.23), scale .35 and 5 px/u.
+- Add `sprites/feather/feather_front.png` (257 × 230, pivot 196.5,226.4, scale .35, 5 px/u) and `feather_front_guides.png` as source/calibration material. The guide is not runtime art. Import only the actual accepted sprite(s), rebuilding WebP through your pipeline.
+- Merge `registration_patch.json` into the original kit's calibration. The front and 25° assembled-head attachment dots are at (240,248) and (250,247) respectively. Baseline existing live marker (54.77,48.14) is unchanged. Confirm the selected quill is continuously tucked under the hat, including every extreme.
+- Use the existing live feather from your rig at baseline AND 25°, with its original texture, native canvas and pivot (245.9,226.4). The included A2 is reference-only; do not add another duplicate runtime asset. Only the front view needs the new feather.
+- Keep all original front face overlays, ear candidates, and guide points. The amendment clarifies that there is no requirement to add the optional 25° eye/brow/mouth variants from the previous package. Both blinks occur during the front hold; interpolate overlay registration through 25°, using your live channels/selected front state. Do not bake expressions into the heads.
+
+## Feather animation
+- Preserve the existing `head/feather` rotation group and live `pose.rot.feather` channel. Swap image and its registered pivot/attachment, **not** the clock or angle. The feather goes behind the flattened alternate assembly so the hat occludes the quill; the head group still rotates about the unchanged neck marker.
+- At 25° retain the live plume; at 0° switch to the independently painted foreshortened frontal plume; switch back on return. Blend attachment position through the turn when appropriate, preserving current angle and velocity. No freezing, phase resets, snapping back, double feathers, ghost crossfades, visible detached quills or floating stems.
+- Idle sway ±3.5°, supported range −9.5° to +6°. Inspect the provided `qa/*_feather_sway_range.png` and use `preview.html` for the offline layer check; these are not production sprites.
+- Preserve normal shot, result, idle, reduced-motion, cancellation and question transition behaviors. The original 1.5-second glance duration and existing deadline/rAF are unchanged. Do not add a timer or separate animation loop just for the feather.
+
+## Neck join and quality acceptance
+The new heads preserve their previous lower silhouette and neck pivot exactly. Do not treat that as proof of coverage: the measured spans in `QA_NOTES.md` demonstrate faster taper compared with your live composite. Please inspect the actual torso join in real rig screenshots at the full rotation range and phone/desktop sizes. If there is any gap, report the exact uncovered contour at native scale and keep the previously approved glance until a localized fur correction is available. Do not stretch the whole head, add an exposed neck part, or allow shoulders/arms to clip. The original 1.24 fur/hat-width and silhouette checks still apply. No new art or changes to legs/hooves/dust, bow, scenery, bird, scoring or gameplay.
+
+Use your existing lab, branch, guarded build scripts, and regression tests. Validate every stage of the glance with continuously changing feather rotation, especially interruption by Lock, timeout, next question, theme/reduced-motion changes and shots. Show desktop and actual phone QA; distinguish browser emulation. Report accepted/rejected assets and calibrated attachment coordinates; do not deploy or enable the new glance by default until the visual lab is approved.

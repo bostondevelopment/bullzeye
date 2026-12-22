@@ -1,0 +1,195 @@
+{
+  "files": [
+    {
+      "path": "sprites/ears/ear_far.png",
+      "size": [
+        170,
+        132
+      ],
+      "sha256": "ecba9cf41dcc9dd291e8c2515222dc793e35522f7368d2e397c8937b16f01f34",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/ears/ear_far_guides.png",
+      "size": [
+        170,
+        132
+      ],
+      "sha256": "bbd154d1e4e48bdf41920ba602f82f7a2920b9350e0521ac3dcb4f7eb486b7ec",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/ears/ear_near.png",
+      "size": [
+        207,
+        160
+      ],
+      "sha256": "8b8e7d107c164a5cdce78a937973e94d399faf8b7167cc5db7e51e9c1c67a9a6",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/ears/ear_near_guides.png",
+      "size": [
+        207,
+        160
+      ],
+      "sha256": "2f8f737efc627e6ff0acede100f94ece06a6a9362781affb2903928c563a3aaf",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/ears/head_no_near_ear.png",
+      "size": [
+        511,
+        483
+      ],
+      "sha256": "ece91c8c9bf18f85a5965eedb64cca5d515568867db2e3d2e1cb67c3610c494d",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/ears/head_no_near_ear_guides.png",
+      "size": [
+        511,
+        483
+      ],
+      "sha256": "0c65eaad05c943b2d3953500bfa23f9f2057baa0d5ca5402046d8fe94c0cc003",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/face/face_brow_front_neutral.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "109b5db45d5821fde0a909a6c3379775ae95c7d01b1dc7379b12157b2c84ca41",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_brow_raised.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "17f6931cd91b8e6e8fc91151a91c307c26f3be0136ec7e72768c3eec0a220473",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_brow_turn25_neutral.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "5007c715623427526b154e4f8b644d7f94f9c05db274e47f3c97320aa90eb835",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_brow_turn25_raised.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "674bbfabdcb7a44ca14a2bd6f4d7a023441f9c48893cdde68bb662b216b85182",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_front_closed.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "b039caa299bcd7a523309a72f824806710480f2648d3d1f060432f9f7ecd4463",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_front_half.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "07b641b86b21dfdf075e10acd248c3a352ae381a05279dd09b4967f68314bdc0",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_front_open.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "1699bd91ae75edf136dc46f5b359bc1f35bd59d8217cdb9146df226bb6ee1fd9",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_turn25_closed.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "461d5f8b53cdcdc9c1ac167df6c6b6406a13e3e5c871d7a924764430f10d7079",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_turn25_half.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "b6cf449b21afc6518e6961858cb9bdb87325f27936dddb0747fc3a686ed2685d",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_eye_turn25_open.png",
+      "size": [
+        130,
+        92
+      ],
+      "sha256": "6ac01ce1ceb5ccadcee6c4fea980aeda101e883714539f1ce9125e18007f3457",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/face/face_mouth_front_flat.png",
+      "size": [
+        115,
+        40
+      ],
+      "sha256": "ee8d4880c5ecef4251a5a36dcf40188f9bab28bdc86791b7626cd8719745b0ac",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/head/head_front.png",
+      "size": [
+        618,
+        708
+      ],
+      "sha256": "1619c2e8593f7817bf064fbc4181ec81b32ffa3b293961d5ee9606caf940775b",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/head/head_front_guides.png",
+      "size": [
+        618,
+        708
+      ],
+      "sha256": "029e41007f067caffa1b9a03be7cff3a369f6c0cef9ef64ae5b889c9ad98c5c7",
+      "kind": "guide"
+    },
+    {
+      "path": "sprites/head/head_turn25.png",
+      "size": [
+        618,
+        708
+      ],
+      "sha256": "28f555de6fdcbfeb39e6feaf5445612d1376a27bc98f629485b004fd9e1cb959",
+      "kind": "candidate"
+    },
+    {
+      "path": "sprites/head/head_turn25_guides.png",
+      "size": [
+        618,
+        708
+      ],
+      "sha256": "0fccb0cf5a180188ee84408faa029da26354e99a76d106489985bdfaa03a4428",
+      "kind": "guide"
+    }
+  ],
+  "count": 21,
+  "candidateCount": 16
+}

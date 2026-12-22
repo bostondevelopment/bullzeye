@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import calibration from '../../src/client/shot/impatience.calibration.json';
 import { blend, createPoser, type Moment } from '../../src/client/shot/poses';
 import { RIG, scaleCharacter } from '../../src/client/shot/rigData';
 import { BANDS, type Reaction, RIM } from '../../src/domain/placement';
@@ -25,7 +26,11 @@ const moment = (over: Partial<Moment>): Moment => ({
 
 describe('rig data', () => {
   it('names only art that ships, and ships nothing else', () => {
-    const used = new Set(Object.values(RIG.parts).map((p) => p.file));
+    // Two sources, because the dust is not a rig part: it is thrown by the hoof and placed by the
+    // emitter, so it is named in the impatience calibration instead. Both are checked here so a
+    // sprite can still never ship without something pointing at it.
+    const dust = Object.values(calibration.dust as Record<string, { file: string }>).map((d) => d.file);
+    const used = new Set([...Object.values(RIG.parts).map((p) => p.file), ...dust]);
     for (const f of used) expect(existsSync(join(ART, f)), f).toBe(true);
     expect(readdirSync(ART).filter((f) => f.endsWith('.webp') && !used.has(f))).toEqual([]);
   });

@@ -1,4 +1,5 @@
 import { BIRD_REST, type BirdPose } from './bird';
+import { v7Requested } from './bird9/flag';
 import { clamp, el } from './math';
 
 /*
@@ -21,6 +22,36 @@ const EYE = { cx: 47.5, top: 30.8, r: 3.7 };
 let birds = 0;
 
 export function buildBird(parent: Element, defs: Element, href: string, [x0, y0]: readonly [number, number]) {
+  /*
+   * The bird. Painted sequences, one PNG per pose, with its own state machine.
+   *
+   * It is built here rather than in the rig so that the bird owns its own files: nothing outside
+   * this folder knows which bird is drawn. The five-picture strip further down is the bird the
+   * game shipped before; it stays in the file so the two can be compared in the same scene with
+   * `?bird=v7`, and so there is something to fall back to if the new art has to be pulled.
+   */
+  if (!v7Requested()) {
+    /*
+     * Fetched a tick after the scene, not with it. The bird carries a calibration table and a
+     * state machine that the first painted frame of the game does not need, so keeping it out of
+     * the entry chunk means the target and Bully are on screen sooner. The bird then appears as
+     * soon as its first sprite decodes -- which is what the scene already does for any part whose
+     * art has not arrived yet.
+     */
+    let live: { set(t: number): void } | null = null;
+    let last = 0;
+    void import('./bird9/live').then((m) => {
+      live = m.buildLiveBird(parent, m.perchPoint(x0));
+      live.set(last);
+    });
+    return {
+      set(t: number, _frame: number, _perch: BirdPose = BIRD_REST) {
+        last = t;
+        live?.set(t);
+      },
+    };
+  }
+
   const id = `shotBird${++birds}`;
   const clip = (name: string, d: string, evenodd = false) => {
     const c = el('clipPath', { id: `${id}${name}` }, defs);

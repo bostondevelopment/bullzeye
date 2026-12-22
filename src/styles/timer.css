@@ -1,0 +1,355 @@
+/*
+ * The laurel countdown: a tournament emblem that stands between the Score and Streak signs.
+ *
+ * Three painted shells are stacked and crossfaded, so a state change never waits on a fetch. The
+ * clock is live text on the plaque and the hourglass is drawn over the empty bay, both positioned as
+ * percentages of the shell's own 354 x 232 artwork, so they stay put at every size.
+ */
+
+.laurel-timer {
+  --lt-glow: transparent;
+
+  position: relative;
+  flex: none;
+  /* the one place the emblem's size is set; `--lt-w` on the emblem or any parent overrides it */
+  width: var(--lt-w, 160px);
+  aspect-ratio: 354 / 232;
+  /* if the paintings cannot load, this is what is left: a dark plaque the digits still read on */
+  background: radial-gradient(ellipse at 50% 38%, var(--wood-deep) 54%, transparent 72%);
+  filter: drop-shadow(0 3px 4px var(--panel-shadow));
+}
+
+/* ---------- the painted shells ---------- */
+
+.lt-shell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.laurel-timer[data-shell="normal"] .lt-shell[data-for="normal"],
+.laurel-timer[data-shell="warning"] .lt-shell[data-for="warning"],
+.laurel-timer[data-shell="urgent"] .lt-shell[data-for="urgent"] {
+  opacity: 1;
+}
+
+/* ---------- the clock on the plaque ---------- */
+
+/*
+ * The inset runs from 28% to 73% across the artwork and 18% to 52% down it. The text box is laid on
+ * exactly that, so the digits sit where the painting leaves room for them.
+ */
+.lt-clock {
+  position: absolute;
+  left: 28%;
+  right: 27%;
+  top: 17%;
+  height: 35%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font: 800 calc(var(--lt-w, 160px) * 0.175) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: 0.01em;
+  color: var(--sign-ink);
+  text-shadow:
+    0 calc(var(--lt-w, 160px) * 0.012) 0 var(--sign-shadow),
+    0 0 calc(var(--lt-w, 160px) * 0.07) var(--lt-glow);
+  transition: color 0.3s ease;
+}
+
+/* ---------- the hourglass ---------- */
+
+/*
+ * Three layers over the bay, all on the shell's own 354 x 232 frame so none of them needs placing:
+ * the painted glass bell, the falling stream drawn between, and the painted mound of sand in front.
+ */
+.lt-glass,
+.lt-sand,
+.lt-fall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * The mound grows by being scaled about the point its painted base rests on (51% across, 86% down
+ * the frame). A pile of sand widens as it deepens, so scaling it keeps it in proportion and keeps
+ * every brushstroke; nothing else in the artwork moves.
+ */
+.lt-sand {
+  transform-origin: 51% 86%;
+  transform: scale(var(--sand, 0.22));
+}
+
+.lt-stream,
+.lt-stream-body {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.laurel-timer[data-running="yes"] .lt-stream-body {
+  opacity: 0.5;
+}
+.laurel-timer[data-running="yes"] .lt-stream {
+  opacity: 0.95;
+  animation: lt-fall 0.45s linear infinite;
+}
+@keyframes lt-fall {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+/* ---------- states ---------- */
+
+.laurel-timer[data-state="warning"] {
+  --lt-glow: rgb(255 186 64 / 0.5);
+}
+.laurel-timer[data-state="warning"] .lt-clock {
+  color: var(--clock-ink-warning);
+}
+
+.laurel-timer[data-state="urgent"],
+.laurel-timer[data-state="expired"] {
+  --lt-glow: rgb(255 120 48 / 0.65);
+}
+.laurel-timer[data-state="urgent"] .lt-clock,
+.laurel-timer[data-state="expired"] .lt-clock {
+  color: var(--clock-ink-urgent);
+}
+
+/* a slow breath, not a flash: well under three a second, and it never changes the digits' legibility */
+.laurel-timer[data-state="urgent"][data-running="yes"] {
+  animation: lt-pulse 1s ease-in-out infinite;
+}
+@keyframes lt-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 3px 4px var(--panel-shadow));
+  }
+  50% {
+    transform: scale(1.035);
+    filter: drop-shadow(0 3px 10px rgb(255 120 48 / 0.55));
+  }
+}
+
+/* the moment the time runs out: one short settle, then still */
+.laurel-timer[data-state="expired"] {
+  animation: lt-expire 0.6s ease-out 1;
+}
+@keyframes lt-expire {
+  0% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 3px 14px rgb(255 96 32 / 0.7));
+  }
+  60% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 3px 4px var(--panel-shadow));
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .laurel-timer,
+  .laurel-timer[data-state="urgent"][data-running="yes"],
+  .laurel-timer[data-state="expired"] {
+    animation: none;
+  }
+  .laurel-timer[data-running="yes"] .lt-stream {
+    animation: none;
+    opacity: 0.6;
+  }
+  .lt-shell,
+  .lt-clock {
+    transition: none;
+  }
+}
+
+/* ---------- where it sits in the header ---------- */
+
+/* the two signs are plain flex children of `.signs` until the phone layout groups them */
+.sign-stack {
+  display: contents;
+}
+.signs .laurel-timer {
+  order: 1;
+}
+.signs .sign.score {
+  order: 0;
+}
+.signs .sign.streak {
+  order: 2;
+}
+
+/* immersive: the emblem is centred between the two signs over the sky */
+@media (min-width: 900px) and (min-height: 540px) {
+  .playing .signs {
+    gap: 14px;
+  }
+  .playing .signs .laurel-timer {
+    --lt-w: clamp(140px, 13vw, 176px);
+  }
+}
+
+/* short laptop windows: a little smaller, so the scene keeps its height */
+@media (min-width: 900px) and (min-height: 540px) and (max-height: 760px) {
+  .playing .signs .laurel-timer {
+    --lt-w: clamp(124px, 11vw, 150px);
+  }
+}
+
+/* tablets and small laptops, before the immersive layout takes over */
+@media (max-width: 899px) {
+  .signs .laurel-timer {
+    --lt-w: 128px;
+  }
+}
+
+/*
+ * Phones. The signs already stack here; the emblem stands beside them so the header keeps one row and
+ * the question, the ruler and Lock in guess keep their space. Neither the stack nor the emblem may
+ * be squeezed: a squeezed sign does not reflow, it just runs its lettering out from under its own
+ * paint and under the emblem. They take their own width and the row is made to afford it below.
+ */
+@media (max-width: 560px) {
+  .signs {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .signs .sign-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .signs .laurel-timer {
+    --lt-w: clamp(72px, 22vw, 100px);
+    flex: 0 0 auto;
+  }
+}
+
+/*
+ * Narrow phones. A second header row would push Lock in guess off a short screen, so the row stays
+ * one row and the logo and the signs' lettering give up what the emblem needs to stay readable.
+ */
+@media (max-width: 440px) {
+  .top {
+    gap: 6px;
+  }
+  .brand {
+    width: clamp(62px, 21vw, 96px);
+  }
+  .signs .sign .k {
+    font-size: 9px;
+  }
+  .signs .sign b {
+    font-size: 15px;
+  }
+  .signs .sign .u {
+    font-size: 10px;
+  }
+  .signs .sign.streak {
+    border-width: 7px 10px 5px 18px;
+    border-image-width: 7px 10px 5px 18px;
+  }
+}
+
+/* The smallest phones still in use: the lettering goes down one more notch rather than off its sign. */
+@media (max-width: 340px) {
+  .brand {
+    width: 56px;
+  }
+  .signs {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .signs .sign .k {
+    font-size: 8px;
+  }
+  .signs .sign b {
+    font-size: 14px;
+  }
+  .signs .sign .u {
+    font-size: 9px;
+  }
+  .signs .sign.score {
+    border-width: 5px 8px;
+    border-image-width: 5px 8px;
+  }
+  .signs .sign.streak {
+    border-width: 6px 8px 4px 15px;
+    border-image-width: 6px 8px 4px 15px;
+  }
+}
+
+/* ---------- the QA page at #timer-qa ---------- */
+
+.timer-qa {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+.timer-qa h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+.timer-qa header p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: 400 14px / 1.5 var(--font-mono);
+}
+.timer-qa h2 {
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.qa-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px;
+}
+.qa-row figure {
+  margin: 0;
+}
+.qa-row figcaption {
+  margin-top: 6px;
+  font: 500 12px / 1.3 var(--font-mono);
+  color: var(--muted);
+  text-align: center;
+}
+.qa-live {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+/* the fallback check: the paintings are hidden, so only the CSS underneath is left */
+.qa-noart .lt-shell {
+  display: none;
+}

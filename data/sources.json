@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "wd-country-population",
+      "title": "Wikidata: country population (P1082)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1082",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "id": "wd-grammy-wins-disputed",
+      "title": "Wikidata: Grammy wins via award received (P166) — incomplete, disputed",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P166",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "id": "wd-mountain-elevation",
+      "title": "Wikidata: mountain elevations (P2044)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P2044",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "id": "wd-olympics-participants",
+      "title": "Wikidata: Olympic Games participants (P1132)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1132",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "id": "wd-stadium-capacity",
+      "title": "Wikidata: ballpark seating capacity (P1083)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1083",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-21"
+    }
+  ]
+}

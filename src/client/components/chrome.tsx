@@ -11,19 +11,26 @@ export function Logo() {
 }
 
 /**
- * The wooden Score and Streak signs. Values are live text over painted, stretchable frames.
- * The score sign keeps the `status` / `tot` names the rest of the app and its tests know it by.
+ * The wooden Score and Streak signs, with the countdown emblem standing between them. Values are live
+ * text over painted, stretchable frames. The score sign keeps the `status` / `tot` names the rest of
+ * the app and its tests know it by.
+ *
+ * On phones the two signs share a column so the emblem can stand beside them and the header stays one
+ * row; `.sign-stack` is `display: contents` everywhere else, so the wider layouts are unchanged.
  */
-export function Signs(props: { score: number; streak: number }) {
+export function Signs(props: { score: number; streak: number; timer?: ComponentChildren }) {
   const days = props.streak === 1 ? 'day' : 'days';
   return (
     <div class="status signs">
-      <p class="sign score tot">
-        <span class="k">Score</span> <b>{props.score}</b>
-      </p>
-      <p class="sign streak">
-        <span class="k">Streak</span> <b>{props.streak}</b> <span class="u">{days}</span>
-      </p>
+      <div class="sign-stack">
+        <p class="sign score tot">
+          <span class="k">Score</span> <b>{props.score}</b>
+        </p>
+        <p class="sign streak">
+          <span class="k">Streak</span> <b>{props.streak}</b> <span class="u">{days}</span>
+        </p>
+      </div>
+      {props.timer}
     </div>
   );
 }

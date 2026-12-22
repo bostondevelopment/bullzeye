@@ -1,0 +1,125 @@
+{
+  "half_life": 0.2,
+  "valid": [
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 50,
+      "guess": 50,
+      "distance": 0.0,
+      "score": 100,
+      "ring": "gold"
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 50,
+      "guess": 70,
+      "distance": 0.2,
+      "score": 50,
+      "ring": "light_blue"
+    },
+    {
+      "scale": "linear",
+      "min": 5000,
+      "max": 10000,
+      "answer": 7500,
+      "guess": 8500,
+      "distance": 0.2,
+      "score": 50,
+      "ring": "light_blue"
+    },
+    {
+      "scale": "log",
+      "min": 10,
+      "max": 1000000,
+      "answer": 1000,
+      "guess": 10000,
+      "distance": 0.2,
+      "score": 50,
+      "ring": "light_blue"
+    },
+    {
+      "scale": "log",
+      "min": 1,
+      "max": 100000,
+      "answer": 100,
+      "guess": 1000,
+      "distance": 0.2,
+      "score": 50,
+      "ring": "light_blue"
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 0,
+      "guess": 100,
+      "distance": 1.0,
+      "score": 3,
+      "ring": "miss"
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 50,
+      "guess": 45,
+      "distance": 0.05,
+      "score": 84,
+      "ring": "red"
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 50,
+      "guess": 55,
+      "distance": 0.05,
+      "score": 84,
+      "ring": "red"
+    },
+    {
+      "scale": "linear",
+      "min": -100,
+      "max": 100,
+      "answer": 0,
+      "guess": 40,
+      "distance": 0.2,
+      "score": 50,
+      "ring": "light_blue"
+    }
+  ],
+  "invalid": [
+    {
+      "scale": "log",
+      "min": 0,
+      "max": 100,
+      "answer": 10,
+      "guess": 20
+    },
+    {
+      "scale": "linear",
+      "min": 10,
+      "max": 10,
+      "answer": 10,
+      "guess": 10
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 101,
+      "guess": 20
+    },
+    {
+      "scale": "linear",
+      "min": 0,
+      "max": 100,
+      "answer": 50,
+      "guess": -1
+    }
+  ]
+}

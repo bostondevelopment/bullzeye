@@ -1,0 +1,12 @@
+{"id":"area","name":"area","dimension":"area","canonicalUnit":"m2"}
+{"id":"award_count","name":"number of awards won","dimension":"count","canonicalUnit":"count"}
+{"id":"body_mass","name":"body mass","dimension":"mass","canonicalUnit":"kg"}
+{"id":"count","name":"number of things","dimension":"count","canonicalUnit":"count"}
+{"id":"elevation_above_sea","name":"elevation above sea level","dimension":"length","canonicalUnit":"m"}
+{"id":"event_duration","name":"duration of an event","dimension":"duration","canonicalUnit":"s"}
+{"id":"height","name":"height of a structure","dimension":"length","canonicalUnit":"m"}
+{"id":"length","name":"length","dimension":"length","canonicalUnit":"m"}
+{"id":"lifespan","name":"lifespan","dimension":"duration","canonicalUnit":"s"}
+{"id":"population","name":"population","dimension":"count","canonicalUnit":"count"}
+{"id":"race_time","name":"race time","dimension":"duration","canonicalUnit":"s"}
+{"id":"top_speed","name":"top speed","dimension":"speed","canonicalUnit":"m/s"}

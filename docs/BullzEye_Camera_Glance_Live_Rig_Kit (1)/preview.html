@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BullzEye — Camera glance review</title>
+<style>
+:root{color-scheme:light;--paper:#f7f1e3;--ink:#322820;--accent:#675126;--line:#d7c8a5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 4px}p{margin:.4em 0 1em}.sub{color:#675c4f}section{border:1px solid var(--line);background:#fffaf0;padding:16px;border-radius:12px;margin:16px 0}h2{margin:0 0 10px;font-size:20px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;border:1px solid #a58e65;padding:9px 14px;border-radius:7px;background:#fff8e5;color:#382818;cursor:pointer}button.primary{background:#675126;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c8871f;outline-offset:3px}.stage{display:flex;align-items:center;justify-content:center;min-height:290px;background:#e8dec8;border-radius:8px;overflow:hidden;transition:background .15s}.stage.night{background:#202d45}.host{position:relative;aspect-ratio:618/708;width:214px}.host img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.stage.night .art{filter:brightness(.82) saturate(.8)}.host img.hidden{display:none}.host.phone{width:129px}.host.native{width:min(100%,618px)}.slider{width:100%;accent-color:#8c692d}.readout{font-variant-numeric:tabular-nums;font-weight:650}.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.strip figure{margin:0;text-align:center}.strip img{width:100%;max-width:210px;display:block;margin:auto}.strip figcaption{font-size:13px}.comparison{width:100%;max-width:100%;display:block}.note{font-size:14px;color:#675c4f}.ear-stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.ear-host{position:relative;width:100%;aspect-ratio:511/483;max-width:420px;margin:auto;background:#ede4d0;border-radius:8px}.ear-host img{position:absolute;display:block}.ear-head{width:100%;height:100%}.ear{left:0;top:28.9855%;width:40.5088%;height:33.1263%;transform-origin:77.2947% 38.75%}label{display:flex;align-items:center;gap:5px}small{display:block}.access-note{font-size:13px;color:#675c4f}@media(max-width:560px){main{padding:18px 10px}section{padding:12px}.ear-stage{grid-template-columns:1fr}.stage{min-height:250px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<h1>Bully’s camera glance</h1><p class="sub">Registered artwork review — original live head, 25° transition, front-on hold and blink. This preview is separate from the production rig.</p>
+<section><h2>Glance sequence</h2>
+<div class="stage" id="stage"><div class="host" id="host"><img class="art" id="art" alt="Bully head preview" src="reference/10_MATCH_THIS_head_open.webp"><img class="hidden" id="guides" alt="" src="sprites/head/head_front_guides.png"></div></div>
+<div class="controls"><button class="primary" id="play">Play 1.5 s</button><button id="prev" aria-label="Previous 25 milliseconds">−25 ms</button><button id="next" aria-label="Next 25 milliseconds">+25 ms</button><label>Size <select id="size"><option value="">Desktop</option><option value="phone">Phone</option><option value="native">Native canvas</option></select></label><label><input type="checkbox" id="night"> Night approximation</label><label><input type="checkbox" id="showGuides"> Guide dots</label></div>
+<input id="time" class="slider" type="range" min="0" max="1500" step="5" value="0" aria-label="Glance timeline in milliseconds">
+<p id="readout" class="readout">0 ms · live baseline</p><small class="access-note">The preview uses precomposited QA frames, not runtime rig code. The night setting is an approximation, not the game's actual wash.</small></section>
+<section><h2>Matched scale comparison</h2><div class="strip"><figure><img src="reference/10_MATCH_THIS_head_open.webp" alt="Live three-quarter head"><figcaption>Original live head</figcaption></figure><figure><img src="qa/turn25_open.png" alt="Intermediate head"><figcaption>25° transition</figcaption></figure><figure><img src="qa/front_open.png" alt="Front head"><figcaption>0° camera hold</figcaption></figure></div></section>
+<section><h2>Ear split check</h2><div class="ear-stage"><figure><div class="ear-host"><img class="ear-head" src="reference/20_master_head.webp" alt="Original head with baked ear"></div><figcaption>Original bare head</figcaption></figure><figure><div class="ear-host"><img class="ear-head" src="sprites/ears/head_no_near_ear.png" alt="Locally restored head"><img class="ear" id="ear" src="sprites/ears/ear_near.png" alt="Independent original near ear"></div><figcaption>Local fur repair + original ear</figcaption></figure></div><label>Ear rotation <input id="earAngle" type="range" min="-12" max="12" value="0" step="1"><span id="angleText">0°</span></label><p class="note">Head-only reconstruction; cap/horn overlap and real animation must be tested in the game.</p></section>
+<section><h2>Phone-size check</h2><img class="comparison" src="qa/phone_scale_strip.png" alt="Live, 25°, front and blink at approximate phone render size"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), art=$('art'), slider=$('time'), guides=$('guides'), readout=$('readout');
+let raf=0, current=0, last='';
+const paths=['reference/10_MATCH_THIS_head_open.webp',...['front','turn25'].flatMap(v=>['open','half','closed'].map(s=>'qa/'+v+'_'+s+'.png')),'sprites/head/head_front_guides.png','sprites/head/head_turn25_guides.png'];paths.forEach(src=>{const i=new Image;i.src=src;});
+function frame(ms){
+ current=Math.max(0,Math.min(1500,ms));slider.value=Math.round(current/5)*5;
+ let view=current<65||current>=1420?'baseline':current<195||current>=1260?'turn25':'front';
+ let state='open';
+ for(const start of [620,855]){let d=current-start;if(d>=0&&d<95)state=d<25||d>=70?'half':'closed';}
+ let src=view==='baseline'?paths[0]:'qa/'+view+'_'+state+'.png';
+ if(src!==last){art.src=src;last=src;}
+ if(view==='baseline'||!$('showGuides').checked){guides.classList.add('hidden');}else{guides.src='sprites/head/head_'+view+'_guides.png';guides.classList.remove('hidden');}
+ readout.textContent=Math.round(current)+' ms · '+(view==='baseline'?'live baseline':view==='front'?'front on':'25° intermediate')+(view==='baseline'?'':' · '+state);
+}
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent='Play 1.5 s';}
+$('play').onclick=()=>{if(raf){stop();return;}const start=performance.now();$('play').textContent='Pause';function tick(now){frame(Math.min(now-start,1500));if(now-start<1500)raf=requestAnimationFrame(tick);else stop();}raf=requestAnimationFrame(tick);};
+slider.oninput=()=>{stop();frame(+slider.value);};
+$('prev').onclick=()=>{stop();frame(current-25);};$('next').onclick=()=>{stop();frame(current+25);};
+$('size').onchange=()=>{$('host').className='host '+$('size').value;};
+$('night').onchange=()=>{$('stage').classList.toggle('night',$('night').checked);};
+$('showGuides').onchange=()=>frame(current);
+$('earAngle').oninput=e=>{$('ear').style.transform='rotate('+e.target.value+'deg)';$('angleText').textContent=e.target.value+'°';};
+frame(0);
+</script></body></html>

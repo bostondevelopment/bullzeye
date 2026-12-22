@@ -1,0 +1,307 @@
+{
+  "schema": "bullzeye-camera-glance-art/v1",
+  "sourceCommit": "1748756bc815",
+  "sourceBranch": "bird-v9",
+  "units": {
+    "rigUnit": 1.75,
+    "structuralPxPerStageUnit": 5,
+    "structuralScale": 0.35,
+    "headGroupStageMarkerRelativeToOrigin": [
+      70,
+      122
+    ],
+    "origin": [
+      30,
+      50
+    ],
+    "sourceAssemblyCanvas": [
+      618,
+      708
+    ],
+    "sourceAssemblyPivot": [
+      338.27,
+      616.23
+    ]
+  },
+  "status": "registered candidate, offline artwork QA only; live rig approval required",
+  "guides": "magenta dots, nearest integer px; brow is the shared eye/brow OVERLAY anchor as in live rig, not brow paint centroid. Pixel points are artist-selected, stage points derived algebraically, not independently verified rig markers.",
+  "views": {
+    "front": {
+      "head": "sprites/head/head_front.png",
+      "guides": "sprites/head/head_front_guides.png",
+      "canvas": [
+        618,
+        708
+      ],
+      "neck": [
+        338.27,
+        616.23
+      ],
+      "nearEye": [
+        290,
+        385
+      ],
+      "farEye": [
+        385,
+        385
+      ],
+      "brow": [
+        338,
+        386
+      ],
+      "eyeOverlayAnchor": [
+        338,
+        386
+      ],
+      "mouth": [
+        338,
+        574
+      ],
+      "nearEar": [
+        218,
+        378
+      ],
+      "farEar": [
+        461,
+        378
+      ],
+      "stageMarkersRelativeToOrigin": {
+        "nearEye": [
+          60.346,
+          75.754
+        ],
+        "farEye": [
+          79.346,
+          75.754
+        ],
+        "brow": [
+          69.946,
+          75.954
+        ],
+        "eyeOverlayAnchor": [
+          69.946,
+          75.954
+        ],
+        "mouth": [
+          69.946,
+          113.554
+        ],
+        "nearEar": [
+          45.946,
+          74.354
+        ],
+        "farEar": [
+          94.546,
+          74.354
+        ]
+      }
+    },
+    "turn25": {
+      "head": "sprites/head/head_turn25.png",
+      "guides": "sprites/head/head_turn25_guides.png",
+      "canvas": [
+        618,
+        708
+      ],
+      "neck": [
+        338.27,
+        616.23
+      ],
+      "nearEye": [
+        364,
+        387
+      ],
+      "farEye": [
+        445,
+        387
+      ],
+      "brow": [
+        405,
+        388
+      ],
+      "eyeOverlayAnchor": [
+        405,
+        388
+      ],
+      "mouth": [
+        438,
+        574
+      ],
+      "nearEar": [
+        231,
+        389
+      ],
+      "farEar": [
+        519,
+        384
+      ],
+      "stageMarkersRelativeToOrigin": {
+        "nearEye": [
+          75.146,
+          76.154
+        ],
+        "farEye": [
+          91.346,
+          76.154
+        ],
+        "brow": [
+          83.346,
+          76.354
+        ],
+        "eyeOverlayAnchor": [
+          83.346,
+          76.354
+        ],
+        "mouth": [
+          89.946,
+          113.554
+        ],
+        "nearEar": [
+          48.546,
+          76.554
+        ],
+        "farEar": [
+          106.146,
+          75.554
+        ]
+      }
+    }
+  },
+  "overlay": {
+    "eyes": {
+      "canvas": [
+        130,
+        92
+      ],
+      "pivot": [
+        65,
+        56
+      ],
+      "scale": 0.521,
+      "pxPerUnit": 3.3589251439539347
+    },
+    "brows": {
+      "canvas": [
+        130,
+        92
+      ],
+      "pivot": [
+        65,
+        56
+      ],
+      "scale": 0.521,
+      "pxPerUnit": 3.3589251439539347
+    },
+    "mouth": {
+      "canvas": [
+        115,
+        40
+      ],
+      "pivot": [
+        60.2,
+        22.7
+      ],
+      "scale": 0.35,
+      "pxPerUnit": 5
+    },
+    "frontStates": {
+      "open": "sprites/face/face_eye_front_open.png",
+      "half": "sprites/face/face_eye_front_half.png",
+      "closed": "sprites/face/face_eye_front_closed.png",
+      "neutralBrow": "sprites/face/face_brow_front_neutral.png",
+      "raisedBrow": "sprites/face/face_brow_raised.png",
+      "mouth": "sprites/face/face_mouth_front_flat.png"
+    },
+    "turn25States": {
+      "open": "sprites/face/face_eye_turn25_open.png",
+      "half": "sprites/face/face_eye_turn25_half.png",
+      "closed": "sprites/face/face_eye_turn25_closed.png",
+      "neutralBrow": "sprites/face/face_brow_turn25_neutral.png",
+      "raisedBrow": "sprites/face/face_brow_turn25_raised.png",
+      "mouth": "sprites/face/face_mouth_front_flat.png"
+    }
+  },
+  "ears": {
+    "ear_near": {
+      "path": "sprites/ears/ear_near.png",
+      "guide": "sprites/ears/ear_near_guides.png",
+      "canvas": [
+        207,
+        160
+      ],
+      "pivot": [
+        160,
+        62
+      ],
+      "sourceCropOffset": [
+        0,
+        140
+      ],
+      "attachmentInBareHead": [
+        160,
+        202
+      ],
+      "stageMarkerRelativeToOrigin": [
+        50.64,
+        80.36
+      ],
+      "pxPerUnit": 5
+    },
+    "ear_far": {
+      "path": "sprites/ears/ear_far.png",
+      "guide": "sprites/ears/ear_far_guides.png",
+      "canvas": [
+        170,
+        132
+      ],
+      "pivot": [
+        39,
+        56
+      ],
+      "pxPerUnit": 5,
+      "note": "Optional front-view separate ear candidate; front and turn25 structural heads already contain both ears. Do not double-render or add it to baseline."
+    },
+    "head_no_near_ear": {
+      "path": "sprites/ears/head_no_near_ear.png",
+      "guide": "sprites/ears/head_no_near_ear_guides.png",
+      "canvas": [
+        511,
+        483
+      ],
+      "pivot": [
+        256.8,
+        410.2
+      ],
+      "earAttachment": [
+        160,
+        202
+      ],
+      "pxPerUnit": 5
+    }
+  },
+  "timeline": {
+    "durationMs": 1500,
+    "turnOutMs": [
+      0,
+      260
+    ],
+    "frontHoldMs": [
+      260,
+      1180
+    ],
+    "turnBackMs": [
+      1180,
+      1500
+    ],
+    "blinkStartsMs": [
+      620,
+      855
+    ],
+    "blinkDurationMs": 95,
+    "suggestedBlinkPhaseMs": [
+      25,
+      45,
+      25
+    ]
+  }
+}

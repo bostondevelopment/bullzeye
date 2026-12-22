@@ -12,11 +12,17 @@ import {
   unitToggle,
 } from './helpers';
 
-/** The first question on the pinned day, in US units, on a 10 to 10,000 ruler. */
-const TRUTH = answers.answers.find((a) => a.id === 'titanic')?.truths.us?.value ?? Number.NaN;
-/** The guess that scores about this accuracy (it halves every 0.2 decades). */
+/** The first question on the pinned day, in US units (the default display system), a 4-decade span. */
+const TRUTH = answers.answers.find((a) => a.id === 'mtngasherbrumi')?.truths.us?.value ?? Number.NaN;
+const SPAN_DECADES = 4;
+/** The guess that scores about this accuracy: accuracy halves every `halfLife` (0.2) of this ruler's width. */
 const guessFor = (accuracy: number, high = true) =>
-  String(Number((TRUTH * 10 ** ((high ? 1 : -1) * 0.2 * Math.log2(100 / accuracy))).toPrecision(6)));
+  String(Number((TRUTH * 10 ** ((high ? 1 : -1) * 0.2 * SPAN_DECADES * Math.log2(100 / accuracy))).toPrecision(6)));
+/**
+ * Far enough off (2.9 decades) to miss the target, but inside the scoring slack past the ruler's
+ * ends, so it is scored as a miss rather than rejected as out of range.
+ */
+const missGuess = (high: boolean) => String(Number((TRUTH * 10 ** ((high ? 1 : -1) * 2.9)).toPrecision(6)));
 
 const shot = (page: Page) => page.locator('.shot');
 const picture = (page: Page) => page.locator('.stage svg[role="img"]');
@@ -57,8 +63,15 @@ test.describe('reactions', () => {
     },
     { name: 'navy', guess: guessFor(35), ring: 'navy', reaction: 'edge', says: 'A bit wide', heard: 'navy ring' },
     { name: 'white', guess: guessFor(15), ring: 'white', reaction: 'edge', says: 'Barely!', heard: 'white ring' },
-    { name: 'high miss', guess: '10000', ring: 'off', reaction: 'miss', says: 'Whoops…', heard: 'flying over' },
-    { name: 'low miss', guess: '10', ring: 'off', reaction: 'miss', says: 'Whoops…', heard: 'dropping below' },
+    { name: 'high miss', guess: missGuess(true), ring: 'off', reaction: 'miss', says: 'Whoops…', heard: 'flying over' },
+    {
+      name: 'low miss',
+      guess: missGuess(false),
+      ring: 'off',
+      reaction: 'miss',
+      says: 'Whoops…',
+      heard: 'dropping below',
+    },
   ];
   for (const c of cases) {
     test(`${c.name}: ring, reaction, caption and description agree`, async ({ page }) => {
@@ -443,7 +456,7 @@ test.describe('interface art', () => {
     await page.getByRole('button', { name: /How it works/ }).click();
     const faq = page.getByRole('dialog', { name: 'How it works' });
     await expect(faq).toBeVisible();
-    await expect(faq).toContainText('halves for every 1.6 times');
+    await expect(faq).toContainText('how close your guess lands to the correct answer on the ruler');
     await expect(faq.getByRole('listitem')).toHaveCount(6);
     await expect(faq.getByText('How it works', { exact: true })).toBeInViewport(); // opens at its top
     await page.getByRole('button', { name: 'Back' }).click();

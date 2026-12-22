@@ -1,0 +1,46 @@
+{
+  "note": "Camera glance registration. Stage units relative to the rig origin; derived from the kit's native pixels and verified by scripts/art/build-bully-glance.py.",
+  "source": {
+    "kit": "registration.json",
+    "amendment": "registration_patch.json"
+  },
+  "pxPerUnit": 5.0,
+  "assembly": {
+    "canvas": [618, 708],
+    "pivot": [338.27, 616.23],
+    "scale": 0.35,
+    "neck": [70.0, 122.0]
+  },
+  "views": {
+    "front": {
+      "eye": [69.946, 75.954],
+      "mouth": [69.946, 113.554],
+      "feather": [50.346, 48.354]
+    },
+    "turn25": {
+      "eye": [83.346, 76.354],
+      "mouth": [89.946, 113.554],
+      "feather": [52.346, 48.154]
+    }
+  },
+  "feather": {
+    "front": {
+      "canvas": [257, 230],
+      "pivot": [196.5, 226.4],
+      "scale": 0.35
+    },
+    "live": {
+      "canvas": [257, 230],
+      "pivot": [245.9, 226.4],
+      "scale": 0.35
+    },
+    "idleSwayDeg": [-3.5, 3.5],
+    "rangeDeg": [-9.5, 6.0]
+  },
+  "ear": {
+    "nativeRoot": [160, 202],
+    "pivot": [160, 62],
+    "stage": [50.64, 80.36],
+    "replacesPlaceholderMarker": [50, 100]
+  }
+}

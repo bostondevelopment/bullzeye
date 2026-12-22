@@ -1,0 +1,156 @@
+[
+  {
+    "path": "assets/normal_blank.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/normal_blank.webp",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/normal_reference.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/urgent_blank.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/urgent_blank.webp",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/urgent_reference.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/warning_blank.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/warning_blank.webp",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "assets/warning_reference.png",
+    "size": [
+      354,
+      232
+    ]
+  },
+  {
+    "path": "frames/sand_reference_0.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_1.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_2.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_3.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_4.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_5.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "frames/sand_reference_6.png",
+    "size": [
+      80,
+      92
+    ]
+  },
+  {
+    "path": "references/approved.png",
+    "size": [
+      1416,
+      352
+    ]
+  },
+  {
+    "path": "references/artboard.png",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "path": "references/components.png",
+    "size": [
+      588,
+      184
+    ]
+  },
+  {
+    "path": "references/desktop_answer.png",
+    "size": [
+      568,
+      358
+    ]
+  },
+  {
+    "path": "references/desktop_result.png",
+    "size": [
+      557,
+      358
+    ]
+  },
+  {
+    "path": "references/mobile.png",
+    "size": [
+      370,
+      358
+    ]
+  }
+]

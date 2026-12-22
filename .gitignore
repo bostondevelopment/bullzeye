@@ -10,3 +10,9 @@ playwright-report/
 blob-report/
 __pycache__/
 *.pyc
+
+# Question-bank pipeline (see docs/question-sourcing-plan.md): raw fetches are reproducible from
+# raw/manifest.csv and a source's own data, so they are not committed. The canon tables ARE committed
+# (data/canon/*.jsonl, *.csv) except the generated preview export, which is rebuilt by export-bank.ts.
+raw/
+data/canon/preview/

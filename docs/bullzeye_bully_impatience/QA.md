@@ -1,0 +1,22 @@
+# Artwork and handoff QA
+
+## What was verified
+
+- Supplied live screenshot was used as the visual reference; the earlier V4 and pose-upgrade R2 packages were inventoried to avoid regenerating existing shoulder, arm, hand and bow pieces.
+- 35 newly created native RGBA PNGs in this add-on: 8 complete head-view/eyelid poses, 10 single-leg scrape stages (five each side), 4 optional hoof-only variants, 7 dust/debris effects, 6 full-character pose guides. All artwork is delivered as separate PNG files, not crops from a source sheet. Native masters remain unchanged. Full-character guides are not runtime art.
+- All 35 visually inspected in groups or individually on a neutral backdrop. The two preferred `*_matched` blink images were generated directly from `front_open.png`, have the same 1261×1247 canvas, and closely preserve the hat, feather, nose ring and head silhouette. The two independently generated unsuffixed blink poses are alternatives, not the recommended sequence.
+- All ten leg poses are present and show rightward reach, toe pitch, backward rake and recovery differences; the upper thigh portions are large and should sit hidden beneath the existing tunic. Toe pitching is subtle in some contact frames: use small rig rotation and ground registration rather than claiming the PNGs on their own physically plant the toe. Hoof-only assets may be a better fit if the actual rig supports that approach.
+- Dust effects are separate transparent textures, including backward spray, rising cloud, fading wisps and independent grit; cloud is never baked into a limb. The peak is relatively puffy, so use the suggested reduced scale/opacity behind the hooves.
+- The initial hoof reach guide lifts the far leg, while the additional `hoof_reach_near` guide shows the near leg reaching across its front. Use the guide matching the chosen active leg; their anatomy/proportions are illustrative, not a calibrated animation. Shoulder images demonstrate a loose open-hand motion and relaxation; existing rig should animate far less dramatically than the guide. Some guide feather silhouettes are close to canvas edges but alpha bounds do not touch the edge at threshold 32.
+- 7 complete sequence definitions with explicit `reuse_existing_role` references for live neutral head/legs (intentionally not part of this ZIP), a shoulder curve and configurable trigger defaults. All PNG paths and hashes are validated. Preview JavaScript syntax checked.
+
+## What is not verified
+
+- No current live game repository, rig manifest or interactive game state was supplied. These are new art candidates and implementation guidance, not the finished animation in production. Head/neck alignment, hip-to-hoof scale, fur seams, toe contact, correct bow hand and shoulder motion, responsive floor position, opacity/tint, actual runtime weight and smoothness must be verified in Claude's live preview. The full head replacements cannot be mixed with old facial overlays. A complete leg and an optional hoof-only component cannot both render at once.
+- The matched blink images are not pixel-identical outside eyes; minor expression/edge variations may still need calibration. The transition poses are individually generated, so do not assume they are automatically registered or exactly the intended yaw. Reject a poor live transition rather than introducing a new version of Bully.
+- The offline review page previews individual artwork and temporal sequence, not the production composite or world-space anchor trajectory. It makes no claim to physics-correct motion. Its browser rendering was not tested in this workspace; syntax/paths were checked. Candidate anchors are approximate alpha-bounds estimates, not anatomically validated; all require calibration.
+- Suggested delays and amplitudes are design defaults. Claude should tune against the existing answer timer and animation; no gameplay changes, network performance measurements or deployment were performed here.
+
+## Acceptance gate in actual game
+
+Compare the default production idle/shot before and after. Verify one shoulder loosen, one believable pawing gesture, dust origin and drift, direct look/blink and smooth return; repeat each slowly and at full speed and interrupt each phase with a shot. Check day/night and desktop/mobile, reduced motion, new-question reset, asset failure and real-device performance. Share recordings/screenshots and a list of actual selected/withheld art before enabling production default.

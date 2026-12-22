@@ -29,7 +29,7 @@ export function DoneScreen(p: DoneScreenProps) {
   const head = daily ? `BullzEye No. ${p.puzzleNumber ?? ''}` : 'BullzEye practice';
   const shareText = buildShareText(p.receipts, p.rules, head, daily ? p.streak : null);
   const views = p.receipts.map((r, i) => revealViewOf(r, p.questions[i] as QuestionDTO, p.system));
-  const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r, p.rules) }));
+  const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r) }));
 
   const copy = async () => {
     try {

@@ -25,7 +25,22 @@ const WAITING = 'Bully the bull stands by the target with his bow, waiting for y
  * Calls `onLand(turn)` when the arrow arrives, or at once if there is nothing to wait for (reduced motion, or the plain target).
  * A tap or the Skip button jumps to the result. Leaving the screen stops everything.
  */
-export function ShotScene(props: { turn: number; shot: Shot | null; landed: boolean; onLand(turn: number): void }) {
+/**
+ * What the scene needs of the answer clock, re-exported from the scene module so screens need not
+ * reach into it. Type-only, so importing it here pulls none of the scene's code into the bundle.
+ */
+import type { SceneClock } from '../shot/scene';
+
+export type { SceneClock };
+
+export function ShotScene(props: {
+  turn: number;
+  shot: Shot | null;
+  landed: boolean;
+  onLand(turn: number): void;
+  /** Read once a frame while he waits, so he can grow restless against it. */
+  clock?: (() => SceneClock) | undefined;
+}) {
   const { turn, shot, landed } = props;
   const theme = useTheme();
   const reduced = useReducedMotion();
@@ -42,6 +57,10 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
   const [width, setWidth] = useState<number | null>(null);
   const onLand = useRef(props.onLand);
   onLand.current = props.onLand;
+  // Through a ref: the clock changes every frame, and the scene is built once. Reading it this way
+  // keeps the scene from being rebuilt sixty times a second for a number it only glances at.
+  const clock = useRef(props.clock);
+  clock.current = props.clock;
 
   const asking = shot === null;
   const settled = !asking && settledTurn === turn;
@@ -108,7 +127,22 @@ export function ShotScene(props: { turn: number; shot: Shot | null; landed: bool
   useLayoutEffect(() => {
     if (!mod || plain || !svg.current || width === null) return;
     const drawable = shotIfReady(theme) ? theme : theme === 'day' ? 'night' : 'day';
-    const s = mod.createScene(svg.current, { theme: drawable, narrow, reduced, width });
+    const s = mod.createScene(svg.current, {
+      theme: drawable,
+      narrow,
+      reduced,
+      width,
+      clock: mod.impatienceEnabled()
+        ? () =>
+            clock.current?.() ?? {
+              elapsedMs: 0,
+              totalMs: 0,
+              running: false,
+              sinceAimMs: Number.POSITIVE_INFINITY,
+              swagger: 0,
+            }
+        : undefined,
+    });
     scene.current = s;
     return () => {
       scene.current = null;

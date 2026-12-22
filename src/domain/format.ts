@@ -54,10 +54,5 @@ export function verdict(guess: number, truth: number): string {
   return `×${r >= 10 ? r.toFixed(0) : r.toFixed(1)} ${dir}.`;
 }
 
-/** Where a value sits on a ruler, 0 to 1. Clamped. */
-export function rulerPosition(value: number, minExp: number, maxExp: number): number {
-  return Math.max(0, Math.min(1, (Math.log10(value) - minExp) / (maxExp - minExp)));
-}
-
 /** Nudges a label away from the ruler edges, so chips never run off screen. */
 export const edge = (p: number) => (p < 0.14 ? ' l' : p > 0.86 ? ' r' : '');

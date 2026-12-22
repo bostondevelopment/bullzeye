@@ -1,0 +1,319 @@
+{
+  "yaw_convention": "0 toward viewer, 90 right, 180 away, 270 left",
+  "frames": [
+    {
+      "file": "flight/000/up.png",
+      "yaw": 0,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/000/level_down.png",
+      "yaw": 0,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/000/down.png",
+      "yaw": 0,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/000/level_up.png",
+      "yaw": 0,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/045/up.png",
+      "yaw": 45,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/315/up.png",
+      "yaw": 315,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/045/level_down.png",
+      "yaw": 45,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/315/level_down.png",
+      "yaw": 315,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/045/down.png",
+      "yaw": 45,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/315/down.png",
+      "yaw": 315,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/045/level_up.png",
+      "yaw": 45,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/315/level_up.png",
+      "yaw": 315,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/090/up.png",
+      "yaw": 90,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/270/up.png",
+      "yaw": 270,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/090/level_down.png",
+      "yaw": 90,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/270/level_down.png",
+      "yaw": 270,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/090/down.png",
+      "yaw": 90,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/270/down.png",
+      "yaw": 270,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/090/level_up.png",
+      "yaw": 90,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/270/level_up.png",
+      "yaw": 270,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/135/up.png",
+      "yaw": 135,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/225/up.png",
+      "yaw": 225,
+      "phase": "up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/135/level_down.png",
+      "yaw": 135,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/225/level_down.png",
+      "yaw": 225,
+      "phase": "level_down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/135/down.png",
+      "yaw": 135,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/225/down.png",
+      "yaw": 225,
+      "phase": "down",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    },
+    {
+      "file": "flight/135/level_up.png",
+      "yaw": 135,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": false
+    },
+    {
+      "file": "flight/225/level_up.png",
+      "yaw": 225,
+      "phase": "level_up",
+      "anchor_candidate": [
+        200,
+        150
+      ],
+      "mirrored": true
+    }
+  ],
+  "turns": {
+    "right_to_left_front": [
+      90,
+      45,
+      0,
+      315,
+      270
+    ],
+    "left_to_right_front": [
+      270,
+      315,
+      0,
+      45,
+      90
+    ],
+    "right_to_left_rear": [
+      90,
+      135,
+      180,
+      225,
+      270
+    ],
+    "left_to_right_rear": [
+      270,
+      225,
+      180,
+      135,
+      90
+    ]
+  },
+  "missing_yaw": [
+    180
+  ],
+  "registration": "candidate canvas center, calibrate torso anchor; not production validated"
+}

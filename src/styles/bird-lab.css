@@ -1,0 +1,258 @@
+/*
+ * The bird motion lab, at #bird-lab. A QA page, not a game screen: it is fetched only when that
+ * hash is typed, and nothing in the game imports it.
+ *
+ * Every colour comes from tokens.css, as the countdown's QA page does, so the lab's day and night
+ * are the game's own day and night rather than an approximation of them. That matters here: the
+ * point of the page is judging artwork against the themes it will really be seen in.
+ */
+
+.bird-lab {
+  font:
+    13px / 1.45 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  padding: 12px;
+}
+
+.bird-lab header h1 {
+  font-size: 18px;
+  margin: 0 0 2px;
+}
+
+.bird-lab header p {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.lab-main {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .lab-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-pick section {
+  margin-bottom: 10px;
+}
+
+.lab-pick h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.lab-pick button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 7px;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab-pick button:hover {
+  border-color: var(--rule);
+}
+
+.lab-pick button.on {
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.lab-stage {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 100%;
+  position: relative;
+}
+
+.lab-stage svg {
+  display: block;
+}
+
+.lab-wait {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--scrim);
+  color: var(--paper);
+  font-size: 11px;
+}
+
+.lab-transport,
+.lab-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.lab-transport button,
+.lab-edit button,
+.lab-sheet-bar button {
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab-transport button:disabled,
+.lab-edit button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lab-transport input[type="range"] {
+  flex: 1 1 180px;
+  min-width: 120px;
+}
+
+.lab-transport output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.lab-toggles label,
+.lab-transport label {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.lab-edit {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.lab-edit h2 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.lab-edit h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+.lab-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 8px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.lab-facts dt {
+  color: var(--muted);
+}
+
+.lab-facts dd {
+  margin: 0;
+  word-break: break-all;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A measurement the seeding could not make confidently, or a contact that has drifted. */
+.lab-facts dd.warn,
+.lab-sheet small.warn {
+  color: var(--clock-ink-urgent);
+  font-weight: 600;
+}
+
+.lab-nudge {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.lab-nudge span {
+  width: 42px;
+  color: var(--muted);
+}
+
+.lab-nudge button {
+  width: 26px;
+  padding: 2px 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+}
+
+.lab-edits {
+  margin: 10px 0 6px;
+  color: var(--muted);
+}
+
+.lab-sheet-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 6px;
+}
+
+.lab-sheet {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.lab-sheet ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lab-sheet li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  max-width: 240px;
+}
+
+.lab-sheet code {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.lab-sheet small {
+  font-size: 9px;
+  color: var(--muted);
+}

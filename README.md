@@ -71,7 +71,7 @@ reference/               the original single-file prototype, kept for behaviour 
 
 1. Add an entry to `data/questions.json`, with a `metric` presentation. Add a `us` presentation with `fromMetric` if it has a US version.
 2. Add the answer to `data/answers.json` with the same `id`. The US truth must equal the metric truth times `fromMetric`, within 1%.
-3. Run `npm test`. The bank checks reject a truth outside its ruler, one that is not 15 to 85% along the ruler, a missing answer, or inconsistent US values.
+3. Run `npm test`. The bank checks reject a missing answer, a ruler wider than six decades, or inconsistent US values. Rulers are placed per puzzle, so the answer always sits inside its ruler.
 
 Facts must be verified before publishing. Cite a source in the commit message.
 

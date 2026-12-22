@@ -1,6 +1,7 @@
 import type { Reaction } from '../../domain/placement';
+import { plantedLegs } from './impatience/legs';
 import { clamp, D2R, easeInOut, easeOut, lerp, type Point } from './math';
-import type { Pose } from './rig';
+import type { LegPose, Pose } from './rig';
 import { RIG, type RigData } from './rigData';
 
 /** What the timeline knows at one moment. Times are in ms; the `since` values are -1 until they start. */
@@ -136,6 +137,8 @@ const REST: Acting = {
 
 const FEET_STAGE = { x: RIG.origin[0] + 70, y: RIG.origin[1] + 248 };
 const NO_WRIST = { lock: 0, angle: 0 };
+/** Shoulders on their calibrated markers: every pose but the impatient shoulder roll. */
+const SQUARE = { bow: { x: 0, y: 0 }, draw: { x: 0, y: 0 } };
 
 /** Maps the timeline onto poses for a character drawn `k` times its normal size. */
 export function createPoser(_m: RigData, k: number) {
@@ -307,6 +310,7 @@ export function createPoser(_m: RigData, k: number) {
     const breathing = !c.reduced && (c.phase === 'ready' || c.phase === 'react') ? 0.7 * Math.sin(c.t / 320) : 0;
     const ear = { sad: 14, happy: -10, wide: -12 }[a.eye] ?? 0;
     return {
+      headView: 'base' as const,
       body: { x: body.x, y: body.y + k * breathing },
       rot: {
         head: a.head + aimDeg * (c.phase === 'react' ? 0 : 0.5),
@@ -329,6 +333,8 @@ export function createPoser(_m: RigData, k: number) {
       bowFront,
       nearFront,
       shadow: { rx: k * (42 - a.hop * 0.5), o: clamp(1 - a.hop / 60) },
+      shoulder: SQUARE,
+      legs: null,
     };
   }
 
@@ -352,6 +358,7 @@ export function createPoser(_m: RigData, k: number) {
     const blink = !reduced && BLINKS.some((b) => c >= b && c < b + 130);
     const flick = c > 6500 && c < 6900 ? Math.sin(((c - 6500) / 400) * 4 * Math.PI) : 0;
     return {
+      headView: 'base' as const,
       body,
       rot: {
         head: 1 + breath - 6 * target + 9 * reading - 3 * ready,
@@ -374,6 +381,8 @@ export function createPoser(_m: RigData, k: number) {
       bowFront: 0,
       nearFront: 0,
       shadow: { rx: 42 * k, o: 1 },
+      shoulder: SQUARE,
+      legs: null,
     };
   }
 
@@ -390,6 +399,30 @@ const IDLE_LOOP = 11000;
 const BLINKS = [900, 2500, 5450, 7400, 7650, 9900];
 
 /** Between two poses. Anything that cannot be mixed (faces, paws) changes over early, while the eye follows the movement. */
+/**
+ * Eases one pose's legs into another's. A pose with no legs means the ordinary planted pair, so a
+ * scrape interrupted part way is walked back to standing instead of being dropped where it was.
+ *
+ * Past the very end of the blend it gives back `null` again, which is what lets the two planted
+ * sprites take over from the six cut pieces once there is nothing left to see in the difference.
+ */
+function blendLegs(
+  a: Pose['legs'],
+  b: Pose['legs'],
+  u: number,
+  pt: (p: Point, q: Point) => Point,
+  n: (x: number, y: number) => number,
+): Pose['legs'] {
+  if (!a && !b) return null;
+  if (u >= 0.985) return b;
+  if (u <= 0.015) return a;
+  const rest = plantedLegs();
+  const from = a ?? rest;
+  const to = b ?? rest;
+  const one = (p: LegPose, q: LegPose): LegPose => ({ ankle: pt(p.ankle, q.ankle), pitch: n(p.pitch, q.pitch) });
+  return { near: one(from.near, to.near), far: one(from.far, to.far) };
+}
+
 export function blend(a: Pose, b: Pose, u: number): Pose {
   if (u >= 1) return b;
   const n = (x: number, y: number) => lerp(x, y, u);
@@ -400,6 +433,11 @@ export function blend(a: Pose, b: Pose, u: number): Pose {
     angle: p.lock > 0 && q.lock > 0 ? n(p.angle, q.angle) : q.lock > 0 ? q.angle : p.angle,
   });
   return {
+    // A head is one head or the other, and it follows the pose being blended TO, never the one
+    // being left. Only the glance ever leaves `base`, so carrying the old view across a blend
+    // would hold a turned head on screen through the start of a shot -- the one stale frame the
+    // gesture must never leave behind.
+    headView: b.headView,
     body: pt(a.body, b.body),
     rot: {
       head: n(a.rot.head, b.rot.head),
@@ -417,6 +455,11 @@ export function blend(a: Pose, b: Pose, u: number): Pose {
     bowFront: u < 0.2 ? a.bowFront : b.bowFront,
     nearFront: n(a.nearFront, b.nearFront),
     shadow: { rx: n(a.shadow.rx, b.shadow.rx), o: n(a.shadow.o, b.shadow.o) },
+    shoulder: { bow: pt(a.shoulder.bow, b.shoulder.bow), draw: pt(a.shoulder.draw, b.shoulder.draw) },
+    // A bent leg does not snap back. Blending toward the planted pair rather than dropping it is
+    // what keeps a hoof from jumping home in one frame when a guess is locked in mid-scrape: the
+    // shot's own opening blend carries the leg down with everything else.
+    legs: blendLegs(a.legs, b.legs, u, pt, n),
   };
 }
 

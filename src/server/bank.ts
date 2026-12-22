@@ -9,7 +9,6 @@ import {
   QuestionBankSchema,
   type ScoringBank,
   ScoringBankSchema,
-  type UnitSystem,
 } from '../contracts/banks';
 
 export interface LoadedBank {
@@ -48,10 +47,11 @@ export function loadBank(
 export function toRulesDTO(s: ScoringBank): ScoringRulesDTO {
   return {
     questionsPerPuzzle: s.questionsPerPuzzle,
-    halfLifeDecades: s.scoring.halfLifeDecades,
+    halfLife: s.scoring.halfLife,
     maxAccuracy: s.scoring.maxAccuracy,
     maxBonus: s.scoring.maxBonus,
     maxTotal: s.questionsPerPuzzle * (s.scoring.maxAccuracy + s.scoring.maxBonus),
+    scoringVersion: s.scoring.scoringVersion,
     ratings: s.ratings,
     shareSquares: s.shareSquares,
     input: {
@@ -88,21 +88,19 @@ export function checkConsistency(questions: QuestionBank, answers: AnswerBank): 
     if (q.presentations.us && q.presentations.us.fromMetric === undefined)
       errs.push(`${at} US presentation needs fromMetric`);
 
-    for (const sys of ['metric', 'us'] as UnitSystem[]) {
-      const pres = q.presentations[sys];
-      const truth = answer.truths[sys];
-      if (!pres || !truth) continue;
-      const { minExp, maxExp } = pres.ruler;
-      if (truth.value < 10 ** minExp || truth.value > 10 ** maxExp) errs.push(`${at}/${sys} truth outside ruler`);
-      const pos = (Math.log10(truth.value) - minExp) / (maxExp - minExp);
-      if (pos < 0.15 || pos > 0.85) errs.push(`${at}/${sys} truth at ${(pos * 100).toFixed(0)}% of ruler, want 15-85%`);
-    }
-
     const us = q.presentations.us;
     const metricTruth = answer.truths.metric.value;
     if (us && answer.truths.us && us.fromMetric !== undefined) {
       const drift = Math.abs(answer.truths.us.value / (metricTruth * us.fromMetric) - 1);
       if (drift > 0.01) errs.push(`${at} US truth differs from metric truth x factor by ${(drift * 100).toFixed(2)}%`);
+    }
+
+    for (const [system, pres] of Object.entries(q.presentations)) {
+      if (pres?.scale !== 'linear' || pres.min === undefined || pres.max === undefined) continue;
+      const truth = answer.truths[system as 'metric' | 'us']?.value;
+      if (truth !== undefined && (truth <= pres.min || truth >= pres.max)) {
+        errs.push(`${at} ${system} answer ${truth} is not strictly inside its linear ruler [${pres.min}, ${pres.max}]`);
+      }
     }
   }
   for (const id of answerIds) if (!questionIds.has(id)) errs.push(`[${id}] answer has no question`);

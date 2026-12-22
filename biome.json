@@ -9,15 +9,7 @@
       "!**/reference",
       "!**/concepts",
       "!**/compare",
-      "!**/bullzeye_art_kit",
-      "!**/bullzeye_art_kit_v2",
-      "!**/bullzeye_art_kit_v3",
-      "!**/bullzeye_art_kit_v4",
-      "!**/bullzeye_art_kit_v5",
-      "!**/bullzeye_art_kit_v6",
-      "!**/bullzeye_art_kit_v6_chatgpt",
-      "!**/bullzeye_v6_immersive",
-      "!**/bullzeye_pose_upgrade_r2"
+      "!docs/bullzeye_*"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },

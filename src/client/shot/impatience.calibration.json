@@ -1,0 +1,243 @@
+{
+  "builtBy": "scripts/art/build-bully-impatience.py",
+  "sourceCommit": "1748756bc8156e38b92ecbcb4f34de5e722d3662",
+  "unit": 1.75,
+  "legScale": 0.35,
+  "pxPerUnit": 5.0,
+  "groundY": 248.0,
+  "notes": {
+    "overlap": "32 rows at each cut; band handover is exact at rest (see script docstring)",
+    "soleHull": "lower convex hull of the hoof's alpha>=128 silhouette, stage-unit offsets from the ankle (y down)",
+    "soleFlatContactX": "stage x extent of the bottom 5 opaque rows: the flat of the sole",
+    "hoofFullWidthX": "stage x extent of the bottom 20 opaque rows: nearly the hoof's full width",
+    "maxPitchSupportedDeg": "largest pitch (either direction) at which the shank's bottom edge, 12 px in from the rim, stays covered by the rotated hoof; Strict uses a 3 px inset and is limited by silhouette mismatch at the rim",
+    "defringeFallback": "05_dissipate never reaches alpha 250 (peak 238), so its de-fringe reference is alpha >= 90% of its own peak"
+  },
+  "legs": {
+    "near": {
+      "master": "leg_front.webp",
+      "masterSha256": "e54e663c8455a381631ef21e020504872bad5d46e5a696f6efd493800bc66bec",
+      "nativeSeamY": 293,
+      "nativeKneeY": 95,
+      "pieces": {
+        "thigh": {
+          "file": "leg_near_thigh.webp",
+          "nativeRows": [0, 127],
+          "size": [215, 127],
+          "pivot": [107.5, 0.0]
+        },
+        "shank": {
+          "file": "leg_near_shank.webp",
+          "nativeRows": [63, 325],
+          "size": [215, 262],
+          "pivot": [107.5, 32.0]
+        },
+        "hoof": {
+          "file": "leg_near_hoof.webp",
+          "nativeRows": [261, 395],
+          "size": [215, 134],
+          "pivot": [107.5, 32.0]
+        }
+      },
+      "joints": {
+        "hip": [52.0, 169.0],
+        "knee": [52.0, 188.0],
+        "ankle": [52.0, 227.6]
+      },
+      "bones": {
+        "thigh": 19.0,
+        "shank": 39.6,
+        "hoof": 20.4
+      },
+      "soleHull": [
+        [-20.1, 3.8],
+        [-19.7, 15.4],
+        [-19.3, 16.2],
+        [-18.3, 17.0],
+        [-16.5, 17.8],
+        [-13.3, 18.8],
+        [-9.1, 19.6],
+        [-4.9, 20.0],
+        [1.1, 20.0],
+        [11.7, 19.0],
+        [15.7, 18.4],
+        [18.9, 17.4],
+        [20.5, 16.6],
+        [21.1, 15.4]
+      ],
+      "soleFlatContactX": [40.9, 57.5],
+      "hoofFullWidthX": [32.9, 72.7],
+      "maxPitchSupportedDeg": 19.0,
+      "maxPitchSupportedStrictDeg": 3.0,
+      "maxPitchSupportedToeDownDeg": 19.0,
+      "maxPitchSupportedToeUpDeg": 42.5,
+      "groundSanity": {
+        "0": {
+          "ankleY": 228.0,
+          "contactX": 47.1
+        },
+        "6": {
+          "ankleY": 227.881,
+          "contactX": 61.65
+        },
+        "12": {
+          "ankleY": 226.738,
+          "contactX": 63.531
+        },
+        "18": {
+          "ankleY": 225.611,
+          "contactX": 64.598
+        },
+        "22": {
+          "ankleY": 224.787,
+          "contactX": 63.006
+        }
+      }
+    },
+    "far": {
+      "master": "leg_back.webp",
+      "masterSha256": "3d3d631895d015413f42dd6f9dbafd26eb0d45a15b55ffc08273304aa88bbaaf",
+      "nativeSeamY": 293,
+      "nativeKneeY": 95,
+      "pieces": {
+        "thigh": {
+          "file": "leg_far_thigh.webp",
+          "nativeRows": [0, 127],
+          "size": [215, 127],
+          "pivot": [107.5, 0.0]
+        },
+        "shank": {
+          "file": "leg_far_shank.webp",
+          "nativeRows": [63, 325],
+          "size": [215, 262],
+          "pivot": [107.5, 32.0]
+        },
+        "hoof": {
+          "file": "leg_far_hoof.webp",
+          "nativeRows": [261, 395],
+          "size": [215, 134],
+          "pivot": [107.5, 32.0]
+        }
+      },
+      "joints": {
+        "hip": [88.0, 169.0],
+        "knee": [88.0, 188.0],
+        "ankle": [88.0, 227.6]
+      },
+      "bones": {
+        "thigh": 19.0,
+        "shank": 39.6,
+        "hoof": 20.4
+      },
+      "soleHull": [
+        [-20.1, 3.8],
+        [-19.7, 15.4],
+        [-19.3, 16.2],
+        [-18.3, 17.0],
+        [-16.5, 17.8],
+        [-13.3, 18.8],
+        [-9.1, 19.6],
+        [-4.9, 20.0],
+        [1.1, 20.0],
+        [11.7, 19.0],
+        [15.7, 18.4],
+        [18.9, 17.4],
+        [20.5, 16.6],
+        [21.1, 15.4]
+      ],
+      "soleFlatContactX": [76.9, 93.5],
+      "hoofFullWidthX": [68.9, 108.7],
+      "maxPitchSupportedDeg": 19.0,
+      "maxPitchSupportedStrictDeg": 3.0,
+      "maxPitchSupportedToeDownDeg": 19.0,
+      "maxPitchSupportedToeUpDeg": 42.5,
+      "groundSanity": {
+        "0": {
+          "ankleY": 228.0,
+          "contactX": 83.1
+        },
+        "6": {
+          "ankleY": 227.881,
+          "contactX": 97.65
+        },
+        "12": {
+          "ankleY": 226.738,
+          "contactX": 99.531
+        },
+        "18": {
+          "ankleY": 225.611,
+          "contactX": 100.598
+        },
+        "22": {
+          "ankleY": 224.787,
+          "contactX": 99.006
+        }
+      }
+    }
+  },
+  "dust": {
+    "contact": {
+      "file": "dust_contact.webp",
+      "size": [400, 132],
+      "emissionRoot": [189.5, 124.0],
+      "scaleFromMaster": 0.42283,
+      "drift": "none",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    },
+    "rake": {
+      "file": "dust_rake.webp",
+      "size": [400, 110],
+      "emissionRoot": [370.0, 107.0],
+      "scaleFromMaster": 0.22124,
+      "drift": "left",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    },
+    "rising": {
+      "file": "dust_rising.webp",
+      "size": [400, 147],
+      "emissionRoot": [192.0, 141.0],
+      "scaleFromMaster": 0.25806,
+      "drift": "left",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    },
+    "cloud": {
+      "file": "dust_cloud.webp",
+      "size": [400, 181],
+      "emissionRoot": [133.0, 175.0],
+      "scaleFromMaster": 0.24752,
+      "drift": "left",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    },
+    "fade": {
+      "file": "dust_fade.webp",
+      "size": [400, 104],
+      "emissionRoot": [207.0, 96.0],
+      "scaleFromMaster": 0.27933,
+      "drift": "left",
+      "defringeAlphaThreshold": 214,
+      "defringeFallback": true
+    },
+    "stomp": {
+      "file": "dust_stomp.webp",
+      "size": [400, 82],
+      "emissionRoot": [175.5, 76.0],
+      "scaleFromMaster": 0.22185,
+      "drift": "none",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    },
+    "grit": {
+      "file": "dust_grit.webp",
+      "size": [400, 249],
+      "emissionRoot": [301.0, 247.0],
+      "scaleFromMaster": 0.34217,
+      "drift": "none",
+      "defringeAlphaThreshold": 250,
+      "defringeFallback": false
+    }
+  }
+}

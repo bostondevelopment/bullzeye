@@ -2,12 +2,15 @@
   "schemaVersion": 1,
   "questionsPerPuzzle": 5,
   "scoring": {
-    "halfLifeDecades": 0.2,
+    "scoringVersion": "normalized-v2",
+    "halfLife": 0.2,
     "maxAccuracy": 100,
     "maxBonus": 50,
     "sliderSignificantFigures": 3,
     "typedMaxSignificantFigures": 6,
-    "maxGuessOutsideRulerDecades": 2
+    "maxGuessOutsideRulerDecades": 2,
+    "truthMinFraction": 0.05,
+    "truthMaxFraction": 0.95
   },
   "ratings": [
     { "minTotal": 650, "label": "Isotope grade" },

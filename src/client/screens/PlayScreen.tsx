@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { Shot } from '../../domain/placement';
 import { Progress } from '../components/chrome';
 import { Legend } from '../components/legend';
-import { ShotScene } from '../components/ShotScene';
+import { type SceneClock, ShotScene } from '../components/ShotScene';
 
 export interface PlayScreenProps {
   answered: number;
@@ -14,6 +14,8 @@ export interface PlayScreenProps {
   onLand(turn: number): void;
   /** What goes in the panel under the scene. `landed` says the arrow has arrived. */
   children(landed: boolean): ComponentChildren;
+  /** The answer clock, read fresh each frame, for Bully to grow restless against. Omitted, he just idles. */
+  clock?: (() => SceneClock) | undefined;
 }
 
 /**
@@ -25,7 +27,7 @@ export function PlayScreen(p: PlayScreenProps) {
   return (
     <section class={p.shot ? 'play revealing' : 'play asking'} aria-labelledby="qh">
       <div class="arena">
-        <ShotScene turn={p.answered} shot={p.shot} landed={landed} onLand={p.onLand} />
+        <ShotScene turn={p.answered} shot={p.shot} landed={landed} onLand={p.onLand} clock={p.clock} />
         <Legend hit={landed && p.shot ? p.shot.ring : null} perfect={p.shot?.perfect === true} />
       </div>
       <div class="panel-zone">

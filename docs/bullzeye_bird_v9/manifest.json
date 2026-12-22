@@ -1,0 +1,3603 @@
+{
+  "version": "V9",
+  "yaw_convention": {
+    "0": "toward viewer",
+    "90": "right",
+    "180": "away from viewer",
+    "270": "left"
+  },
+  "usage": "All sprites are individual PNG files. Frames are candidates until calibrated in live game. No atlas slicing needed.",
+  "anchor_warning": "Alpha bounds measured at alpha >32; candidate pivots estimated from bounds and must be adjusted by inspecting actual anatomical contact/body center. Components have no registered root.",
+  "frames": [
+    {
+      "file": "sprites/flight/180/down.png",
+      "id": "flight/rear_down",
+      "category": "flight",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        318,
+        196,
+        1128,
+        821
+      ],
+      "anchor_candidate_px": [
+        723,
+        508
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "c7020ddefd641ae0911ad3584504747a4c19a49551a5f2fc4fc651d5e52c64ea",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 180,
+      "flap_phase": "down"
+    },
+    {
+      "file": "sprites/flight/180/level_down.png",
+      "id": "flight/rear_level",
+      "category": "flight",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        146,
+        181,
+        1303,
+        824
+      ],
+      "anchor_candidate_px": [
+        724,
+        502
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "6c58ea57bb03955725d60dd30434f5f54ee7e1709f95eb1222a0e2f78b4f3c81",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 180,
+      "flap_phase": "level_down"
+    },
+    {
+      "file": "sprites/flight/180/level_up.png",
+      "id": "flight/rear_recovery",
+      "category": "flight",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        100,
+        167,
+        1349,
+        921
+      ],
+      "anchor_candidate_px": [
+        724,
+        544
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "7d95eef542d8314adcae294f333c4c61a22759f431e52be24505d0fd3b3d3e60",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 180,
+      "flap_phase": "level_up"
+    },
+    {
+      "file": "sprites/flight/180/up.png",
+      "id": "flight/rear_up",
+      "category": "flight",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        289,
+        182,
+        1160,
+        906
+      ],
+      "anchor_candidate_px": [
+        724,
+        544
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "c6496721887fc6e8760d4f74a98ff677147e110b38e7220e54762f129517d96f",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 180,
+      "flap_phase": "up"
+    },
+    {
+      "file": "sprites/landing/left/01_approach.png",
+      "id": "landing/left/01_approach",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        234,
+        129,
+        1207,
+        932
+      ],
+      "anchor_candidate_px": [
+        720,
+        530
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "0ab919263400f8c8ac21e7224fd9c48cd82be596c3f58217d1d8a51e097892bf",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "01_approach"
+    },
+    {
+      "file": "sprites/landing/left/02_brake.png",
+      "id": "landing/left/02_brake",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        249,
+        60,
+        1289,
+        1040
+      ],
+      "anchor_candidate_px": [
+        769,
+        550
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "abdb48afc3977365a0253190ed6f140b1f4eb02e638fbd79ed038a8484bbd6bc",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "02_brake"
+    },
+    {
+      "file": "sprites/landing/left/03_reach.png",
+      "id": "landing/left/03_reach",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        167,
+        147,
+        1255,
+        919
+      ],
+      "anchor_candidate_px": [
+        711,
+        533
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "26b6f95bec8a1af47eec0afc8d51a9ccede89014ce8df917a0863c0f25309be3",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "03_reach"
+    },
+    {
+      "file": "sprites/landing/left/04_contact.png",
+      "id": "landing/left/04_contact",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        300,
+        181,
+        1139,
+        933
+      ],
+      "anchor_candidate_px": [
+        720,
+        914
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "70fd446be0d39cb628c730a485dfef111a4fd70691345cb21f131cc4e39ff4fa",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "04_contact"
+    },
+    {
+      "file": "sprites/landing/left/05_settle.png",
+      "id": "landing/left/05_settle",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        337,
+        186,
+        1120,
+        874
+      ],
+      "anchor_candidate_px": [
+        728,
+        857
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "d54d4ce5975628241479e36bd25b826a4f6032d8edd8b6612fd4ba63312901a3",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "05_settle"
+    },
+    {
+      "file": "sprites/landing/right/01_approach.png",
+      "id": "landing/right/01_approach",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        237,
+        139,
+        1208,
+        935
+      ],
+      "anchor_candidate_px": [
+        722,
+        537
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "bf7246dd57ea9acf084ee329f879c0cecdb768196f941a27f59042e371ccdd9c",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "01_approach"
+    },
+    {
+      "file": "sprites/landing/right/02_brake.png",
+      "id": "landing/right/02_brake",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        327,
+        101,
+        1097,
+        991
+      ],
+      "anchor_candidate_px": [
+        712,
+        546
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "162a774e16add2f2eaaedbe2997927694030b1978c8d5625ef9933c06f85c206",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "02_brake"
+    },
+    {
+      "file": "sprites/landing/right/03_reach.png",
+      "id": "landing/right/03_reach",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        186,
+        155,
+        1262,
+        937
+      ],
+      "anchor_candidate_px": [
+        724,
+        546
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "12c3ae3c98c3b9d57f0d20c37e6f816f623641efe770879d4406d00b57335cb7",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "03_reach"
+    },
+    {
+      "file": "sprites/landing/right/04_contact.png",
+      "id": "landing/right/04_contact",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        283,
+        192,
+        1144,
+        930
+      ],
+      "anchor_candidate_px": [
+        714,
+        912
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "18214a0f26f9fa423c26146f45bdf06531b7297ea8dd4e958627ea839689089c",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "04_contact"
+    },
+    {
+      "file": "sprites/landing/right/05_settle.png",
+      "id": "landing/right/05_settle",
+      "category": "landing",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        302,
+        219,
+        1125,
+        871
+      ],
+      "anchor_candidate_px": [
+        714,
+        855
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "7daef793021cf0a8138d17a01541c628d86cad67fe749c9c676b3ad1d009ab4b",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "05_settle"
+    },
+    {
+      "file": "sprites/look/left_blink.png",
+      "id": "look/left_blink",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        288,
+        150,
+        1135,
+        908
+      ],
+      "anchor_candidate_px": [
+        712,
+        889
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "6dcaad18fd75d13b27bbcadde84c54267ff8ab404eefd6d50f842ab51023877d",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/left_body_front_head.png",
+      "id": "look/left_body_front_head",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        318,
+        102,
+        1159,
+        952
+      ],
+      "anchor_candidate_px": [
+        738,
+        931
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "b4fd95a9b5be2d6a07ef44cbd6103d337651a4d3d237e2b86f2ccdb0aa4f1130",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/left_body_right_head.png",
+      "id": "look/left_body_right_head",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        410,
+        146,
+        1082,
+        886
+      ],
+      "anchor_candidate_px": [
+        746,
+        868
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "a13bba8cb30adf4329fd5874dc159988feb06e651246cf035d764ea6c6d2f51d",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/left_chirp.png",
+      "id": "look/left_chirp",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        347,
+        192,
+        1095,
+        851
+      ],
+      "anchor_candidate_px": [
+        721,
+        835
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "f1c317730d5166ea303618824b4f1e7efff7fcac383de821921defcd7a0e42a4",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/right_blink.png",
+      "id": "look/right_blink",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        353,
+        210,
+        1096,
+        841
+      ],
+      "anchor_candidate_px": [
+        724,
+        825
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "6f8032f39e505df11961f7ba99b7f9fd37badc3eee0063baee8a5a4795450360",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/right_body_front_head.png",
+      "id": "look/right_body_front_head",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        353,
+        204,
+        1016,
+        840
+      ],
+      "anchor_candidate_px": [
+        684,
+        824
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "dc34bad041cb36c1ea3ddf8636826d1cd82e7c1f55e8a4e91681d4cb957511d8",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/right_body_left_head.png",
+      "id": "look/right_body_left_head",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        353,
+        202,
+        985,
+        840
+      ],
+      "anchor_candidate_px": [
+        669,
+        824
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "e7d63e2d6499daac1fa33506eac51b6c48eec5b08d36f51db008f9bf4e1c2e0d",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "sprites/look/right_chirp.png",
+      "id": "look/right_chirp",
+      "category": "look",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        353,
+        209,
+        1094,
+        841
+      ],
+      "anchor_candidate_px": [
+        724,
+        825
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "650059580f35422cd521e6a43bb4e4c420dc3a0d1c1bc9f9722081dac14e998c",
+      "qa_status": "visual_candidate"
+    },
+    {
+      "file": "candidates/parts/right/beak_closed.png",
+      "id": "parts/right/beak_closed",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1536,
+        1024
+      ],
+      "alpha_bounds_px": [
+        553,
+        349,
+        972,
+        673
+      ],
+      "anchor_candidate_px": [
+        762,
+        511
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "8092d74854153b133313ecf888d3e8c770168538183f637da7d9c98338e4416e",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/beak_open.png",
+      "id": "parts/right/beak_open",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1536,
+        1024
+      ],
+      "alpha_bounds_px": [
+        562,
+        354,
+        966,
+        671
+      ],
+      "anchor_candidate_px": [
+        764,
+        512
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "af1e983953426aa50c059ff68a020be895dae990ea772d3534003cc39d33197d",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/body.png",
+      "id": "parts/right/body",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        478,
+        291,
+        997,
+        840
+      ],
+      "anchor_candidate_px": [
+        738,
+        566
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "31fd23b908d60caf152941720184b3eb7875d9bfa373ecfa3fb691de73f5e262",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/eye_closed.png",
+      "id": "parts/right/eye_closed",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        469,
+        481,
+        977,
+        659
+      ],
+      "anchor_candidate_px": [
+        723,
+        570
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "dba11fbc5e9701f0aa8417f354d0930a92aa36622b72c456cb67f7d9a5af9ddc",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/eye_open.png",
+      "id": "parts/right/eye_open",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        553,
+        338,
+        894,
+        748
+      ],
+      "anchor_candidate_px": [
+        724,
+        543
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "d29ea30b7e181573479dd484d0609d8c5d03d523f55e8bc55ed7f4f419f3c556",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/feet_grip.png",
+      "id": "parts/right/feet_grip",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        446,
+        469,
+        998,
+        661
+      ],
+      "anchor_candidate_px": [
+        722,
+        565
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "6be39eb7ca09bfe02ebe49c34c17739e933f52cda071b28f12b69559e1fd456e",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/feet_reach.png",
+      "id": "parts/right/feet_reach",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        524,
+        495,
+        936,
+        667
+      ],
+      "anchor_candidate_px": [
+        730,
+        581
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "474ebceea2eb81e5aa47154bdda8b3dbc3fe6f5343bc1779c7a9ae5b16a02826",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/foot_far_grip.png",
+      "id": "parts/right/foot_far_grip",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        580,
+        486,
+        864,
+        703
+      ],
+      "anchor_candidate_px": [
+        722,
+        594
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "b8c75f79ad63ae374e6e60cb6646aeb97ad2a250e56be93e0acc466e2372dd13",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/foot_far_reach.png",
+      "id": "parts/right/foot_far_reach",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        550,
+        455,
+        874,
+        678
+      ],
+      "anchor_candidate_px": [
+        712,
+        566
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "421c90c306c500ddec711fc50632c43fed3fee9b7453d47b2b93ef29d595ccb1",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/foot_near_grip.png",
+      "id": "parts/right/foot_near_grip",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        517,
+        372,
+        934,
+        732
+      ],
+      "anchor_candidate_px": [
+        726,
+        552
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "faf86b587da19dcc8956d72b9a8067fd0add3a7997f4d03af612c43c3f05da6c",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/foot_near_reach.png",
+      "id": "parts/right/foot_near_reach",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        441,
+        334,
+        1015,
+        764
+      ],
+      "anchor_candidate_px": [
+        728,
+        549
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "d577b0a17845512783f297f3e0398cb9ca4a2da18adf70e5d1654f3dc4cd5a12",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/head_blank.png",
+      "id": "parts/right/head_blank",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        457,
+        148,
+        1064,
+        873
+      ],
+      "anchor_candidate_px": [
+        760,
+        510
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "245f75960b0ef7305610d004e39afdf15705dad754e83ce5111d6b11c41c5a7f",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/head_complete.png",
+      "id": "parts/right/head_complete",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        350,
+        151,
+        1148,
+        946
+      ],
+      "anchor_candidate_px": [
+        749,
+        548
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "a921f7106319083afeeda4337aa301c12bcb58320d9e65542b837a42820b2914",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/tail.png",
+      "id": "parts/right/tail",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1536,
+        1024
+      ],
+      "alpha_bounds_px": [
+        405,
+        295,
+        1132,
+        783
+      ],
+      "anchor_candidate_px": [
+        768,
+        539
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "12128e217617c5a4330f0846ec72bc34a85b6126e9331679b11499abd9d0f69e",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/wing_down.png",
+      "id": "parts/right/wing_down",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        264,
+        265,
+        1137,
+        859
+      ],
+      "anchor_candidate_px": [
+        700,
+        562
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "52e66cfa005c6cf4567a0764412b1387098c0ff52cc25d26c62eb1d6c0828b2b",
+      "qa_status": "withhold",
+      "qa_note": "Original downstroke silhouette looks close to the folded wing and has tail-like trailing feathers. Prefer wing_down_clean.png."
+    },
+    {
+      "file": "candidates/parts/right/wing_down_clean.png",
+      "id": "parts/right/wing_down_clean",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        381,
+        237,
+        1067,
+        903
+      ],
+      "anchor_candidate_px": [
+        724,
+        570
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "0fa102d122bd6a32116e2471ed94e198cf7707269227610126e6e608701b32fb",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/wing_folded.png",
+      "id": "parts/right/wing_folded",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        213,
+        201,
+        1220,
+        902
+      ],
+      "anchor_candidate_px": [
+        716,
+        552
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "f6ae6bf2e1c8c2b7eb12ddfdbb253d0105d8c8c144b9602272d5da2a67c9f1ec",
+      "qa_status": "withhold",
+      "qa_note": "Trailing feathers overlap tail-like shape. Prefer wing_folded_clean.png for a separate wing layer."
+    },
+    {
+      "file": "candidates/parts/right/wing_folded_clean.png",
+      "id": "parts/right/wing_folded_clean",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        397,
+        276,
+        1058,
+        820
+      ],
+      "anchor_candidate_px": [
+        728,
+        548
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "b3e5cbbede3eeef8be3af54b80eaafe83bd6b87f11f04ab2a4d03e4b233ff85f",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "candidates/parts/right/wing_up.png",
+      "id": "parts/right/wing_up",
+      "category": "parts",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1536,
+        1024
+      ],
+      "alpha_bounds_px": [
+        384,
+        151,
+        1140,
+        869
+      ],
+      "anchor_candidate_px": [
+        762,
+        510
+      ],
+      "anchor_type": "component_root_unset",
+      "anchor_verified": false,
+      "sha256": "a44bd60a97cabdd8dab8344543c1d0ea7eb366059683b5b01322b03ababa8710",
+      "qa_status": "component_candidate"
+    },
+    {
+      "file": "sprites/perch/front.png",
+      "id": "perch/front",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        479,
+        245,
+        970,
+        841
+      ],
+      "anchor_candidate_px": [
+        724,
+        826
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "27bc7180f982df1f17bb98235ed6152db1d18f13d77058daf3faf1f1ecdadf6b",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 0
+    },
+    {
+      "file": "sprites/perch/front_left.png",
+      "id": "perch/front_left",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        409,
+        211,
+        1019,
+        864
+      ],
+      "anchor_candidate_px": [
+        714,
+        848
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "32e9dd0e125d2a2b489fd3b572b7eb0806c5965847c9bea1de074836c12e0397",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 315
+    },
+    {
+      "file": "sprites/perch/front_right.png",
+      "id": "perch/front_right",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        427,
+        228,
+        1024,
+        848
+      ],
+      "anchor_candidate_px": [
+        726,
+        832
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "57618b1dc7fc44779db1ffdca9b14efcc8750da37545f0b4a61744a813c18d91",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 45
+    },
+    {
+      "file": "sprites/perch/left.png",
+      "id": "perch/left",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        305,
+        231,
+        1096,
+        828
+      ],
+      "anchor_candidate_px": [
+        700,
+        813
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "57fdb268e4428344071d98d0af03323ab1414c090542a028bbbd16e3f97fd699",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270
+    },
+    {
+      "file": "sprites/perch/rear.png",
+      "id": "perch/rear",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        381,
+        166,
+        1067,
+        886
+      ],
+      "anchor_candidate_px": [
+        724,
+        868
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "0edd5198c3a9196a7ae80e70db819e598e9e67b60048db6d46d7140ede7ed923",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 180
+    },
+    {
+      "file": "sprites/perch/rear_left.png",
+      "id": "perch/rear_left",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        379,
+        203,
+        1062,
+        844
+      ],
+      "anchor_candidate_px": [
+        720,
+        828
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "3af78a827820c14bf719bdce6e86d77489365f8a5da8370105a1bf580a3911e7",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 225
+    },
+    {
+      "file": "sprites/perch/rear_right.png",
+      "id": "perch/rear_right",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        394,
+        216,
+        1091,
+        850
+      ],
+      "anchor_candidate_px": [
+        742,
+        834
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "57112a86bbe162648d8e8ec09a96b7dac845284174a851a09a90dd9617ea0e54",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 135
+    },
+    {
+      "file": "sprites/perch/right.png",
+      "id": "perch/right",
+      "category": "perch",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        354,
+        212,
+        1095,
+        840
+      ],
+      "anchor_candidate_px": [
+        724,
+        824
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "534a036c5324b35cafc06b3756196d1e03910cb9e24d5c7181165312192af7a1",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90
+    },
+    {
+      "file": "sprites/takeoff/left/01_crouch.png",
+      "id": "takeoff/left/01_crouch",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        211,
+        252,
+        1240,
+        869
+      ],
+      "anchor_candidate_px": [
+        726,
+        854
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "75016fe2fdf142d505bc018ec825917c79fd68f8febe2777482c35aa038bbb71",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "01_crouch"
+    },
+    {
+      "file": "sprites/takeoff/left/02_open.png",
+      "id": "takeoff/left/02_open",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        233,
+        161,
+        1198,
+        876
+      ],
+      "anchor_candidate_px": [
+        716,
+        858
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "7ada1b11093fe1cf739e0bdeff138b1821bdcc8d0269851aed40800105a5ea49",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "02_open"
+    },
+    {
+      "file": "sprites/takeoff/left/03_push.png",
+      "id": "takeoff/left/03_push",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        257,
+        74,
+        1175,
+        892
+      ],
+      "anchor_candidate_px": [
+        716,
+        872
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "1583b0d0de0750b12a36c3df42c0f97fa03397938be525f6023e23181108ae6d",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "03_push"
+    },
+    {
+      "file": "sprites/takeoff/left/04_lift.png",
+      "id": "takeoff/left/04_lift",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        271,
+        115,
+        1174,
+        975
+      ],
+      "anchor_candidate_px": [
+        722,
+        545
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "b9f9aded904b73c892146227a893200fc19290c406895311123c1cc375b822c6",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "04_lift"
+    },
+    {
+      "file": "sprites/takeoff/left/05_climb.png",
+      "id": "takeoff/left/05_climb",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        280,
+        114,
+        1167,
+        895
+      ],
+      "anchor_candidate_px": [
+        724,
+        504
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "1c7c5888da383322a762652340ac4da1804afa7b424c86217430cc21d0c12f9b",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "direction": "left",
+      "stage": "05_climb"
+    },
+    {
+      "file": "sprites/takeoff/right/01_crouch.png",
+      "id": "takeoff/right/01_crouch",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        252,
+        254,
+        1188,
+        853
+      ],
+      "anchor_candidate_px": [
+        720,
+        838
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "7343ca66994c7fbce34e374e5cd555c790c47b510708020bfd47c631b50d9a57",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "01_crouch"
+    },
+    {
+      "file": "sprites/takeoff/right/02_open.png",
+      "id": "takeoff/right/02_open",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        262,
+        197,
+        1192,
+        878
+      ],
+      "anchor_candidate_px": [
+        727,
+        861
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "7193a0eec5749d09f049f97676bceb3007c2362d1fb990e78c97d04afba682ed",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "02_open"
+    },
+    {
+      "file": "sprites/takeoff/right/03_push.png",
+      "id": "takeoff/right/03_push",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        263,
+        130,
+        1154,
+        878
+      ],
+      "anchor_candidate_px": [
+        708,
+        859
+      ],
+      "anchor_type": "foot_grip",
+      "anchor_verified": false,
+      "sha256": "0a840782e4a88f88bb28d0454d358d3a288c615eca9c873398237a01b3a264b3",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "03_push"
+    },
+    {
+      "file": "sprites/takeoff/right/04_lift.png",
+      "id": "takeoff/right/04_lift",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        227,
+        119,
+        1192,
+        973
+      ],
+      "anchor_candidate_px": [
+        710,
+        546
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "43281fe3d1acad482a8a3d8aa24045d3f7d48c3de637072dcd76f5e795b9fd79",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "04_lift"
+    },
+    {
+      "file": "sprites/takeoff/right/05_climb.png",
+      "id": "takeoff/right/05_climb",
+      "category": "takeoff",
+      "provenance": "V9 individual generation conditioned on V7 or V9 perch",
+      "canvas_px": [
+        1448,
+        1086
+      ],
+      "alpha_bounds_px": [
+        318,
+        142,
+        1149,
+        872
+      ],
+      "anchor_candidate_px": [
+        734,
+        507
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "de11c42b6f8300876134a29454ddf3c960ee1a3f829b3000730000c6a0d54db0",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "direction": "right",
+      "stage": "05_climb"
+    },
+    {
+      "file": "sprites/flight/000/down.png",
+      "id": "flight/000/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        70,
+        58,
+        329,
+        242
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "738e58f0d117081e628c080c74c8423eb99ddcf364287a703077d2af3ac67688",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 0,
+      "flap_phase": "down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/000/level_down.png",
+      "id": "flight/000/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        45,
+        69,
+        354,
+        231
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "9fe53b92f5df89e85347503d1d1475d43ed66c3a07870921c518feda07671137",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 0,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/000/level_up.png",
+      "id": "flight/000/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        40,
+        69,
+        360,
+        231
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "856d6d9446434d9e27ec639c49b32939506f92e3a3db628f1aca8489bb22ed80",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 0,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/000/up.png",
+      "id": "flight/000/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        60,
+        67,
+        340,
+        232
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "3513a0d5dcd2c936db05a5eb1a520c3e906a1b47cbc1e47ed02a06457c551a4e",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 0,
+      "flap_phase": "up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/045/down.png",
+      "id": "flight/045/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        91,
+        54,
+        308,
+        246
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "5c56e4d58f1c903e712eb027f22d56918312bae5f47594616bed16b741b7c52a",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 45,
+      "flap_phase": "down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/045/level_down.png",
+      "id": "flight/045/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        63,
+        64,
+        336,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "9f06b64af82446bd8e79a856a5b292e3a9318602f757bdddbd3dd3ea7b89180a",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 45,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/045/level_up.png",
+      "id": "flight/045/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        59,
+        64,
+        340,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "b69d8ea339f73639f76309371b4f48e33bfeba068cd5e2466ccab5ed665ae987",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 45,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/045/up.png",
+      "id": "flight/045/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        82,
+        63,
+        317,
+        236
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "3522cab2205e10f7b8cca94f99c2d98b219f2e3dd4b2d7b58dac6bedb088547e",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 45,
+      "flap_phase": "up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/090/down.png",
+      "id": "flight/090/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        81,
+        58,
+        318,
+        242
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "74de25ccbdb6a1a7be2f6a75dc350c68f5dc93f1b41c4eb6dcd515d564ea4bab",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "flap_phase": "down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/090/level_down.png",
+      "id": "flight/090/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        81,
+        65,
+        318,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "c48d173d439560e41b88f1fc2676f65c214926b2a52ffaf090beb4032c11b6dd",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/090/level_up.png",
+      "id": "flight/090/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        76,
+        65,
+        324,
+        234
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "3c20aa61f23a8003beab2dfba758d07a5ce21c7cc6b0474e43d613a3c636dcea",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/090/up.png",
+      "id": "flight/090/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        85,
+        57,
+        315,
+        243
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "5782ef4bbecde92c5d451be7f37b7eb594ce1f9065f6e05e503ab45a265fc5d1",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 90,
+      "flap_phase": "up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/135/down.png",
+      "id": "flight/135/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        91,
+        51,
+        309,
+        248
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "f5db6aa9bae14a29514be02afd6182bb04cf69b05f91adc0e156c8166b5521b3",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 135,
+      "flap_phase": "down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/135/level_down.png",
+      "id": "flight/135/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        65,
+        60,
+        334,
+        240
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "aa3ba6f7e82b2cbd59ec1f30cc588b300861db8b9aacbc293eed7d118f0d4ec2",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 135,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/135/level_up.png",
+      "id": "flight/135/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        55,
+        60,
+        344,
+        239
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "d40c14f8c5aa048fb053042ed0a6fa60b34855e1569ffdc112e3442ccc22c20d",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 135,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/135/up.png",
+      "id": "flight/135/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        88,
+        49,
+        312,
+        250
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "87730ac357dad0c352474cc175ecb6ce0883d3ad2e863c47bc64d527af595666",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 135,
+      "flap_phase": "up",
+      "mirrored_from_v7": false
+    },
+    {
+      "file": "sprites/flight/225/down.png",
+      "id": "flight/225/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        91,
+        51,
+        309,
+        248
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "217b92caf4fe2629f8bedd5a5be81bef31a15c5084e06d922bc6c6a5df1ac96b",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 225,
+      "flap_phase": "down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/225/level_down.png",
+      "id": "flight/225/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        66,
+        60,
+        335,
+        240
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "47348558ed1ac5a54d399f260dfad50a1978af80db540995c16f2c6cfa05e1a2",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 225,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/225/level_up.png",
+      "id": "flight/225/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        56,
+        60,
+        345,
+        239
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "126d6c353bc0f2ee6b5b1d142d02aef4a74b62f6954192da0ff5ed5759a17a96",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 225,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/225/up.png",
+      "id": "flight/225/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        88,
+        49,
+        312,
+        250
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "31c9f3b012fbb93aca39b4f2a1e857317ca403ef6012fa9c09e19f446e50ef93",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 225,
+      "flap_phase": "up",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/270/down.png",
+      "id": "flight/270/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        82,
+        58,
+        319,
+        242
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "089fcc6ef9aae8533f104ec189a4d8f08e3f2be083d9d95b0cd6966d96ff8a9e",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "flap_phase": "down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/270/level_down.png",
+      "id": "flight/270/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        82,
+        65,
+        319,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "269f53ef929495f24b17345cac0b25575f91b1bf3a815d4463a3284f89e0d142",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/270/level_up.png",
+      "id": "flight/270/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        76,
+        65,
+        324,
+        234
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "a5b7d87adc004ad5deed4ce87af64c02263582aa1470fc8ef76acd5d371b771e",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/270/up.png",
+      "id": "flight/270/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        85,
+        57,
+        315,
+        243
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "4475f1db778a7488efd9074535ba837b3297821017ee7d3bf05655e46d985c52",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 270,
+      "flap_phase": "up",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/315/down.png",
+      "id": "flight/315/down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        92,
+        54,
+        309,
+        246
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "aa9f09e61608c12854af5a5c133b51c32f5225cca8002a50a152ddda64c385ab",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 315,
+      "flap_phase": "down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/315/level_down.png",
+      "id": "flight/315/level_down",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        64,
+        64,
+        337,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "48658ddcfeb4bef2ddd1d72ff61bdb29439a2c0e6598a46d4cb2cc80f9bb6f2b",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 315,
+      "flap_phase": "level_down",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/315/level_up.png",
+      "id": "flight/315/level_up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        60,
+        64,
+        341,
+        235
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "5d297b0afd583ec10e40ad4b226c123a5011a502a6aa351c74e36be3478ce9fd",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 315,
+      "flap_phase": "level_up",
+      "mirrored_from_v7": true
+    },
+    {
+      "file": "sprites/flight/315/up.png",
+      "id": "flight/315/up",
+      "category": "flight",
+      "provenance": "V7 original PNG, unchanged",
+      "canvas_px": [
+        400,
+        300
+      ],
+      "alpha_bounds_px": [
+        83,
+        63,
+        318,
+        236
+      ],
+      "anchor_candidate_px": [
+        200,
+        150
+      ],
+      "anchor_type": "torso_center",
+      "anchor_verified": false,
+      "sha256": "fb55047bd5307d007ab1588432d5ba7383aaecf824edfc5fae23a720e47da89f",
+      "qa_status": "visual_candidate",
+      "yaw_deg": 315,
+      "flap_phase": "up",
+      "mirrored_from_v7": true
+    }
+  ],
+  "sequences": {
+    "flight_000": {
+      "frames": [
+        {
+          "file": "sprites/flight/000/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/000/up"
+        },
+        {
+          "file": "sprites/flight/000/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/000/level_down"
+        },
+        {
+          "file": "sprites/flight/000/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/000/down"
+        },
+        {
+          "file": "sprites/flight/000/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/000/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_045": {
+      "frames": [
+        {
+          "file": "sprites/flight/045/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/045/up"
+        },
+        {
+          "file": "sprites/flight/045/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/045/level_down"
+        },
+        {
+          "file": "sprites/flight/045/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/045/down"
+        },
+        {
+          "file": "sprites/flight/045/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/045/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_090": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/up"
+        },
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/level_down"
+        },
+        {
+          "file": "sprites/flight/090/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/down"
+        },
+        {
+          "file": "sprites/flight/090/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_135": {
+      "frames": [
+        {
+          "file": "sprites/flight/135/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/135/up"
+        },
+        {
+          "file": "sprites/flight/135/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/135/level_down"
+        },
+        {
+          "file": "sprites/flight/135/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/135/down"
+        },
+        {
+          "file": "sprites/flight/135/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/135/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_180": {
+      "frames": [
+        {
+          "file": "sprites/flight/180/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/rear_up"
+        },
+        {
+          "file": "sprites/flight/180/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/rear_level"
+        },
+        {
+          "file": "sprites/flight/180/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/rear_down"
+        },
+        {
+          "file": "sprites/flight/180/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/rear_recovery"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_225": {
+      "frames": [
+        {
+          "file": "sprites/flight/225/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/225/up"
+        },
+        {
+          "file": "sprites/flight/225/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/225/level_down"
+        },
+        {
+          "file": "sprites/flight/225/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/225/down"
+        },
+        {
+          "file": "sprites/flight/225/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/225/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_270": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/up"
+        },
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/level_down"
+        },
+        {
+          "file": "sprites/flight/270/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/down"
+        },
+        {
+          "file": "sprites/flight/270/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "flight_315": {
+      "frames": [
+        {
+          "file": "sprites/flight/315/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/315/up"
+        },
+        {
+          "file": "sprites/flight/315/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/315/level_down"
+        },
+        {
+          "file": "sprites/flight/315/down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/315/down"
+        },
+        {
+          "file": "sprites/flight/315/level_up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/315/level_up"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "perch_full_rotation": {
+      "frames": [
+        {
+          "file": "sprites/perch/front.png",
+          "duration_ms": 160,
+          "frame_id": "perch/front"
+        },
+        {
+          "file": "sprites/perch/front_right.png",
+          "duration_ms": 160,
+          "frame_id": "perch/front_right"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 160,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/perch/rear_right.png",
+          "duration_ms": 160,
+          "frame_id": "perch/rear_right"
+        },
+        {
+          "file": "sprites/perch/rear.png",
+          "duration_ms": 160,
+          "frame_id": "perch/rear"
+        },
+        {
+          "file": "sprites/perch/rear_left.png",
+          "duration_ms": 160,
+          "frame_id": "perch/rear_left"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 160,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/perch/front_left.png",
+          "duration_ms": 160,
+          "frame_id": "perch/front_left"
+        }
+      ],
+      "loop": true,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "perch_right_to_left_front": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/perch/front_right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front_right"
+        },
+        {
+          "file": "sprites/perch/front.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front"
+        },
+        {
+          "file": "sprites/perch/front_left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front_left"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_front_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/up"
+        },
+        {
+          "file": "sprites/flight/045/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/up"
+        },
+        {
+          "file": "sprites/flight/000/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/up"
+        },
+        {
+          "file": "sprites/flight/315/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/up"
+        },
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_front_level_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_down"
+        },
+        {
+          "file": "sprites/flight/045/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/level_down"
+        },
+        {
+          "file": "sprites/flight/000/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/level_down"
+        },
+        {
+          "file": "sprites/flight/315/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/level_down"
+        },
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_front_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/down"
+        },
+        {
+          "file": "sprites/flight/045/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/down"
+        },
+        {
+          "file": "sprites/flight/000/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/down"
+        },
+        {
+          "file": "sprites/flight/315/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/down"
+        },
+        {
+          "file": "sprites/flight/270/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_front_level_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_up"
+        },
+        {
+          "file": "sprites/flight/045/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/level_up"
+        },
+        {
+          "file": "sprites/flight/000/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/level_up"
+        },
+        {
+          "file": "sprites/flight/315/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/level_up"
+        },
+        {
+          "file": "sprites/flight/270/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "perch_left_to_right_front": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/perch/front_left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front_left"
+        },
+        {
+          "file": "sprites/perch/front.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front"
+        },
+        {
+          "file": "sprites/perch/front_right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/front_right"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_front_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/up"
+        },
+        {
+          "file": "sprites/flight/315/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/up"
+        },
+        {
+          "file": "sprites/flight/000/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/up"
+        },
+        {
+          "file": "sprites/flight/045/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/up"
+        },
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_front_level_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_down"
+        },
+        {
+          "file": "sprites/flight/315/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/level_down"
+        },
+        {
+          "file": "sprites/flight/000/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/level_down"
+        },
+        {
+          "file": "sprites/flight/045/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/level_down"
+        },
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_front_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/down"
+        },
+        {
+          "file": "sprites/flight/315/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/down"
+        },
+        {
+          "file": "sprites/flight/000/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/down"
+        },
+        {
+          "file": "sprites/flight/045/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/down"
+        },
+        {
+          "file": "sprites/flight/090/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_front_level_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_up"
+        },
+        {
+          "file": "sprites/flight/315/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/315/level_up"
+        },
+        {
+          "file": "sprites/flight/000/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/000/level_up"
+        },
+        {
+          "file": "sprites/flight/045/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/045/level_up"
+        },
+        {
+          "file": "sprites/flight/090/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "perch_right_to_left_rear": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/perch/rear_right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear_right"
+        },
+        {
+          "file": "sprites/perch/rear.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear"
+        },
+        {
+          "file": "sprites/perch/rear_left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear_left"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_rear_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/up"
+        },
+        {
+          "file": "sprites/flight/135/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/up"
+        },
+        {
+          "file": "sprites/flight/180/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_up"
+        },
+        {
+          "file": "sprites/flight/225/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/up"
+        },
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_rear_level_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_down"
+        },
+        {
+          "file": "sprites/flight/135/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/level_down"
+        },
+        {
+          "file": "sprites/flight/180/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_level"
+        },
+        {
+          "file": "sprites/flight/225/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/level_down"
+        },
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_rear_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/down"
+        },
+        {
+          "file": "sprites/flight/135/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/down"
+        },
+        {
+          "file": "sprites/flight/180/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_down"
+        },
+        {
+          "file": "sprites/flight/225/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/down"
+        },
+        {
+          "file": "sprites/flight/270/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_right_to_left_rear_level_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_up"
+        },
+        {
+          "file": "sprites/flight/135/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/level_up"
+        },
+        {
+          "file": "sprites/flight/180/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_recovery"
+        },
+        {
+          "file": "sprites/flight/225/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/level_up"
+        },
+        {
+          "file": "sprites/flight/270/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "perch_left_to_right_rear": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/perch/rear_left.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear_left"
+        },
+        {
+          "file": "sprites/perch/rear.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear"
+        },
+        {
+          "file": "sprites/perch/rear_right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/rear_right"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 150,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_rear_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/up"
+        },
+        {
+          "file": "sprites/flight/225/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/up"
+        },
+        {
+          "file": "sprites/flight/180/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_up"
+        },
+        {
+          "file": "sprites/flight/135/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/up"
+        },
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_rear_level_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_down"
+        },
+        {
+          "file": "sprites/flight/225/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/level_down"
+        },
+        {
+          "file": "sprites/flight/180/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_level"
+        },
+        {
+          "file": "sprites/flight/135/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/level_down"
+        },
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_rear_down": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/down"
+        },
+        {
+          "file": "sprites/flight/225/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/down"
+        },
+        {
+          "file": "sprites/flight/180/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_down"
+        },
+        {
+          "file": "sprites/flight/135/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/down"
+        },
+        {
+          "file": "sprites/flight/090/down.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "air_left_to_right_rear_level_up": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/270/level_up"
+        },
+        {
+          "file": "sprites/flight/225/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/225/level_up"
+        },
+        {
+          "file": "sprites/flight/180/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/rear_recovery"
+        },
+        {
+          "file": "sprites/flight/135/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/135/level_up"
+        },
+        {
+          "file": "sprites/flight/090/level_up.png",
+          "duration_ms": 100,
+          "frame_id": "flight/090/level_up"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "takeoff_right": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 220,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/takeoff/right/01_crouch.png",
+          "duration_ms": 130,
+          "frame_id": "takeoff/right/01_crouch"
+        },
+        {
+          "file": "sprites/takeoff/right/02_open.png",
+          "duration_ms": 110,
+          "frame_id": "takeoff/right/02_open"
+        },
+        {
+          "file": "sprites/takeoff/right/03_push.png",
+          "duration_ms": 90,
+          "frame_id": "takeoff/right/03_push"
+        },
+        {
+          "file": "sprites/takeoff/right/04_lift.png",
+          "duration_ms": 90,
+          "frame_id": "takeoff/right/04_lift"
+        },
+        {
+          "file": "sprites/takeoff/right/05_climb.png",
+          "duration_ms": 110,
+          "frame_id": "takeoff/right/05_climb"
+        },
+        {
+          "file": "sprites/flight/090/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "landing_right": {
+      "frames": [
+        {
+          "file": "sprites/flight/090/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/090/up"
+        },
+        {
+          "file": "sprites/landing/right/01_approach.png",
+          "duration_ms": 110,
+          "frame_id": "landing/right/01_approach"
+        },
+        {
+          "file": "sprites/landing/right/02_brake.png",
+          "duration_ms": 110,
+          "frame_id": "landing/right/02_brake"
+        },
+        {
+          "file": "sprites/landing/right/03_reach.png",
+          "duration_ms": 100,
+          "frame_id": "landing/right/03_reach"
+        },
+        {
+          "file": "sprites/landing/right/04_contact.png",
+          "duration_ms": 110,
+          "frame_id": "landing/right/04_contact"
+        },
+        {
+          "file": "sprites/landing/right/05_settle.png",
+          "duration_ms": 130,
+          "frame_id": "landing/right/05_settle"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 240,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "head_look_right": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 250,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/look/right_body_front_head.png",
+          "duration_ms": 260,
+          "frame_id": "look/right_body_front_head"
+        },
+        {
+          "file": "sprites/look/right_body_left_head.png",
+          "duration_ms": 400,
+          "frame_id": "look/right_body_left_head"
+        },
+        {
+          "file": "sprites/look/right_body_front_head.png",
+          "duration_ms": 260,
+          "frame_id": "look/right_body_front_head"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 250,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "right_blink": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 240,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/look/right_blink.png",
+          "duration_ms": 130,
+          "frame_id": "look/right_blink"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 240,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "right_chirp": {
+      "frames": [
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 240,
+          "frame_id": "perch/right"
+        },
+        {
+          "file": "sprites/look/right_chirp.png",
+          "duration_ms": 130,
+          "frame_id": "look/right_chirp"
+        },
+        {
+          "file": "sprites/perch/right.png",
+          "duration_ms": 240,
+          "frame_id": "perch/right"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "takeoff_left": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 220,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/takeoff/left/01_crouch.png",
+          "duration_ms": 130,
+          "frame_id": "takeoff/left/01_crouch"
+        },
+        {
+          "file": "sprites/takeoff/left/02_open.png",
+          "duration_ms": 110,
+          "frame_id": "takeoff/left/02_open"
+        },
+        {
+          "file": "sprites/takeoff/left/03_push.png",
+          "duration_ms": 90,
+          "frame_id": "takeoff/left/03_push"
+        },
+        {
+          "file": "sprites/takeoff/left/04_lift.png",
+          "duration_ms": 90,
+          "frame_id": "takeoff/left/04_lift"
+        },
+        {
+          "file": "sprites/takeoff/left/05_climb.png",
+          "duration_ms": 110,
+          "frame_id": "takeoff/left/05_climb"
+        },
+        {
+          "file": "sprites/flight/270/level_down.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/level_down"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "landing_left": {
+      "frames": [
+        {
+          "file": "sprites/flight/270/up.png",
+          "duration_ms": 85,
+          "frame_id": "flight/270/up"
+        },
+        {
+          "file": "sprites/landing/left/01_approach.png",
+          "duration_ms": 110,
+          "frame_id": "landing/left/01_approach"
+        },
+        {
+          "file": "sprites/landing/left/02_brake.png",
+          "duration_ms": 110,
+          "frame_id": "landing/left/02_brake"
+        },
+        {
+          "file": "sprites/landing/left/03_reach.png",
+          "duration_ms": 100,
+          "frame_id": "landing/left/03_reach"
+        },
+        {
+          "file": "sprites/landing/left/04_contact.png",
+          "duration_ms": 110,
+          "frame_id": "landing/left/04_contact"
+        },
+        {
+          "file": "sprites/landing/left/05_settle.png",
+          "duration_ms": 130,
+          "frame_id": "landing/left/05_settle"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 240,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "head_look_left": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 250,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/look/left_body_front_head.png",
+          "duration_ms": 260,
+          "frame_id": "look/left_body_front_head"
+        },
+        {
+          "file": "sprites/look/left_body_right_head.png",
+          "duration_ms": 400,
+          "frame_id": "look/left_body_right_head"
+        },
+        {
+          "file": "sprites/look/left_body_front_head.png",
+          "duration_ms": 260,
+          "frame_id": "look/left_body_front_head"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 250,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "left_blink": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 240,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/look/left_blink.png",
+          "duration_ms": 130,
+          "frame_id": "look/left_blink"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 240,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    },
+    "left_chirp": {
+      "frames": [
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 240,
+          "frame_id": "perch/left"
+        },
+        {
+          "file": "sprites/look/left_chirp.png",
+          "duration_ms": 130,
+          "frame_id": "look/left_chirp"
+        },
+        {
+          "file": "sprites/perch/left.png",
+          "duration_ms": 240,
+          "frame_id": "perch/left"
+        }
+      ],
+      "loop": false,
+      "missing": [],
+      "withheld": [],
+      "ready_for_visual_preview": true,
+      "calibration_required": true
+    }
+  },
+  "air_turn_algorithm": {
+    "right_to_left_front": [
+      90,
+      45,
+      0,
+      315,
+      270
+    ],
+    "left_to_right_front": [
+      270,
+      315,
+      0,
+      45,
+      90
+    ],
+    "right_to_left_rear": [
+      90,
+      135,
+      180,
+      225,
+      270
+    ],
+    "left_to_right_rear": [
+      270,
+      225,
+      180,
+      135,
+      90
+    ],
+    "phase_order": [
+      "up",
+      "level_down",
+      "down",
+      "level_up"
+    ],
+    "note": "Sequences at fixed phase are direction QA samples, not finished animated turns. Game should vary flap phase independently of yaw."
+  }
+}
