@@ -1,3 +1,5 @@
+import UNIT_WORDS from '../../data/units.json';
+
 /** Formats a number with thousands separators. Fewer decimals for large values. */
 export const fmt = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : 0 });
 
@@ -43,24 +45,20 @@ const WORD_MULT: Record<string, number> = {
   tril: 1e12,
 };
 
-/** Words for a unit a player might type back, beyond the abbreviation shown on screen. */
-const UNIT_WORDS: Record<string, string[]> = {
-  km: ['km', 'kilometer', 'kilometers', 'kilometre', 'kilometres'],
-  m: ['m', 'meter', 'meters', 'metre', 'metres'],
-  mi: ['mi', 'mile', 'miles'],
-  ft: ['ft', 'foot', 'feet'],
-  years: ['years', 'year', 'yr', 'yrs'],
-  seconds: ['seconds', 'second', 'sec', 'secs'],
-};
-
-/** Every spelling a player might append for `unit` ("828m", "50 states"), longest first so a longer one wins. */
+/**
+ * Every spelling a player might append for `unit` ("828m", "50 states"), longest first so a longer one
+ * wins. Known units and their synonyms (data/units.json) come from data/canon/unit.csv, the single place
+ * that list is authored -- see scripts/pipeline/build/export-units.ts. A unit with no entry there (a
+ * question's own count noun, e.g. "states") falls back to accepting just its own exact word back.
+ */
 function unitSpellings(unit?: string): string[] {
   if (!unit) return [];
+  const table: Record<string, string[]> = UNIT_WORDS;
   const key = unit.toLowerCase();
   const base = key.split('/')[0] ?? key;
-  const words = UNIT_WORDS[base] ?? (base === key ? [key] : []);
-  const all = key === base ? words : [...words, key];
-  return [...all].sort((a, b) => b.length - a.length);
+  const direct = table[key] ?? [key];
+  const baseWords = key !== base ? (table[base] ?? []) : [];
+  return [...new Set([...direct, ...baseWords])].sort((a, b) => b.length - a.length);
 }
 
 /**
@@ -73,7 +71,8 @@ function collidingSuffix(unit?: string): string | null {
   return base && base in LETTER_MULT ? base : null;
 }
 
-const NUMBER = /^(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(k|m|b|t|thousand|million|mil|billion|bil|trillion|tril)?$/;
+const NUMBER =
+  /^(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(k|m|b|t|thousand|million|mil|billion|bil|trillion|tril)?$/;
 const SCIENTIFIC = /^\d*\.?\d+e[+-]?\d+$/;
 
 function parseNumberAndSuffix(t: string, blocked: string | null): number | null {

@@ -33,7 +33,7 @@ const source = {
 
 function tablesWithOneFact(): CanonTables {
   const t = emptyTables();
-  t.units = [{ code: 'm', dimension: 'length', canonical: 'm', factor: 1, offset: 0 }];
+  t.units = [{ code: 'm', dimension: 'length', canonical: 'm', factor: 1, offset: 0, synonyms: [] }];
   t.measures = [{ id: 'height', name: 'height', dimension: 'length', canonicalUnit: 'm' }];
   t.entities = [{ id: 'burj-khalifa', kind: 'building', label: 'Burj Khalifa', extIds: [] }];
   t.sources = [{ ...source }];
@@ -98,7 +98,7 @@ describe('checkCanon', () => {
 
   it('flags a unit that does not match the measure dimension', () => {
     const t = tablesWithOneFact();
-    t.units.push({ code: 'kg', dimension: 'mass', canonical: 'kg', factor: 1, offset: 0 });
+    t.units.push({ code: 'kg', dimension: 'mass', canonical: 'kg', factor: 1, offset: 0, synonyms: [] });
     t.observations[0] = { ...t.observations[0]!, unitAsStated: 'kg' };
     expect(checkCanon(t).join('\n')).toMatch(/does not match measure height/);
   });

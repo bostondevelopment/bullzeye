@@ -59,6 +59,8 @@ export const UnitSchema = z.object({
   canonical: z.string().min(1),
   factor: z.number().positive().finite(),
   offset: z.number().finite(),
+  /** Other words a player might type for this unit, e.g. "kilometers", "kilometre" for "km". */
+  synonyms: z.array(z.string().min(1)).default([]),
 });
 
 export const SourceKindSchema = z.enum([

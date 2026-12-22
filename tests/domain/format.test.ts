@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import questions from '../../data/questions.json';
+import { QuestionBankSchema } from '../../src/contracts/banks';
 import { edge, fmt, parseNum, tickLabel, words } from '../../src/domain/format';
 
 describe('parseNum', () => {
@@ -69,6 +71,26 @@ describe('parseNum', () => {
     // off a meters question, the letter still means x1,000,000 as before
     expect(parseNum('5m')).toBe(5e6);
     expect(parseNum('5m', 'count')).toBe(5e6);
+  });
+
+  describe('every unit the shipped bank actually uses', () => {
+    const bank = QuestionBankSchema.parse(questions);
+    const units = new Set<string>();
+    for (const q of bank.questions) {
+      units.add(q.presentations.metric.unit);
+      if (q.presentations.us) units.add(q.presentations.us.unit);
+    }
+    // A canary: if this ever shrinks to zero, the bank changed shape and the loop below is testing nothing.
+    it('found at least one unit to check', () => expect(units.size).toBeGreaterThan(0));
+
+    it.each([...units].sort())('%s: a plain number is unaffected by the unit', (unit) => {
+      expect(parseNum('42', unit)).toBe(42);
+    });
+
+    it.each([...units].sort())('%s: typing the unit back does not corrupt the value', (unit) => {
+      expect(parseNum(`42${unit}`, unit)).toBe(42);
+      expect(parseNum(`42 ${unit}`, unit)).toBe(42);
+    });
   });
 });
 

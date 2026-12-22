@@ -130,6 +130,10 @@ export async function loadCanon(dir: string): Promise<CanonTables> {
       canonical: row.canonical,
       factor: Number(row.factor),
       offset: Number(row.offset || 0),
+      synonyms: (row.synonyms ?? '')
+        .split(';')
+        .map((s) => s.trim())
+        .filter((s) => s !== ''),
     });
     if (!parsed.success) throw new Error(`${CANON_FILES.units} row ${i + 2}: ${parsed.error.issues[0]?.message}`);
     return parsed.data;
@@ -158,7 +162,7 @@ export async function saveCanon(dir: string, t: CanonTables): Promise<void> {
   await writeFile(
     p('units'),
     toCsv(
-      ['code', 'dimension', 'canonical', 'factor', 'offset'],
+      ['code', 'dimension', 'canonical', 'factor', 'offset', 'synonyms'],
       [...t.units]
         .sort((a, b) => a.code.localeCompare(b.code))
         .map((u) => ({
@@ -167,6 +171,7 @@ export async function saveCanon(dir: string, t: CanonTables): Promise<void> {
           canonical: u.canonical,
           factor: String(u.factor),
           offset: String(u.offset),
+          synonyms: u.synonyms.join(';'),
         })),
     ),
     'utf8',
