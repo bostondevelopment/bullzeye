@@ -27,9 +27,32 @@ async function openWithBird(page: Page, query = ''): Promise<void> {
  * known scale about a known centre, so the topmost point of that circle can be computed rather
  * than eyeballed. This is the point the bird's toes are supposed to be on.
  */
-async function boardTop(page: Page): Promise<{ cx: number; rimTop: number }> {
+/**
+ * Readings that survive the scene being rebuilt.
+ *
+ * Changing the window size tears the scene's <image> elements down and builds them again, so a
+ * reading taken in that gap finds nothing at all and throws on a null element -- about one run
+ * in fifty, which is what was left of this file's flakiness once the bird itself was stilled.
+ * These two return null while the scene is in pieces, and `settled` waits for it to be whole.
+ */
+async function settled<T>(read: () => Promise<T | null>): Promise<T> {
+  let last: T | null = null;
+  await expect
+    .poll(
+      async () => {
+        last = await read();
+        return last !== null;
+      },
+      { timeout: 5_000 },
+    )
+    .toBe(true);
+  return last as T;
+}
+
+async function boardTop(page: Page): Promise<{ cx: number; rimTop: number } | null> {
   return page.evaluate(() => {
-    const board = document.querySelector('[data-layer="board"] image') as SVGImageElement;
+    const board = document.querySelector('[data-layer="board"] image') as SVGImageElement | null;
+    if (!board) return null;
     const t = board.parentElement?.getAttribute('transform') ?? '';
     const [cx, cy] = (/translate\(([-\d.]+) ([-\d.]+)\)/.exec(t) ?? []).slice(1).map(Number) as [number, number];
     const k = Number(/scale\(([-\d.]+)\)/.exec(t)?.[1] ?? 1);
@@ -65,7 +88,7 @@ test.describe('it stands on the target', () => {
     await openWithBird(page);
     await expect(birdImage(page)).toBeVisible();
 
-    const { cx, rimTop } = await boardTop(page);
+    const { cx, rimTop } = await settled(() => boardTop(page));
     const m = await page.evaluate(() => {
       const img = document.querySelector('[data-bird="v9"] image') as SVGImageElement;
       return {
@@ -109,12 +132,28 @@ test.describe('it stands on the target', () => {
   });
 
   test('stays on the target when the window changes size', async ({ page }) => {
+    /*
+     * Still the bird before measuring it.
+     *
+     * This asks a question about layout -- does the bird follow the target or the window -- but
+     * it was answering it with a live bird. Between the two readings the bird looks about, and
+     * each pose is its own sprite with its own width: measured over nine seconds with no resize
+     * at all, the width wandered by 6.09 where this test allows less than 1, and the pose changed
+     * three times. It passed whenever both readings happened to land on the same sprite at the
+     * same point in its breathing, which is most of the time, and failed otherwise.
+     *
+     * Reduced motion is the app's own way of holding the bird still -- it stops animating after a
+     * frame or two -- and the layout it is perched by is the same either way. Under it the two
+     * readings agree exactly.
+     */
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await openWithBird(page);
     await expect(birdImage(page)).toBeVisible();
     const read = () =>
       page.evaluate(() => {
-        const img = document.querySelector('[data-bird="v9"] image') as SVGImageElement;
-        const board = document.querySelector('[data-layer="board"] image') as SVGImageElement;
+        const img = document.querySelector('[data-bird="v9"] image') as SVGImageElement | null;
+        const board = document.querySelector('[data-layer="board"] image') as SVGImageElement | null;
+        if (!img || !board) return null;
         const t = board.parentElement?.getAttribute('transform') ?? '';
         return {
           offset:
@@ -125,12 +164,12 @@ test.describe('it stands on the target', () => {
         };
       });
 
-    const before = await read();
-    const topBefore = await boardTop(page);
+    const before = await settled(read);
+    const topBefore = await settled(() => boardTop(page));
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(birdImage(page)).toBeVisible();
-    const after = await read();
-    const topAfter = await boardTop(page);
+    const after = await settled(read);
+    const topAfter = await settled(() => boardTop(page));
     expect(Math.abs(topAfter.rimTop - topBefore.rimTop)).toBeLessThan(0.01);
 
     // it tracks the target rather than the viewport, and never rescales
