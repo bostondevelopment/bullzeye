@@ -1,7 +1,7 @@
 import type { Reaction } from '../../domain/placement';
 import { clamp, D2R, easeInOut, easeOut, lerp, type Point } from './math';
 import type { Pose } from './rig';
-import type { RigData } from './rigData';
+import { RIG, type RigData } from './rigData';
 
 /** What the timeline knows at one moment. Times are in ms; the `since` values are -1 until they start. */
 export interface Moment {
@@ -19,20 +19,105 @@ export interface Moment {
   reduced: boolean;
 }
 
+/*
+ * Anatomy. Bully stands three-quarters on, facing the target, so his right arm is the near one and draws the string,
+ * and his left arm is the far one and holds the bow. Everything below is in character space at normal size (the
+ * rig's local units), and goes through `at` to reach the stage, so the same poses work at any character scale and
+ * wherever the scene puts him.
+ */
+const NEAR: Point = { x: RIG.markers.shoulderDraw?.[0] ?? 42, y: RIG.markers.shoulderDraw?.[1] ?? 135 };
+const FAR: Point = { x: RIG.markers.shoulderBow?.[0] ?? 98, y: RIG.markers.shoulderBow?.[1] ?? 134 };
+const ARM = RIG.bones.upper + RIG.bones.fore;
+/** The shoulders and arm length the poses are built around, for checks. */
+export const ANATOMY = { near: NEAR, far: FAR, arm: ARM };
+
+/** Full draw: the bow arm reaches this far toward the target, a little above the arrow line, with a soft elbow. */
+const EXTENDED = ARM - 2.5;
+const ARM_LIFT = -8 * D2R;
+/** At the start of the draw the bow is held close, so the drawing hand can reach the string. */
+const CLOSE = 21;
+/**
+ * Before the draw the bow is held low, the arrow pointing at the ground ahead, the way archers nock and set up; it rises
+ * to the aim as it goes out. Low and close keeps the bow's top limb clear of his muzzle.
+ */
+const LOW = 30;
+/** The drawing hand sits this far behind the nock, so its hooked fingers are on the string. */
+const FINGERS = 9;
+
+const polar = (from: Point, r: number, a: number): Point => ({
+  x: from.x + r * Math.cos(a),
+  y: from.y + r * Math.sin(a),
+});
+const mix = (a: Point, b: Point, u: number): Point => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) });
+
+interface Hold {
+  /** The near (drawing) paw, and which way its elbow bends. */
+  hand: Point;
+  bend: number;
+  paw: string;
+  /** Turns the paw toward this stage angle instead of along the forearm: [how far 0..1, degrees]. */
+  wrist?: [number, number];
+  /** The bow, held at its riser by the far paw. */
+  bow: Point;
+  bowRot: number;
+}
+
+/**
+ * Bow lowered at his far side from a loose arm, held out from the hip so its whole curve still reads past his body, the
+ * top tipped a little away from his head.
+ */
+const BOW_DOWN = { bow: { x: 131, y: 173 }, bowRot: 6 };
+
+/** When each reaction's arms start to move after the impact, and for how long (ms). Bigger feelings start sooner. */
+const SETTLE: Record<Reaction, [number, number]> = {
+  bull: [50, 300],
+  inner: [70, 300],
+  strong: [90, 340],
+  outer: [100, 380],
+  edge: [120, 460],
+  miss: [90, 420],
+};
+
+/**
+ * When the drawing arm goes back under his head in each reaction, in ms after the impact: a short fade at a moment the
+ * arm is clear of his head, so nothing visibly changes. In the facepalm the arm never clears it (the hand travels up
+ * across his face), so the fade is longer and comes as the hand rises.
+ */
+const NEAR_BACK: Record<Reaction, [number, number]> = {
+  bull: [150, 175],
+  inner: [215, 240],
+  strong: [245, 270],
+  outer: [265, 290],
+  edge: [305, 330],
+  miss: [170, 320],
+};
+
+/** Each reaction's arms, once it has played out. */
+const HOLDS: Record<Reaction, Hold> = {
+  // free fist up and out behind his head, clear of the face; bow kept low and outward
+  bull: { hand: { x: 17, y: 88 }, bend: -1, paw: 'grip', bow: { x: 139, y: 166 }, bowRot: -6 },
+  // a fist pump down at the belt
+  inner: { hand: { x: 60, y: 166 }, bend: 1, paw: 'grip', ...BOW_DOWN },
+  // hand resting on the belt, pleased
+  strong: { hand: { x: 63, y: 174 }, bend: 1, paw: 'relaxed', ...BOW_DOWN },
+  // arm relaxed at his side
+  outer: { hand: { x: 52, y: 187 }, bend: 1, paw: 'relaxed', ...BOW_DOWN },
+  // limp arm, bow sagging further out
+  edge: { hand: { x: 47, y: 189 }, bend: 1, paw: 'relaxed', bow: { x: 127, y: 181 }, bowRot: 1 },
+  // palm over the eyes: the elbow comes up under the chin, only the hand and the end of the forearm cross the face
+  miss: { hand: { x: 74, y: 99 }, bend: 1, paw: 'flat', wrist: [1, -62], bow: { x: 128, y: 179 }, bowRot: 2 },
+};
+
 interface Acting {
   eye: string;
   brow: string;
   mouth: string;
-  paw: string;
   hop: number;
   head: number;
   tail: number;
   sweat: number;
   drop: number;
   lean: number;
-  bow: Point | null;
-  bowRot: number;
-  hand: Point | null;
   extras: Pose['face']['extras'];
 }
 
@@ -40,67 +125,65 @@ const REST: Acting = {
   eye: 'open',
   brow: 'none',
   mouth: 'flat',
-  paw: 'relaxed',
   hop: 0,
   head: 0,
   tail: 0,
   sweat: 0,
   drop: 0,
   lean: 0,
-  bow: null,
-  bowRot: 0,
-  hand: null,
   extras: {},
 };
 
-/** Where the bow hand sits while aiming, for the character at its normal size. */
-const GRIP = { x: 154, y: 160 };
-const FEET_STAGE = { x: 100, y: 298 };
+const FEET_STAGE = { x: RIG.origin[0] + 70, y: RIG.origin[1] + 248 };
+const NO_WRIST = { lock: 0, angle: 0 };
 
 /** Maps the timeline onto poses for a character drawn `k` times its normal size. */
-export function createPoser(m: RigData, k: number) {
-  /** A point authored for the normal size, in the current layout. */
-  const at = (x: number, y: number): Point => ({
-    x: FEET_STAGE.x + k * (x - FEET_STAGE.x),
-    y: FEET_STAGE.y + k * (y - FEET_STAGE.y),
+export function createPoser(_m: RigData, k: number) {
+  const [ox, oy] = RIG.origin;
+  /** A point in character space, at normal size, on the stage at this size. */
+  const at = (p: Point): Point => ({
+    x: FEET_STAGE.x + k * (p.x + ox - FEET_STAGE.x),
+    y: FEET_STAGE.y + k * (p.y + oy - FEET_STAGE.y),
   });
-  const grip = at(GRIP.x, GRIP.y);
+  const back = (p: Point): Point => ({
+    x: (p.x - FEET_STAGE.x) / k + FEET_STAGE.x - ox,
+    y: (p.y - FEET_STAGE.y) / k + FEET_STAGE.y - oy,
+  });
+  const { nockRest, drawPx } = RIG.bow;
+
+  /** Where the bow hand holds the riser, on the stage: close at the start of the draw, out at full draw. */
+  function gripAt(aim: number, draw = 1): Point {
+    const d = clamp(draw);
+    const out = 1 - (1 - d) ** 2; // the push is quick at first, so the bow clears his face early
+    return at(polar(FAR, lerp(CLOSE, EXTENDED, out), aim + ARM_LIFT + LOW * D2R * (1 - d) ** 1.5));
+  }
+  /** The bow's rotation in the stage for a draw: low before, on the aim at full draw. */
+  const bowRotAt = (aimDeg: number, draw: number) => aimDeg + LOW * (1 - clamp(draw)) ** 1.5;
+  const grip = gripAt(0);
+
+  /** The drawing hand on the string, for a bow posed at `bow` (stage) with rotation `rot` and draw `d`. */
+  const onString = (bow: Point, rot: number, d: number): Point => {
+    const nx = (nockRest - drawPx * d - FINGERS) * k;
+    return { x: bow.x + nx * Math.cos(rot * D2R), y: bow.y + nx * Math.sin(rot * D2R) };
+  };
 
   function react(c: Moment): Acting {
     const s = c.sinceImpact;
     const first = s < 130; // a wide-eyed beat before the real reaction
-    const to = (from: Point, x: number, y: number, r: number): Point => {
-      const p = at(x, y);
-      return { x: lerp(from.x, p.x, r), y: lerp(from.y, p.y, r) };
-    };
     const fade = (from: number, full: number, out?: number) =>
       clamp((s - from) / (full - from)) * (out === undefined ? 1 : 1 - clamp((s - out) / 350));
     const bounce = (height: number, speed: number, decay: number) => {
       const j = Math.max(0, s - 100);
       return height * Math.abs(Math.sin(j / speed)) * Math.exp(-j / decay);
     };
-    /** Bow and drawing hand travel from the shot to these reaction points. */
-    const move = (delay: number, time: number, bow: [number, number], rot: number, hand: [number, number]) => {
-      const r = easeOut(clamp((s - delay) / time));
-      return {
-        r,
-        bow: to(grip, bow[0], bow[1], r),
-        bowRot: lerp(c.aim / D2R, rot, r),
-        hand: to(c.nock, hand[0], hand[1], r),
-      };
-    };
     const beat = (eye: string, mouth: string, brow = 'none') =>
       first ? { eye: 'wide', brow: 'none', mouth: 'o' } : { eye, brow, mouth };
-
-    let a: Acting;
+    const r = settle(c);
     switch (c.reaction) {
-      case 'bull': {
-        const { r, ...arms } = move(60, 240, [150, 100], -62, [94, 96]);
-        a = {
+      case 'bull':
+        return {
           ...REST,
           ...beat('happy', 'cheer'),
-          ...arms,
-          paw: 'open',
           hop: bounce(22, 170, 900),
           tail: 18 * Math.sin(s / 70),
           head: -5 * r,
@@ -109,59 +192,40 @@ export function createPoser(m: RigData, k: number) {
             sparkle: { o: fade(220, 360, 1500) * (0.65 + 0.35 * Math.sin(s / 90)) },
           },
         };
-        break;
-      }
-      case 'inner': {
-        const { r: _, ...arms } = move(80, 260, [146, 132], -35, [90, 188]);
-        a = {
+      case 'inner':
+        return {
           ...REST,
-          ...beat('open', 'grin'),
-          ...arms,
+          ...beat('bright', 'grin'),
           hop: bounce(8, 150, 500),
           tail: 10 * Math.sin(s / 90),
+          head: -2 * r,
           extras: { sparkle: { o: fade(260, 400, 1300) * (0.7 + 0.3 * Math.sin(s / 100)) } },
         };
-        break;
-      }
-      case 'strong': {
-        const { r: _, ...arms } = move(100, 300, [146, 158], -10, [92, 196]);
-        a = {
+      case 'strong':
+        return {
           ...REST,
-          ...beat('open', 'smile'),
-          ...arms,
+          ...beat('bright', 'smile'),
           hop: 4 * Math.abs(Math.sin(Math.max(0, s - 100) / 140)) * Math.exp(-s / 700),
           tail: 6 * Math.sin(s / 110),
         };
-        break;
-      }
-      case 'outer': {
-        const { r, ...arms } = move(100, 360, [142, 188], 18, [94, 202]);
-        a = { ...REST, ...beat('open', 'smirk'), ...arms, head: 3 * r };
-        break;
-      }
-      case 'edge': {
-        const { r, ...arms } = move(120, 420, [136, 222], 62, [96, 206]);
-        a = {
+      case 'outer':
+        return { ...REST, ...beat('open', 'smirk'), head: 3 * r };
+      case 'edge':
+        return {
           ...REST,
           ...beat('sad', 'frown', 'sad'),
-          ...arms,
-          head: 9 * r,
-          drop: 3 * r,
+          head: 10 * r,
+          drop: 3.5 * r,
           tail: -10 * r,
-          lean: 2 * r,
+          lean: 1.5 * r,
           sweat: clamp((s - 320) / 260),
         };
-        break;
-      }
-      case 'miss': {
-        const { r, ...arms } = move(90, 300, [138, 226], 70, [100, 142]);
-        a = {
+      case 'miss':
+        return {
           ...REST,
           ...beat('squeeze', 'wobble', 'sad'),
-          ...arms,
-          paw: 'flat',
-          head: -7 * r,
-          drop: 2 * r,
+          head: 7 * r,
+          drop: 2.5 * r,
           tail: -14 * r,
           sweat: clamp((s - 250) / 200),
           extras: {
@@ -169,27 +233,20 @@ export function createPoser(m: RigData, k: number) {
             stars: { o: fade(380, 560), r: 9 * Math.sin(s / 170) },
           },
         };
-        break;
-      }
     }
+  }
 
-    // the approved art moves some hand targets so the bow never covers the face
-    const p = m.poses[c.reaction];
-    if (p) {
-      const r = easeOut(clamp((s - 80) / 280));
-      if (p.bow) a.bow = to(grip, p.bow[0], p.bow[1], r);
-      if (p.bowRot !== undefined) a.bowRot = lerp(c.aim / D2R, p.bowRot, r);
-      if (p.draw) a.hand = to(c.nock, p.draw[0], p.draw[1], r);
-      if (p.eye && !first) a.eye = p.eye;
-    }
-    return a;
+  /** How far the arms have moved into the reaction, 0 to 1. Bigger feelings start sooner. */
+  function settle(c: Moment): number {
+    const [delay, time] = SETTLE[c.reaction];
+    return easeInOut(clamp((c.sinceImpact - delay) / time));
   }
 
   function act(c: Moment): { a: Acting; look: Point } {
     const low = c.hit.y > 150;
     if (c.phase === 'react') return { a: react(c), look: { x: c.reaction === 'bull' ? 0 : 1, y: 0 } };
     if (c.phase === 'ready') {
-      return { a: { ...REST, mouth: 'press', head: -2 * easeOut(clamp(c.t / 180)) }, look: { x: 0, y: 0 } };
+      return { a: { ...REST, mouth: 'press', head: -2 * easeOut(clamp(c.t / 180)) }, look: { x: 0.8, y: 0 } };
     }
     const aiming = { ...REST, eye: 'focus', mouth: 'press' };
     if (c.phase === 'flight') return { a: { ...aiming, lean: 1.5 }, look: { x: 1.8, y: low ? 1.2 : -1.2 } };
@@ -199,36 +256,60 @@ export function createPoser(m: RigData, k: number) {
 
   function pose(c: Moment): Pose {
     const { a, look } = act(c);
-    const cos = Math.cos(c.aim);
-    const sin = Math.sin(c.aim);
+    const aimDeg = c.aim / D2R;
     const loosed = c.phase === 'flight' || c.phase === 'react';
+    const body = { x: a.lean * k, y: k * (a.drop - a.hop) };
+    const carry = (p: Point): Point => ({ x: p.x + body.x, y: p.y + body.y });
 
-    // drawing hand: on the string, then the follow-through, then the reaction
-    let hand = c.nock;
+    // ---- the shot: bow out in front, drawing hand on the string
+    const d = loosed ? 1 : c.draw;
+    let bowAt = gripAt(c.aim, d);
+    let rot = bowRotAt(aimDeg, d);
+    if (loosed && !c.reduced) {
+      // the kick comes on over a few frames and dies away, so the bow never jumps
+      const recoil = clamp(c.sinceRelease / 40) * Math.exp(-c.sinceRelease / 140) * 7 * k;
+      bowAt = { x: bowAt.x - recoil * Math.cos(c.aim), y: bowAt.y - recoil * Math.sin(c.aim) };
+      rot -= clamp(c.sinceRelease / 40) * 6 * Math.exp(-c.sinceRelease / 130);
+    }
+    let hand = onString(bowAt, rot, d);
+    let paw = 'hook';
+    let wrist = { lock: 1, angle: rot };
     if (loosed) {
-      const rc = easeOut(clamp(c.sinceRelease / 110));
-      const back = { x: grip.x - 50 * k * cos - 18 * k * rc, y: grip.y - 50 * k * sin + 4 * k * rc };
-      const bl = c.phase === 'react' && a.hand ? easeOut(clamp(c.sinceImpact / 380)) : 0;
-      hand = a.hand ? { x: lerp(back.x, a.hand.x, bl), y: lerp(back.y, a.hand.y, bl) } : back;
+      // follow-through: the fingers open and the hand springs back past the jaw, dropping to the collar, off his face
+      const f = easeOut(clamp(c.sinceRelease / 160));
+      const anchor = onString(gripAt(c.aim, 1), aimDeg, 1);
+      hand = { x: anchor.x - 30 * k * f, y: anchor.y + 12 * k * f * f };
+      paw = c.sinceRelease > 30 ? 'open' : 'hook';
+      wrist = { lock: 1 - f, angle: aimDeg };
     }
-    // bow: recoils on release, then follows the reaction
-    let at: Point = grip;
-    let rot = c.aim / D2R;
-    if (a.bow) {
-      at = a.bow;
-      rot = a.bowRot;
-    } else if (loosed) {
-      const recoil = Math.exp(-c.sinceRelease / 140) * 6 * k;
-      at = { x: grip.x - recoil * cos, y: grip.y - recoil * sin };
-      if (!c.reduced) rot -= 5 * Math.exp(-c.sinceRelease / 130);
+    let bend = { draw: -1, bow: 1 };
+    let bowFront = 1;
+    let nearFront = 1;
+
+    // ---- the reaction: arms ease from the follow-through into the reaction's hold
+    if (c.phase === 'react') {
+      const h = HOLDS[c.reaction];
+      const r = settle(c);
+      const goal = at(h.hand);
+      hand = mix(hand, carry(goal), r);
+      bowAt = mix(bowAt, carry(at(h.bow)), r);
+      rot = lerp(rot, h.bowRot, r);
+      bend = { draw: lerp(-1, h.bend, r), bow: 1 };
+      if (r > 0.45) paw = h.paw;
+      wrist = h.wrist
+        ? { lock: r * h.wrist[0], angle: h.wrist[1] }
+        : { lock: wrist.lock * (1 - r), angle: wrist.angle };
+      bowFront = 0; // the bow is out in front of him at the moment of impact, clear of the body, so it can move behind
+      const [from, to] = NEAR_BACK[c.reaction];
+      nearFront = 1 - clamp((c.sinceImpact - from) / (to - from));
     }
+
     const breathing = !c.reduced && (c.phase === 'ready' || c.phase === 'react') ? 0.7 * Math.sin(c.t / 320) : 0;
     const ear = { sad: 14, happy: -10, wide: -12 }[a.eye] ?? 0;
-    const bowAt = { x: at.x + a.lean * k, y: at.y };
     return {
-      body: { x: a.lean * k, y: k * (a.drop - a.hop + breathing) },
+      body: { x: body.x, y: body.y + k * breathing },
       rot: {
-        head: a.head + (c.aim / D2R) * 0.5,
+        head: a.head + aimDeg * (c.phase === 'react' ? 0 : 0.5),
         ear: c.reduced ? 0 : ear,
         feather: c.reduced ? 0 : 3.5 * Math.sin(c.t / 210) - (c.phase === 'flight' ? 6 : 0),
         tail: c.reduced ? 0 : a.tail + 3 * Math.sin(c.t / 400),
@@ -240,19 +321,18 @@ export function createPoser(m: RigData, k: number) {
         look,
         extras: { sweat_drop: { o: a.sweat, dy: a.sweat * 14 }, ...a.extras },
       },
-      bow: {
-        ...bowAt,
-        rot,
-        draw: c.phase === 'react' ? 0 : c.draw,
-        wob: c.phase === 'react' ? 0 : c.wobble,
-      },
+      bow: { ...bowAt, rot, draw: c.phase === 'react' ? 0 : d, wob: c.phase === 'react' ? 0 : c.wobble },
       hand: { bow: bowAt, draw: hand },
-      paw: { bow: 'grip', draw: c.phase === 'react' ? a.paw : 'hook' },
+      paw: { bow: 'grip', draw: paw },
+      bend,
+      wrist: { bow: NO_WRIST, draw: wrist },
+      bowFront,
+      nearFront,
       shadow: { rx: k * (42 - a.hop * 0.5), o: clamp(1 - a.hop / 60) },
     };
   }
 
-  /** Bully between shots: bow lowered with an arrow on the string, breathing, blinking and looking about. `t` is ms spent waiting. */
+  /** Bully between shots: bow at his side with an arrow resting on the string, free arm loose, breathing and looking about. */
   function idle(t: number, reduced: boolean): Pose {
     const c = reduced ? 0 : t % IDLE_LOOP;
     const wave = (period: number) => (reduced ? 0 : Math.sin((t / period) * 2 * Math.PI));
@@ -261,17 +341,18 @@ export function createPoser(m: RigData, k: number) {
       reduced ? 0 : easeInOut(clamp((c - from) / 320)) * (1 - easeInOut(clamp((c - to) / 320)));
     const target = during(2600, 4300); // sizes up the target
     const reading = during(5600, 7300); // looks down at the question
-    const ready = during(8500, 9700); // tests the bow
+    const ready = during(8500, 9700); // lifts the bow and tests it
     const breath = wave(3400);
     const lean = 2 * wave(IDLE_LOOP / 2);
-    const rot = 38 - 20 * ready + 1.5 * breath;
-    const low = at(145, 196);
-    const bow = { x: low.x + k * (lean + 2 * ready), y: low.y - k * (1.3 * breath + 12 * ready) };
-    const nock = { x: bow.x + m.bow.nockRest * Math.cos(rot * D2R), y: bow.y + m.bow.nockRest * Math.sin(rot * D2R) };
+    const body = { x: lean * k, y: -1.3 * k * breath };
+    const carry = (p: Point): Point => ({ x: p.x + body.x, y: p.y + body.y });
+    const bow = carry(at({ x: 146 + 3 * ready, y: 151 - 1.2 * breath - 9 * ready }));
+    const rot = 14 - 8 * ready + 1.2 * breath;
+    const hand = carry(at({ x: 50 + 1.5 * breath + 3 * target, y: 187 - 0.8 * breath }));
     const blink = !reduced && BLINKS.some((b) => c >= b && c < b + 130);
     const flick = c > 6500 && c < 6900 ? Math.sin(((c - 6500) / 400) * 4 * Math.PI) : 0;
     return {
-      body: { x: lean * k, y: -1.3 * k * breath },
+      body,
       rot: {
         head: 1 + breath - 6 * target + 9 * reading - 3 * ready,
         ear: 8 * flick,
@@ -286,13 +367,22 @@ export function createPoser(m: RigData, k: number) {
         extras: {},
       },
       bow: { ...bow, rot, draw: 0, wob: 0 },
-      hand: { bow, draw: nock },
-      paw: { bow: 'grip', draw: 'hook' },
+      hand: { bow, draw: hand },
+      paw: { bow: 'grip', draw: 'relaxed' },
+      bend: { draw: 1, bow: 1 },
+      wrist: { bow: NO_WRIST, draw: NO_WRIST },
+      bowFront: 0,
+      nearFront: 0,
       shadow: { rx: 42 * k, o: 1 },
     };
   }
 
-  return { grip, pose, idle };
+  return { grip, gripAt, pose, idle, at, back };
+}
+
+/** Each reaction's held arm positions, for checks. */
+export function holds(): Readonly<Record<Reaction, Readonly<Hold>>> {
+  return HOLDS;
 }
 
 /** One round of looking about, and when he blinks in it. */
@@ -305,6 +395,10 @@ export function blend(a: Pose, b: Pose, u: number): Pose {
   const n = (x: number, y: number) => lerp(x, y, u);
   const pt = (p: Point, q: Point): Point => ({ x: n(p.x, q.x), y: n(p.y, q.y) });
   const near = u < 0.35 ? a : b;
+  const w = (p: { lock: number; angle: number }, q: { lock: number; angle: number }) => ({
+    lock: n(p.lock, q.lock),
+    angle: p.lock > 0 && q.lock > 0 ? n(p.angle, q.angle) : q.lock > 0 ? q.angle : p.angle,
+  });
   return {
     body: pt(a.body, b.body),
     rot: {
@@ -317,6 +411,11 @@ export function blend(a: Pose, b: Pose, u: number): Pose {
     bow: { ...pt(a.bow, b.bow), rot: n(a.bow.rot, b.bow.rot), draw: n(a.bow.draw, b.bow.draw), wob: b.bow.wob },
     hand: { bow: pt(a.hand.bow, b.hand.bow), draw: pt(a.hand.draw, b.hand.draw) },
     paw: near.paw,
+    bend: { bow: n(a.bend.bow, b.bend.bow), draw: n(a.bend.draw, b.bend.draw) },
+    wrist: { bow: w(a.wrist.bow, b.wrist.bow), draw: w(a.wrist.draw, b.wrist.draw) },
+    // the bow changes depth at the start of a move, while it is still where nothing overlaps it
+    bowFront: u < 0.2 ? a.bowFront : b.bowFront,
+    nearFront: n(a.nearFront, b.nearFront),
     shadow: { rx: n(a.shadow.rx, b.shadow.rx), o: n(a.shadow.o, b.shadow.o) },
   };
 }

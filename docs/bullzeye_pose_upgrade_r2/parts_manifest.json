@@ -1,0 +1,1223 @@
+[
+  {
+    "file": "parts/arm_upper_near_+0.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      110,
+      64
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_+0.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      110,
+      64
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_near_+45.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_+45.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_near_+90.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      64,
+      110
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_+90.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      64,
+      110
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_near_+135.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_+135.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_near_-45.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_-45.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      124,
+      124
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_near_-90.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      64,
+      110
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_upper_far_-90.png",
+    "source": "source/arm_upper.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      64,
+      110
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_+0.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      95,
+      53
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_+0.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      95,
+      53
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_+45.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_+45.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_+90.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      53,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_+90.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      53,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_+135.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_+135.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_-45.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_-45.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      105,
+      105
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_near_-90.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      53,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arm_fore_far_-90.png",
+    "source": "source/arm_fore.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      53,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_+0.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      50,
+      57
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_+0.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      50,
+      57
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_+45.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_+45.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_+90.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      57,
+      50
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_+90.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      57,
+      50
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_+135.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_+135.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_-45.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_-45.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      76,
+      77
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_near_-90.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      57,
+      50
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_grip_far_-90.png",
+    "source": "source/paw_grip.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      57,
+      50
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_+0.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      75,
+      52
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_+0.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      75,
+      52
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_+45.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_+45.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_+90.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      52,
+      75
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_+90.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      52,
+      75
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_+135.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_+135.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_-45.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_-45.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      91,
+      90
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_near_-90.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      52,
+      75
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_hook_far_-90.png",
+    "source": "source/paw_hook.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      52,
+      75
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_+0.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      68,
+      53
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_+0.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      68,
+      53
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_+45.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_+45.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_+90.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      53,
+      68
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_+90.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      53,
+      68
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_+135.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_+135.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_-45.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_-45.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      86,
+      87
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_near_-90.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      53,
+      68
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_relax_far_-90.png",
+    "source": "source/paw_relax.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      53,
+      68
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_+0.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      72,
+      56
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_+0.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      72,
+      56
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_+45.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_+45.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_+90.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      56,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_+90.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      56,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_+135.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_+135.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_-45.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_-45.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      92,
+      92
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_near_-90.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      56,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_open_far_-90.png",
+    "source": "source/paw_open.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      56,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_+0.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      60,
+      58
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_+0.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      60,
+      58
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_+45.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_+45.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_+90.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      58,
+      60
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_+90.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      58,
+      60
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_+135.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_+135.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_-45.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_-45.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      84,
+      84
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_near_-90.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      58,
+      60
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_far_-90.png",
+    "source": "source/paw_flat.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      58,
+      60
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_+0.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 0,
+    "side": "near",
+    "size": [
+      69,
+      65
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_+0.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 0,
+    "side": "far",
+    "size": [
+      69,
+      65
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_+45.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 45,
+    "side": "near",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_+45.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 45,
+    "side": "far",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_+90.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 90,
+    "side": "near",
+    "size": [
+      65,
+      69
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_+90.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 90,
+    "side": "far",
+    "size": [
+      65,
+      69
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_+135.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 135,
+    "side": "near",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_+135.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": 135,
+    "side": "far",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_-45.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": -45,
+    "side": "near",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_-45.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": -45,
+    "side": "far",
+    "size": [
+      95,
+      95
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_near_-90.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": -90,
+    "side": "near",
+    "size": [
+      65,
+      69
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/paw_flat_alt_far_-90.png",
+    "source": "source/paw_flat_alt.png",
+    "rotation_degrees": -90,
+    "side": "far",
+    "size": [
+      65,
+      69
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_full_reference_normal_+0.png",
+    "source": "source/bow_full_reference.png",
+    "rotation_degrees": 0,
+    "side": "normal",
+    "size": [
+      59,
+      155
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_full_reference_normal_+30.png",
+    "source": "source/bow_full_reference.png",
+    "rotation_degrees": 30,
+    "side": "normal",
+    "size": [
+      129,
+      165
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_full_reference_normal_-30.png",
+    "source": "source/bow_full_reference.png",
+    "rotation_degrees": -30,
+    "side": "normal",
+    "size": [
+      129,
+      165
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_upper_normal_+0.png",
+    "source": "source/bow_limb_upper.png",
+    "rotation_degrees": 0,
+    "side": "normal",
+    "size": [
+      62,
+      78
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_upper_normal_+30.png",
+    "source": "source/bow_limb_upper.png",
+    "rotation_degrees": 30,
+    "side": "normal",
+    "size": [
+      94,
+      100
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_upper_normal_-30.png",
+    "source": "source/bow_limb_upper.png",
+    "rotation_degrees": -30,
+    "side": "normal",
+    "size": [
+      94,
+      100
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_lower_normal_+0.png",
+    "source": "source/bow_limb_lower.png",
+    "rotation_degrees": 0,
+    "side": "normal",
+    "size": [
+      55,
+      76
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_lower_normal_+30.png",
+    "source": "source/bow_limb_lower.png",
+    "rotation_degrees": 30,
+    "side": "normal",
+    "size": [
+      87,
+      94
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_limb_lower_normal_-30.png",
+    "source": "source/bow_limb_lower.png",
+    "rotation_degrees": -30,
+    "side": "normal",
+    "size": [
+      87,
+      94
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_riser_normal_+0.png",
+    "source": "source/bow_riser.png",
+    "rotation_degrees": 0,
+    "side": "normal",
+    "size": [
+      28,
+      66
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_riser_normal_+30.png",
+    "source": "source/bow_riser.png",
+    "rotation_degrees": 30,
+    "side": "normal",
+    "size": [
+      58,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/bow_riser_normal_-30.png",
+    "source": "source/bow_riser.png",
+    "rotation_degrees": -30,
+    "side": "normal",
+    "size": [
+      58,
+      72
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arrow_flight_normal_+0.png",
+    "source": "source/arrow_flight.png",
+    "rotation_degrees": 0,
+    "side": "normal",
+    "size": [
+      144,
+      29
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arrow_flight_normal_+30.png",
+    "source": "source/arrow_flight.png",
+    "rotation_degrees": 30,
+    "side": "normal",
+    "size": [
+      140,
+      99
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  },
+  {
+    "file": "parts/arrow_flight_normal_-30.png",
+    "source": "source/arrow_flight.png",
+    "rotation_degrees": -30,
+    "side": "normal",
+    "size": [
+      140,
+      99
+    ],
+    "status": "derived candidate; calibrate against current production art"
+  }
+]

@@ -1,0 +1,2 @@
+# Revision 2 — complete pose correction handoff
+Start with 10_CLAUDE_PROMPT.md. Root 03–08 images are replaced by explicit two-view anatomical schematics. diagrams/ includes preparation as a seventh state. painted/ contains new painted reference crops; they are not production-ready poses and may omit equipment. Existing transparent candidates in parts/ and source/ are retained from revision 1. pose_targets.json is illustrative, not a calibrated rig manifest. Do not use the older revision alongside this one.

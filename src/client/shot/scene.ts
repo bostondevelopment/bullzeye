@@ -215,7 +215,7 @@ interface ShotRun {
 /** One shot, from raising the bow to the settled result. */
 function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage, o: ShotOptions): ShotRun {
   const { shot } = o;
-  const { grip, pose } = poser;
+  const { pose } = poser;
   const [cx, cy] = m.board.center;
   const R = m.board.faceRadius;
   const L = m.bow.arrowLen;
@@ -225,7 +225,10 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage,
   const inGround = shot.ring === 'off' && !shot.high;
   const flyBy = shot.ring === 'off' && shot.high;
   const hit = inGround ? { x: GROUND.x + shift, y: GROUND.y } : { x: cx + shot.x * R, y: cy + shot.y * R };
-  const aim = clamp(Math.atan2(hit.y - grip.y, hit.x - grip.x), -14 * D2R, 14 * D2R);
+  // the bow arm swings about the shoulder to aim, so where the bow ends up depends a little on the aim itself
+  const aimFrom = (g: Point) => clamp(Math.atan2(hit.y - g.y, hit.x - g.x), -14 * D2R, 14 * D2R);
+  const aim = aimFrom(poser.gripAt(aimFrom(poser.grip)));
+  const grip = poser.gripAt(aim);
   const dir = { x: Math.cos(aim), y: Math.sin(aim) };
   const tip = { x: grip.x + (nockX(1) + L) * dir.x, y: grip.y + (nockX(1) + L) * dir.y };
   const dist = Math.hypot(hit.x - tip.x, hit.y - tip.y);
@@ -499,7 +502,8 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage,
       wobble = twang;
       if (t < impactAt) phase = 'flight';
     }
-    const nock = { x: grip.x + nockX(draw) * dir.x, y: grip.y + nockX(draw) * dir.y };
+    const held = poser.gripAt(aim, draw);
+    const nock = { x: held.x + nockX(draw) * dir.x, y: held.y + nockX(draw) * dir.y };
     return {
       t,
       phase,

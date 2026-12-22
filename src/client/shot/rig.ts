@@ -25,6 +25,22 @@ export interface Pose {
   bow: { x: number; y: number; rot: number; draw: number; wob: number };
   hand: { bow: Point; draw: Point };
   paw: { bow: string; draw: string };
+  /**
+   * Which way each elbow bends, from -1 to 1: 1 bends clockwise from the shoulder-to-hand line (down, for an arm
+   * reaching forward), -1 the other way. Values between swing the elbow across the line, as if it turned toward the
+   * viewer, so a change of side never jumps.
+   */
+  bend: { bow: number; draw: number };
+  /** How far each paw turns to `angle` (degrees, in the stage) instead of following its forearm, 0 to 1. */
+  wrist: { bow: { lock: number; angle: number }; draw: { lock: number; angle: number } };
+  /** 1 while the bow is up in front of him (shooting), 0 while it hangs at his far side, behind the body. */
+  bowFront: number;
+  /**
+   * 1 while he shoots: the whole drawing arm is drawn over his head, as the arm comes up across his face to the string.
+   * 0 at rest and in the reactions: the upper arm goes under his head and only the end of the forearm and the paw over it.
+   * Between, the arm over the head fades.
+   */
+  nearFront: number;
   shadow: { rx: number; o: number };
 }
 
@@ -36,6 +52,9 @@ interface Node {
 }
 
 /** Builds every layer of the scene inside `root` and poses the character with two-bone IK. */
+/** Counts rigs built, so each page's mask ids differ. */
+let rigs = 0;
+
 export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const U = m.unit;
   const [ox, oy] = m.origin;
@@ -45,7 +64,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
 
   const defs = el('defs', {}, root);
   const layers: Record<string, SVGElement> = {};
-  for (const name of [...m.layers.filter((l) => l !== 'fx')]) layers[name] = el('g', {}, root);
+  for (const name of [...m.layers.filter((l) => l !== 'fx')]) layers[name] = el('g', { 'data-layer': name }, root);
   // One flat translucent wash at night, under the effects, so character and scenery share the same light.
   const wash = el('rect', { x: -1000, y: -200, width: 3000, height: 800, fill: m.nightWash.color }, root);
   wash.setAttribute('opacity', String(m.nightWash.opacity));
@@ -56,9 +75,30 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const inner = {
     body: el('g', {}, layer('body')),
     head: el('g', {}, layer('head')),
-    arms: el('g', {}, layer('arms')),
+    /** The far (bow) arm, behind the torso and head. */
+    armFar: el('g', {}, layer('armFar')),
+    /** The near (drawing) arm, over the torso and under the head. */
+    armNear: el('g', {}, layer('armNear')),
+    /** The whole near arm again, over the head, shown while he shoots and faded out as a reaction takes over. */
+    armNearFront: el('g', {}, layer('armNearFront')),
+    /** The far end of the near forearm again, over the head: only it, and the paw, may cover the face. */
+    handNear: el('g', {}, layer('handNear')),
   };
-  const bow = el('g', {}, layer('bow'));
+  // The bow and the paw holding it move together between the two bow depths.
+  const bowRig = el('g', {}, layer('bowBack'));
+  let bowIsFront = false;
+  let nearShown = -1;
+  const bow = el('g', {}, bowRig);
+  const farPaws = el('g', {}, bowRig);
+  const nearPaws = el('g', {}, layer('handNear'));
+  // The distal mask over the forearm picture, whose elbow joint sits at 24% of its width and wrist at 94%: hidden at
+  // the elbow, fading in over the next fifth of the bone, so the forearm can be seen crossing his cheek to the paw.
+  const id = `shotDistal${++rigs}`;
+  const fade = el('linearGradient', { id: `${id}Fade`, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  el('stop', { offset: 0.33, 'stop-color': '#fff', 'stop-opacity': 0 }, fade);
+  el('stop', { offset: 0.45, 'stop-color': '#fff', 'stop-opacity': 1 }, fade);
+  const distal = el('mask', { id, maskContentUnits: 'objectBoundingBox' }, defs);
+  el('rect', { width: 1, height: 1, fill: `url(#${id}Fade)` }, distal);
   const arrow = el('g', {}, layer('arrow'));
   const flight = el('g', {}, arrow);
   const stuck = el('g', { display: 'none' }, arrow);
@@ -95,8 +135,9 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const nodes: Record<string, Node> = {};
   const groups: Record<string, { g: SVGElement; z: number }> = {};
   const placed: { parent: Element; z: number; node: Element }[] = [];
-  const baseOf = (p: Part): Element => {
-    if (p.container === 'body' || p.container === 'head' || p.container === 'arms') return inner[p.container];
+  const baseOf = (p: Part, name: string): Element => {
+    if (p.container === 'arms') return name.startsWith('arm_bow') ? inner.armFar : inner.armNear;
+    if (p.container === 'body' || p.container === 'head') return inner[p.container];
     if (p.container === 'bow') return bow;
     if (p.container === 'arrow') return p.role === 'flight' ? flight : p.role === 'stuck' ? stuck : layer('board');
     return layer(p.container);
@@ -125,7 +166,19 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
       wrap.appendChild(img);
     }
     if (!p.group) {
-      placed.push({ parent: baseOf(p), z: p.role === 'hole' ? 1e6 : p.z, node: wrap });
+      placed.push({ parent: baseOf(p, name), z: p.role === 'hole' ? 1e6 : p.z, node: wrap });
+      if (name === 'arm_draw_upper' || name === 'arm_draw_fore') {
+        const copy = el('g');
+        nodes[`${name}_front`] = { name: `${name}_front`, part: p, wrap: copy, img: image(p, copy) };
+        placed.push({ parent: inner.armNearFront, z: p.z, node: copy });
+      }
+      if (name === 'arm_draw_fore') {
+        const copy = el('g');
+        const img2 = image(p, copy);
+        img2.setAttribute('mask', `url(#${id})`);
+        nodes.arm_draw_fore_distal = { name: 'arm_draw_fore_distal', part: p, wrap: copy, img: img2 };
+        placed.push({ parent: inner.handNear, z: 0, node: copy });
+      }
       continue;
     }
     // "head/feather" nests inside "head"; a group sits at the depth of its lowest part
@@ -155,7 +208,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   for (const side of ['bow', 'draw'] as const) {
     for (const p of Object.values(m.parts)) {
       if (!p.paw) continue;
-      const wrap = el('g', { display: 'none' }, layer('paws'));
+      const wrap = el('g', { display: 'none' }, side === 'bow' ? farPaws : nearPaws);
       image(p, wrap);
       paws[side][p.paw] = wrap;
       pawPart[p.paw] = p;
@@ -183,6 +236,8 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
 
   const line = (stroke: string, w: number) =>
     el('path', { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round' }, bow);
+  /** Last solved joint chains, in stage units, for the preview's overlays. */
+  const solved: Record<string, { shoulder: Point; elbow: Point; hand: Point; target: Point }> = {};
   const strings = [line(m.bow.outline, m.bow.outlineW), line(m.bow.string, m.bow.stringW)];
 
   function placeBone(n: Node | undefined, from: Point, to: Point) {
@@ -243,6 +298,27 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
       );
     }
 
+    // the bow is up in front of him or hangs at his far side
+    const front = pose.bowFront >= 0.5;
+    if (front !== bowIsFront) {
+      layer(front ? 'bowFront' : 'bowBack').appendChild(bowRig);
+      // Up in front, the bow passes over the fingers wrapped round its grip, and the arrow lies over both; hanging at
+      // his side, the paw closes over the bow.
+      if (front) bowRig.insertBefore(farPaws, bow);
+      else bowRig.appendChild(farPaws);
+      bowIsFront = front;
+    }
+    // the near arm over the head fades in and out over the copy beneath it, so the change never pops
+    const nf = Math.round(Math.min(1, Math.max(0, pose.nearFront)) * 100) / 100;
+    if (nf !== nearShown) {
+      inner.armNearFront.setAttribute('opacity', String(nf));
+      inner.armNearFront.setAttribute('display', nf > 0 ? '' : 'none');
+      inner.armNear.setAttribute('display', nf < 1 ? '' : 'none');
+      nodes.arm_draw_fore_distal?.wrap.setAttribute('opacity', String(1 - nf));
+      nodes.arm_draw_fore_distal?.wrap.setAttribute('display', nf < 1 ? '' : 'none');
+      nearShown = nf;
+    }
+
     // bow limbs bend with the draw; the string runs notch, nock, notch
     const w = pose.bow;
     bow.setAttribute('transform', `translate(${w.x.toFixed(2)} ${w.y.toFixed(2)}) rotate(${w.rot.toFixed(2)})`);
@@ -267,18 +343,24 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
       const [sx, sy] = mark(side === 'bow' ? 'shoulderBow' : 'shoulderDraw');
       const shoulder = { x: sx, y: sy };
       const target = { x: pose.hand[side].x - ox - b.x, y: pose.hand[side].y - oy - b.y };
-      let sol = ik(shoulder, target, m.bones.upper, m.bones.fore, 1);
-      if (side === 'draw') {
-        const alt = ik(shoulder, target, m.bones.upper, m.bones.fore, -1);
-        if (alt.elbow.x < sol.elbow.x) sol = alt; // the drawing elbow points back
-      }
+      const sol = ik(shoulder, target, m.bones.upper, m.bones.fore, pose.bend[side]);
       placeBone(nodes[`arm_${side}_upper`], shoulder, sol.elbow);
       placeBone(nodes[`arm_${side}_fore`], sol.elbow, sol.hand);
+      if (side === 'draw') {
+        placeBone(nodes.arm_draw_fore_distal, sol.elbow, sol.hand);
+        placeBone(nodes.arm_draw_upper_front, shoulder, sol.elbow);
+        placeBone(nodes.arm_draw_fore_front, sol.elbow, sol.hand);
+      }
+      const st = (p: Point) => ({ x: p.x + ox + b.x, y: p.y + oy + b.y });
+      solved[side] = { shoulder: st(shoulder), elbow: st(sol.elbow), hand: st(sol.hand), target: pose.hand[side] };
       const want = pose.paw[side];
       for (const [k, g] of Object.entries(paws[side])) g.setAttribute('display', k === want ? '' : 'none');
       const part = pawPart[want];
       if (part) {
-        const a = deg(Math.atan2(sol.hand.y - sol.elbow.y, sol.hand.x - sol.elbow.x)) + part.rot;
+        const follow = deg(Math.atan2(sol.hand.y - sol.elbow.y, sol.hand.x - sol.elbow.x));
+        const { lock, angle } = pose.wrist[side];
+        const turn = ((((angle - follow) % 360) + 540) % 360) - 180; // the short way round
+        const a = follow + lock * turn + part.rot;
         paws[side][want]?.setAttribute(
           'transform',
           `translate(${(sol.hand.x + ox + b.x).toFixed(2)} ${(sol.hand.y + oy + b.y).toFixed(2)}) rotate(${a.toFixed(2)}) scale(${part.scale})`,
@@ -293,6 +375,7 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
 
   return {
     apply,
+    joints: () => solved,
     arrow,
     board: layer('board'),
     /** The scenery layer, so a wide scene can scale it to cover. */

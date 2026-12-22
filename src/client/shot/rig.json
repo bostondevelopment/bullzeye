@@ -1,7 +1,22 @@
 {
   "unit": 1.75,
   "origin": [30, 50],
-  "layers": ["env", "stand", "board", "bird", "body", "head", "arms", "bow", "arrow", "paws", "fx"],
+  "layers": [
+    "env",
+    "stand",
+    "board",
+    "bird",
+    "armFar",
+    "bowBack",
+    "body",
+    "armNear",
+    "head",
+    "armNearFront",
+    "bowFront",
+    "arrow",
+    "handNear",
+    "fx"
+  ],
   "markers": {
     "neck": [70.0, 122.0],
     "shoulderDraw": [42, 135],

@@ -1,0 +1,226 @@
+{
+  "idle": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        112,
+        257
+      ],
+      [
+        124,
+        314
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        246,
+        253
+      ],
+      [
+        284,
+        245
+      ]
+    ],
+    "bow_angle_degrees": 0,
+    "intent": "Free drawing hand relaxed; bow upright at target-facing side."
+  },
+  "prepare": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        105,
+        243
+      ],
+      [
+        190,
+        220
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        265,
+        207
+      ],
+      [
+        326,
+        192
+      ]
+    ],
+    "bow_angle_degrees": 0,
+    "intent": "Raise bow; drawing hand approaches string, below muzzle."
+  },
+  "draw": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        65,
+        166
+      ],
+      [
+        186,
+        166
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        270,
+        185
+      ],
+      [
+        337,
+        174
+      ]
+    ],
+    "bow_angle_degrees": 0,
+    "intent": "Draw hand anchors at cheek; only hand may overlap muzzle."
+  },
+  "release": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        66,
+        170
+      ],
+      [
+        112,
+        149
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        270,
+        185
+      ],
+      [
+        337,
+        174
+      ]
+    ],
+    "bow_angle_degrees": 0,
+    "intent": "Bow stays in far hand; drawing hand follows back after release."
+  },
+  "cheer": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        82,
+        156
+      ],
+      [
+        91,
+        94
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        260,
+        235
+      ],
+      [
+        302,
+        223
+      ]
+    ],
+    "bow_angle_degrees": -15,
+    "intent": "Free fist raised away from face; bow stays in other hand."
+  },
+  "miss": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        115,
+        255
+      ],
+      [
+        128,
+        314
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        251,
+        254
+      ],
+      [
+        287,
+        284
+      ]
+    ],
+    "bow_angle_degrees": -18,
+    "intent": "Head droops; free hand hangs; bow lowered outward."
+  },
+  "facepalm": {
+    "near_draw_chain": [
+      [
+        135,
+        195
+      ],
+      [
+        83,
+        224
+      ],
+      [
+        151,
+        123
+      ]
+    ],
+    "far_bow_chain": [
+      [
+        205,
+        195
+      ],
+      [
+        254,
+        254
+      ],
+      [
+        294,
+        281
+      ]
+    ],
+    "bow_angle_degrees": -18,
+    "intent": "Only palm and distal forearm overlap face; shoulder remains on torso."
+  }
+}
