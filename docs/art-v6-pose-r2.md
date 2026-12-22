@@ -119,3 +119,18 @@ Interactive preview: run `npm run dev`, then open `/tools/character/index.html`.
 Measured in desktop Chromium only. No real-device testing has been done.
 
 **Not yet checked by hand:** every quality tier and reduced motion in the preview. Reduced motion uses the same poses without breathing or recoil.
+
+## The bird
+
+The bird on the target now has an idle life of its own (`src/client/shot/bird.ts`, `birdRig.ts`), on an 11-second loop in step with Bully's. Still with reduced motion. Stills: `docs/art-v6-pose-r2/bird_idle.png`.
+
+- **Slow wingbeat** (1.7 s): the wing is cut out of the resting picture along its own outline and rocked about its shoulder, mostly downward over the tail so the cut never opens. The body lifts a touch on each downstroke, as if the wing were keeping it up.
+- **Blinks**: an eyelid in the head's blue closes over the painted eye.
+- **Pecks** twice at the rim.
+- **Flutters up** when Bully lifts the bow, using the strip's wingbeat pictures.
+
+A head turn to look at the player was tried and removed: the strip has no face-on head, and a drawn one did not match the painted body. Art that would allow it, and improve the rest:
+
+1. A painted face-on head (and a three-quarter head for the turn), matching the strip, on its own layer.
+2. The resting bird as separate layers: body, near wing, head, so nothing has to be cut out of a flat picture.
+3. A short slow-hover wing cycle (4 to 6 frames) for the resting pose.

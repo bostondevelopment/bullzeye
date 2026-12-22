@@ -1,4 +1,5 @@
 import type { Shot } from '../../domain/placement';
+import { birdIdle } from './bird';
 import { clamp, D2R, easeInOut, easeOut, el, lerp, type Point, rng } from './math';
 import { blend, createPoser, linger, type Moment } from './poses';
 import { buildRig, type Pose, type Rig } from './rig';
@@ -100,6 +101,7 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   let current: Pose = poser.idle(0, reduced);
   let from: Pose | null = null; // the reaction he is coming back from
   let waited = 0;
+  let birdClock = 0;
   let raf = 0;
   let last = 0;
 
@@ -119,7 +121,7 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
       `translate(${(bow.x + tipX * Math.cos(a)).toFixed(2)},${(bow.y + tipX * Math.sin(a)).toFixed(2)}) rotate(${bow.rot.toFixed(2)})`,
     );
     rig.arrow.setAttribute('opacity', clamp(u * 2 - 1).toFixed(2));
-    rig.setBird(0, 0, reduced ? 0 : Math.sin(waited / 260) * 0.6);
+    rig.setBird(0, 0, birdIdle(birdClock, reduced));
   }
 
   const run = () => {
@@ -133,6 +135,7 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
     const dt = clamp(now - last, 0, 100);
     if ((!shot || shot.settled) && dt < IDLE_FRAME) return;
     last = now;
+    birdClock += dt;
     if (!shot) {
       waited += dt;
       renderIdle();
@@ -166,7 +169,17 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
     shoot(options) {
       shot?.destroy();
       shot = startShot(
-        { rig, m, poser, narrow: o.narrow, shift: layout.shift, spread: layout.spread, start: current, show },
+        {
+          rig,
+          m,
+          poser,
+          narrow: o.narrow,
+          shift: layout.shift,
+          spread: layout.spread,
+          start: current,
+          show,
+          birdClock: () => birdClock,
+        },
         options,
       );
       waited = 0;
@@ -203,6 +216,8 @@ interface Stage {
   /** The pose the shot begins from. */
   start: Pose;
   show(p: Pose): void;
+  /** The bird's own clock, which runs on through shots so it never jumps between one thing and the next. */
+  birdClock(): number;
 }
 
 interface ShotRun {
@@ -213,7 +228,7 @@ interface ShotRun {
 }
 
 /** One shot, from raising the bow to the settled result. */
-function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage, o: ShotOptions): ShotRun {
+function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdClock }: Stage, o: ShotOptions): ShotRun {
   const { shot } = o;
   const { pose } = poser;
   const [cx, cy] = m.board.center;
@@ -586,7 +601,7 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show }: Stage,
 
     // the bird leaves when the arrow comes
     const gone = clamp((c.sinceRelease - 150) / 700);
-    rig.setBird(gone, gone > 0 ? 1 + (Math.floor(t / 55) % 4) : 0, still ? 0 : Math.sin(t / 260) * 0.6);
+    rig.setBird(gone, 1 + (Math.floor(t / 55) % 4), birdIdle(birdClock(), still));
 
     // marks draw themselves in after the hit
     if (s >= 0) {

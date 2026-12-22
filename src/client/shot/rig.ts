@@ -1,5 +1,7 @@
 import { urlOf } from './assets';
-import { clamp, D2R, el, ik, type Point } from './math';
+import type { BirdPose } from './bird';
+import { buildBird } from './birdRig';
+import { D2R, el, ik, type Point } from './math';
 import type { Part, RigData, Theme } from './rigData';
 
 const deg = (r: number) => r / D2R;
@@ -216,11 +218,9 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     }
   }
 
-  // bird: a strip of five frames, one visible at a time
+  // bird: on the target's rim, with a life of its own while it waits
   const birdPart = m.parts.bird_sheet as Part;
-  const bird = el('g', {}, layer('bird'));
-  const birdView = el('svg', { x: -20, y: -28, width: 40, height: 40, viewBox: '0 0 40 40', overflow: 'hidden' }, bird);
-  el('image', { href: urlOf(birdPart.file), width: 200, height: 40, preserveAspectRatio: 'none' }, birdView);
+  const bird = buildBird(layer('bird'), defs, urlOf(birdPart.file), birdPart.pos);
 
   // ---- face
   const faces: Record<'eye' | 'brow' | 'mouth' | 'extra', Record<string, Node>> = {
@@ -404,17 +404,9 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
         );
       }
     },
-    /** `t`: 0 perched, 1 gone. */
-    setBird(t: number, frame: number, idle: number) {
-      const [x, y] = birdPart.pos;
-      bird.setAttribute(
-        'transform',
-        t > 0
-          ? `translate(${(x + 140 * t).toFixed(2)} ${(y - 40 * t - 22 * Math.sin(t * Math.PI)).toFixed(2)}) rotate(${(-14 * t).toFixed(2)})`
-          : `translate(${x} ${(y + idle).toFixed(2)})`,
-      );
-      birdView.setAttribute('viewBox', `${clamp(Math.round(frame), 0, 4) * 40} 0 40 40`);
-      bird.setAttribute('opacity', t >= 1 ? '0' : '1');
+    /** `t`: 0 perched, 1 gone. While perched, `perch` says what it is up to; in flight, `frame` is the wingbeat. */
+    setBird(t: number, frame: number, perch?: BirdPose) {
+      bird.set(t, frame, perch);
     },
   };
 }
