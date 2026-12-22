@@ -28,9 +28,9 @@ export function AskScreen(p: AskScreenProps) {
 
   const commitTyped = (): boolean => {
     if (!text.trim()) return true;
-    const n = parseNum(text);
+    const n = parseNum(text, p.presentation.unit);
     if (n === null) {
-      setError('Enter a number such as 1200, 1.2k or 3.5m.');
+      setError('Enter a number such as 1200, 1.2k or 3.5 million.');
       return false;
     }
     setError(null);

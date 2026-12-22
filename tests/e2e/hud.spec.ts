@@ -151,7 +151,9 @@ test.describe('nothing in the header sits on anything else', () => {
 });
 
 test.describe('no two pieces of the header are drawn on each other', () => {
-  for (const width of [...WIDE, ...MID, ...NARROW, 560, 480, 414, 390, 360]) {
+  // 320 is the narrowest phone ever shipped; 280 and 240 are only reachable by zooming a desktop
+  // window a long way in, which is a real way to read a page.
+  for (const width of [...WIDE, ...MID, ...NARROW, 560, 480, 414, 390, 360, 320, 280, 240]) {
     test(`while playing, at ${width}px`, async ({ page }) => {
       await play(page, width);
       expect(await clashes(page)).toEqual([]);
@@ -159,7 +161,7 @@ test.describe('no two pieces of the header are drawn on each other', () => {
   }
 
   // Reached by playing a whole round, because this screen had the worst of it and no test saw it.
-  for (const width of [1920, 1440, 1280, 1024, 768, 620, 390]) {
+  for (const width of [1920, 1440, 1280, 1024, 768, 620, 390, 320, 280]) {
     test(`on the results screen, at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await openDaily(page);
@@ -305,6 +307,45 @@ test.describe('the header never takes a second row', () => {
       const { signsBelowLogo, gearBelowLogo } = await onOneLine(page);
       expect(signsBelowLogo, 'signs pushed below the logo').toBeLessThan(0);
       expect(gearBelowLogo, 'settings pushed below the logo').toBeLessThan(0);
+    });
+  }
+});
+
+/*
+ * Nothing in the header is pushed off the edge of the window.
+ *
+ * Overflow to the right lengthens the page and every check here would see it. Overflow to the
+ * left does not: the content is simply outside the window, invisible and impossible to scroll
+ * to, and the page measures as though nothing were wrong. That is how the signs came to start
+ * at x = -41 at 200px while the clash, spill and overflow checks all passed.
+ */
+test.describe('nothing is pushed off the edge of the window', () => {
+  const offscreen = (page: Page, width: number) =>
+    page.evaluate((w) => {
+      const out: string[] = [];
+      for (const sel of ['.brand', '.sign.score', '.sign.streak', '.laurel-timer', '.iconbtn']) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width) continue;
+        if (r.left < -1) out.push(`${sel} starts at ${Math.round(r.left)}`);
+        if (r.right > w + 1) out.push(`${sel} ends at ${Math.round(r.right)}, past ${w}`);
+      }
+      return out;
+    }, width);
+
+  for (const width of [...WIDE, ...MID, ...NARROW, 560, 480, 390, 360, 320, 280]) {
+    test(`while playing, at ${width}px`, async ({ page }) => {
+      await play(page, width);
+      expect(await offscreen(page, width)).toEqual([]);
+    });
+  }
+  for (const width of [1440, 768, 561, 390, 320, 280]) {
+    test(`on the results screen, at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openDaily(page);
+      await playRound(page);
+      expect(await offscreen(page, width)).toEqual([]);
     });
   }
 });

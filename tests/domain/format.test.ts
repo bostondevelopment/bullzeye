@@ -9,9 +9,66 @@ describe('parseNum', () => {
     ['1200', 1200],
     ['3.5m', 3.5e6],
     ['1t', 1e12],
+    ['1,000,000', 1e6],
+    ['100,000,000', 1e8],
+    ['1.2 k', 1200],
+    ['1K', 1000],
+    ['1_000', 1000],
+    ['.5', 0.5],
+    ['0.5k', 500],
   ])('%s', (s, v) => expect(parseNum(s)).toBeCloseTo(v, 3));
-  it('rejects junk, zero and negatives', () => {
-    for (const s of ['abc', '0', '', '-5']) expect(parseNum(s)).toBeNull();
+
+  it('rejects junk, zero, negatives and malformed grouping', () => {
+    for (const s of ['abc', '0', '', '-5', '1.', '1..2', '1,2k', '12,34', '1,0000', '$5,000', '+5']) {
+      expect(parseNum(s)).toBeNull();
+    }
+  });
+
+  it.each([
+    ['1million', 1e6],
+    ['1 million', 1e6],
+    ['1.7 million', 1.7e6],
+    ['1mil', 1e6],
+    ['5 mil', 5e6],
+    ['2billion', 2e9],
+    ['2 bil', 2e9],
+    ['3 thousand', 3e3],
+    ['1trillion', 1e12],
+    ['1 tril', 1e12],
+  ])('spelled-out magnitude: %s', (s, v) => expect(parseNum(s)).toBeCloseTo(v, 3));
+
+  it.each([
+    ['1e6', 1e6],
+    ['1.2e3', 1200],
+  ])('scientific notation: %s', (s, v) => expect(parseNum(s)).toBeCloseTo(v, 3));
+
+  it('tolerates the unit already shown on screen', () => {
+    expect(parseNum('50 states', 'states')).toBe(50);
+    expect(parseNum('39400count', 'count')).toBe(39400);
+    expect(parseNum('10 km', 'km')).toBe(10);
+    expect(parseNum('10 kilometers', 'km')).toBe(10);
+    expect(parseNum('5 miles', 'mi')).toBe(5);
+    expect(parseNum('6 feet', 'ft')).toBe(6);
+    expect(parseNum('30 years', 'years')).toBe(30);
+    expect(parseNum('45 sec', 'seconds')).toBe(45);
+  });
+
+  it('still rejects a unit that does not match the question', () => {
+    expect(parseNum('1 inch', 'km')).toBeNull();
+    expect(parseNum('2 cm', 'ft')).toBeNull();
+  });
+
+  it('on a meters question, a bare "m" reads as the unit, never as x1,000,000', () => {
+    expect(parseNum('828m', 'm')).toBe(828);
+    expect(parseNum('828 meters', 'm')).toBe(828);
+    expect(parseNum('5m', 'm/s')).toBe(5);
+    // the full word still works for a real x1,000,000 on a meters question
+    expect(parseNum('5 million', 'm')).toBe(5e6);
+    expect(parseNum('5mil', 'm')).toBe(5e6);
+    expect(parseNum('5k', 'm')).toBe(5000);
+    // off a meters question, the letter still means x1,000,000 as before
+    expect(parseNum('5m')).toBe(5e6);
+    expect(parseNum('5m', 'count')).toBe(5e6);
   });
 });
 

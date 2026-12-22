@@ -31,17 +31,89 @@ export function tickLabel(e: number): string {
   return String(10 ** e);
 }
 
-/** Accepts 1200, 1,200, 1.2k, 3.5m, 13.8b, 1t. Returns null for junk or non-positive values. */
-export function parseNum(s: string): number | null {
-  const t = s
-    .trim()
-    .toLowerCase()
-    .replace(/[,\s_]/g, '');
-  const m = t.match(/^(\d*\.?\d+)(k|m|b|t)?$/);
+/** x1,000 / million / billion / trillion, by every shorthand a player might type. */
+const LETTER_MULT: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9, t: 1e12 };
+const WORD_MULT: Record<string, number> = {
+  thousand: 1e3,
+  million: 1e6,
+  mil: 1e6,
+  billion: 1e9,
+  bil: 1e9,
+  trillion: 1e12,
+  tril: 1e12,
+};
+
+/** Words for a unit a player might type back, beyond the abbreviation shown on screen. */
+const UNIT_WORDS: Record<string, string[]> = {
+  km: ['km', 'kilometer', 'kilometers', 'kilometre', 'kilometres'],
+  m: ['m', 'meter', 'meters', 'metre', 'metres'],
+  mi: ['mi', 'mile', 'miles'],
+  ft: ['ft', 'foot', 'feet'],
+  years: ['years', 'year', 'yr', 'yrs'],
+  seconds: ['seconds', 'second', 'sec', 'secs'],
+};
+
+/** Every spelling a player might append for `unit` ("828m", "50 states"), longest first so a longer one wins. */
+function unitSpellings(unit?: string): string[] {
+  if (!unit) return [];
+  const key = unit.toLowerCase();
+  const base = key.split('/')[0] ?? key;
+  const words = UNIT_WORDS[base] ?? (base === key ? [key] : []);
+  const all = key === base ? words : [...words, key];
+  return [...all].sort((a, b) => b.length - a.length);
+}
+
+/**
+ * A unit that reads the same as one of our magnitude letters -- today only "m", for both meters and
+ * x1,000,000. On such a question that bare letter always reads as the unit ("828m" is 828), never as a
+ * multiplier; a real x1,000,000 there needs the full word ("5 million"), "k", "b" or "t" instead.
+ */
+function collidingSuffix(unit?: string): string | null {
+  const base = unit?.toLowerCase().split('/')[0];
+  return base && base in LETTER_MULT ? base : null;
+}
+
+const NUMBER = /^(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(k|m|b|t|thousand|million|mil|billion|bil|trillion|tril)?$/;
+const SCIENTIFIC = /^\d*\.?\d+e[+-]?\d+$/;
+
+function parseNumberAndSuffix(t: string, blocked: string | null): number | null {
+  if (!t) return null;
+  const m = t.match(NUMBER);
   if (!m) return null;
-  const mult = ({ k: 1e3, m: 1e6, b: 1e9, t: 1e12 } as Record<string, number>)[m[2] ?? ''] ?? 1;
-  const v = Number.parseFloat(m[1] ?? '') * mult;
+  const [, numPart, suffix] = m as [string, string, string | undefined];
+  if (suffix && suffix === blocked) return null;
+  const mult = suffix ? (LETTER_MULT[suffix] ?? WORD_MULT[suffix] ?? 1) : 1;
+  const v = Number.parseFloat(numPart.replace(/,/g, '')) * mult;
   return v > 0 && Number.isFinite(v) ? v : null;
+}
+
+/**
+ * Accepts 1200, 1,200 (strict groups of three -- "1,2k" is rejected, not misread), 1.2k, 3.5m, 13.8b, 1t,
+ * spelled-out magnitudes ("1.7 million", "5 mil"), scientific notation ("1.2e6"), and a trailing copy of
+ * `unit` ("828m", "50 states") -- the player already sees the unit on screen, so typing it back shouldn't
+ * be an error. On a unit that collides with a magnitude letter (only "m" today), that bare letter always
+ * reads as the unit; spell out "million" there instead. Returns null for junk or non-positive values.
+ */
+export function parseNum(s: string, unit?: string): number | null {
+  const t = s.trim().toLowerCase().replace(/[\s_]/g, '');
+  if (!t) return null;
+  const blocked = collidingSuffix(unit);
+
+  for (const word of unitSpellings(unit)) {
+    if (t.length > word.length && t.endsWith(word)) {
+      const v = parseNumberAndSuffix(t.slice(0, -word.length), blocked);
+      if (v !== null) return v;
+    }
+  }
+
+  const direct = parseNumberAndSuffix(t, blocked);
+  if (direct !== null) return direct;
+
+  if (SCIENTIFIC.test(t)) {
+    const v = Number(t);
+    if (v > 0 && Number.isFinite(v)) return v;
+  }
+  return null;
 }
 
 /** Nudges a label away from the ruler edges, so chips never run off screen. */
