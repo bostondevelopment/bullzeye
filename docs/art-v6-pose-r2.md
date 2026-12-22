@@ -42,7 +42,7 @@ Interactive preview: run `npm run dev`, then open `/tools/character/index.html`.
 
 **Bow depth.** The bow and the paw holding it move together between `bowBack` (relaxed, at his far side) and `bowFront` (shooting).
 
-- While shooting, the order from back to front is bow hand, bow, arrow: the bow passes over the fingers wrapped around its grip, and the arrow lies over both. At rest the paw closes over the bow.
+- In every state the order from back to front is bow hand, bow, arrow: the bow passes over the fingers wrapped around its grip, and the arrow lies over both.
 - The switch happens only while the bow is held out clear of the body: at the start of the raise and at impact.
 - Frame-difference scans across both switches show no spike (no pop).
 

@@ -88,8 +88,9 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const bowRig = el('g', {}, layer('bowBack'));
   let bowIsFront = false;
   let nearShown = -1;
-  const bow = el('g', {}, bowRig);
+  // Back to front: the paw, then the bow over the fingers wrapped round its grip, then (in its own layer) the arrow.
   const farPaws = el('g', {}, bowRig);
+  const bow = el('g', {}, bowRig);
   const nearPaws = el('g', {}, layer('handNear'));
   // The distal mask over the forearm picture, whose elbow joint sits at 24% of its width and wrist at 94%: hidden at
   // the elbow, fading in over the next fifth of the bone, so the forearm can be seen crossing his cheek to the paw.
@@ -302,10 +303,6 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
     const front = pose.bowFront >= 0.5;
     if (front !== bowIsFront) {
       layer(front ? 'bowFront' : 'bowBack').appendChild(bowRig);
-      // Up in front, the bow passes over the fingers wrapped round its grip, and the arrow lies over both; hanging at
-      // his side, the paw closes over the bow.
-      if (front) bowRig.insertBefore(farPaws, bow);
-      else bowRig.appendChild(farPaws);
       bowIsFront = front;
     }
     // the near arm over the head fades in and out over the copy beneath it, so the change never pops
