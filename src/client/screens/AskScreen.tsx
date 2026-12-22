@@ -89,7 +89,7 @@ export function AskScreen(p: AskScreenProps) {
             type="text"
             inputMode="decimal"
             autoComplete="off"
-            placeholder="Or type 1.2k"
+            placeholder="e.g. 1,200"
             value={text}
             onInput={(e) => setText((e.currentTarget as HTMLInputElement).value)}
             onChange={commitTyped}

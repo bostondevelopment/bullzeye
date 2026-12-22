@@ -77,9 +77,6 @@
   .ask-grid .readout output {
     font-size: clamp(32px, 2.8vw, 46px);
   }
-  .ask-grid .entryrow {
-    flex-wrap: nowrap;
-  }
   .ask-grid .msg {
     margin-top: 4px;
     min-height: 18px;

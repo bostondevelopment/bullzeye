@@ -61,7 +61,14 @@ h2:focus {
 }
 .entryrow input {
   flex: 1 1 140px;
-  min-width: 0;
+  /*
+   * Never narrower than the hint written in it. The label above the box is for screen readers
+   * only, so this placeholder is the one visible sign that a number can be typed here -- and at
+   * `min-width: 0` the box was squeezed to 92px in the two-column layout, where "e.g. 1,200" in
+   * 18px mono wants 108. The hint was cut mid-word and the field read as decoration. With a floor
+   * the row wraps and the button steps below instead, which is what the phone layout already does.
+   */
+  min-width: 140px;
   font: 500 18px / 1 var(--font-mono);
   padding: 13px 12px;
   background: var(--surface-2);
