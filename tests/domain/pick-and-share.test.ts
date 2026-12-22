@@ -26,9 +26,7 @@ describe('shareText', () => {
   it('lists the total, squares and streak, without spoilers', () => {
     const r = (accuracy: number) => ({ score: { accuracy, total: accuracy } }) as never;
     const text = shareText([r(90), r(60), r(30), r(5), r(100)], bank.rules, 'No. 5', 3);
-    expect(text).toBe(
-      'BullzEye 🐮🏹🎯 No. 5\n285/500\n🟨🟦🟪⬛🎯\nStreak 3\nhttps://bostondevelopment.github.io/bullzeye/',
-    );
+    expect(text).toBe('BullzEye 🐮🏹🎯 No. 5\n285/500\n🟨🟦🟪⬛🎯\nStreak 3\nhttps://bullzeye.gg/');
     expect(text).not.toMatch(/Truth|prompt|crowd/i);
   });
 });

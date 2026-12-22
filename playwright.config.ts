@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// On GitHub Actions the static build is served at /bullzeye/, the same path as GitHub Pages.
-const base = process.env.GITHUB_ACTIONS ? '/bullzeye/' : '/';
+// The static build is served at the root, the same path as the custom domain.
+const base = '/';
 const port = 4173;
 const isCI = !!process.env.CI;
 

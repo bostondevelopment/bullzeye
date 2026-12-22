@@ -100,6 +100,18 @@ test.describe('a link to the game, as a crawler sees it', () => {
     expect(body.subarray(0, 64).toString('utf8')).not.toContain('<!DOCTYPE');
   });
 
+  test('the build still claims the custom domain', async ({ request }) => {
+    /*
+     * public/CNAME is what keeps GitHub Pages serving the site at bullzeye.gg. It is one line in
+     * a file nothing else reads, so dropping it would not break a build, a type or any other
+     * test -- it would quietly hand the site back to the github.io address and take every
+     * address in the head out of step with where the game actually lives.
+     */
+    const res = await request.get('./CNAME');
+    expect(res.status()).toBe(200);
+    expect((await res.text()).trim()).toBe(new URL(PUBLIC_URL).hostname);
+  });
+
   test('the superseded PNG card is no longer served', async ({ request }) => {
     /*
      * Not a check for 404. This host answers a missing file with the app's own index document at

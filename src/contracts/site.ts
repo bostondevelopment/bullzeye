@@ -6,4 +6,4 @@
  * is written in both places and kept in step by a test, rather than built from the base path,
  * which differs between a local build and the project Pages path.
  */
-export const PUBLIC_URL = 'https://bostondevelopment.github.io/bullzeye/';
+export const PUBLIC_URL = 'https://bullzeye.gg/';
