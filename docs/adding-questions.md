@@ -89,16 +89,16 @@ Variety comes from three things:
 
 ## What the checker measures
 
-| Check                   | Passes when                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------- |
+| Check                   | Passes when                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
 | Mental-arithmetic guard | No prompt reads as "how many `<unit>` ... in/per ... `<number>`" (heuristic only — see step 2) |
-| Decades covered        | Answers cover at least 6 powers of ten                                             |
-| Largest decade share   | No one power of ten holds more than 30% of metric answers                          |
-| Distinct spans         | At least 3 spans are in use                                                        |
-| Largest span share     | No one span holds more than 40% of presentations                                   |
-| Near-duplicates        | No two metric answers are within 0.01 decades                                      |
-| Placement by tenth     | Each inner tenth of the ruler gets at least 3% of placed answers                   |
-| Placement per question | Each question's placed position, across 400 seeds, covers at least 80% of the band |
+| Decades covered         | Answers cover at least 6 powers of ten                                                         |
+| Largest decade share    | No one power of ten holds more than 30% of metric answers                                      |
+| Distinct spans          | At least 3 spans are in use                                                                    |
+| Largest span share      | No one span holds more than 40% of presentations                                               |
+| Near-duplicates         | No two metric answers are within 0.01 decades                                                  |
+| Placement by tenth      | Each inner tenth of the ruler gets at least 3% of placed answers                               |
+| Placement per question  | Each question's placed position, across 400 seeds, covers at least 80% of the band             |
 
 It also reports the median distance of answers from the ruler's centre, and the share within one decade. Those are informational. Use them to judge whether a batch of new questions is pulling the mix toward or away from the centre.
 
