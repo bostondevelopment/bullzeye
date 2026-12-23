@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BullzEye — Aim to Be Right</title>
+    <title>BullzEye · Aim to Be Right</title>
     <meta name="description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
     <link rel="canonical" href="https://bullzeye.gg/" />
 
@@ -18,13 +18,14 @@
     <!--
       How the link unfurls in Slack, Messages, LinkedIn and the rest.
 
-      The preview title is the name on its own. Apple's TN3156 says not to put the site name or
-      other branding in og:title, because the apps that unfurl links already draw the domain
-      under the title; with "BullzEye - Aim to Be Right" there, Messages dropped the name and
-      showed only the tagline. The description below carries what the game is, and the card
-      carries the tagline in the artwork, so the title does not need either. og:site_name is
-      deliberately absent: it held the name too, and a title that is entirely the site name is
-      the one combination that could leave a preview with no title at all.
+      The separator in the title is a middle dot, U+00B7, and that is not a typographic whim.
+      With an em dash -- "BullzEye (em dash) Aim to Be Right" -- Messages showed only "Aim to Be
+      Right" and dropped the name, an em dash being the conventional "Site (em dash) Page"
+      separator that it evidently splits on. A site with this same shape and a middle dot,
+      krillion.io, renders its whole title in Messages, site name and all. So the dot stays a
+      dot. Apple's TN3156 does advise keeping branding out of og:title altogether, since the
+      domain is already drawn underneath; we accept the duplication deliberately, because the
+      name is what we want read first.
 
       These have to be in the document as it is served: the apps that read them do not run the
       page's JavaScript, and they never see a #fragment, so the entry document carries the lot.
@@ -34,7 +35,8 @@
       not served, so nothing can pick the wrong one.
     -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="BullzEye" />
+    <meta property="og:site_name" content="BullzEye" />
+    <meta property="og:title" content="BullzEye · Aim to Be Right" />
     <meta property="og:description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
     <meta property="og:url" content="https://bullzeye.gg/" />
     <meta property="og:image" content="https://bullzeye.gg/bullzeye-social-v1.jpg" />
@@ -45,7 +47,7 @@
     <meta property="og:image:alt" content="Bully the bull archer stands beside a large target with a bullseye hit in a sunny woodland range, beneath the BullzEye logo." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BullzEye" />
+    <meta name="twitter:title" content="BullzEye · Aim to Be Right" />
     <meta name="twitter:description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
     <meta name="twitter:image" content="https://bullzeye.gg/bullzeye-social-v1.jpg" />
     <meta name="twitter:image:alt" content="Bully the bull archer stands beside a large target with a bullseye hit in a sunny woodland range, beneath the BullzEye logo." />

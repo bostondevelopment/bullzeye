@@ -47,11 +47,12 @@ test.describe('a link to the game, as a crawler sees it', () => {
 
     const card = `${PUBLIC_URL}${CARD}`;
     const expected: Array<[string, string]> = [
-      ['<title>', 'BullzEye — Aim to Be Right'],
+      ['<title>', 'BullzEye · Aim to Be Right'],
       ['name="description"', DESCRIPTION],
       ['rel="canonical"', PUBLIC_URL],
       ['property="og:type"', 'website'],
-      ['property="og:title"', 'BullzEye'],
+      ['property="og:site_name"', 'BullzEye'],
+      ['property="og:title"', 'BullzEye · Aim to Be Right'],
       ['property="og:description"', DESCRIPTION],
       ['property="og:url"', PUBLIC_URL],
       ['property="og:image"', card],
@@ -61,7 +62,7 @@ test.describe('a link to the game, as a crawler sees it', () => {
       ['property="og:image:height"', '630'],
       ['property="og:image:alt"', ALT],
       ['name="twitter:card"', 'summary_large_image'],
-      ['name="twitter:title"', 'BullzEye'],
+      ['name="twitter:title"', 'BullzEye · Aim to Be Right'],
       ['name="twitter:description"', DESCRIPTION],
       ['name="twitter:image"', card],
       ['name="twitter:image:alt"', ALT],
@@ -80,21 +81,22 @@ test.describe('a link to the game, as a crawler sees it', () => {
     }
   });
 
-  test('the preview title is the name alone, with nothing to collide with it', async ({ request }) => {
+  test('the title keeps its middle dot, so the name survives the unfurl', async ({ request }) => {
     /*
-     * Messages draws the domain under the title, so a title that repeats the name is duplication
-     * -- Apple's TN3156 says not to put branding in og:title, and with the tagline prefixed by
-     * the name there, Messages showed only the tagline. og:site_name has to stay absent too: it
-     * carried the name as well, and a title that is entirely the site name is the case that
-     * could render as no title at all.
+     * The separator decides whether anyone sees the name. With an em dash, Messages showed only
+     * "Aim to Be Right" -- an em dash is the usual "Site - Page" separator and it splits there.
+     * krillion.io carries the same shape with a middle dot and renders whole, site name and all.
+     *
+     * An em dash here would still be valid HTML, still pass every other test, and still look
+     * right in a browser tab; the damage would only ever show up in somebody's text messages,
+     * which is why it is worth a test of its own. Matched as attributes, not as words, because
+     * the comment above these tags names them in prose.
      */
     const head = (await (await request.get('./')).text()).split('</head>')[0] ?? '';
-    // The tag itself, not the word: the comment above these tags explains why it is absent.
-    expect(head).not.toContain('property="og:site_name"');
-    // Matched as attributes, not as words: the comment above these tags names them in prose.
-    for (const attr of ['property="og:title"', 'name="twitter:title"']) {
+    for (const attr of ['property="og:title"', 'name="twitter:title"', '<title>']) {
       const line = head.split('\n').find((l) => l.includes(attr)) ?? '';
-      expect(line, attr).toContain('content="BullzEye"');
+      expect(line, `${attr} should separate the name with a middle dot`).toContain('\u00b7');
+      expect(line, `${attr} should not use an em dash`).not.toContain('\u2014');
     }
   });
 
