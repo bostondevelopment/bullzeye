@@ -12,10 +12,10 @@ export function IntroScreen(p: IntroScreenProps) {
       <div class="copy">
         <p class="eyebrow">How to play</p>
         <h2 id="qh" tabIndex={-1}>
-          Guess the number. Beat the clock. Find the bullseye.
+          Answer the question. Beat the clock. Points for accuracy.
         </h2>
         <p class="msg">
-          Bully's got his bow up and a number in mind. Drag the ruler or type your guess, then lock it in before the
+          Bully's got his bow up and a number in mind. Drag the ruler or type your answer, then lock it in before the
           laurel clock runs dry — the closer you land, the more you score.
         </p>
       </div>

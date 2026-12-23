@@ -18,7 +18,7 @@ const RESIZE_MS = 160;
 /** How long a shot waits for art that is still downloading before it uses the plain target instead. */
 const PATIENCE_MS = 1200;
 
-const WAITING = 'Bully the bull stands by the target with his bow, waiting for your guess.';
+const WAITING = 'Bully the bull stands by the target with his bow, waiting for your answer.';
 
 /**
  * Bully and his target, on screen for the whole round. With no shot he waits; given one, he takes it. `turn` numbers the shots.

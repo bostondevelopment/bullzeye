@@ -107,7 +107,7 @@ export function AskScreen(p: AskScreenProps) {
               if (commitTyped()) p.onLock();
             }}
           >
-            {p.submitting ? 'Locking…' : 'Lock in guess'}
+            {p.submitting ? 'Locking…' : 'Lock in answer'}
           </Button>
         </div>
         <p class="msg" role="status">

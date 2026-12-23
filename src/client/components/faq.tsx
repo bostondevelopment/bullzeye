@@ -8,7 +8,7 @@ import { TIERS } from './legend';
 const ENTRIES: { q: string; a: ComponentChildren }[] = [
   {
     q: 'How do I play?',
-    a: 'Each day there are five questions with a number for an answer. Move the slider or type a number for your best estimate, then lock it in. Bully shoots: the closer your guess, the nearer the bullseye his arrow lands.',
+    a: 'Each day there are five questions with a number for an answer. Move the slider or type a number for your best estimate, then lock it in. Bully shoots: the closer your answer, the nearer the bullseye his arrow lands.',
   },
   {
     q: 'Why is the ruler stretched?',
@@ -16,7 +16,7 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
   },
   {
     q: 'How is my accuracy worked out?',
-    a: 'Your score depends on how close your guess lands to the correct answer on the ruler, not on the numbers themselves. Every guess gets its own score on a smooth scale \u2014 there\u2019s no grouping, so landing closer always earns more. A perfect guess scores 100; a fifth of the ruler\u2019s width away scores about 50; half the ruler away scores about 18.',
+    a: 'Your score depends on how close your answer lands to the correct one on the ruler, not on the numbers themselves. Every answer gets its own score on a smooth scale \u2014 there\u2019s no grouping, so landing closer always earns more. A perfect answer scores 100; a fifth of the ruler\u2019s width away scores about 50; half the ruler away scores about 18.',
   },
   {
     q: 'What do the rings mean?',
@@ -28,7 +28,7 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
             <li key={t.ring}>{t.name}</li>
           ))}
         </ul>
-        Only a perfect guess hits the bullseye.
+        Only a perfect answer hits the bullseye.
       </>
     ),
   },
