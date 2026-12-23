@@ -307,13 +307,19 @@ function headOverPerch(key: string, perch: Point): Point {
 /**
  * Coming back: the loop in, then approach, brake, reach, contact, settle, perched.
  *
+ * `side` is which way the bird is facing, exactly as it is everywhere else here, and a bird flies
+ * the way it is facing. So a left-facing landing travels leftward, which means it comes in from
+ * the right -- the opposite side from the one it ends up looking at. Getting this backwards is
+ * what had the bird flying home tail-first: right-facing art carried leftward across the sky.
+ *
  * `grip` climbs back to 1 across the reach and the contact. The reach frame is the one with the
  * toes stretched out and nothing under them yet, so it is still flown about the chest; by contact
  * the toes are carrying the bird and are pinned to the rim, and they stay pinned through the
  * settle. That is what holds the contact point still while the wings fold.
  */
 export function landingPlan(side: Side, perch: Point, opts: LandingOptions = {}): Plan {
-  const from = side === 'right' ? 1 : -1;
+  // the side of the sky it comes out of: the opposite of the way it will be facing
+  const from = side === 'right' ? -1 : 1;
   const { rise = 52, run = 280, ms: flyMs = 1300 } = opts;
   const yaw = cruiseYaw(side);
   const end = { ...headOverPerch(`landing/${side}/03_reach`, perch) };
@@ -355,6 +361,31 @@ export interface LandingOptions {
   rise?: number;
   run?: number;
   ms?: number;
+}
+
+/**
+ * The whole way home for a bird that left toward `side`: in from that same side, and round on the
+ * rim to face the way it started.
+ *
+ * It flew off to the right and so it comes back from the right, which is the one thing a person
+ * watching will have an opinion about. Flying in from the right means flying leftward, and a bird
+ * faces the way it flies, so the approach is the left-facing set -- `landing/left` and the 270
+ * flight loop -- and it touches down looking left.
+ *
+ * It cannot be left that way. Which way the bird faces decides which way it launches, a
+ * left-facing bird launches 280 units to the left, and the archer is standing on the left: the
+ * next shot would send it straight across Bully as he looses. So the landing is followed by a
+ * turn on the perch, through the front so its face is to the player while it turns, and the bird
+ * ends up exactly as it began. `perchShufflePlan` makes the same point about idling.
+ *
+ * The landing's own settle holds the arriving pose for a moment before the turn starts, which is
+ * the pause a bird takes to look about after it lands, and is worth keeping.
+ */
+export function homecomingPlan(side: Side, perch: Point, opts: LandingOptions = {}): Plan {
+  const facing: Side = side === 'right' ? 'left' : 'right';
+  const land = landingPlan(facing, perch, opts);
+  const turn = perchTurnPlan(facing, side, 'front', perch);
+  return plan(`homecoming/${side}`, perch, [...land.segments, ...turn.segments]);
 }
 
 /**

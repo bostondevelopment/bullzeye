@@ -15,6 +15,7 @@ import {
   chirpPlan,
   flightLoopPlan,
   framesOf,
+  homecomingPlan,
   landingPlan,
   lookPlan,
   type Plan,
@@ -214,6 +215,101 @@ describe.each(SIDES)('landing from the %s', (side) => {
 
   it('never jumps in position or size between one sample and the next', () => {
     expectSmooth(p);
+  });
+});
+
+/**
+ * Which way the bird in a frame is looking, as -1 for left, 1 for right, 0 for neither.
+ *
+ * Read off the frame key, because that is what decides which picture is drawn: the flight loop
+ * carries its yaw in its name, and the hand-drawn sequences carry their side. 0 covers the
+ * frames with no side to them -- head-on, tail-on -- which say nothing about a direction.
+ */
+function facingOf(key: string): -1 | 0 | 1 {
+  const yaw = /^flight\/(\d{3})\//.exec(key)?.[1];
+  if (yaw) return yaw === '090' ? 1 : yaw === '270' ? -1 : 0;
+  if (/\/(right|left)\b|_(right|left)\b|\/(right|left)$/.test(key)) return key.includes('left') ? -1 : 1;
+  return 0;
+}
+
+/**
+ * How far the bird travels while it is drawn facing each way.
+ *
+ * The one thing that makes a flight read as wrong at a glance is a bird going one way in a
+ * picture of it going the other. Samples where the toes have hold of the rim are left out: a
+ * perched bird is not travelling anywhere, and the breath and the pose shifts move it by
+ * fractions of a unit either way.
+ */
+function travelWhileFacing(p: Plan): { right: number; left: number } {
+  const seen = walk(p, 8).filter((a) => a.grip < 0.5);
+  let right = 0;
+  let left = 0;
+  for (let i = 1; i < seen.length; i++) {
+    const a = seen[i - 1] as (typeof seen)[0];
+    const b = seen[i] as (typeof seen)[0];
+    const dx = b.at.x - a.at.x;
+    const facing = facingOf(b.frame.key);
+    if (facing > 0) right += dx;
+    if (facing < 0) left += dx;
+  }
+  return { right, left };
+}
+
+describe('a bird flies the way it is facing', () => {
+  it.each(SIDES)('leaving toward the %s', (side) => {
+    const { right, left } = travelWhileFacing(takeoffPlan(side, PERCH));
+    // whichever way it is drawn facing, every unit it covers is in that direction
+    if (side === 'right') expect(right).toBeGreaterThan(100);
+    else expect(left).toBeLessThan(-100);
+  });
+
+  it.each(SIDES)('landing drawn facing the %s', (side) => {
+    const { right, left } = travelWhileFacing(landingPlan(side, PERCH));
+    if (side === 'right') expect(right).toBeGreaterThan(100);
+    else expect(left).toBeLessThan(-100);
+  });
+
+  it.each(SIDES)('never travels backwards in a homecoming toward the %s', (side) => {
+    const { right, left } = travelWhileFacing(homecomingPlan(side, PERCH));
+    // a right-facing frame never carries it left, and a left-facing frame never carries it right
+    expect(right).toBeGreaterThanOrEqual(-1);
+    expect(left).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('coming home', () => {
+  it.each(SIDES)('arrives out of the side it left toward, the %s', (side) => {
+    const p = homecomingPlan(side, PERCH);
+    const first = sample(p, 0);
+    const beyond = side === 'right' ? first.at.x - PERCH.x : PERCH.x - first.at.x;
+    // it appears well off to that side, not on top of the perch
+    expect(beyond).toBeGreaterThan(200);
+  });
+
+  it.each(SIDES)('ends perched and facing the way it started, after leaving toward the %s', (side) => {
+    const p = homecomingPlan(side, PERCH);
+    const last = sample(p, p.ms);
+    expect(last.frame.key).toBe(`perch/${side}`);
+    expect(last.grip).toBe(1);
+    expect(last.foot?.x).toBeCloseTo(PERCH.x, 6);
+    expect(last.foot?.y).toBeCloseTo(PERCH.y, 6);
+  });
+
+  it.each(SIDES)('turns on the rim without the toes leaving it, toward the %s', (side) => {
+    const p = homecomingPlan(side, PERCH);
+    const onRim = walk(p).filter((a) => a.grip === 1 && a.frame.key.startsWith('perch/'));
+    expect(onRim.length).toBeGreaterThan(4);
+    // every perched view it passes through, and never a jump off the contact point
+    for (const a of onRim) {
+      expect(a.foot?.x, a.frame.key).toBeCloseTo(PERCH.x, 6);
+      expect(a.foot?.y, a.frame.key).toBeCloseTo(PERCH.y, 6);
+    }
+    const views = new Set(onRim.map((a) => a.frame.key));
+    expect(views.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it.each(SIDES)('never jumps in position or size on the way home, toward the %s', (side) => {
+    expectSmooth(homecomingPlan(side, PERCH));
   });
 });
 

@@ -20,7 +20,7 @@ import {
   blinkPlan,
   chirpPlan,
   framesOf,
-  landingPlan,
+  homecomingPlan,
   lookPlan,
   type Plan,
   type Point,
@@ -81,7 +81,8 @@ export function repertoireFor(side: Side, at: Point): Repertoire {
       perchShufflePlan(side, 'rear', at),
     ],
     leaving: takeoffPlan(side, at),
-    returning: landingPlan(side, at),
+    // Back in from the side it left toward, and round on the rim to face the way it started.
+    returning: homecomingPlan(side, at),
   };
 }
 
