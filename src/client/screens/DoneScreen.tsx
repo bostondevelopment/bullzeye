@@ -26,7 +26,8 @@ export function DoneScreen(p: DoneScreenProps) {
   const [copyMessage, setCopyMessage] = useState('');
   const total = p.receipts.reduce((sum, r) => sum + r.score.total, 0);
   const daily = p.mode === 'daily';
-  const head = daily ? `No. ${p.puzzleNumber ?? ''}` : 'practice';
+  // the puzzle's number on the score line of the share card; nothing at all if it has none
+  const head = daily ? (p.puzzleNumber ? `#${p.puzzleNumber}` : '') : 'practice';
   const shareText = buildShareText(p.receipts, p.rules, head, daily ? p.streak : null);
   const views = p.receipts.map((r, i) => revealViewOf(r, p.questions[i] as QuestionDTO, p.system));
   const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r) }));

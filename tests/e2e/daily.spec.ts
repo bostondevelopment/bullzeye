@@ -17,7 +17,7 @@ test.describe('daily puzzle', () => {
     expect(total).toBeLessThanOrEqual(500);
     await expect(page.locator('.rating')).not.toBeEmpty();
     await expect(page.locator('.rows li')).toHaveCount(5);
-    await expect(page.locator('#sh')).toHaveValue(new RegExp(`^BullzEye 🐮🏹🎯 No\\. 5\\n${total}/500`));
+    await expect(page.locator('#sh')).toHaveValue(new RegExp(`^www\\.BullzEye\\.gg 🐮🏹🎯\\n${total}/500 #5\\n`));
   });
 
   test('a finished day survives a reload and is not counted twice', async ({ page }) => {

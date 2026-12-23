@@ -1,17 +1,22 @@
 import type { GuessReceipt, ScoringRulesDTO } from '../contracts/api';
-import { PUBLIC_URL } from '../contracts/site';
+import { PUBLIC_HOST } from '../contracts/site';
 import { squareFor } from './score';
 
-/** The game's name on a share card: Bully himself, drawn, bow and target, as emoji. */
-const BULLZEYE = 'BullzEye 🐮🏹🎯';
+/**
+ * The top line of a share card: where the game lives, then Bully himself, drawn, bow and target.
+ *
+ * The address leads rather than trails. Pasting the card anywhere that unfurls links is how
+ * anyone else arrives at the game, and a reader who scrolls past four lines of coloured squares
+ * has already decided whether to care by the time a trailing link reaches them.
+ */
+const MASTHEAD = `${PUBLIC_HOST} 🐮🏹🎯`;
 
 /**
  * Spoiler-free share text: one emoji per question, the same ring colour (or a bullseye/miss) as the target shows.
- * `head` is just the puzzle label ("No. 7" or "practice"); the BullzEye brand line is added here.
  *
- * It ends with the game's public address. Pasting the card anywhere that unfurls links is how
- * anyone else arrives at the game, and without the address there is nothing for them to open and
- * nothing for the sharing card to attach itself to.
+ * `head` labels which puzzle it was -- `#7` for a daily, `practice` otherwise -- and rides on the
+ * score line, where it reads as a reference rather than a heading. Empty is allowed, and leaves
+ * the score on its own rather than a dangling separator.
  */
 export function buildShareText(
   receipts: GuessReceipt[],
@@ -21,8 +26,8 @@ export function buildShareText(
 ): string {
   const total = receipts.reduce((sum, r) => sum + r.score.total, 0);
   const squares = receipts.map((r) => squareFor(r.score.accuracy, rules.shareSquares)).join('');
-  const lines = [`${BULLZEYE} ${head}`, `${total}/${rules.maxTotal}`, squares];
-  if (streak !== null) lines.push(`Streak ${streak}`);
-  lines.push(PUBLIC_URL);
+  const score = [`${total}/${rules.maxTotal}`, head].filter(Boolean).join(' ');
+  const lines = [MASTHEAD, score, squares];
+  if (streak !== null) lines.push(`Streak ${streak} 🔥`);
   return lines.join('\n');
 }
