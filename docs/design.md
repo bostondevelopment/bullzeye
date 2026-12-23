@@ -70,6 +70,15 @@ Body text must reach 4.5:1 contrast in both themes.
 - The animation and its art are a separate download, fetched as soon as a question is up and only for the current theme. If any of it fails, or is still loading 1.2 s into the reveal, the plain target shows the same shot.
 - The art comes from the approved `bully5` set. Change it there, then run `python3 -I scripts/artkit/export_production.py`. Do not edit `src/client/shot/art` or `rig.json` by hand.
 
+## Sound
+
+- `src/client/sound/cues.ts` says what each moment sounds like; the scene says when, through `onCue`. The hit is heard on the frame the arrow lands.
+- The better the shot, the bigger the sound. Only a bullseye gets the rising tune and the bellow. A miss is funny, never a telling-off.
+- Nothing is downloaded or played before the player's first tap, or at all with the sound off. A sound that fails is silent and never holds up play.
+- Skip cuts to the landing. Reduced motion keeps the landing and Bully's reaction. The next question cuts off whatever is still ringing.
+- On an iPhone, sound follows the silent switch and mixes with the player's own music.
+- Every recording is CC0, kept with its credits in `scripts/sound/sources`. To change one, edit `scripts/sound/build-clips.py` and run it. Do not edit `src/client/sound/clips` by hand.
+
 ## Accessibility
 
 - The slider is a native `<input type="range">` with a descriptive `aria-label`. A question opens with nothing picked: the handle waits hollow at the left end of the ruler, `aria-valuetext` says so, and Lock in is disabled. Dragging it, or pressing anywhere else on the ruler, picks a number; tapping the waiting handle does not.

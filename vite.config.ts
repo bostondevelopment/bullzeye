@@ -14,7 +14,7 @@ export default defineConfig({
   // fetched only as it needs them instead of arriving in one lump.
   build: {
     assetsInlineLimit: (file: string) =>
-      file.includes('/ui/art/') || file.includes('/art/bird9/') ? false : undefined,
+      file.includes('/ui/art/') || file.includes('/art/bird9/') || file.includes('/sound/clips/') ? false : undefined,
   },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 });

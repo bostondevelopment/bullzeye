@@ -190,6 +190,22 @@
   outline-offset: 3px;
 }
 
+/* the speaker on the sound setting's two buttons */
+.speaker {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -4px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.speaker .cone {
+  fill: currentcolor;
+}
+
 /* question pips */
 .progress {
   display: flex;

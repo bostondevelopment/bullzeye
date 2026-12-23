@@ -21,6 +21,8 @@ const HOLD = 120;
 const FLIGHT = 340;
 const RELEASE = READY + DRAW + HOLD;
 const SETTLE = 1100;
+/** The bird is off this long after the arrow is loosed. */
+const BIRD_LEAVES = 150;
 const GRACE = 700;
 
 const SHAKE = { bull: 5.5, inner: 4.2, strong: 3.4, outer: 2.6, edge: 1.8, miss: 0 };
@@ -102,12 +104,17 @@ export interface SceneOptions {
   clock?: (() => SceneClock) | undefined;
 }
 
+/** The moments of a shot that make a noise, sent as the picture reaches them. */
+export type ShotCue = 'draw' | 'release' | 'bird' | 'fall' | 'impact' | 'stomp';
+
 export interface ShotOptions {
   shot: Shot;
   /** Show the result at once: reduced motion, or a scene rebuilt after the shot was played. */
   still: boolean;
   onImpact(): void;
   onSettled(): void;
+  /** Not called for a shot shown `still`, which has no moments. */
+  onCue?(cue: ShotCue): void;
 }
 
 export interface Scene {
@@ -171,7 +178,15 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
   void glanceArtReady().then((ok) => {
     if (ok) rig.setEarSplit(true);
   });
-  const stomp = createStomp({ dustBack: rig.dustBack, dustFront: rig.dustFront, at: poser.at, k });
+  /** Where the shot on screen sends its cues. */
+  let onCue: ShotOptions['onCue'];
+  const stomp = createStomp({
+    dustBack: rig.dustBack,
+    dustFront: rig.dustFront,
+    at: poser.at,
+    k,
+    onStrike: () => onCue?.('stomp'),
+  });
   /** Set while the shot on screen earned a celebration, and cleared once it has had it. */
   let cheer = false;
   // A tab put in the background freezes the frame loop, so a gesture would otherwise come back
@@ -276,6 +291,7 @@ export function createScene(svg: SVGElement, o: SceneOptions): Scene {
       // A bullseye earns a stamp once the arrow has settled. Not on a scene rebuilt onto a result
       // that was already shown, or he would celebrate again every time the window is resized.
       cheer = !reduced && options.shot.perfect && !options.still;
+      onCue = options.onCue;
       shot?.destroy();
       shot = startShot(
         {
@@ -753,7 +769,7 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     });
 
     // the bird leaves when the arrow comes
-    const flown = clamp((c.sinceRelease - 150) / 700);
+    const flown = clamp((c.sinceRelease - BIRD_LEAVES) / 700);
     rig.setBird(flown, 1 + (Math.floor(t / 55) % 4), birdIdle(birdClock(), still));
 
     // marks draw themselves in after the hit
@@ -771,6 +787,12 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
   }
 
   // ---- clock
+  const cues: [number, ShotCue][] = [
+    [READY, 'draw'],
+    [RELEASE, 'release'],
+    [RELEASE + BIRD_LEAVES, 'bird'],
+  ];
+  if (lost) cues.push([RELEASE + LOST.up + LOST.away, 'fall']);
   let landed = false;
   let settled = false;
   let alive = true;
@@ -779,6 +801,7 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     if (landed) return;
     landed = true;
     if (!still) impactEffects();
+    if (!o.still) o.onCue?.('impact'); // a skipped shot still lands, and is still heard to
     o.onImpact();
   }
   function settle() {
@@ -815,6 +838,7 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
       if (before < impactAt && t > impactAt + 20) t = impactAt;
       stepParticles(dt);
       render();
+      for (const [at, cue] of cues) if (before < at && t >= at) o.onCue?.(cue);
       if (t >= impactAt) land();
       if (t >= endAt) settle();
     },

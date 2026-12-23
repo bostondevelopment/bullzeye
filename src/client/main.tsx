@@ -4,6 +4,7 @@ import { App } from './App';
 import { createAppApi } from './api';
 import { applyTheme, savedTheme } from './components/settings';
 import { TimerQaScreen } from './screens/TimerQaScreen';
+import { startSound } from './sound/player';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -58,5 +59,6 @@ if (location.hash === '#timer-qa') {
     ),
   );
 } else {
+  startSound();
   render(<App api={createAppApi()} />, root);
 }

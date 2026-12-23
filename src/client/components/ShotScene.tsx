@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { describeShot, type Shot } from '../../domain/placement';
 import { loadShot, type ShotModule, shotIfReady } from '../shot/loader';
-import type { Scene } from '../shot/scene';
+import type { Scene, ShotCue } from '../shot/scene';
 import { layoutFor, MAX_WIDTH, MIN_WIDTH } from '../shot/sceneLayout';
+import { playCue, stopSounds } from '../sound/player';
 import { useMedia, useReducedMotion, useTheme } from '../state/useMedia';
 import { PlainTarget } from './target';
 
@@ -55,6 +56,16 @@ export function ShotScene(props: {
   const [settledTurn, setSettledTurn] = useState(0);
   /** Scene width in stage units, measured from the stage; null until measured. */
   const [width, setWidth] = useState<number | null>(null);
+  /** The last turn whose landing was heard, so a rebuilt scene or a second route to the result cannot repeat it. */
+  const heard = useRef(0);
+  const hear = (cue: ShotCue) => {
+    if (!shot) return;
+    if (cue === 'impact') {
+      if (heard.current === turn) return;
+      heard.current = turn;
+    }
+    playCue(cue, shot);
+  };
   const onLand = useRef(props.onLand);
   onLand.current = props.onLand;
   // Through a ref: the clock changes every frame, and the scene is built once. Reading it this way
@@ -98,6 +109,7 @@ export function ShotScene(props: {
   useEffect(() => {
     if (!plain || asking) return;
     setSettledTurn(turn);
+    hear('impact');
     onLand.current(turn);
   }, [plain, asking, turn]);
 
@@ -168,8 +180,17 @@ export function ShotScene(props: {
       still,
       onImpact: () => onLand.current(turn),
       onSettled: () => setSettledTurn(turn),
+      onCue: hear,
     });
+    // Shown at once, with no flight to follow: the landing is the whole shot. Reduced motion is not reduced sound.
+    if (still) hear('impact');
   }, [mod, narrow, plain, width, asking, turn]);
+
+  // The next question, or leaving the round, cuts off whatever is still ringing.
+  useEffect(() => {
+    if (asking) stopSounds();
+  }, [asking]);
+  useEffect(() => stopSounds, []);
 
   // After typing on a phone the page may be scrolled past the picture.
   useLayoutEffect(() => {
@@ -196,6 +217,7 @@ export function ShotScene(props: {
     if (scene.current) scene.current.skip();
     else {
       played.current = turn; // still loading: show the numbers now, and the picture already settled when it comes
+      hear('impact');
       onLand.current(turn);
     }
   };

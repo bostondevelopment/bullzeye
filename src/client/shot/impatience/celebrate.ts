@@ -127,6 +127,8 @@ export interface StompOptions {
   at: (p: Point) => Point;
   k: number;
   side?: Side;
+  /** Called as each strike lands. */
+  onStrike?(): void;
 }
 
 export interface Stomp {
@@ -176,6 +178,7 @@ export function createStomp(o: StompOptions): Stomp {
       if (f.hit && f.contact) {
         const p = o.at(f.contact);
         dust.stomp(p.x, p.y);
+        o.onStrike?.();
       }
       return {
         ...base,

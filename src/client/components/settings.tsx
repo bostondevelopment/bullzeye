@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { UnitSystem } from '../../contracts/banks';
+import { setSound, soundOn } from '../sound/player';
 import { type Option, Segmented, SYSTEM_OPTIONS } from './chrome';
 import { Faq } from './faq';
 
@@ -14,6 +15,17 @@ const THEME_OPTIONS: Option<ThemeChoice>[] = [
   { value: 'auto', label: 'Auto' },
   { value: 'light', label: 'Day' },
   { value: 'dark', label: 'Night' },
+];
+
+const speaker = (mark: string) => (
+  <svg class="speaker" viewBox="0 0 24 24" aria-hidden="true">
+    <path class="cone" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+    <path d={mark} />
+  </svg>
+);
+const SOUND_OPTIONS: Option<'on' | 'off'>[] = [
+  { value: 'on', label: 'On', icon: speaker('M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8') },
+  { value: 'off', label: 'Off', icon: speaker('M15.5 9.5l5 5M20.5 9.5l-5 5') },
 ];
 
 const THEME_KEY = 'bullzeye:theme:v1';
@@ -49,7 +61,7 @@ function saveTheme(choice: ThemeChoice): void {
   applyTheme(choice);
 }
 
-/** The wooden settings button and the panel it opens: game mode, units, day or night, and a link to the FAQ. */
+/** The wooden settings button and the panel it opens: game mode, units, day or night, sound, and a link to the FAQ. */
 export function Settings(props: {
   mode: Mode;
   system: UnitSystem;
@@ -61,6 +73,7 @@ export function Settings(props: {
   const [open, setOpen] = useState(false);
   const [faq, setFaq] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>(savedTheme);
+  const [sound, setSoundShown] = useState(soundOn);
   const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -142,6 +155,18 @@ export function Settings(props: {
                   onChange={(t) => {
                     setTheme(t);
                     saveTheme(t);
+                  }}
+                />
+              </div>
+              <div class="field">
+                <span class="field-k">Sound</span>
+                <Segmented
+                  label="Sound"
+                  options={SOUND_OPTIONS}
+                  value={sound ? 'on' : 'off'}
+                  onChange={(v) => {
+                    setSound(v === 'on');
+                    setSoundShown(v === 'on');
                   }}
                 />
               </div>

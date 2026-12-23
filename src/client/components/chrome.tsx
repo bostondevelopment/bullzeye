@@ -38,6 +38,8 @@ export function Signs(props: { score: number; streak: number; timer?: ComponentC
 export interface Option<T extends string> {
   value: T;
   label: string;
+  /** A small picture before the label. Decoration: the label says it all. */
+  icon?: ComponentChildren;
 }
 
 /** A row of mutually exclusive buttons. Each button reports its state with aria-pressed. */
@@ -56,6 +58,7 @@ export function Segmented<T extends string>(props: {
           aria-pressed={o.value === props.value}
           onClick={() => props.onChange(o.value)}
         >
+          {o.icon}
           {o.label}
         </button>
       ))}
