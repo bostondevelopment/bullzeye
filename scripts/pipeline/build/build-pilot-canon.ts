@@ -211,6 +211,10 @@ async function main() {
   for (const m of MOUNTAINS) {
     const entityId = `mountain-${slug(m.label)}`;
     const qid = `mtn-${slug(m.label)}`;
+    // The shipped bank's original 24 questions already have an "everest" elevation question (no citation,
+    // but present) — ship this entity/observation into canon for completeness, but skip the duplicate
+    // question so the live-bank merge script doesn't keep re-adding a second Everest question every batch.
+    if (m.label === 'Mount Everest') continue;
     t.questions.push({
       id: qid,
       kind: 'quantity',

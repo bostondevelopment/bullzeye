@@ -756,6 +756,534 @@
           "span": 6
         }
       }
+    },
+    {
+      "id": "bldgabrajalbait",
+      "short": "Abraj Al Bait",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Abraj Al Bait, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall is Abraj Al Bait, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "bldgburjkhalifa",
+      "short": "Burj Khalifa",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Burj Khalifa, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall is Burj Khalifa, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "bldglotteworldtower",
+      "short": "Lotte World Tower",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Lotte World Tower, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall is Lotte World Tower, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "bldgpinganfinancecentre",
+      "short": "Ping An Finance Centre",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Ping An Finance Centre, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall is Ping An Finance Centre, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "bldgshanghaitower",
+      "short": "Shanghai Tower",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Shanghai Tower, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall is Shanghai Tower, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "nflcaparrowheadstadium",
+      "short": "Arrowhead Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Arrowhead Stadium, home of the Kansas City Chiefs, in Kansas City?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nflcapattstadium",
+      "short": "AT&T Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of AT&T Stadium, home of the Dallas Cowboys, in Arlington?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nflcaplambeaufield",
+      "short": "Lambeau Field",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Lambeau Field, home of the Green Bay Packers, in Green Bay?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nflcapmetlifestadium",
+      "short": "MetLife Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of MetLife Stadium, home of the New York Giants and Jets, in East Rutherford?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nflcapsofistadium",
+      "short": "SoFi Stadium",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of SoFi Stadium, home of the Los Angeles Rams and Chargers, in Inglewood?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pop2china",
+      "short": "China",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of China as of 2025?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pop2india",
+      "short": "India",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of India as of 2020-07?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pop2indonesia",
+      "short": "Indonesia",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Indonesia as of 2021?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pop2pakistan",
+      "short": "Pakistan",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of Pakistan as of 2025?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pop2unitedstates",
+      "short": "United States",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What was the population of United States as of 2024-07?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "hpaconcagua",
+      "short": "Aconcagua",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Aconcagua above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Aconcagua above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "hpdenali",
+      "short": "Denali",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Denali above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Denali above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "hpmountelbrus",
+      "short": "Mount Elbrus",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Elbrus above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Mount Elbrus above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "hpmountkilimanjaro",
+      "short": "Mount Kilimanjaro",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Mount Kilimanjaro above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Mount Kilimanjaro above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.280839895013123
+        }
+      }
+    },
+    {
+      "id": "hpvinsonmassif",
+      "short": "Vinson Massif",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How high is Vinson Massif above sea level, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high is Vinson Massif above sea level, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "nbacapchasecenter",
+      "short": "Chase Center",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Chase Center, home of the Golden State Warriors, in San Francisco?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nbacapcryptocomarena",
+      "short": "Crypto.com Arena",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Crypto.com Arena, home of the Los Angeles Lakers and Clippers, in Los Angeles?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nbacapmadisonsquaregarden",
+      "short": "Madison Square Garden",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of Madison Square Garden, home of the New York Knicks, in New York City?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nbacaptdgarden",
+      "short": "TD Garden",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of TD Garden, home of the Boston Celtics, in Boston?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "nbacapunitedcenter",
+      "short": "United Center",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the seating capacity of United Center, home of the Chicago Bulls, in Chicago?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "riveramazon",
+      "short": "Amazon",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Amazon, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long is the Amazon, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "rivermississippiriver",
+      "short": "Mississippi River",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Mississippi River, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long is the Mississippi River, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "rivernile",
+      "short": "Nile",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Nile, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long is the Nile, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "riveryangtze",
+      "short": "Yangtze",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Yangtze, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long is the Yangtze, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "riveryenisei",
+      "short": "Yenisei",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Yenisei, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long is the Yenisei, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.6213711922373338
+        }
+      }
+    },
+    {
+      "id": "speedcheetah",
+      "short": "Cheetah",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the top speed of a cheetah, in km/h?",
+          "unit": "km/h",
+          "span": 2
+        },
+        "us": {
+          "prompt": "What is the top speed of a cheetah, in mph?",
+          "unit": "mph",
+          "span": 2,
+          "fromMetric": 0.6213711922373341
+        }
+      }
+    },
+    {
+      "id": "emmymerylstreep",
+      "short": "Meryl Streep",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Emmy Awards has Meryl Streep won?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "grammyalisonkrauss",
+      "short": "Alison Krauss",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Grammy Awards has Alison Krauss won?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "grammybeyonce",
+      "short": "Beyonc\u00e9",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Grammy Awards has Beyonc\u00e9 won?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "grammyquincyjones",
+      "short": "Quincy Jones",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Grammy Awards has Quincy Jones won?",
+          "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oscarmerylstreep",
+      "short": "Meryl Streep",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Academy Awards (Oscars) has Meryl Streep won?",
+          "unit": "count",
+          "span": 2
+        }
+      }
     }
   ]
 }

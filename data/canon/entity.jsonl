@@ -1,11 +1,29 @@
+{"id":"animal-cheetah","kind":"animal","label":"Cheetah","extIds":[{"scheme":"wikidata","value":"Q23907"}]}
+{"id":"arena-chase-center","kind":"building","label":"Chase Center","extIds":[{"scheme":"wikidata","value":"Q15262098"}]}
+{"id":"arena-crypto-com-arena","kind":"building","label":"Crypto.com Arena","extIds":[{"scheme":"wikidata","value":"Q186080"}]}
+{"id":"arena-madison-square-garden","kind":"building","label":"Madison Square Garden","extIds":[{"scheme":"wikidata","value":"Q186125"}]}
+{"id":"arena-td-garden","kind":"building","label":"TD Garden","extIds":[{"scheme":"wikidata","value":"Q432105"}]}
+{"id":"arena-united-center","kind":"building","label":"United Center","extIds":[{"scheme":"wikidata","value":"Q639975"}]}
+{"id":"building-abraj-al-bait","kind":"building","label":"Abraj Al Bait","extIds":[{"scheme":"wikidata","value":"Q189476"}]}
+{"id":"building-burj-khalifa","kind":"building","label":"Burj Khalifa","extIds":[{"scheme":"wikidata","value":"Q12495"}]}
+{"id":"building-lotte-world-tower","kind":"building","label":"Lotte World Tower","extIds":[{"scheme":"wikidata","value":"Q494895"}]}
+{"id":"building-ping-an-finance-centre","kind":"building","label":"Ping An Finance Centre","extIds":[{"scheme":"wikidata","value":"Q1077308"}]}
+{"id":"building-shanghai-tower","kind":"building","label":"Shanghai Tower","extIds":[{"scheme":"wikidata","value":"Q18547"}]}
 {"id":"country-brazil","kind":"place","label":"Brazil","extIds":[{"scheme":"wikidata","value":"Q155"}]}
+{"id":"country-china","kind":"place","label":"China","extIds":[{"scheme":"wikidata","value":"Q148"}]}
 {"id":"country-egypt","kind":"place","label":"Egypt","extIds":[{"scheme":"wikidata","value":"Q79"}]}
+{"id":"country-india","kind":"place","label":"India","extIds":[{"scheme":"wikidata","value":"Q668"}]}
+{"id":"country-indonesia","kind":"place","label":"Indonesia","extIds":[{"scheme":"wikidata","value":"Q252"}]}
 {"id":"country-japan","kind":"place","label":"Japan","extIds":[{"scheme":"wikidata","value":"Q17"}]}
 {"id":"country-nigeria","kind":"place","label":"Nigeria","extIds":[{"scheme":"wikidata","value":"Q1033"}]}
+{"id":"country-pakistan","kind":"place","label":"Pakistan","extIds":[{"scheme":"wikidata","value":"Q843"}]}
 {"id":"country-united-kingdom","kind":"place","label":"United Kingdom","extIds":[{"scheme":"wikidata","value":"Q145"}]}
+{"id":"country-united-states","kind":"place","label":"United States","extIds":[{"scheme":"wikidata","value":"Q30"}]}
+{"id":"mountain-aconcagua","kind":"mountain","label":"Aconcagua","extIds":[{"scheme":"wikidata","value":"Q39739"}]}
 {"id":"mountain-annapurna-i","kind":"mountain","label":"Annapurna I","extIds":[{"scheme":"wikidata","value":"Q16466024"}]}
 {"id":"mountain-broad-peak","kind":"mountain","label":"Broad Peak","extIds":[{"scheme":"wikidata","value":"Q180996"}]}
 {"id":"mountain-cho-oyu","kind":"mountain","label":"Cho Oyu","extIds":[{"scheme":"wikidata","value":"Q170089"}]}
+{"id":"mountain-denali","kind":"mountain","label":"Denali","extIds":[{"scheme":"wikidata","value":"Q130018"}]}
 {"id":"mountain-dhaulagiri-i","kind":"mountain","label":"Dhaulagiri I","extIds":[{"scheme":"wikidata","value":"Q165440"}]}
 {"id":"mountain-gasherbrum-i","kind":"mountain","label":"Gasherbrum I","extIds":[{"scheme":"wikidata","value":"Q187138"}]}
 {"id":"mountain-gasherbrum-ii","kind":"mountain","label":"Gasherbrum II","extIds":[{"scheme":"wikidata","value":"Q186853"}]}
@@ -14,9 +32,12 @@
 {"id":"mountain-lhotse","kind":"mountain","label":"Lhotse","extIds":[{"scheme":"wikidata","value":"Q168702"}]}
 {"id":"mountain-makalu","kind":"mountain","label":"Makalu","extIds":[{"scheme":"wikidata","value":"Q169986"}]}
 {"id":"mountain-manaslu","kind":"mountain","label":"Manaslu","extIds":[{"scheme":"wikidata","value":"Q170070"}]}
+{"id":"mountain-mount-elbrus","kind":"mountain","label":"Mount Elbrus","extIds":[{"scheme":"wikidata","value":"Q43105"}]}
 {"id":"mountain-mount-everest","kind":"mountain","label":"Mount Everest","extIds":[{"scheme":"wikidata","value":"Q513"}]}
+{"id":"mountain-mount-kilimanjaro","kind":"mountain","label":"Mount Kilimanjaro","extIds":[{"scheme":"wikidata","value":"Q7296"}]}
 {"id":"mountain-nanga-parbat","kind":"mountain","label":"Nanga Parbat","extIds":[{"scheme":"wikidata","value":"Q130736"}]}
 {"id":"mountain-shishapangma","kind":"mountain","label":"Shishapangma","extIds":[{"scheme":"wikidata","value":"Q105124"}]}
+{"id":"mountain-vinson-massif","kind":"mountain","label":"Vinson Massif","extIds":[{"scheme":"wikidata","value":"Q163758"}]}
 {"id":"olympics-2008","kind":"event","label":"2008 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8567"}]}
 {"id":"olympics-2012","kind":"event","label":"2012 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8577"}]}
 {"id":"olympics-2016","kind":"event","label":"2016 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q8613"}]}
@@ -24,9 +45,20 @@
 {"id":"olympics-2024","kind":"event","label":"2024 Summer Olympics","extIds":[{"scheme":"wikidata","value":"Q995653"}]}
 {"id":"person-alison-krauss","kind":"person","label":"Alison Krauss","extIds":[{"scheme":"wikidata","value":"Q371782"}]}
 {"id":"person-beyonc","kind":"person","label":"Beyoncé","extIds":[{"scheme":"wikidata","value":"Q36153"}]}
+{"id":"person-meryl-streep","kind":"person","label":"Meryl Streep","extIds":[]}
 {"id":"person-quincy-jones","kind":"person","label":"Quincy Jones","extIds":[{"scheme":"wikidata","value":"Q193645"}]}
+{"id":"river-amazon","kind":"place","label":"Amazon","extIds":[{"scheme":"wikidata","value":"Q3783"}]}
+{"id":"river-mississippi-river","kind":"place","label":"Mississippi River","extIds":[{"scheme":"wikidata","value":"Q1497"}]}
+{"id":"river-nile","kind":"place","label":"Nile","extIds":[{"scheme":"wikidata","value":"Q3392"}]}
+{"id":"river-yangtze","kind":"place","label":"Yangtze","extIds":[{"scheme":"wikidata","value":"Q5413"}]}
+{"id":"river-yenisei","kind":"place","label":"Yenisei","extIds":[{"scheme":"wikidata","value":"Q78707"}]}
+{"id":"stadium-arrowhead-stadium","kind":"building","label":"Arrowhead Stadium","extIds":[{"scheme":"wikidata","value":"Q544553"}]}
+{"id":"stadium-at-t-stadium","kind":"building","label":"AT&T Stadium","extIds":[{"scheme":"wikidata","value":"Q838284"}]}
 {"id":"stadium-dodger-stadium","kind":"building","label":"Dodger Stadium","extIds":[{"scheme":"wikidata","value":"Q247420"}]}
 {"id":"stadium-fenway-park","kind":"building","label":"Fenway Park","extIds":[{"scheme":"wikidata","value":"Q49136"}]}
+{"id":"stadium-lambeau-field","kind":"building","label":"Lambeau Field","extIds":[{"scheme":"wikidata","value":"Q860790"}]}
+{"id":"stadium-metlife-stadium","kind":"building","label":"MetLife Stadium","extIds":[{"scheme":"wikidata","value":"Q10862290"}]}
 {"id":"stadium-oracle-park","kind":"building","label":"Oracle Park","extIds":[{"scheme":"wikidata","value":"Q298585"}]}
+{"id":"stadium-sofi-stadium","kind":"building","label":"SoFi Stadium","extIds":[{"scheme":"wikidata","value":"Q19520501"}]}
 {"id":"stadium-wrigley-field","kind":"building","label":"Wrigley Field","extIds":[{"scheme":"wikidata","value":"Q1052807"}]}
 {"id":"stadium-yankee-stadium","kind":"building","label":"Yankee Stadium","extIds":[{"scheme":"wikidata","value":"Q753529"}]}

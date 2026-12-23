@@ -555,6 +555,394 @@
           "fact": "A leap year adds another 86,400."
         }
       }
+    },
+    {
+      "id": "bldgabrajalbait",
+      "truths": {
+        "metric": {
+          "value": 607,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        },
+        "us": {
+          "value": 1991,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "bldgburjkhalifa",
+      "truths": {
+        "metric": {
+          "value": 828,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        },
+        "us": {
+          "value": 2717,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "bldglotteworldtower",
+      "truths": {
+        "metric": {
+          "value": 555.7,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        },
+        "us": {
+          "value": 1823,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "bldgpinganfinancecentre",
+      "truths": {
+        "metric": {
+          "value": 599.05,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        },
+        "us": {
+          "value": 1965,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "bldgshanghaitower",
+      "truths": {
+        "metric": {
+          "value": 632,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        },
+        "us": {
+          "value": 2073,
+          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nflcaparrowheadstadium",
+      "truths": {
+        "metric": {
+          "value": 76416,
+          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nflcapattstadium",
+      "truths": {
+        "metric": {
+          "value": 90000,
+          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nflcaplambeaufield",
+      "truths": {
+        "metric": {
+          "value": 80750,
+          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nflcapmetlifestadium",
+      "truths": {
+        "metric": {
+          "value": 82500,
+          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nflcapsofistadium",
+      "truths": {
+        "metric": {
+          "value": 70240,
+          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "pop2china",
+      "truths": {
+        "metric": {
+          "value": 1404890000,
+          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2025)."
+        }
+      }
+    },
+    {
+      "id": "pop2india",
+      "truths": {
+        "metric": {
+          "value": 1326093247,
+          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2020-07)."
+        }
+      }
+    },
+    {
+      "id": "pop2indonesia",
+      "truths": {
+        "metric": {
+          "value": 275439000,
+          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2021)."
+        }
+      }
+    },
+    {
+      "id": "pop2pakistan",
+      "truths": {
+        "metric": {
+          "value": 255219554,
+          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2025)."
+        }
+      }
+    },
+    {
+      "id": "pop2unitedstates",
+      "truths": {
+        "metric": {
+          "value": 340110988,
+          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2024-07)."
+        }
+      }
+    },
+    {
+      "id": "hpaconcagua",
+      "truths": {
+        "metric": {
+          "value": 6962,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        },
+        "us": {
+          "value": 22841,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        }
+      }
+    },
+    {
+      "id": "hpdenali",
+      "truths": {
+        "metric": {
+          "value": 6190,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        },
+        "us": {
+          "value": 20308,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        }
+      }
+    },
+    {
+      "id": "hpmountelbrus",
+      "truths": {
+        "metric": {
+          "value": 5642,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        },
+        "us": {
+          "value": 18510,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        }
+      }
+    },
+    {
+      "id": "hpmountkilimanjaro",
+      "truths": {
+        "metric": {
+          "value": 5895,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        },
+        "us": {
+          "value": 19341,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        }
+      }
+    },
+    {
+      "id": "hpvinsonmassif",
+      "truths": {
+        "metric": {
+          "value": 4892,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        },
+        "us": {
+          "value": 16050,
+          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nbacapchasecenter",
+      "truths": {
+        "metric": {
+          "value": 18000,
+          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nbacapcryptocomarena",
+      "truths": {
+        "metric": {
+          "value": 19060,
+          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nbacapmadisonsquaregarden",
+      "truths": {
+        "metric": {
+          "value": 19812,
+          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nbacaptdgarden",
+      "truths": {
+        "metric": {
+          "value": 18624,
+          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "nbacapunitedcenter",
+      "truths": {
+        "metric": {
+          "value": 23500,
+          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "riveramazon",
+      "truths": {
+        "metric": {
+          "value": 6400,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        },
+        "us": {
+          "value": 3977,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "rivermississippiriver",
+      "truths": {
+        "metric": {
+          "value": 3766,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        },
+        "us": {
+          "value": 2340,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "rivernile",
+      "truths": {
+        "metric": {
+          "value": 6650,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        },
+        "us": {
+          "value": 4132,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "riveryangtze",
+      "truths": {
+        "metric": {
+          "value": 6300,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        },
+        "us": {
+          "value": 3915,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "riveryenisei",
+      "truths": {
+        "metric": {
+          "value": 3487,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        },
+        "us": {
+          "value": 2167,
+          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "speedcheetah",
+      "truths": {
+        "metric": {
+          "value": 432,
+          "fact": "Source: Wikidata: animal top speed (P2052), Wikidata."
+        },
+        "us": {
+          "value": 268,
+          "fact": "Source: Wikidata: animal top speed (P2052), Wikidata."
+        }
+      }
+    },
+    {
+      "id": "emmymerylstreep",
+      "truths": {
+        "metric": {
+          "value": 4,
+          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
+    },
+    {
+      "id": "grammyalisonkrauss",
+      "truths": {
+        "metric": {
+          "value": 27,
+          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
+    },
+    {
+      "id": "grammybeyonce",
+      "truths": {
+        "metric": {
+          "value": 35,
+          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
+    },
+    {
+      "id": "grammyquincyjones",
+      "truths": {
+        "metric": {
+          "value": 28,
+          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
+    },
+    {
+      "id": "oscarmerylstreep",
+      "truths": {
+        "metric": {
+          "value": 3,
+          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
     }
   ]
 }

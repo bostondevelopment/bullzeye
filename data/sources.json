@@ -11,7 +11,7 @@
     },
     {
       "id": "wd-grammy-wins-disputed",
-      "title": "Wikidata: Grammy wins via award received (P166) — incomplete, disputed",
+      "title": "Wikidata: Grammy wins via award received (P166) \u2014 incomplete, disputed",
       "publisher": "Wikidata",
       "url": "https://www.wikidata.org/wiki/Property:P166",
       "licence": "CC0-1.0",
@@ -40,6 +40,70 @@
       "url": "https://www.wikidata.org/wiki/Property:P1083",
       "licence": "CC0-1.0",
       "retrievedAt": "2026-12-21"
+    },
+    {
+      "id": "wd-building-height",
+      "title": "Wikidata: building height (P2048)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P2048",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-country-population-2",
+      "title": "Wikidata: country population (P1082), batch 2",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1082",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-stadium-capacity-nfl",
+      "title": "Wikidata: NFL stadium seating capacity (P1083)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1083",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-animal-speed",
+      "title": "Wikidata: animal top speed (P2052)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P2052",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-arena-capacity-nba",
+      "title": "Wikidata: NBA arena seating capacity (P1083)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P1083",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-mountain-elevation-2",
+      "title": "Wikidata: mountain elevations (P2044), batch 2",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P2044",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wd-river-length",
+      "title": "Wikidata: river length (P2043)",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Property:P2043",
+      "licence": "CC0-1.0",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "id": "wp-award-wins-infobox",
+      "title": "Wikipedia: \"List of awards and nominations received by...\" infobox win counts",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Beyonc%C3%A9",
+      "licence": "CC-BY-SA-4.0",
+      "retrievedAt": "2026-12-22"
     }
   ]
 }

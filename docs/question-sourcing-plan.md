@@ -442,3 +442,37 @@ Per your steer to be creative and keep a good variety, not just pile onto sports
 A reasonable next milestone: 100+ questions across 10+ categories using the reusable harvester (12.1–12.3)
 before touching the wikitext adapter, since that's pure reuse of a pattern already proven correct; then the
 wikitext adapter unlocks the awards/records category cleanly rather than shipping another disputed stub.
+
+## 13. Progress (2026-12-22, continued): awards/records unlocked, 87 live questions
+
+Pure reuse of the harvester (section 12.1) added three more topics: rivers (P2043 — real finding: river
+length is stated in kilometres, not metres like mountain elevation; a first pass assumed the same unit and
+every river was silently skipped), continental high points (P2044, clean), and NBA arenas (P1083, clean).
+Animal top speed (P2052) turned out to be sparse on Wikidata — only 1 of 10 candidate species had a usable
+statement (the cheetah, shipped); animal mass (P2067) is well-populated but carries the same kind of
+per-claim ambiguity as the Olympics P1132 bug (male/female/juvenile variants with no clean single "the"
+answer), so it was left unshipped rather than guessed.
+
+**The awards/records gap from section 12.2 is now fixed.** Built
+`scripts/pipeline/adapters/wikipedia-wikitext.ts`: fetches a page's wikitext via the MediaWiki action API
+and extracts win/nomination counts from the `{{Infobox awards list}}` or `{{Infobox Musician Awards}}`
+templates Wikipedia's "List of awards and nominations received by X" pages use (falling back to a lead-
+prose regex when neither template is present). These are counts, not copied prose, so Wikipedia's CC BY-SA
+text licence is not a concern (see section 0). Verified against the same three artists the Wikidata
+undercount was found on, plus one Oscar/Emmy example to prove it generalizes:
+
+| Subject       | Award  | Wikidata P166 (rejected) | Wikipedia infobox (shipped) |
+| ------------- | ------ | ------------------------ | --------------------------- |
+| Beyoncé       | Grammy | 12                       | **35**                      |
+| Quincy Jones  | Grammy | 5                        | **28**                      |
+| Alison Krauss | Grammy | 0                        | **27**                      |
+| Meryl Streep  | Oscar  | —                        | **3**                       |
+| Meryl Streep  | Emmy   | —                        | **4**                       |
+
+All three previously `disputed` Grammy observations were fixed in place (same observation id, new value,
+new source, status promoted to `corroborated`) rather than added as new rows, so this is a genuine fix, not
+a parallel "better" copy left alongside the bad one.
+
+Live bank is now 87 questions (from the original 24). Everything above is merged into `data/questions.json`
+/ `data/answers.json` / `data/sources.json`, re-validated against the live `QuestionBankSchema` /
+`AnswerBankSchema` and `checkConsistency`, and `data/canon/` stays the source of truth behind it.
