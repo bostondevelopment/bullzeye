@@ -17,15 +17,7 @@ import {
   saveProgress,
   saveSystem,
 } from './progress';
-import {
-  type Action,
-  currentQuestion,
-  defaultEstimateFor,
-  type GameState,
-  gameReducer,
-  initialState,
-  totalOf,
-} from './reducer';
+import { type Action, currentQuestion, type GameState, gameReducer, initialState, totalOf } from './reducer';
 
 export interface GameController {
   state: GameState;
@@ -38,7 +30,10 @@ export interface GameController {
   setSystem(system: UnitSystem): void;
   setSlider(position: number): void;
   setTyped(value: number): void;
+  /** Submits the player's answer. Does nothing until there is one. */
   lockIn(): void;
+  /** The countdown ran out: submits the answer standing on screen, or no answer at all if none was given. */
+  timeUp(): void;
   next(): void;
 }
 
@@ -85,9 +80,9 @@ export function useGame(api: GameApi): GameController {
         if (pending && nextQ && pending.questionId === nextQ.id) {
           const elapsed = Date.now() - pending.startedAt;
           if (elapsed >= COUNTDOWN.durationMs) {
-            // Really out of time while away: settle it the same way an in-tab expiry already would,
-            // and land on its reveal -- "finished", with Next ready to go.
-            const receipt = await submitDefault(api, puzzle.ref, nextQ, latest.current.state.system);
+            // Really out of time while away, and an unlocked answer does not outlive the page: settle
+            // it as an in-tab expiry with nothing picked would be, and land on its reveal -- "finished", with Next ready to go.
+            const receipt = await submitNoAnswer(api, puzzle.ref, nextQ);
             receipts = [...receipts, receipt];
             persistDay(puzzle, receipts, setProgress);
             forceRevealLast = true;
@@ -147,31 +142,36 @@ export function useGame(api: GameApi): GameController {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  const lockIn = useCallback(async () => {
-    const { state: s } = latest.current;
-    const q = currentQuestion(s);
-    if (!q || !s.estimate || !s.puzzle || s.submitting) return;
-    dispatch({ type: 'submitting' });
-    try {
-      const receipt: GuessReceipt = await api.submitGuess(s.puzzle.ref, {
-        questionId: q.id,
-        guess: { value: s.estimate.value, system: s.estimate.system },
-      });
-      dispatch({ type: 'received', receipt });
-      const receipts = [...s.receipts, receipt];
-      track('question_answered', { mode: s.mode, question_index: s.receipts.length, score: receipt.score.total });
-      if (receipts.length >= s.puzzle.questions.length) {
-        track('game_complete', {
-          mode: s.mode,
-          total_score: totalOf(receipts),
-          max_score: s.rules?.maxTotal ?? 0,
+  const submit = useCallback(
+    async (outOfTime: boolean) => {
+      const { state: s } = latest.current;
+      const q = currentQuestion(s);
+      if (!q || !s.estimate || !s.puzzle || s.submitting) return;
+      const { value, system } = s.estimate;
+      if (value === null && !outOfTime) return;
+      dispatch({ type: 'submitting' });
+      try {
+        const receipt: GuessReceipt = await api.submitGuess(s.puzzle.ref, {
+          questionId: q.id,
+          guess: value === null ? null : { value, system },
         });
+        dispatch({ type: 'received', receipt });
+        const receipts = [...s.receipts, receipt];
+        track('question_answered', { mode: s.mode, question_index: s.receipts.length, score: receipt.score.total });
+        if (receipts.length >= s.puzzle.questions.length) {
+          track('game_complete', {
+            mode: s.mode,
+            total_score: totalOf(receipts),
+            max_score: s.rules?.maxTotal ?? 0,
+          });
+        }
+        if (s.mode === 'daily') persistDay(s.puzzle, receipts, setProgress);
+      } catch (err) {
+        dispatch({ type: 'submitFailed', message: messageOf(err) });
       }
-      if (s.mode === 'daily') persistDay(s.puzzle, receipts, setProgress);
-    } catch (err) {
-      dispatch({ type: 'submitFailed', message: messageOf(err) });
-    }
-  }, [api, dispatch]);
+    },
+    [api, dispatch],
+  );
 
   /**
    * The resume gate's Continue button. Reads the question's real start time fresh from storage --
@@ -192,7 +192,7 @@ export function useGame(api: GameApi): GameController {
     const q = currentQuestion(s);
     if (!q) return;
     try {
-      const receipt = await submitDefault(api, s.puzzle.ref, q, s.system);
+      const receipt = await submitNoAnswer(api, s.puzzle.ref, q);
       const receipts = [...s.receipts, receipt];
       track('question_answered', {
         mode: s.mode,
@@ -224,7 +224,8 @@ export function useGame(api: GameApi): GameController {
     },
     setSlider: (position) => dispatch({ type: 'setSlider', position }),
     setTyped: (value) => dispatch({ type: 'setTyped', value }),
-    lockIn: () => void lockIn(),
+    lockIn: () => void submit(false),
+    timeUp: () => void submit(true),
     next: () => dispatch({ type: 'next' }),
   };
 }
@@ -252,10 +253,9 @@ function persistDay(
   });
 }
 
-/** The guess a question is settled with when real time runs out before it is ever submitted. */
-function submitDefault(api: GameApi, ref: PuzzleDTO['ref'], q: QuestionDTO, system: UnitSystem): Promise<GuessReceipt> {
-  const estimate = defaultEstimateFor(q, system);
-  return api.submitGuess(ref, { questionId: q.id, guess: { value: estimate.value, system: estimate.system } });
+/** Settles a question whose real time ran out while the page was away. */
+function submitNoAnswer(api: GameApi, ref: PuzzleDTO['ref'], q: QuestionDTO): Promise<GuessReceipt> {
+  return api.submitGuess(ref, { questionId: q.id, guess: null });
 }
 
 /** Keeps saved receipts only if they match this puzzle, in order. Anything else starts the day afresh. */

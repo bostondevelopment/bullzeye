@@ -109,7 +109,7 @@ function Announcer(props: { seconds: number }) {
       return;
     }
     if (isAnnounced(props.seconds)) {
-      setMessage(props.seconds === 0 ? 'Out of time. Your answer was locked in.' : clockInWords(props.seconds));
+      setMessage(props.seconds === 0 ? 'Out of time.' : clockInWords(props.seconds));
     }
   }, [props.seconds]);
 

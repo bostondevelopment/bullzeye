@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { choose, lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
+import { aimMiddle, choose, lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
 
 test.describe('units', () => {
   test('US is the default and is shown as pressed', async ({ page }) => {
@@ -14,6 +14,7 @@ test.describe('units', () => {
     for (let i = 0; i < 5; i++) {
       const unit = page.locator('.readout .unit');
       const usUnit = (await unit.textContent())?.trim() ?? '';
+      await aimMiddle(page);
       const usValue = await readoutValue(page);
 
       await choose(page, unitToggle(page, 'Metric'));

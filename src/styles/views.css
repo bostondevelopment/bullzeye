@@ -42,6 +42,9 @@ h2:focus {
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+.readout output.unset {
+  color: var(--muted);
+}
 .unit {
   font: 500 14px / 1 var(--font-mono);
   color: var(--muted);

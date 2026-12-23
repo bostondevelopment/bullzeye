@@ -70,7 +70,8 @@ export function DoneScreen(p: DoneScreenProps) {
               <span class="n">{p.questions[i]?.short}</span>
               <span class="p">{r.score.total}</span>
               <span class="d">
-                Truth {fmt(v.truth)} · You {fmt(v.guess)} · {offBy}
+                Truth {fmt(v.truth)} · {v.guess === null ? '' : `You ${fmt(v.guess)} · `}
+                {offBy}
               </span>
               <span class="bar" aria-hidden="true">
                 <i style={`width:${Math.min(100, r.score.total)}%`} />

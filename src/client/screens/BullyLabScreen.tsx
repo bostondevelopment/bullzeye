@@ -44,6 +44,7 @@ const SAMPLE_SHOT: Shot = {
   y: -0.1,
   high: true,
   offBy: 'a little high',
+  noAnswer: false,
 };
 
 interface Point {

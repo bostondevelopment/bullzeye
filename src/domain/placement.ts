@@ -100,8 +100,8 @@ export function offByText(accuracy: number, high: boolean): string {
 
 export interface ShotInput {
   key: string;
-  /** As submitted, in the submitted units, so switching units never moves the arrow. */
-  guess: number;
+  /** As submitted, in the submitted units, so switching units never moves the arrow. `null`: no answer in time. */
+  guess: number | null;
   truth: number;
   accuracy: number;
 }
@@ -118,9 +118,30 @@ export interface Shot {
   high: boolean;
   /** Short label beside the arrow, also shown on the reveal and results screens. */
   offBy: string;
+  /** The time ran out with no answer: the arrow goes up out of sight and comes back down beside Bully. */
+  noAnswer: boolean;
+}
+
+/** The biggest miss there is: as far off the target as an arrow is ever drawn. */
+function noAnswerShot(key: string): Shot {
+  // Spread a little by question, so several on the results target can still be told apart.
+  const drift = (rngFor(`aim|${key}|none`)() - 0.5) * 1.8;
+  return {
+    accuracy: 0,
+    ring: 'off',
+    perfect: false,
+    reaction: 'miss',
+    caption: 'Time\u2019s up!',
+    x: OFF_FAR * Math.sin(drift),
+    y: -OFF_FAR * Math.cos(drift),
+    high: true,
+    offBy: 'No answer',
+    noAnswer: true,
+  };
 }
 
 export function shotFor(p: ShotInput): Shot {
+  if (p.guess === null) return noAnswerShot(p.key);
   const ring = ringFor(p.accuracy);
   const perfect = isPerfect(p.accuracy);
   const r = radiusFor(p.accuracy);
@@ -137,11 +158,13 @@ export function shotFor(p: ShotInput): Shot {
     y: (high ? -1 : 1) * r * Math.cos(drift),
     high,
     offBy: offByText(p.accuracy, high),
+    noAnswer: false,
   };
 }
 
 /** The shot in words, for screen readers. */
 export function describeShot(s: Shot): string {
+  if (s.noAnswer) return 'Time ran out with no answer. The arrow flew up out of sight and landed beside Bully.';
   const side = s.high ? 'above' : 'below';
   const miss = s.high ? 'flying over it' : 'dropping below it';
   return s.perfect

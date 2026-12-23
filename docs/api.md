@@ -38,6 +38,8 @@ Examples are in `docs/api/examples/`. They are real output from the handler, reg
 { "questionId": "burj", "guess": { "value": 2700, "system": "us" } }
 ```
 
+`guess` is `null` when the time ran out with no answer. It scores 0, and the receipt's `guess` is `null` too.
+
 `system` is `metric` or `us`. A US guess for a question with no US version returns 422 `system_unavailable`.
 
 ### GuessReceipt

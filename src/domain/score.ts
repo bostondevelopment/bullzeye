@@ -32,6 +32,14 @@ export type FreshScoreDTO = Omit<ScoreDTO, 'distance' | 'exactAccuracy' | 'scori
   scoringVersion: string;
 };
 
+/** A question nobody answered: nothing at all, and no distance, because there was no guess to measure from. */
+export const NO_ANSWER_SCORE: ScoreDTO = {
+  accuracy: 0,
+  total: 0,
+  exactAccuracy: 0,
+  scoringVersion: SCORING_VERSION,
+};
+
 /** Scores one guess against a specific ruler. Accuracy halves every `halfLife` fraction of the ruler's width. */
 export function scoreGuess(ruler: RulerBounds, truth: number, guess: number, params: ScoringParams): FreshScoreDTO {
   const pTruth = toPosition(truth, ruler);

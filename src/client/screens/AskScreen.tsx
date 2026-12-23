@@ -10,21 +10,23 @@ export interface AskScreenProps {
   presentation: PresentationDTO;
   index: number;
   total: number;
-  estimate: number;
+  /** `null` until the player picks a number. */
+  estimate: number | null;
   notice: string | null;
   submitting: boolean;
-  /** The countdown has run out. The guess on screen goes in as it stands. */
+  /** The countdown has run out. Whatever is on screen goes in as it stands, even if that is no answer. */
   expired: boolean;
   onSlider(position: number): void;
   onTyped(value: number): void;
   onLock(): void;
+  onTimeUp(): void;
 }
 
 /** The question and its controls, under the picture. */
 export function AskScreen(p: AskScreenProps) {
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const position = Math.max(0, Math.min(1, toPosition(p.estimate, p.presentation.ruler)));
+  const position = p.estimate === null ? null : Math.max(0, Math.min(1, toPosition(p.estimate, p.presentation.ruler)));
 
   const commitTyped = (): boolean => {
     if (!text.trim()) return true;
@@ -41,7 +43,8 @@ export function AskScreen(p: AskScreenProps) {
   /**
    * Out of time: Bully looses the arrow on whatever the player has. A number half typed into the box
    * counts if it reads as a number, and is ignored if it does not, which leaves the last guess the
-   * player actually made -- the slider's, or the last one they committed. Locking is guarded against
+   * player actually made -- the slider's, or the last one they committed -- or no answer, which scores
+   * nothing, if they never made one. Locking is guarded against
    * being asked twice, so a click that lands on the same moment as the deadline still fires one shot.
    */
   const shotTaken = useRef(false);
@@ -49,7 +52,7 @@ export function AskScreen(p: AskScreenProps) {
     if (!p.expired || shotTaken.current) return;
     shotTaken.current = true;
     commitTyped();
-    p.onLock();
+    p.onTimeUp();
   });
 
   return (
@@ -64,10 +67,12 @@ export function AskScreen(p: AskScreenProps) {
       </div>
       <div class="guess">
         <div class="readout">
-          <output aria-live="polite">{fmt(sig3(p.estimate))}</output>
+          <output aria-live="polite" class={p.estimate === null ? 'unset' : undefined}>
+            {p.estimate === null ? '\u2014' : fmt(sig3(p.estimate))}
+          </output>
           <span class="unit">{p.presentation.unit}</span>
         </div>
-        <p class="words">{words(p.estimate)}</p>
+        <p class="words">{p.estimate === null ? 'Drag the handle or type a number' : words(p.estimate)}</p>
       </div>
       <div class="rulerbox">
         <AskRuler
@@ -102,7 +107,7 @@ export function AskScreen(p: AskScreenProps) {
           />
           <Button
             id="lock"
-            disabled={p.submitting}
+            disabled={p.submitting || (p.estimate === null && !text.trim())}
             onClick={() => {
               if (commitTyped()) p.onLock();
             }}

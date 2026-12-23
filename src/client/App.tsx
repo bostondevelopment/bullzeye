@@ -68,7 +68,7 @@ export function App(props: { api: GameApi }) {
    * moment Bully reads it, and an effect would leave it a frame behind. The question's own opening
    * value is not a move -- a new question starts untouched, however the ruler happens to be set.
    */
-  const aim = useRef<{ key: string; value: number | undefined; at: number | null }>({
+  const aim = useRef<{ key: string; value: number | null | undefined; at: number | null }>({
     key: clockKey,
     value: s.estimate?.value,
     at: null,
@@ -249,6 +249,7 @@ function Body(props: {
             onSlider={game.setSlider}
             onTyped={game.setTyped}
             onLock={game.lockIn}
+            onTimeUp={game.timeUp}
           />
         )}
       </PlayScreen>

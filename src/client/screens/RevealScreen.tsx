@@ -54,7 +54,7 @@ export function RevealScreen(p: RevealScreenProps) {
             </div>
             <div class="y">
               <dt>You</dt>
-              <dd>{fmt(v.guess)}</dd>
+              <dd>{v.guess === null ? '\u2014' : fmt(v.guess)}</dd>
             </div>
           </dl>
           <p class="fact">{v.fact}</p>

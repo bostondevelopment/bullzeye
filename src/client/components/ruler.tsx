@@ -1,3 +1,4 @@
+import { useRef } from 'preact/hooks';
 import type { RulerDTO } from '../../contracts/api';
 import { edge, fmt, tickLabel } from '../../domain/format';
 import { fromPosition, toPosition } from '../../domain/scale';
@@ -47,40 +48,116 @@ export function Axis(props: { ruler: RulerDTO }) {
   );
 }
 
-/** The estimate slider. Position 0 to 1 on the ruler, linear or log. */
+/** Half the handle's width in px: the ends of its travel, and the ruler's `--pad`. */
+const PAD = 14;
+/** How far a press may stray, in px, before it is a drag. Keeps an unsteady tap, or the start of a scroll, from aiming. */
+const SLACK = 4;
+
+/** A press the ruler is following itself, rather than leaving to the browser's slider. */
+interface Press {
+  /** Where it started. */
+  x: number;
+  /** How far from the middle of the handle it took hold, so the handle does not jump to the pointer. */
+  grab: number;
+  /** It took hold of the handle, so letting go again without a drag changes nothing. */
+  onHandle: boolean;
+  dragging: boolean;
+}
+
+/**
+ * The estimate slider. Position 0 to 1 on the ruler, linear or log, or `null` before the player has picked one.
+ *
+ * Until there is an answer the handle waits, hollow, at the left end: plainly there to be dragged, and never on the
+ * answer, which is always placed further in. Only a drag, or a press elsewhere on the ruler, picks a number.
+ *
+ * The range input carries the keyboard, screen readers, and dragging the handle once it is set. Every other press is
+ * followed here, because the input is only as tall as its handle while the whole ruler looks pressable, and because
+ * iOS ignores a press on a range input that is not on the handle.
+ */
 export function AskRuler(props: {
   ruler: RulerDTO;
-  position: number;
+  position: number | null;
   label: string;
   onChange(position: number): void;
 }) {
-  const { ruler } = props;
+  const { ruler, position } = props;
   const kind = ruler.scale === 'log' ? 'log' : 'linear';
+  const unset = position === null;
+  const input = useRef<HTMLInputElement>(null);
+  const press = useRef<Press | null>(null);
+
+  const pick = (clientX: number) => {
+    const box = input.current?.getBoundingClientRect();
+    if (!box) return;
+    const p = (clientX - box.left - PAD) / (box.width - 2 * PAD);
+    props.onChange(Math.round(Math.max(0, Math.min(1, p)) * 1000) / 1000);
+  };
+
+  const onDown = (e: PointerEvent) => {
+    const box = input.current?.getBoundingClientRect();
+    if (!box || !e.isPrimary || e.button !== 0) return;
+    const grab = e.clientX - (box.left + PAD + (position ?? 0) * (box.width - 2 * PAD));
+    const onHandle = Math.abs(grab) <= PAD && e.clientY >= box.top && e.clientY <= box.bottom;
+    if (onHandle && !unset) return; // the browser's own slider does this well
+    press.current = { x: e.clientX, grab: onHandle ? grab : 0, onHandle, dragging: false };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // Without this, iOS follows a tap with a mouse click moved onto the nearest control -- the slider -- and the
+    // slider then answers with that place instead of the one that was pressed.
+    e.preventDefault();
+    // The arrow keys can take it from here. Focused now, not on release, so a number still being typed is committed
+    // before this press replaces it and not after.
+    input.current?.focus({ preventScroll: true });
+  };
+  const onMove = (e: PointerEvent) => {
+    const now = press.current;
+    if (!now) return;
+    if (Math.abs(e.clientX - now.x) > SLACK) now.dragging = true;
+    if (now.dragging) pick(e.clientX - now.grab);
+  };
+  const onUp = (e: PointerEvent) => {
+    const now = press.current;
+    press.current = null;
+    if (!now) return;
+    if (!now.dragging && !now.onHandle) pick(e.clientX);
+  };
+
   return (
-    <div class="ruler">
-      <div class="rowA" />
+    <div
+      class="ruler ask"
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={() => {
+        press.current = null;
+      }}
+    >
       <Axis ruler={ruler} />
-      <div class="rowC">
-        <input
-          type="range"
-          min={0}
-          max={1000}
-          step={1}
-          value={Math.round(props.position * 1000)}
-          aria-label={`${props.label}, on a ${kind} scale from ${fmt(ruler.min)} to ${fmt(ruler.max)}`}
-          onInput={(e) => props.onChange(Number((e.currentTarget as HTMLInputElement).value) / 1000)}
-        />
-      </div>
+      <input
+        ref={input}
+        type="range"
+        min={0}
+        max={1000}
+        step={1}
+        class={unset ? 'unset' : undefined}
+        value={Math.round((position ?? 0) * 1000)}
+        aria-valuetext={unset ? 'No answer yet' : undefined}
+        aria-label={`${props.label}, on a ${kind} scale from ${fmt(ruler.min)} to ${fmt(ruler.max)}`}
+        onInput={(e) => {
+          const el = e.currentTarget as HTMLInputElement;
+          // Some browsers move the handle for a press being followed above. That press has the say.
+          if (press.current) el.value = String(Math.round((position ?? 0) * 1000));
+          else props.onChange(Number(el.value) / 1000);
+        }}
+      />
     </div>
   );
 }
 
-/** Reveal ruler: your pin and the truth pin on one scale. */
-export function RevealRuler(props: { ruler: RulerDTO; truth: number; guess: number }) {
+/** Reveal ruler: your pin and the truth pin on one scale, or the truth alone if there was no answer. */
+export function RevealRuler(props: { ruler: RulerDTO; truth: number; guess: number | null }) {
   const { ruler } = props;
   const pos = (v: number) => Math.max(0, Math.min(1, toPosition(v, ruler)));
   const pT = pos(props.truth);
-  const pY = pos(props.guess);
   return (
     <div class="ruler reveal">
       <div class="rowA" />
@@ -89,10 +166,12 @@ export function RevealRuler(props: { ruler: RulerDTO; truth: number; guess: numb
       <div class={`pin truth${edge(pT)}`} style={`--p:${pT}`}>
         <span class="chip">Answer {fmt(props.truth)}</span>
       </div>
-      <div class={`pin you${edge(pY)}`} style={`--p:${pY}`}>
-        <span class="chip">You {fmt(props.guess)}</span>
-        <i class="dot" />
-      </div>
+      {props.guess !== null && (
+        <div class={`pin you${edge(pos(props.guess))}`} style={`--p:${pos(props.guess)}`}>
+          <span class="chip">You {fmt(props.guess)}</span>
+          <i class="dot" />
+        </div>
+      )}
     </div>
   );
 }

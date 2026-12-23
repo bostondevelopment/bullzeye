@@ -50,7 +50,8 @@ export type PuzzleDTO = z.infer<typeof PuzzleDTOSchema>;
 /** POST /api/v1/puzzles/{mode}/{key}/answers, request body. */
 export const GuessRequestSchema = z.object({
   questionId: z.string().min(1),
-  guess: z.object({ value: z.number().positive().finite(), system: UnitSystemSchema }),
+  /** `null`: the time ran out with no answer given. It scores zero. Leaving the field out is still an error. */
+  guess: z.object({ value: z.number().positive().finite(), system: UnitSystemSchema }).nullable(),
 });
 export type GuessRequest = z.infer<typeof GuessRequestSchema>;
 
@@ -71,8 +72,11 @@ export type ScoreDTO = z.infer<typeof ScoreDTOSchema>;
 export const GuessReceiptSchema = z.object({
   ref: PuzzleRefSchema,
   questionId: z.string(),
-  /** `outsideRuler`: the guess lies past an end of the ruler. It is scored as typed, not moved onto the ruler. */
-  guess: z.object({ value: z.number().positive(), system: UnitSystemSchema, outsideRuler: z.boolean() }),
+  /**
+   * `outsideRuler`: the guess lies past an end of the ruler. It is scored as typed, not moved onto the ruler.
+   * `null`: the time ran out with no answer given.
+   */
+  guess: z.object({ value: z.number().positive(), system: UnitSystemSchema, outsideRuler: z.boolean() }).nullable(),
   truth: z.object({ metric: z.number().positive(), us: z.number().positive().optional() }),
   fact: z.object({ metric: z.string(), us: z.string().optional() }),
   score: ScoreDTOSchema,

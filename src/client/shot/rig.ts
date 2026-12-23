@@ -153,6 +153,9 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
   const distal = el('mask', { id, maskContentUnits: 'objectBoundingBox' }, defs);
   el('rect', { width: 1, height: 1, fill: `url(#${id}Fade)` }, distal);
   const arrow = el('g', {}, layer('arrow'));
+  /** Everything above the ground line, for an arrow whose head is in the dirt. */
+  const aboveGround = el('clipPath', { id: `${id}Ground` }, defs);
+  const sky = el('rect', { x: -1000, y: -1000, width: 3000 }, aboveGround);
   const flight = el('g', {}, arrow);
   const stuck = el('g', { display: 'none' }, arrow);
 
@@ -573,6 +576,15 @@ export function buildRig(root: SVGElement, m: RigData, startTheme: Theme) {
       flight.setAttribute('display', on ? 'none' : '');
       stuck.setAttribute('display', on ? '' : 'none');
       if (on) stuck.setAttribute('transform', `translate(-6 0) rotate(${(-angle).toFixed(2)})`);
+    },
+    /** Hides whatever part of the arrow is below this height, as if it were in the ground. `null` shows it all. */
+    setBuried(groundY: number | null) {
+      if (groundY === null) {
+        layer('arrow').removeAttribute('clip-path');
+        return;
+      }
+      sky.setAttribute('height', String(1000 + groundY));
+      layer('arrow').setAttribute('clip-path', `url(#${id}Ground)`);
     },
     setHole(at: Point | null) {
       if (!hole) return;

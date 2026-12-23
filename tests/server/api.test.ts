@@ -68,6 +68,20 @@ describe('POST answers', () => {
     expect(receipt.score.total).toBeGreaterThanOrEqual(0);
   });
 
+  it('no answer scores nothing but still reveals the truth, and leaving the guess out is an error', async () => {
+    const puzzle = PuzzleDTOSchema.parse(await (await call('GET', `${API_BASE}/puzzles/daily/${DAY}`)).json());
+    const path = `${API_BASE}/puzzles/daily/${DAY}/answers`;
+    for (const q of puzzle.questions) {
+      const receipt = GuessReceiptSchema.parse(
+        await (await call('POST', path, { questionId: q.id, guess: null })).json(),
+      );
+      expect(receipt.guess).toBeNull();
+      expect(receipt.score).toMatchObject({ accuracy: 0, total: 0, exactAccuracy: 0 });
+      expect(receipt.truth.metric).toBeGreaterThan(0);
+    }
+    expect((await call('POST', path, { questionId: puzzle.questions[0]?.id })).status).toBe(400);
+  });
+
   it('rejects a question that is not in the puzzle (422)', async () => {
     const r = await call('POST', `${API_BASE}/puzzles/daily/${DAY}/answers`, {
       questionId: 'not-a-question',
@@ -112,8 +126,8 @@ describe('POST answers', () => {
       guess: { value: typed, system: 'metric' },
     });
     const receipt = GuessReceiptSchema.parse(await r.json());
-    expect(receipt.guess.outsideRuler).toBe(true);
-    expect(receipt.guess.value).toBeCloseTo(typed, -(Math.floor(Math.log10(typed)) - 5));
+    expect(receipt.guess?.outsideRuler).toBe(true);
+    expect(receipt.guess?.value).toBeCloseTo(typed, -(Math.floor(Math.log10(typed)) - 5));
     const expectedDistance = Math.abs(toPosition(typed, ruler) - toPosition(receipt.truth.metric, ruler));
     expect(receipt.score.distance).toBeCloseTo(expectedDistance, 5);
     expect(receipt.score.scoringVersion).toBe('normalized-v2');

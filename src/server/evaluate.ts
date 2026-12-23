@@ -1,7 +1,7 @@
 import type { GuessReceipt, GuessRequest, PuzzleRef } from '../contracts/api';
 import type { UnitSystem } from '../contracts/banks';
 import { ApiError } from '../contracts/errors';
-import { scoreGuess } from '../domain/score';
+import { NO_ANSWER_SCORE, scoreGuess } from '../domain/score';
 import type { LoadedBank } from './bank';
 import { placedRuler, puzzleQuestionIds } from './puzzles';
 
@@ -17,6 +17,14 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
   const question = bank.byId.get(questionId);
   const answer = bank.answers.get(questionId);
   if (!question || !answer) throw new ApiError(404, 'question_not_found', `no question ${questionId}`);
+
+  const truth: GuessReceipt['truth'] = { metric: answer.truths.metric.value };
+  const fact: GuessReceipt['fact'] = { metric: answer.truths.metric.fact };
+  if (answer.truths.us) {
+    truth.us = answer.truths.us.value;
+    fact.us = answer.truths.us.fact;
+  }
+  if (!guess) return { ref, questionId, guess: null, truth, fact, score: { ...NO_ANSWER_SCORE } };
 
   const system: UnitSystem = guess.system;
   if (!question.presentations[system]) {
@@ -40,12 +48,6 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
   const outsideRuler = guess.value < lo || guess.value > hi;
   const accepted = Number(guess.value.toPrecision(6));
 
-  const truth: GuessReceipt['truth'] = { metric: answer.truths.metric.value };
-  const fact: GuessReceipt['fact'] = { metric: answer.truths.metric.fact };
-  if (answer.truths.us) {
-    truth.us = answer.truths.us.value;
-    fact.us = answer.truths.us.fact;
-  }
   const truthInSystem = truth[system] ?? answer.truths.metric.value;
   const score = scoreGuess(ruler, truthInSystem, accepted, bank.rules);
 

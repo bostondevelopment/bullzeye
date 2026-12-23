@@ -33,6 +33,10 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
     ),
   },
   {
+    q: 'What if the time runs out?',
+    a: 'If you have picked a number, Bully shoots with that. If you have not, it is the biggest miss there is and scores nothing.',
+  },
+  {
     q: 'Daily or practice?',
     a: 'The daily game has the same five questions for everyone and counts toward your streak. Practice rounds are for fun and do not count.',
   },

@@ -16,7 +16,8 @@ export type Phase = 'intro' | 'loading' | 'ready' | 'ask' | 'reveal' | 'done' | 
 
 /** The player's current estimate, always in the unit system it is shown in. */
 export interface Estimate {
-  value: number;
+  /** `null` until the player picks a number: a question never opens with an answer already in it. */
+  value: number | null;
   system: UnitSystem;
 }
 
@@ -104,13 +105,11 @@ export const totalOf = (receipts: GuessReceipt[]) => receipts.reduce((sum, r) =>
 
 /* ---- reducer ---- */
 
-const midpointValue = (ruler: RulerDTO) => sig3(fromPosition(0.5, ruler));
-
-/** The guess a question opens with, and the one it is scored on if nothing else ever replaces it. */
-export function defaultEstimateFor(q: QuestionDTO, chosen: UnitSystem): Estimate {
-  const sys = effectiveSystem(q, chosen);
-  return { value: midpointValue(presentationOf(q, sys).ruler), system: sys };
-}
+/** How a question opens: in the right units, with no answer. Left like this, it scores nothing. */
+const openEstimateFor = (q: QuestionDTO, chosen: UnitSystem): Estimate => ({
+  value: null,
+  system: effectiveSystem(q, chosen),
+});
 
 /** How far a guess may go past either end of the ruler. Set by the scoring bank. */
 const slackOf = (s: GameState) => s.rules?.input.maxGuessOutsideRulerDecades ?? 0;
@@ -167,7 +166,7 @@ export function gameReducer(s: GameState, a: Action): GameState {
         puzzle: a.puzzle,
         rules: a.rules,
         receipts: a.receipts,
-        estimate: q ? defaultEstimateFor(q, s.system) : null,
+        estimate: q ? openEstimateFor(q, s.system) : null,
         submitting: false,
         notice: null,
         error: null,
@@ -182,6 +181,8 @@ export function gameReducer(s: GameState, a: Action): GameState {
       const q = currentQuestion(s);
       if (!q || !s.estimate) return { ...s, system: a.system, notice: null };
       const to = effectiveSystem(q, a.system);
+      if (s.estimate.value === null)
+        return { ...s, system: a.system, estimate: { value: null, system: to }, notice: null };
       const factor = q.presentations.us?.fromMetric ?? 1;
       const ruler = presentationOf(q, to).ruler;
       const converted = convertBetween(s.estimate.value, s.estimate.system, to, factor);
@@ -234,5 +235,5 @@ export function gameReducer(s: GameState, a: Action): GameState {
 function askPatch(s: GameState): Pick<GameState, 'phase' | 'estimate' | 'notice'> {
   const q = currentQuestion(s);
   if (!q) return { phase: s.phase, estimate: s.estimate, notice: s.notice };
-  return { phase: 'ask', estimate: defaultEstimateFor(q, s.system), notice: null };
+  return { phase: 'ask', estimate: openEstimateFor(q, s.system), notice: null };
 }

@@ -338,6 +338,30 @@ export function createPoser(_m: RigData, k: number) {
     };
   }
 
+  /**
+   * Out of time with no answer, once his arrow has gone out of the top of the picture. He lowers the bow and gapes
+   * after it, and when it lands beside him he goes from there into the ordinary miss. `sinceGone` is ms since the
+   * arrow left; `c.sinceImpact` is still -1 until it is back.
+   */
+  function lostArrow(c: Moment, sinceGone: number): Pose {
+    const waiting = pose({ ...c, phase: 'react', reaction: 'outer', sinceImpact: sinceGone });
+    const up = easeInOut(clamp(sinceGone / 300));
+    const watch: Pose = {
+      ...waiting,
+      rot: { ...waiting.rot, head: lerp((c.aim / D2R) * 0.5, -13, up) },
+      face: { ...waiting.face, eye: 'wide', brow: 'none', mouth: 'o', look: { x: 1.2, y: -1.6 } },
+    };
+    if (c.sinceImpact < 0) return watch;
+    // The miss is taken from after its arms have settled: they start here from his sides, not from the bow.
+    const miss = pose({ ...c, sinceImpact: c.sinceImpact + SETTLE.miss[0] + SETTLE.miss[1] });
+    const shown = clamp((c.sinceImpact - 260) / 300);
+    const extras = Object.fromEntries(
+      Object.entries(miss.face.extras).map(([name, e]) => [name, { ...e, o: e.o * shown }]),
+    );
+    const goal = { ...miss, face: { ...miss.face, extras } };
+    return blend(watch, goal, easeInOut(clamp((c.sinceImpact - 120) / 420)));
+  }
+
   /** Bully between shots: bow at his side with an arrow resting on the string, free arm loose, breathing and looking about. */
   function idle(t: number, reduced: boolean): Pose {
     const c = reduced ? 0 : t % IDLE_LOOP;
@@ -386,7 +410,7 @@ export function createPoser(_m: RigData, k: number) {
     };
   }
 
-  return { grip, gripAt, pose, idle, at, back };
+  return { grip, gripAt, pose, lostArrow, idle, at, back };
 }
 
 /** Each reaction's held arm positions, for checks. */

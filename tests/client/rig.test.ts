@@ -24,6 +24,46 @@ const moment = (over: Partial<Moment>): Moment => ({
   ...over,
 });
 
+describe('the lost arrow', () => {
+  for (const k of [1, RIG.mobile.charScale]) {
+    it(`never jumps an arm, his head or his bow between frames, at scale ${k}`, () => {
+      const poser = createPoser(scaleCharacter(RIG, k), k);
+      const aim = -Math.PI / 4;
+      const land = 780; // ms from the arrow leaving the picture to it landing
+      const at = (gone: number) =>
+        poser.lostArrow(
+          moment({
+            t: 1200 + gone,
+            phase: gone >= land ? 'react' : 'flight',
+            reaction: 'miss',
+            draw: 1,
+            aim,
+            sinceRelease: 360 + gone,
+            sinceImpact: gone >= land ? gone - land : -1,
+          }),
+          gone,
+        );
+      const before = poser.pose(
+        moment({ t: 1199, phase: 'flight', reaction: 'miss', draw: 1, aim, sinceRelease: 359 }),
+      );
+      let last = before;
+      for (let gone = 0; gone <= land + 1100; gone += 8) {
+        const p = at(gone);
+        for (const [a, b] of [
+          [last.hand.draw, p.hand.draw],
+          [last.hand.bow, p.hand.bow],
+        ] as const)
+          expect(Math.hypot(a.x - b.x, a.y - b.y), `arm at ${gone} ms`).toBeLessThan(6);
+        expect(Math.abs(p.rot.head - last.rot.head), `head at ${gone} ms`).toBeLessThan(3);
+        expect(Math.abs(p.bow.rot - last.bow.rot), `bow at ${gone} ms`).toBeLessThan(5);
+        last = p;
+      }
+      expect(last.paw.draw).toBe('flat');
+      expect(last.face.eye).toBe('squeeze');
+    });
+  }
+});
+
 describe('rig data', () => {
   it('names only art that ships, and ships nothing else', () => {
     // Two sources, because the dust is not a rig part: it is thrown by the hoof and placed by the

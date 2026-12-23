@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BANDS,
   describeShot,
+  OFF_FAR,
   offByText,
   RIM,
   radiusFor,
@@ -129,6 +130,13 @@ describe('direction', () => {
   it('misses say which way they went', () => {
     expect(describeShot(shotFor(input({ guess: 1e4, accuracy: 5 })))).toContain('missed the target, flying over');
     expect(describeShot(shotFor(input({ guess: 1, accuracy: 5 })))).toContain('missed the target, dropping below');
+  });
+  it('no answer is the furthest miss there is, whatever the accuracy says', () => {
+    const s = shotFor(input({ guess: null, accuracy: 0 }));
+    expect(s).toMatchObject({ ring: 'off', reaction: 'miss', noAnswer: true, offBy: 'No answer' });
+    expect(Math.hypot(s.x, s.y)).toBeCloseTo(OFF_FAR);
+    expect(describeShot(s)).toContain('no answer');
+    expect(shotFor(input({ accuracy: 0 })).noAnswer).toBe(false);
   });
   it('is the same on every visit', () => expect(shotFor(input({}))).toEqual(shotFor(input({}))));
 });

@@ -8,7 +8,8 @@ import { effectiveSystem } from './reducer';
 /** A stored receipt, expressed in the units on screen. The score is unchanged by the conversion. */
 export interface RevealView {
   system: UnitSystem;
-  guess: number;
+  /** `null` when the time ran out with no answer. */
+  guess: number | null;
   truth: number;
   fact: string;
   score: ScoreDTO;
@@ -19,7 +20,7 @@ export function revealViewOf(receipt: GuessReceipt, question: QuestionDTO, shown
   const factor = question.presentations.us?.fromMetric ?? 1;
   return {
     system,
-    guess: convertBetween(receipt.guess.value, receipt.guess.system, system, factor),
+    guess: receipt.guess && convertBetween(receipt.guess.value, receipt.guess.system, system, factor),
     truth: receipt.truth[system] ?? receipt.truth.metric,
     fact: receipt.fact[system] ?? receipt.fact.metric,
     score: receipt.score,
@@ -36,8 +37,8 @@ export function shotOf(receipt: GuessReceipt): Shot {
   const accuracy = score.exactAccuracy ?? legacyExactAccuracy(score.errorDecades ?? 0);
   return shotFor({
     key: receipt.questionId,
-    guess: guess.value,
-    truth: truth[guess.system] ?? truth.metric,
+    guess: guess?.value ?? null,
+    truth: (guess && truth[guess.system]) ?? truth.metric,
     accuracy,
   });
 }

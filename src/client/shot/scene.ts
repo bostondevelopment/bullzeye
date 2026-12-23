@@ -32,6 +32,28 @@ const TRAIL_MS = 150;
 /** A low miss sticks in the ground in front of the stand. */
 const GROUND: Point = { x: 232, y: 298 };
 
+/**
+ * Out of time with no answer: the biggest miss there is. The arrow goes up out of the picture, there is a beat with
+ * nothing in the air, and it drops back into the dirt between Bully and the target. Times in ms.
+ */
+const LOST = {
+  /** Steep enough to be absurd. Any steeper and the bow covers his face. */
+  aim: -45 * D2R,
+  up: 360,
+  away: 520,
+  down: 260,
+  /** Clear of his bow on the left and, in the narrowest scene, of the target's rim on the right. */
+  land: { x: 188, y: 297 } satisfies Point,
+  /** With room to spare it lands farther back, because on a wide page the accuracy tray covers the near ground. */
+  landWide: { x: 212, y: 224 } satisfies Point,
+  /** How far the target must have moved right before there is that room. */
+  roomyShift: 40,
+  /** Nearly straight down, leaning a little. */
+  fallAngle: 96 * D2R,
+  /** How much of the head is in the dirt, in stage units along the shaft. */
+  sunk: 10,
+};
+
 interface Particle {
   e: SVGElement;
   age: number;
@@ -343,12 +365,19 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
   const nockX = (d: number) => m.bow.nockRest - m.bow.drawPx * d;
 
   // ---- the shot
-  const inGround = shot.ring === 'off' && !shot.high;
-  const flyBy = shot.ring === 'off' && shot.high;
-  const hit = inGround ? { x: GROUND.x + shift, y: GROUND.y } : { x: cx + shot.x * R, y: cy + shot.y * R };
+  const lost = shot.noAnswer;
+  const inGround = lost || (shot.ring === 'off' && !shot.high);
+  const flyBy = shot.ring === 'off' && !inGround;
+  const hit = lost
+    ? shift > LOST.roomyShift
+      ? LOST.landWide
+      : LOST.land
+    : inGround
+      ? { x: GROUND.x + shift, y: GROUND.y }
+      : { x: cx + shot.x * R, y: cy + shot.y * R };
   // the bow arm swings about the shoulder to aim, so where the bow ends up depends a little on the aim itself
   const aimFrom = (g: Point) => clamp(Math.atan2(hit.y - g.y, hit.x - g.x), -14 * D2R, 14 * D2R);
-  const aim = aimFrom(poser.gripAt(aimFrom(poser.grip)));
+  const aim = lost ? LOST.aim : aimFrom(poser.gripAt(aimFrom(poser.grip)));
   const grip = poser.gripAt(aim);
   const dir = { x: Math.cos(aim), y: Math.sin(aim) };
   const tip = { x: grip.x + (nockX(1) + L) * dir.x, y: grip.y + (nockX(1) + L) * dir.y };
@@ -358,9 +387,9 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
   const ctrl = { x: tip.x + dir.x * reach, y: tip.y + dir.y * reach };
   const endLen = Math.hypot(hit.x - ctrl.x, hit.y - ctrl.y) || 1;
   const end = { x: (hit.x - ctrl.x) / endLen, y: (hit.y - ctrl.y) / endLen };
-  const endAngle = Math.atan2(end.y, end.x);
+  const endAngle = lost ? LOST.fallAngle : Math.atan2(end.y, end.x);
   // a longer range takes a little longer, so the arrow is still easy to follow
-  const flight = (flyBy ? FLIGHT * 1.45 : FLIGHT) * (1 + 0.45 * spread);
+  const flight = lost ? LOST.up + LOST.away + LOST.down : (flyBy ? FLIGHT * 1.45 : FLIGHT) * (1 + 0.45 * spread);
   const past = flyBy ? 1.9 : 1; // how far along its path the arrow goes; above 1 it flies on past the target
   const impactAt = RELEASE + flight;
   const endAt = impactAt + SETTLE;
@@ -374,6 +403,18 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     if (u >= 1) return endAngle;
     const [a, b] = [2 * (1 - u), 2 * u];
     return Math.atan2(a * (ctrl.y - tip.y) + b * (hit.y - ctrl.y), a * (ctrl.x - tip.x) + b * (hit.x - ctrl.x));
+  };
+
+  /** The lost arrow, `s` ms after the release: up, then nowhere, then down. */
+  const lostAt = (s: number): (Point & { a: number }) | null => {
+    if (s < LOST.up) {
+      // far enough that its feathers have cleared the top of the picture too
+      const d = ((tip.y + L) / -dir.y) * (s / LOST.up);
+      return { x: tip.x + dir.x * d, y: tip.y + dir.y * d, a: aim };
+    }
+    const fall = (s - LOST.up - LOST.away) / LOST.down;
+    if (fall < 0) return null;
+    return { x: hit.x, y: lerp(-L, hit.y, clamp(fall)), a: endAngle };
   };
 
   // ---- marks on the target: accuracy arc, distance label
@@ -624,7 +665,8 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
       wobble,
       aim,
       nock,
-      hit,
+      // he looks where the arrow is going, and this one is going up
+      hit: lost && phase !== 'react' ? { x: hit.x, y: 0 } : hit,
       sinceRelease,
       sinceImpact,
       reduced: still,
@@ -635,7 +677,9 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     const c = momentAt();
     const s = c.sinceImpact;
     // he raises the bow from wherever he was waiting
-    const p = !still && t < READY ? blend(start, pose(c), easeInOut(t / READY)) : pose(c);
+    const sinceGone = c.sinceRelease - LOST.up;
+    const now = lost && sinceGone >= 0 ? poser.lostArrow(c, sinceGone) : pose(c);
+    const p = !still && t < READY ? blend(start, now, easeInOut(t / READY)) : now;
     show(p);
 
     // the target shudders on impact
@@ -652,8 +696,19 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     const inTarget = c.phase === 'react' && !flyBy && !inGround;
     rig.setStuck(inTarget, endAngle / D2R);
     rig.setHole(inTarget ? hit : null);
-    rig.arrow.setAttribute('opacity', c.phase === 'react' && flyBy ? '0' : '1');
-    if (c.phase === 'flight') {
+    rig.setBuried(lost && c.phase === 'react' ? hit.y : null);
+    const lostNow = lost && c.phase === 'flight' ? lostAt(c.sinceRelease) : null;
+    const gone = (c.phase === 'react' && flyBy) || (lost && c.phase === 'flight' && !lostNow);
+    rig.arrow.setAttribute('opacity', gone ? '0' : '1');
+    if (lost && c.phase === 'flight') {
+      if (lostNow) {
+        rig.arrow.setAttribute(
+          'transform',
+          `translate(${lostNow.x.toFixed(2)},${lostNow.y.toFixed(2)}) rotate(${(lostNow.a / D2R).toFixed(2)})`,
+        );
+        history.push({ ...lostNow, t });
+      }
+    } else if (c.phase === 'flight') {
       const x = c.sinceRelease / flight;
       const u = (1 - (1 - x) ** 1.7) * past;
       const at = pathAt(u);
@@ -664,11 +719,12 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
       );
       history.push({ ...at, a, t });
     } else if (c.phase === 'react') {
-      const sink = lerp(1, inGround ? 0.8 : 1, easeOut(still ? 1 : clamp(s / 110)));
+      const sunk = lost ? LOST.sunk : 0;
+      const sink = lerp(1, inGround && !lost ? 0.8 : 1, easeOut(still ? 1 : clamp(s / 110)));
       const quiver = still ? 0 : 7 * Math.exp(-s / 90) * Math.sin(s / 11);
       rig.arrow.setAttribute(
         'transform',
-        `${inGround ? '' : shake} translate(${hit.x.toFixed(2)},${hit.y.toFixed(2)}) rotate(${(endAngle / D2R + quiver).toFixed(2)}) scale(${sink.toFixed(3)},1)`,
+        `${inGround ? '' : shake} translate(${(hit.x + sunk * Math.cos(endAngle)).toFixed(2)},${(hit.y + sunk * Math.sin(endAngle)).toFixed(2)}) rotate(${(endAngle / D2R + quiver).toFixed(2)}) scale(${sink.toFixed(3)},1)`,
       );
     } else {
       const lx = nockX(p.bow.draw) + L;
@@ -697,14 +753,14 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     });
 
     // the bird leaves when the arrow comes
-    const gone = clamp((c.sinceRelease - 150) / 700);
-    rig.setBird(gone, 1 + (Math.floor(t / 55) % 4), birdIdle(birdClock(), still));
+    const flown = clamp((c.sinceRelease - 150) / 700);
+    rig.setBird(flown, 1 + (Math.floor(t / 55) % 4), birdIdle(birdClock(), still));
 
     // marks draw themselves in after the hit
     if (s >= 0) {
       const sweep = still ? 1 : easeOut(clamp((s - 140) / 760));
       const around = 2 * Math.PI * arcR;
-      arcG.setAttribute('opacity', '1');
+      arcG.setAttribute('opacity', lost ? '0' : '1');
       arc.setAttribute('stroke-dasharray', `${((around * shot.accuracy * sweep) / 100).toFixed(1)} 900`);
       if (measured) {
         const g = still ? 1 : easeOut(clamp((s - 200) / 260));
@@ -766,6 +822,7 @@ function startShot({ rig, m, poser, narrow, shift, spread, start, show, birdCloc
     destroy() {
       alive = false;
       clearTimeout(deadline);
+      rig.setBuried(null);
       clearEffects();
       marks.remove();
       for (const l of trail) l.remove();

@@ -41,7 +41,7 @@ Body text must reach 4.5:1 contrast in both themes.
 - Linear (schema-supported, unused so far): six major ticks at the five equal sections, no minor ticks.
 - Log rulers are placed around the answer for each puzzle, so the answer lands at a seeded point anywhere from 5% to 95% of the ruler (`src/domain/ruler.ts`). Questions store only the ruler's width in decades (`span`); a linear question would give fixed `min`/`max` instead.
 - Scoring never sees decades or a span directly: every ruler, whatever its scale or width, is read as a 0..1 position by `src/domain/scale.ts`, and the score depends only on how far the guess's position is from the answer's.
-- Tick positions use `left = pad + (100% - 2 * pad) * p` with `pad = 10px`, so they line up with the thumb centre.
+- Tick positions use `left = pad + (100% - 2 * pad) * p` with `pad = 14px`, so they line up with the thumb centre.
 
 ## Motion
 
@@ -64,6 +64,7 @@ Body text must reach 4.5:1 contrast in both themes.
 | White          | 10 to below 20     | `edge`   | Barely!                                  | red          |
 | Off the target | below 10           | `miss`   | Whoops…                                  | red          |
 
+- No answer before the time runs out scores 0 and is the biggest miss: the arrow goes up out of the picture and comes back down beside Bully (`Time’s up!`). An answer picked but not locked in is shot as it stands.
 - An accuracy that shows as 100 lands on the exact centre and gets the `bull` reaction.
 - Scores and share squares use the rounded accuracy. When rounding up crosses a ring (79.6 scores 80), the reveal says so in one line.
 - The animation and its art are a separate download, fetched as soon as a question is up and only for the current theme. If any of it fails, or is still loading 1.2 s into the reveal, the plain target shows the same shot.
@@ -71,7 +72,7 @@ Body text must reach 4.5:1 contrast in both themes.
 
 ## Accessibility
 
-- The slider is a native `<input type="range">` with a descriptive `aria-label`.
+- The slider is a native `<input type="range">` with a descriptive `aria-label`. A question opens with nothing picked: the handle waits hollow at the left end of the ruler, `aria-valuetext` says so, and Lock in is disabled. Dragging it, or pressing anywhere else on the ruler, picks a number; tapping the waiting handle does not.
 - Every control has a visible 3 px focus ring.
 - Focus moves to the new heading after each screen change.
 - Status and error messages use `role="status"` or `role="alert"`.

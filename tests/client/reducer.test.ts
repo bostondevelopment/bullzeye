@@ -24,11 +24,11 @@ async function readyState(receipts: GuessReceipt[] = []): Promise<GameState> {
 }
 
 describe('loading', () => {
-  it('starts on the first question with an estimate in the chosen system', async () => {
+  it('starts on the first question with no answer, ready in the chosen system', async () => {
     const s = await readyState();
     expect(s.phase).toBe('ask');
     expect(s.receipts).toHaveLength(0);
-    expect(s.estimate).not.toBeNull();
+    expect(s.estimate?.value).toBeNull();
   });
 
   it('restores a finished day straight to the done screen', async () => {
@@ -59,7 +59,7 @@ describe('loading', () => {
     expect(s.phase).toBe('ready');
     const begun = gameReducer(s, { type: 'begin', elapsedMs: 0 });
     expect(begun.phase).toBe('ask');
-    expect(begun.estimate).not.toBeNull();
+    expect(begun.estimate?.value).toBeNull();
   });
 
   it('a question still open and live when a resume finds it waits on the ready gate too, even with nothing answered yet', async () => {
@@ -162,6 +162,12 @@ describe('estimate', () => {
 });
 
 describe('switching units', () => {
+  it('leaves a question with no answer without one', async () => {
+    const s = await readyState();
+    const t = gameReducer(s, { type: 'setSystem', system: 'metric' });
+    expect(t.estimate).toEqual({ value: null, system: 'metric' });
+  });
+
   it('converts the current estimate, so the value stays the same', async () => {
     const s = await readyState();
     const q = s.puzzle?.questions.find((x) => x.presentations.us);
@@ -206,6 +212,7 @@ describe('locking in', () => {
     const nextQ = gameReducer(revealed, { type: 'next' });
     expect(nextQ.phase).toBe('ask');
     expect(nextQ.receipts).toHaveLength(1);
+    expect(nextQ.estimate?.value).toBeNull();
   });
 
   it('after the fifth receipt, next goes to done', async () => {

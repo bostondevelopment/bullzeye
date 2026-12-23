@@ -65,8 +65,18 @@ export async function lockTyped(page: Page, value: string): Promise<void> {
   await expect(page.locator('.verdict')).toBeVisible();
 }
 
-/** Locks the current question with the slider's starting position. */
+/**
+ * Picks the middle of the ruler, since a question opens with nothing picked. Set on the slider rather than pressed on
+ * the keyboard: focus moves to each new heading as it appears, and would take a key press landing at the same moment.
+ */
+export async function aimMiddle(page: Page): Promise<void> {
+  await page.getByRole('slider').fill('500');
+  await expect(lockButton(page)).toBeEnabled();
+}
+
+/** Locks the current question with the middle of the ruler. */
 export async function lockSlider(page: Page): Promise<void> {
+  await aimMiddle(page);
   await lockButton(page).click();
   await expect(page.locator('.verdict')).toBeVisible();
 }

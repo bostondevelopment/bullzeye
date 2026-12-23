@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
-import { choose, lockButton, modeToggle, nextButton, readoutValue, TODAY } from './helpers';
+import { aimMiddle, choose, lockButton, modeToggle, nextButton, readoutValue, TODAY } from './helpers';
 
 /**
  * The countdown, end to end.
@@ -99,6 +99,7 @@ test.describe('the countdown on a question', () => {
     await openTimed(page);
     await tickTo(page, 22);
 
+    await aimMiddle(page);
     await lockButton(page).click();
     await expect(page.locator('.verdict')).toBeVisible();
 
@@ -111,6 +112,7 @@ test.describe('the countdown on a question', () => {
   test('winds back to the full time for the next question', async ({ page }) => {
     await openTimed(page);
     await tickTo(page, 18);
+    await aimMiddle(page);
     await lockButton(page).click();
     await nextQuestion(page);
 
@@ -122,6 +124,7 @@ test.describe('the countdown on a question', () => {
     await openTimed(page);
     for (let i = 0; i < 5; i++) {
       await tickTo(page, 20);
+      await aimMiddle(page);
       await lockButton(page).click();
       await nextQuestion(page);
     }
@@ -132,8 +135,9 @@ test.describe('the countdown on a question', () => {
 });
 
 test.describe('running out of time', () => {
-  test('fires Bully automatically with the guess standing on screen', async ({ page }) => {
+  test('fires Bully automatically with the answer standing on screen', async ({ page }) => {
     await openTimed(page);
+    await aimMiddle(page);
     const standing = await readoutValue(page);
 
     await tickTo(page, 0);
@@ -152,7 +156,8 @@ test.describe('running out of time', () => {
 
   test('uses a number already typed in the box when it reads as one', async ({ page }) => {
     await openTimed(page);
-    // Twice the slider's starting value: a different guess, and still well inside this ruler.
+    await aimMiddle(page);
+    // Twice the middle of the ruler: a different guess, and still well inside it.
     const typed = Math.round((await readoutValue(page)) * 2);
     // Typed but never committed: no Enter, no blur, no click.
     await page.getByLabel('Or type a number').fill(String(typed));
@@ -165,6 +170,7 @@ test.describe('running out of time', () => {
 
   test('falls back to the last good guess when the box holds nonsense', async ({ page }) => {
     await openTimed(page);
+    await aimMiddle(page);
     const standing = await readoutValue(page);
     await page.getByLabel('Or type a number').fill('about a bazillion');
 
@@ -174,12 +180,48 @@ test.describe('running out of time', () => {
     await expect(page.locator('.trio')).toContainText(standing.toLocaleString('en-US'));
   });
 
+  test('scores nothing, and says so, when nothing was ever picked', async ({ page }) => {
+    await openTimed(page);
+    await tickTo(page, 0);
+
+    await expect(page.locator('.verdict')).toHaveText('No answer.');
+    await expect(page.locator('.shot')).toHaveAttribute('data-reaction', 'miss');
+    await expect(page.locator('.callout')).toHaveText('Time\u2019s up!');
+    await expect(page.locator('.trio .y dd')).toHaveText('\u2014');
+    await expect(page.locator('.pin.truth')).toHaveCount(1);
+    await expect(page.locator('.pin.you')).toHaveCount(0);
+    // The arrow goes all the way up and comes all the way back before the numbers show.
+    await page.clock.runFor(4_000);
+    await expect(page.locator('.scoreline')).toContainText('+0');
+    await expect(page.locator('.scoreline')).toContainText('Accuracy 0');
+    await expect(page.locator('.status .tot')).toHaveText('Score 0');
+  });
+
+  test('nonsense in the box with nothing picked is no answer either', async ({ page }) => {
+    await openTimed(page);
+    await page.getByLabel('Or type a number').fill('about a bazillion');
+    await tickTo(page, 0);
+    await expect(page.locator('.verdict')).toHaveText('No answer.');
+  });
+
+  test('a question that ran out while the page was closed scores nothing', async ({ page }) => {
+    await openTimed(page);
+    await page.clock.runFor(1_000);
+    await page.goto('about:blank');
+    await page.clock.runFor(40_000);
+    await page.clock.resume();
+    await page.goto('./');
+    await expect(page.locator('.verdict')).toHaveText('No answer.');
+    await expect(page.locator('.eyebrow').first()).toContainText('Question 1 of 5');
+  });
+
   test('fires once when a lock and the deadline land together', async ({ page }) => {
     await openTimed(page);
     await tickTo(page, 1);
 
     // Lock in with a second to go, then let the deadline pass underneath the reveal. The guard has
     // to hold: a second shot here would answer question two with question one's guess.
+    await aimMiddle(page);
     await lockButton(page).click();
     await expect(page.locator('.verdict')).toBeVisible();
     await page.clock.runFor(5_000);
@@ -198,7 +240,10 @@ test.describe('running out of time', () => {
       await expect(page.locator('.verdict')).toBeVisible();
       await nextQuestion(page);
     }
-    await expect(page.locator('.big strong')).toBeVisible();
+    // Nothing was ever picked, so the whole round is worth nothing.
+    await expect(page.locator('.big strong')).toHaveText('0');
+    await expect(page.locator('.rows .d').first()).toContainText('No answer');
+    await expect(page.locator('.rows .d').first()).not.toContainText('You');
   });
 });
 
@@ -324,6 +369,7 @@ test.describe('the emblem is reachable', () => {
   test('leaves the keyboard alone: the field and the button still work under the clock', async ({ page }) => {
     await openTimed(page);
     await tickTo(page, 4); // the emblem is pulsing
+    await aimMiddle(page);
 
     const typed = Math.round((await readoutValue(page)) * 3);
     const input = page.getByLabel('Or type a number');

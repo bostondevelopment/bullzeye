@@ -13,7 +13,7 @@
   /* No narrow stand-in: the real face ships with the page now, so it is always the one measured. */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --pad: 10px;
+  --pad: 14px;
   /* wood and gold, as painted on the signs */
   --wood-deep: #3a1c08;
   --wood: #7a4318;
