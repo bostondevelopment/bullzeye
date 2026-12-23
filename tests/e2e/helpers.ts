@@ -29,7 +29,7 @@ export async function resumeRound(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Continue' }).click();
 }
 
-export const lockButton = (page: Page) => page.getByRole('button', { name: /Lock in guess/ });
+export const lockButton = (page: Page) => page.getByRole('button', { name: /Lock in answer/ });
 export const nextButton = (page: Page) => page.getByRole('button', { name: /Next question|See results/ });
 /** These sit in the Settings panel, so they are found even while it is closed. Press them with choose(). */
 export const unitToggle = (page: Page, name: 'US' | 'Metric') =>

@@ -17,7 +17,7 @@ import { PUBLIC_URL } from '../../src/contracts/site';
 
 const CARD = 'bullzeye-social-v1.jpg';
 const DESCRIPTION =
-  'Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get.';
+  'Five daily estimation questions. Make your best answers, aim for the bullseye, and see how close you can get.';
 const ALT =
   'Bully the bull archer stands beside a large target with a bullseye hit in a sunny woodland range, beneath the BullzEye logo.';
 

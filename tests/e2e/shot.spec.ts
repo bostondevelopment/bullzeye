@@ -177,7 +177,7 @@ test.describe('waiting', () => {
     await openDaily(page, DAY);
     await ready(page);
     await expect(shot(page)).toHaveAttribute('data-shot', 'idle');
-    await expect(picture(page)).toHaveAttribute('aria-label', /waiting for your guess/);
+    await expect(picture(page)).toHaveAttribute('aria-label', /waiting for your answer/);
     const stage = await pictureBox(page);
     const question = await page.locator('h2').evaluate((e) => e.getBoundingClientRect().y + scrollY);
     expect(stage.y + stage.height).toBeLessThanOrEqual(question);
@@ -516,7 +516,7 @@ test.describe('interface art', () => {
     await page.getByRole('button', { name: /How it works/ }).click();
     const faq = page.getByRole('dialog', { name: 'How it works' });
     await expect(faq).toBeVisible();
-    await expect(faq).toContainText('how close your guess lands to the correct answer on the ruler');
+    await expect(faq).toContainText('how close your answer lands to the correct one on the ruler');
     await expect(faq.getByRole('listitem')).toHaveCount(6);
     await expect(faq.getByText('How it works', { exact: true })).toBeInViewport(); // opens at its top
     await page.getByRole('button', { name: 'Back' }).click();

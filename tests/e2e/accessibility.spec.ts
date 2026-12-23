@@ -34,6 +34,6 @@ test.describe('accessibility', () => {
     await expect(page.getByRole('slider')).toHaveAccessibleName(/log scale/);
     await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible();
     await expect(page.getByRole('list', { name: 'Accuracy rings', includeHidden: true })).toHaveCount(1);
-    await expect(page.getByRole('button', { name: /Lock in guess/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Lock in answer/ })).toBeVisible();
   });
 });
