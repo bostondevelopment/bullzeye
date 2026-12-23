@@ -37,6 +37,8 @@ test.describe('units', () => {
     await openDaily(page);
     await choose(page, unitToggle(page, 'Metric'));
     await page.reload();
+    // No answers yet, so nothing resumes: the intro is back and the choice has to be made again.
+    await page.getByRole('button', { name: 'Start daily' }).click();
     await expect(page.locator('.meta')).toContainText('No. 5');
     await expect(unitToggle(page, 'Metric')).toHaveAttribute('aria-pressed', 'true');
   });

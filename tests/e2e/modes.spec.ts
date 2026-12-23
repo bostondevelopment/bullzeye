@@ -25,6 +25,8 @@ test.describe('practice mode', () => {
     await choose(page, modeToggle(page, 'Practice'));
     await playRound(page);
     await page.reload();
+    // Nothing was saved, so this is the bare intro again rather than a round to resume.
+    await page.getByRole('button', { name: 'Start daily' }).click();
     await expect(page.locator('.meta')).toContainText('No. 5');
     await expect(page.locator('.status .tot')).toHaveText('Score 0');
   });

@@ -16,7 +16,10 @@ const birdImage = (page: Page) => page.locator('[data-bird="v9"] image');
 /** Opens the daily on a question, with whatever bird the query asks for -- by default, the bird. */
 async function openWithBird(page: Page, query = ''): Promise<void> {
   await openDaily(page);
-  if (query) await page.goto(`./${query}`);
+  if (query) {
+    await page.goto(`./${query}`);
+    await page.getByRole('button', { name: 'Start daily' }).click();
+  }
   await expect(page.locator('h2').first()).toBeVisible();
 }
 

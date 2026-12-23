@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { lockButton, lockSlider, nextButton, openDaily, playRound, TODAY } from './helpers';
+import { lockButton, lockSlider, nextButton, openDaily, playRound, resumeRound, TODAY } from './helpers';
 
 test.describe('daily puzzle', () => {
   test('shows five questions and starts at zero', async ({ page }) => {
@@ -36,6 +36,7 @@ test.describe('daily puzzle', () => {
     await nextButton(page).click();
     await lockSlider(page);
     await page.reload();
+    await resumeRound(page);
     await expect(page.locator('.eyebrow').first()).toHaveText('Question 3 of 5');
     await expect(page.locator('.progress .seg.done')).toHaveCount(2);
   });

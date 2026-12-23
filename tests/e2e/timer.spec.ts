@@ -29,6 +29,8 @@ async function openTimed(page: Page): Promise<void> {
   await page.clock.install({ time: TODAY });
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto('./');
+  // Past the front door first: the intro carries an h2 of its own, so waiting for one is not enough.
+  await page.getByRole('button', { name: 'Start daily' }).click();
   await expect(page.locator('h2').first()).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 500));
 }

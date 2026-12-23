@@ -12,8 +12,18 @@ export async function openDaily(page: Page, day: Date = TODAY): Promise<void> {
   await page.clock.setFixedTime(day);
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto('./');
+  // The game opens on its front door, so no clock starts until a player chooses a mode.
+  await page.getByRole('button', { name: 'Start daily' }).click();
   await expect(page.locator('.meta')).toContainText(`No. ${puzzleNo(dayKey(0, day))}`);
   await expect(page.locator('h2').first()).toBeVisible();
+}
+
+/**
+ * Clicks through the resume gate. Reopening a round already under way waits on `ready` so the
+ * clock never starts by itself, so a reload mid-round needs this before the question is back.
+ */
+export async function resumeRound(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Continue' }).click();
 }
 
 export const lockButton = (page: Page) => page.getByRole('button', { name: /Lock in guess/ });
