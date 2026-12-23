@@ -1,14 +1,18 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { dayKey, puzzleNo } from '../../src/domain/dates';
 
 /** Pinned clock: local noon on 20 December 2026, so the daily puzzle and its number are stable. */
 export const TODAY = new Date(2026, 11, 20, 12);
 
-/** Opens today's daily puzzle. External fonts are blocked so runs do not depend on the network. */
-export async function openDaily(page: Page): Promise<void> {
-  await page.clock.setFixedTime(TODAY);
+/**
+ * Opens a daily puzzle, the pinned day's by default. External fonts are blocked so runs do not
+ * depend on the network. Tests written around a particular question pass the day that serves it.
+ */
+export async function openDaily(page: Page, day: Date = TODAY): Promise<void> {
+  await page.clock.setFixedTime(day);
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto('./');
-  await expect(page.locator('.meta')).toContainText('No. 5');
+  await expect(page.locator('.meta')).toContainText(`No. ${puzzleNo(dayKey(0, day))}`);
   await expect(page.locator('h2').first()).toBeVisible();
 }
 
