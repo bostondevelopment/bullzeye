@@ -10,7 +10,8 @@
   --on-you: #ffffff;
   --accent: #0a7a84;
   --accent-ink: #07646d;
-  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  /* No narrow stand-in: the real face ships with the page now, so it is always the one measured. */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --pad: 10px;
   /* wood and gold, as painted on the signs */

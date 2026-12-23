@@ -1,0 +1,46 @@
+/*
+ * The display and mono faces, served from this origin rather than Google's CDN.
+ *
+ * Self-hosted so that a layout measures the same glyphs everywhere. The end-to-end suite used to
+ * block the CDN, which left every layout test reading whichever narrow face the machine happened
+ * to own -- Arial Narrow on macOS, nothing like it on Linux CI -- so the two disagreed about how
+ * wide the interface was, and a row that fitted here ran off the screen there.
+ *
+ * Latin subsets as Google builds them, from fonts.gstatic.com. Both faces are SIL Open Font
+ * License 1.1 and both licences sit beside the files in src/client/ui/fonts.
+ */
+
+/* Variable: the width axis is the point of it, so the whole range ships rather than an instance. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("../client/ui/fonts/bricolage-grotesque-latin-var.woff2") format("woff2");
+}
+
+/* Plex Mono has no variable build on the CDN, so the three weights the interface asks for. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../client/ui/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../client/ui/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../client/ui/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+}

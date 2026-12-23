@@ -40,6 +40,51 @@ test.describe('layout', () => {
  * clips its own placeholder in silence -- so this measures the text against the box it is drawn
  * in, rather than trusting that it looks right at the two widths anyone thinks to check.
  */
+test.describe('the faces a layout is measured in', () => {
+  /*
+   * These measurements are only worth anything if the page is drawn in its own font. When the
+   * faces came off a CDN the suite blocked them, so every layout above was measured in whatever
+   * narrow face the machine owned -- and Linux, which owns none, laid the interface out wider
+   * than any developer's Mac did. A face that failed to load would put that back silently, since
+   * the measurements would simply be taken in a stand-in and still agree with each other.
+   */
+  test('the display face is loaded from this origin, with its width axis live', async ({ page }) => {
+    const offOrigin: string[] = [];
+    page.on('request', (r) => {
+      if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) offOrigin.push(r.url());
+    });
+    await openDaily(page);
+
+    const face = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const probe = document.createElement('span');
+      probe.style.cssText =
+        'position:absolute;visibility:hidden;white-space:nowrap;font:800 40px "Bricolage Grotesque"';
+      probe.textContent = 'BULLZEYE 1,200';
+      document.body.append(probe);
+      const wide = probe.getBoundingClientRect().width;
+      probe.style.fontVariationSettings = '"wdth" 80';
+      const narrow = probe.getBoundingClientRect().width;
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:800 40px "NoSuchFaceAnywhere"';
+      const standIn = probe.getBoundingClientRect().width;
+      probe.remove();
+      return {
+        ready: document.fonts.check('40px "Bricolage Grotesque"'),
+        loaded: [...document.fonts].some((f) => f.family === 'Bricolage Grotesque' && f.status === 'loaded'),
+        wide,
+        narrow,
+        standIn,
+      };
+    });
+
+    expect(face.loaded, 'the display face is loaded, not merely declared').toBe(true);
+    expect(face.ready, 'the display face is ready to draw with').toBe(true);
+    expect(face.wide, 'the display face is the real one, not a stand-in').not.toBeCloseTo(face.standIn, 0);
+    expect(face.narrow, 'the width axis still narrows it').toBeLessThan(face.wide);
+    expect(offOrigin, 'no face is fetched off this origin').toEqual([]);
+  });
+});
+
 test.describe('the guess field says what it takes', () => {
   for (const width of [1440, 1280, 1024, 900, 820, 768, 700, 620, 480, 430, 390, 360, 320]) {
     test(`its hint is not cut off at ${width}px`, async ({ page }) => {

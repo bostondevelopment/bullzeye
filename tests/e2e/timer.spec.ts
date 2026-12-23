@@ -27,7 +27,6 @@ async function windUp(page: Page): Promise<void> {
 /** Opens today's daily puzzle and stops the clock on it. */
 async function openTimed(page: Page): Promise<void> {
   await page.clock.install({ time: TODAY });
-  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto('./');
   // Past the front door first: the intro carries an h2 of its own, so waiting for one is not enough.
   await page.getByRole('button', { name: 'Start daily' }).click();
@@ -352,7 +351,6 @@ test.describe('the warmer colours', () => {
    * here hands out none. The emblems on that page are the same component in the same four states.
    */
   test('are still readable enough to pass a sweep, amber and red alike', async ({ page }) => {
-    await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
     await page.goto('./#timer-qa');
 
     for (const state of ['normal', 'warning', 'urgent', 'expired']) {

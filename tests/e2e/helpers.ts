@@ -5,12 +5,12 @@ import { dayKey, puzzleNo } from '../../src/domain/dates';
 export const TODAY = new Date(2026, 11, 20, 12);
 
 /**
- * Opens a daily puzzle, the pinned day's by default. External fonts are blocked so runs do not
- * depend on the network. Tests written around a particular question pass the day that serves it.
+ * Opens a daily puzzle, the pinned day's by default. Tests written around a particular question
+ * pass the day that serves it. Nothing is fetched off this origin, fonts included, so a run never
+ * depends on the network and never measures a layout in whatever face the machine happens to own.
  */
 export async function openDaily(page: Page, day: Date = TODAY): Promise<void> {
   await page.clock.setFixedTime(day);
-  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   // Settled content is what these tests wait on, below and in every caller, not the load event:
   // the intro mounts Bully's scene, so a test that deliberately stalls his art would otherwise
   // stall the navigation itself and never get here.
