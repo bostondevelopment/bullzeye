@@ -3,6 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4 property "BullzEye", stream bullzeye.gg). Loads first so no early page
+         view or event is missed; gtag() itself is queued, so it's safe to call before this
+         finishes loading. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PSTFXDSM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+
     <title>BullzEye · Aim to Be Right</title>
     <meta name="description" content="Five daily estimation questions. Make your best guesses, aim for the bullseye, and see how close you can get." />
     <link rel="canonical" href="https://bullzeye.gg/" />

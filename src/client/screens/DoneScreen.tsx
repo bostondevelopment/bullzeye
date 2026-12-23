@@ -5,6 +5,7 @@ import { fmt } from '../../domain/format';
 import { ringName } from '../../domain/placement';
 import { ratingFor } from '../../domain/score';
 import { buildShareText } from '../../domain/share';
+import { track } from '../analytics';
 import { Button, Card } from '../components/chrome';
 import { DoneTarget } from '../components/target';
 import { revealViewOf, shotOf } from '../state/selectors';
@@ -33,6 +34,7 @@ export function DoneScreen(p: DoneScreenProps) {
   const shots = p.receipts.map((r) => ({ key: r.questionId, shot: shotOf(r) }));
 
   const copy = async () => {
+    track('share_click', { mode: p.mode, total });
     try {
       await navigator.clipboard.writeText(shareText);
       setCopyMessage('Copied.');

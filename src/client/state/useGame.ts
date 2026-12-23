@@ -4,6 +4,7 @@ import type { UnitSystem } from '../../contracts/banks';
 import { ApiError } from '../../contracts/errors';
 import { COUNTDOWN } from '../../domain/countdown';
 import { dayKey } from '../../domain/dates';
+import { track } from '../analytics';
 import type { GameApi } from '../api/gameApi';
 import {
   liveStreak,
@@ -68,6 +69,8 @@ export function useGame(api: GameApi): GameController {
 
   const load = useCallback(
     async (mode: PuzzleMode, auto: boolean) => {
+      // `auto` is the background resume on mount, not a player action, so only a real Start/Practice click counts.
+      if (!auto) track('game_start', { mode });
       dispatch({ type: 'loading', mode });
       try {
         const rules = latest.current.state.rules ?? (await api.getScoringRules());
@@ -155,7 +158,16 @@ export function useGame(api: GameApi): GameController {
         guess: { value: s.estimate.value, system: s.estimate.system },
       });
       dispatch({ type: 'received', receipt });
-      if (s.mode === 'daily') persistDay(s.puzzle, [...s.receipts, receipt], setProgress);
+      const receipts = [...s.receipts, receipt];
+      track('question_answered', { mode: s.mode, question_index: s.receipts.length, score: receipt.score.total });
+      if (receipts.length >= s.puzzle.questions.length) {
+        track('game_complete', {
+          mode: s.mode,
+          total_score: totalOf(receipts),
+          max_score: s.rules?.maxTotal ?? 0,
+        });
+      }
+      if (s.mode === 'daily') persistDay(s.puzzle, receipts, setProgress);
     } catch (err) {
       dispatch({ type: 'submitFailed', message: messageOf(err) });
     }
@@ -182,6 +194,15 @@ export function useGame(api: GameApi): GameController {
     try {
       const receipt = await submitDefault(api, s.puzzle.ref, q, s.system);
       const receipts = [...s.receipts, receipt];
+      track('question_answered', {
+        mode: s.mode,
+        question_index: s.receipts.length,
+        score: receipt.score.total,
+        timed_out: true,
+      });
+      if (receipts.length >= s.puzzle.questions.length) {
+        track('game_complete', { mode: s.mode, total_score: totalOf(receipts), max_score: s.rules.maxTotal });
+      }
       if (s.mode === 'daily') persistDay(s.puzzle, receipts, setProgress);
       dispatch({ type: 'loaded', puzzle: s.puzzle, rules: s.rules, receipts, auto: true, forceRevealLast: true });
     } catch (err) {
