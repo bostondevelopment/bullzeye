@@ -8,6 +8,7 @@ import {
   liveStreak,
   loadProgress,
   loadSystem,
+  PROGRESS_KEY,
   type ProgressStore,
   recordCompletion,
   type Stats,
@@ -61,6 +62,15 @@ export function useGame(api: GameApi): GameController {
     void load('daily');
   }, [load]);
 
+  // Keeps stats/streak live if the daily is also open, or finished, in another tab.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === PROGRESS_KEY) setProgress(loadProgress());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const lockIn = useCallback(async () => {
     const { state: s } = latest.current;
     const q = currentQuestion(s);
@@ -96,7 +106,11 @@ export function useGame(api: GameApi): GameController {
   };
 }
 
-/** Saves the day's receipts. Records the completion once, when the fifth lands. */
+/**
+ * Saves the day's receipts. Records the completion once, when the fifth lands.
+ * Reads the latest saved store fresh rather than trusting React state, so finishing the same
+ * daily in two tabs at once can't double-count `played` — each save sees the other's write.
+ */
 function persistDay(
   puzzle: PuzzleDTO,
   receipts: GuessReceipt[],
@@ -104,9 +118,10 @@ function persistDay(
 ) {
   const key = puzzle.ref.key;
   const completed = receipts.length >= puzzle.questions.length;
-  setProgress((p) => {
-    const wasCompleted = p.days[key]?.completed ?? false;
-    let next: ProgressStore = { ...p, days: { ...p.days, [key]: { receipts, completed } } };
+  setProgress(() => {
+    const fresh = loadProgress();
+    const wasCompleted = fresh.days[key]?.completed ?? false;
+    let next: ProgressStore = { ...fresh, days: { ...fresh.days, [key]: { receipts, completed } } };
     if (completed && !wasCompleted) next = recordCompletion(next, key, totalOf(receipts));
     saveProgress(next);
     return next;

@@ -33,9 +33,29 @@ What's built and tested, under `scripts/pipeline/` and `src/contracts/canon.ts`:
   live `QuestionBankSchema` / `AnswerBankSchema` and `checkConsistency` and passed.
 - **`npm run check` (lint, typecheck, 195 tests) passes** with all of the above added.
 
-Not yet built: the other three pilot topics (Olympics, music/Grammys, baseball), a Wikipedia wikitext
-adapter, the SportsDataverse release loader, and the live switch-over (`export-bank.ts --write-live`) that
-would actually replace `data/questions.json`. See "Decisions for you" below before that switch-over happens.
+## Progress (2026-12-22)
+
+All five pilot topics are now harvested and merged into the live bank:
+
+- **Olympics** (`harvest-olympics.ts`): athletes per Games, 2008–2024, via P1132. Real finding: P1132 is
+  overloaded on Olympic Games items — it stores both athlete counts and national-delegation counts, told
+  apart only by a P11279 qualifier whose own value QID was inconsistent across editions. Fixed by checking
+  the qualifier per claim, never trusting claim order.
+- **Baseball stadiums** (`harvest-baseball-stadiums.ts`): seating capacity of 5 MLB ballparks via P1083.
+  Clean — no bugs found, just an explicit QID disambiguation (current vs. demolished Yankee Stadium).
+- **Music/Grammys — deliberately not shipped.** P166 ("award received") undercounts real Grammy win totals
+  badly (checked against three well-documented artists: Wikidata gave 5/12/0 against public totals of
+  roughly 28/35/27). Stored as `status: disputed` observations in canon — visible, not hidden, excluded from
+  the shipped bank by `checkCanon`'s own rule that a `verified` question needs a `corroborated` answer. No
+  number was invented to fill the gap. See "Scaling plan" below for how this category actually gets solved.
+- **Merged into the live bank**: 28 of 29 pipeline questions landed in `data/questions.json` /
+  `data/answers.json` (the 29th, a mountain re-add of Everest, was correctly skipped — the original 24-
+  question bank already has an `everest` entry). Live bank is now 51 questions, re-validated against the
+  live `QuestionBankSchema` / `AnswerBankSchema` and `checkConsistency` after merge.
+- **A `short` field was added to `CanonQuestionSchema`.** The first export derived the bank's display label
+  by stripping an id prefix and title-casing the rest — it mangled `oly-2024` into "Oly 2024" and
+  `Gasherbrum II` into "Gasherbrum Ii". Fixed by setting `short` explicitly from the real subject label at
+  build time instead of reverse-engineering it from the id.
 
 ---
 
@@ -337,3 +357,88 @@ Settled: TypeScript for the pipeline and the game, and JSONL/CSV files with no d
 - Grammy winners lists: https://www.grammy.com/news/2026-grammys-nominations-full-winners-nominees-list
 
 Several of these were read as search-result snippets, not full policy pages. Section 10 lists what still needs a direct read.
+
+---
+
+## 12. Scaling plan: more questions, more variety
+
+51 questions is 5 topics. Getting to hundreds across a real variety of categories needs two things: reusing
+the pattern that already works on many more subjects, and fixing the one pattern (`P166`-style award
+counts) that doesn't, instead of avoiding the whole category.
+
+### 12.1 What already works — just needs more subjects
+
+Every pilot topic followed the same shape: pick a Wikidata property that stores one clean number per
+entity, confirm it per-entity (never trust a bare SPARQL range filter on it — see the mountain/unit-mixing
+finding above), and watch for qualifiers that disambiguate an overloaded property (see the Olympics
+finding). That shape is proven and cheap to repeat:
+
+| Extension                               | Property              | Notes                                                                       |
+| --------------------------------------- | --------------------- | --------------------------------------------------------------------------- |
+| More mountains (Seven Summits, Rockies) | P2044 (elevation)     | Same code as `harvest-mountains.ts`, more QIDs                              |
+| More countries (top 30 by population)   | P1082 (population)    | Same code as `harvest-population.ts`, more QIDs                             |
+| Winter Olympics athlete counts          | P1132                 | Same code as `harvest-olympics.ts` — re-check the qualifier per item        |
+| NFL/NBA/NHL stadium or arena capacity   | P1083 (capacity)      | Same code as `harvest-baseball-stadiums.ts`, different venues               |
+| Tallest buildings                       | P2048 (height)        | Same per-entity-unit-check pattern as mountains                             |
+| Longest rivers                          | P2043 (length)        | Same pattern                                                                |
+| Largest lakes, country areas            | P2046 (area)          | Same pattern                                                                |
+| US state population / area / high point | P1082 / P2046 / P2044 | Same pattern, state QIDs instead of country QIDs                            |
+| Animal top speed, lifespan, mass        | P2255 / P2250 / P2067 | Same pattern; check these property ids via `wbsearchentities`, don't assume |
+| Planets / moons (diameter, moon count)  | P2386 / P2051         | Same pattern                                                                |
+
+None of this needs new adapter code. It needs a **reusable harvester** instead of a new hand-written script
+per topic — see 12.3.
+
+### 12.2 What doesn't work yet, and the actual fix
+
+The Grammy problem will recur for any "how many awards/wins/titles does X have" question — Oscars, Emmys,
+championship counts, career records. Wikidata's `P166`/`P1346`-style statements are edited piecemeal and
+undercount almost everything with a long history. Don't route around this per-topic (skip-and-mark-disputed
+works for one topic, not as a scaling strategy); build the one adapter that actually solves it:
+
+- **A Wikipedia "List of ... winners/champions" table parser.** These list pages exist for almost every
+  award and championship (Grammy, Oscar, Emmy, Super Bowl, World Series, etc.) and are kept far more
+  complete than individual Wikidata statements, because editors maintain the list page directly. Fetch the
+  page's wikitext via the MediaWiki action API (`action=parse&prop=wikitext`), parse its wikitable(s) into
+  rows, and count/extract from the parsed rows rather than from per-entity statements. This is one adapter
+  (`adapters/wikipedia-wikitext.ts`), reusable across every award/championship topic. Text pulled from
+  Wikipedia is CC BY-SA — fine to derive facts and counts from, not fine to copy verbatim prose into a
+  question's prompt (see section 0).
+- Until that adapter exists, treat any "count of awards/wins" topic the way Grammys were treated: harvest,
+  find the undercount, mark `disputed`, don't ship — rather than silently skip the topic or invent a number.
+
+### 12.3 A reusable harvester, not a new script per topic
+
+Each `harvest-*.ts` file today hand-rolls the same four steps: resolve QIDs via `wbsearchentities`, fetch
+`Special:EntityData` per entity, read one property's claim (checking unit and/or a disambiguating
+qualifier), and print the confirmed values. Worth factoring into one function once there are ~3 more
+topics queued:
+
+```ts
+harvestSimpleQuantity({
+  items: [{ qid, label }, ...],
+  propertyId: 'P2048',
+  expectedUnitQid: 'Q11573',        // metre; omit for unit-less counts
+  disambiguateByQualifier?: { propertyId: 'P11279', acceptedValueQids: [...] }, // only when needed
+})
+```
+
+This turns each new topic into a QID list plus a property id, not a new file — the actual bottleneck then
+becomes resolving QIDs and checking for overloaded properties/undercounts once per topic, not writing code.
+
+### 12.4 Suggested next batch (variety, not just volume)
+
+Per your steer to be creative and keep a good variety, not just pile onto sports/geography:
+
+- **Geography superlatives**: longest rivers, largest deserts, largest lakes, deepest ocean trenches.
+- **Space**: planet diameters, moon counts, distances — all cleanly on Wikidata (P2386, P2051, P2583).
+- **Animals**: top speed, lifespan, average mass for well-known species — same per-entity pattern.
+- **US states and world capitals**: population, area, founding year.
+- **More sports**: NFL/NBA/NHL venue capacities (P1083 already proven); Olympics winter editions.
+- **Awards/records** (Grammy, Oscar, Emmy, championships): blocked on the wikitext adapter in 12.2 — do
+  this one properly before shipping any award-count question, since the failure mode (badly incomplete
+  Wikidata statements) is the same for every award, not specific to Grammys.
+
+A reasonable next milestone: 100+ questions across 10+ categories using the reusable harvester (12.1–12.3)
+before touching the wikitext adapter, since that's pure reuse of a pattern already proven correct; then the
+wikitext adapter unlocks the awards/records category cleanly rather than shipping another disputed stub.

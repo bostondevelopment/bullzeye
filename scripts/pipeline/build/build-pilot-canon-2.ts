@@ -282,6 +282,7 @@ async function main() {
       id: qid,
       kind: 'count',
       status: 'verified',
+      short: g.label,
       hard: 0.5,
       span: 2,
       metric: { prompt: `How many athletes took part in the ${g.label}?`, unit: 'count' },
@@ -305,6 +306,7 @@ async function main() {
       id: qid,
       kind: 'count',
       status: 'verified',
+      short: s.label,
       hard: 0.5,
       span: 2,
       metric: {

@@ -36,6 +36,10 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
     q: 'Daily or practice?',
     a: 'The daily game has the same five questions for everyone and counts toward your streak. Practice rounds are for fun and do not count.',
   },
+  {
+    q: 'Where is my streak saved?',
+    a: 'In this browser, on this device. Clearing site data or switching browsers or devices starts a new streak.',
+  },
 ];
 
 /** The FAQ, shown in the settings panel in place of the settings. */

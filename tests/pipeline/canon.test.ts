@@ -55,6 +55,7 @@ function tablesWithOneFact(): CanonTables {
       id: 'burj',
       kind: 'quantity',
       status: 'verified',
+      short: 'Burj Khalifa',
       hard: 0.5,
       span: 4,
       metric: { prompt: 'How tall is the Burj Khalifa, in metres?', unit: 'm' },

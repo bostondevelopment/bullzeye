@@ -51,8 +51,7 @@ test.describe('a link to the game, as a crawler sees it', () => {
       ['name="description"', DESCRIPTION],
       ['rel="canonical"', PUBLIC_URL],
       ['property="og:type"', 'website'],
-      ['property="og:site_name"', 'BullzEye'],
-      ['property="og:title"', 'BullzEye — Aim to Be Right'],
+      ['property="og:title"', 'BullzEye'],
       ['property="og:description"', DESCRIPTION],
       ['property="og:url"', PUBLIC_URL],
       ['property="og:image"', card],
@@ -62,7 +61,7 @@ test.describe('a link to the game, as a crawler sees it', () => {
       ['property="og:image:height"', '630'],
       ['property="og:image:alt"', ALT],
       ['name="twitter:card"', 'summary_large_image'],
-      ['name="twitter:title"', 'BullzEye — Aim to Be Right'],
+      ['name="twitter:title"', 'BullzEye'],
       ['name="twitter:description"', DESCRIPTION],
       ['name="twitter:image"', card],
       ['name="twitter:image:alt"', ALT],
@@ -78,6 +77,24 @@ test.describe('a link to the game, as a crawler sees it', () => {
       expect(once, `${key} should appear exactly once`).toBe(1);
       const line = head.split('\n').find((l) => l.includes(key)) ?? '';
       expect(line, `${key}`).toContain(`${attribute}="${value}"`);
+    }
+  });
+
+  test('the preview title is the name alone, with nothing to collide with it', async ({ request }) => {
+    /*
+     * Messages draws the domain under the title, so a title that repeats the name is duplication
+     * -- Apple's TN3156 says not to put branding in og:title, and with the tagline prefixed by
+     * the name there, Messages showed only the tagline. og:site_name has to stay absent too: it
+     * carried the name as well, and a title that is entirely the site name is the case that
+     * could render as no title at all.
+     */
+    const head = (await (await request.get('./')).text()).split('</head>')[0] ?? '';
+    // The tag itself, not the word: the comment above these tags explains why it is absent.
+    expect(head).not.toContain('property="og:site_name"');
+    // Matched as attributes, not as words: the comment above these tags names them in prose.
+    for (const attr of ['property="og:title"', 'name="twitter:title"']) {
+      const line = head.split('\n').find((l) => l.includes(attr)) ?? '';
+      expect(line, attr).toContain('content="BullzEye"');
     }
   });
 

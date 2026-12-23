@@ -75,7 +75,7 @@ async function main() {
     // The shipped bank's id pattern (QuestionBankSchema) is stricter than canon's: /^[a-z0-9]+$/, no
     // hyphens. Canon ids keep hyphens for readability; strip them only at the export boundary.
     const shippedId = q.id.replace(/-/g, '');
-    questionsOut.push({ id: shippedId, short: shortLabelFor(q.id), hard: q.hard, presentations });
+    questionsOut.push({ id: shippedId, short: q.short, hard: q.hard, presentations });
     answersOut.push({ id: shippedId, truths });
   }
 
@@ -110,15 +110,6 @@ async function main() {
     console.log(`Skipped ${skipped.length}:`);
     for (const s of skipped) console.log(`  ${s}`);
   }
-}
-
-function shortLabelFor(questionId: string): string {
-  return questionId
-    .replace(/^mtn-/, '')
-    .replace(/^pop-/, '')
-    .split('-')
-    .map((w) => w[0]?.toUpperCase() + w.slice(1))
-    .join(' ');
 }
 
 function factSentenceFor(

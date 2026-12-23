@@ -3,7 +3,7 @@
   "questions": [
     {
       "id": "bbcapdodgerstadium",
-      "short": "Bbcap Dodger Stadium",
+      "short": "Dodger Stadium",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -15,7 +15,7 @@
     },
     {
       "id": "bbcapfenwaypark",
-      "short": "Bbcap Fenway Park",
+      "short": "Fenway Park",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -27,7 +27,7 @@
     },
     {
       "id": "bbcaporaclepark",
-      "short": "Bbcap Oracle Park",
+      "short": "Oracle Park",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -39,7 +39,7 @@
     },
     {
       "id": "bbcapwrigleyfield",
-      "short": "Bbcap Wrigley Field",
+      "short": "Wrigley Field",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -51,7 +51,7 @@
     },
     {
       "id": "bbcapyankeestadium",
-      "short": "Bbcap Yankee Stadium",
+      "short": "Yankee Stadium",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -381,7 +381,7 @@
     },
     {
       "id": "mtngasherbrumii",
-      "short": "Gasherbrum Ii",
+      "short": "Gasherbrum II",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -525,7 +525,7 @@
     },
     {
       "id": "oly2008",
-      "short": "Oly 2008",
+      "short": "2008 Summer Olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -537,7 +537,7 @@
     },
     {
       "id": "oly2012",
-      "short": "Oly 2012",
+      "short": "2012 Summer Olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -549,7 +549,7 @@
     },
     {
       "id": "oly2016",
-      "short": "Oly 2016",
+      "short": "2016 Summer Olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -561,7 +561,7 @@
     },
     {
       "id": "oly2021",
-      "short": "Oly 2021",
+      "short": "2020 Summer Olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -573,7 +573,7 @@
     },
     {
       "id": "oly2024",
-      "short": "Oly 2024",
+      "short": "2024 Summer Olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {

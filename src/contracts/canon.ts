@@ -138,6 +138,11 @@ export const CanonQuestionSchema = z.object({
   id: Id,
   kind: z.enum(['quantity', 'count', 'duration', 'ratio']),
   status: QuestionStatusSchema,
+  /** The shipped bank's display label (its "short" field). Set explicitly from the real subject's label
+   * at build time (e.g. "Gasherbrum II", "2024 Summer Olympics") — never derived from `id` by stripping
+   * prefixes and title-casing, which mangled "Gasherbrum II" into "Gasherbrum Ii" and "oly-2024" into
+   * "Oly 2024" the first time this bank was exported. */
+  short: z.string().min(1),
   /** Crowd drift and spread factor, 0 to 1. Set by hand; see calibration in the plan. */
   hard: z.number().min(0).max(1),
   span: z.number().int().min(1).max(6),
