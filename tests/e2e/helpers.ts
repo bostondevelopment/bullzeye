@@ -11,7 +11,10 @@ export const TODAY = new Date(2026, 11, 20, 12);
 export async function openDaily(page: Page, day: Date = TODAY): Promise<void> {
   await page.clock.setFixedTime(day);
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
-  await page.goto('./');
+  // Settled content is what these tests wait on, below and in every caller, not the load event:
+  // the intro mounts Bully's scene, so a test that deliberately stalls his art would otherwise
+  // stall the navigation itself and never get here.
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
   // The game opens on its front door, so no clock starts until a player chooses a mode.
   await page.getByRole('button', { name: 'Start daily' }).click();
   await expect(page.locator('.meta')).toContainText(`No. ${puzzleNo(dayKey(0, day))}`);

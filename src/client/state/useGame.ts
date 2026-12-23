@@ -41,10 +41,23 @@ export interface GameController {
   next(): void;
 }
 
+/** Whether today already holds a round for the background resume to pick up: answered, or opened and pending. */
+const hasRoundToday = (p: ProgressStore) => {
+  const day = p.days[dayKey(0)];
+  return (day?.receipts.length ?? 0) > 0 || Boolean(day?.pending);
+};
+
 /** Owns the game: loads puzzles, submits guesses, keeps progress. Components only call these methods. */
 export function useGame(api: GameApi): GameController {
-  const [state, render] = useReducer(gameReducer, initialState, (s) => ({ ...s, system: loadSystem() }));
   const [progress, setProgress] = useState<ProgressStore>(() => loadProgress());
+  // A round that is going to resume skips the intro outright. Letting it paint even once mounts
+  // the scene behind it, which fetches Bully's whole rig for a frame that the resume gate or the
+  // summary then replaces -- and on a finished day he is not on the summary at all.
+  const [state, render] = useReducer(gameReducer, initialState, (s) => ({
+    ...s,
+    system: loadSystem(),
+    phase: hasRoundToday(progress) ? 'loading' : s.phase,
+  }));
   const latest = useRef({ state, progress });
   latest.current = { state, progress };
   // Keeps `latest` current between renders: typing a number and pressing Enter commits it and locks it in one event.
@@ -92,9 +105,7 @@ export function useGame(api: GameApi): GameController {
   // already open) -- or finished -- loads quietly in the background, so reopening the tab lands on
   // the resume gate or the summary rather than the bare intro.
   useEffect(() => {
-    const today = dayKey(0);
-    const day = latest.current.progress.days[today];
-    if ((day?.receipts.length ?? 0) > 0 || day?.pending) void load('daily', true);
+    if (hasRoundToday(latest.current.progress)) void load('daily', true);
   }, [load]);
 
   // The moment a daily question actually opens, mark it as started, with the real time it opened at

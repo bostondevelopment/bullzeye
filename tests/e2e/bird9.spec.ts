@@ -8,7 +8,7 @@
  */
 
 import { expect, type Page, test } from '@playwright/test';
-import { lockSlider, lockTyped, nextButton, openDaily, playRound, shotSettled } from './helpers';
+import { lockSlider, lockTyped, nextButton, openDaily, playRound, resumeRound, shotSettled } from './helpers';
 
 const bird = (page: Page) => page.locator('[data-bird="v9"]');
 const birdImage = (page: Page) => page.locator('[data-bird="v9"] image');
@@ -16,9 +16,10 @@ const birdImage = (page: Page) => page.locator('[data-bird="v9"] image');
 /** Opens the daily on a question, with whatever bird the query asks for -- by default, the bird. */
 async function openWithBird(page: Page, query = ''): Promise<void> {
   await openDaily(page);
+  // The question is already open, so coming back resumes it: that waits on the gate, not the intro.
   if (query) {
     await page.goto(`./${query}`);
-    await page.getByRole('button', { name: 'Start daily' }).click();
+    await resumeRound(page);
   }
   await expect(page.locator('h2').first()).toBeVisible();
 }

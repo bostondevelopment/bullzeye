@@ -36,9 +36,8 @@ test.describe('units', () => {
   test('the chosen unit is remembered across reloads', async ({ page }) => {
     await openDaily(page);
     await choose(page, unitToggle(page, 'Metric'));
+    // The question was already open, so the reload lands back on it rather than the intro.
     await page.reload();
-    // No answers yet, so nothing resumes: the intro is back and the choice has to be made again.
-    await page.getByRole('button', { name: 'Start daily' }).click();
     await expect(page.locator('.meta')).toContainText('No. 5');
     await expect(unitToggle(page, 'Metric')).toHaveAttribute('aria-pressed', 'true');
   });
