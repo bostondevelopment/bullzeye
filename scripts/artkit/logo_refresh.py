@@ -49,6 +49,12 @@ for src, name, w in jobs:
 # from the social-preview kit, whose optimised JPEG is the one public card (see index.html).
 # 16 and 48 are not copied: favicon.ico already carries both, and a second, competing set of
 # links for the same sizes is how browsers end up picking the wrong one.
+# mark-256.png is derived here rather than delivered: the kit's mark.png is 512 square, and a
+# link preview wants at least 108 a side (Apple TN3156), which nothing else in the set offers.
+_mark = Image.open(f'{KIT}/mark.png')
+_mark.resize((256, 256), Image.LANCZOS).save(f'{PUB}/mark-256.png', optimize=True)
+print(f'public/mark-256.png  256x256  {os.path.getsize(f"{PUB}/mark-256.png"):,} bytes')
+
 for f in ['favicon.ico', 'mark-32.png', 'apple-touch-icon.png']:
     shutil.copyfile(f'{KIT}/{f}', f'{PUB}/{f}')
     print(f'public/{f}  {os.path.getsize(f"{PUB}/{f}"):,} bytes')

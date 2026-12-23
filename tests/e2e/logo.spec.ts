@@ -69,15 +69,35 @@ test.describe('the painted sign', () => {
 /* The sharing card and the rest of the unfurl metadata are covered in metadata.spec.ts, which
    reads the document over HTTP the way the apps that unfurl links do. */
 test.describe('the sign away from the page', () => {
-  test('the browser icons are declared once each and are really there', async ({ page }) => {
+  test('the browser icons are declared once each, served, and big enough', async ({ page }) => {
     await openDaily(page);
     const icons = await page
       .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
       .evaluateAll((els) => els.map((e) => ({ rel: e.getAttribute('rel'), href: (e as HTMLLinkElement).href })));
-    expect(icons.map((i) => i.rel)).toEqual(['icon', 'icon', 'apple-touch-icon']);
+    expect(icons.map((i) => i.rel)).toEqual(['icon', 'icon', 'icon', 'apple-touch-icon']);
+    expect(new Set(icons.map((i) => i.href)).size, 'each icon declared once').toBe(icons.length);
+
+    /*
+     * Size matters here, not just presence. Apple's TN3156 asks for a preview icon of at least
+     * 108 pixels a side and will take an apple-touch-icon, a favicon, or a rel="icon"; it does
+     * not say which it prefers. The apple-touch-icon is 180, so it is measured separately from
+     * the rel="icon" set -- otherwise it alone would satisfy any "one of them is big enough"
+     * check and the rel="icon" sizes could all quietly fall back to 32 without failing.
+     *
+     * A PNG states its own size in the IHDR chunk 16 bytes in, so what gets measured is the
+     * bytes actually served rather than whatever the sizes attribute claims.
+     */
+    const measured: Record<string, number> = {};
     for (const icon of icons) {
       const res = await page.request.get(icon.href);
       expect(res.status(), `${icon.href} should be served`).toBe(200);
+      if (!icon.href.endsWith('.png')) continue;
+      const b = await res.body();
+      const [width, height] = [b.readUInt32BE(16), b.readUInt32BE(20)];
+      expect(width, `${icon.href} should be square`).toBe(height);
+      measured[icon.rel ?? ''] = Math.max(measured[icon.rel ?? ''] ?? 0, width);
     }
+    expect(measured['apple-touch-icon'], 'the apple-touch-icon clears 108').toBeGreaterThanOrEqual(108);
+    expect(measured.icon, 'a rel="icon" clears 108 too, so neither choice is a 32px mark').toBeGreaterThanOrEqual(108);
   });
 });
