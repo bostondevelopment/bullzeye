@@ -78,15 +78,6 @@
       }
     },
     {
-      "id": "day",
-      "truths": {
-        "metric": {
-          "value": 86400,
-          "fact": "That is 24 x 60 x 60. Earth's real rotation speed drifts by a few milliseconds over time."
-        }
-      }
-    },
-    {
       "id": "dino",
       "truths": {
         "metric": {
@@ -544,15 +535,6 @@
         "metric": {
           "value": 13800000000,
           "fact": "The estimate comes from the cosmic microwave background. It is 13.8 billion years, give or take about 20 million."
-        }
-      }
-    },
-    {
-      "id": "year",
-      "truths": {
-        "metric": {
-          "value": 31536000,
-          "fact": "A leap year adds another 86,400."
         }
       }
     },

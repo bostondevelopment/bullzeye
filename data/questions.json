@@ -104,18 +104,6 @@
       }
     },
     {
-      "id": "day",
-      "short": "Seconds in a day",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "How many seconds are in one day of 24 hours?",
-          "unit": "seconds",
-          "span": 5
-        }
-      }
-    },
-    {
       "id": "dino",
       "short": "Dinosaur extinction",
       "hard": 0.65,
@@ -741,18 +729,6 @@
         "metric": {
           "prompt": "How old is the universe, in years?",
           "unit": "years",
-          "span": 6
-        }
-      }
-    },
-    {
-      "id": "year",
-      "short": "Seconds in a year",
-      "hard": 0.7,
-      "presentations": {
-        "metric": {
-          "prompt": "How many seconds are in a 365-day year?",
-          "unit": "seconds",
           "span": 6
         }
       }

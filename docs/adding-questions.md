@@ -40,6 +40,7 @@ Variety comes from three things:
    - It must be stable. Avoid populations, prices, records, and anything that changes yearly unless the prompt fixes a date.
    - It should fill a thin decade from step 1. Prefer an answer whose magnitude is in a decade with fewer than average answers.
    - It must not be within 0.01 decades (about 2.3%) of an existing answer. The checker reports near-duplicates.
+   - **It must not be mental arithmetic.** If the prompt itself states the numbers needed to compute the answer (e.g. "how many seconds are in one day of 24 hours", "how many feet are in a 3-mile walk"), a player can just multiply instead of guessing — and gets frustrated when the clock runs out mid-calculation. The checker's mental-arithmetic guard catches the obvious phrasing of this ("how many `<unit>` ... in/per ... `<number>`"), but re-read every new prompt for the same trap even if the checker passes, since it is a heuristic, not proof. A fact can still state context (a date, a location) — the line is whether the stated numbers are the conversion factors that produce the answer.
    - Verify the fact against a primary or official source, or two independent sources. Record the source in the code comment or the sourcing data, as the sourcing plan requires.
 
 3. **Pick the span.** Use this as the default, then vary it.
@@ -88,8 +89,9 @@ Variety comes from three things:
 
 ## What the checker measures
 
-| Check                  | Passes when                                                                        |
-| ---------------------- | ---------------------------------------------------------------------------------- |
+| Check                   | Passes when                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| Mental-arithmetic guard | No prompt reads as "how many `<unit>` ... in/per ... `<number>`" (heuristic only — see step 2) |
 | Decades covered        | Answers cover at least 6 powers of ten                                             |
 | Largest decade share   | No one power of ten holds more than 30% of metric answers                          |
 | Distinct spans         | At least 3 spans are in use                                                        |
