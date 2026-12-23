@@ -42,6 +42,11 @@ export interface CountdownOptions {
   /** Called once, when the clock reaches zero. Never called twice for one question. */
   onExpire(): void;
   config?: CountdownConfig;
+  /**
+   * How much of this question's time was already spent before now -- a resumed question's real
+   * elapsed time, so picking it back up never hands back time that already passed. 0 for a fresh one.
+   */
+  initialElapsedMs?: number;
 }
 
 /**
@@ -59,8 +64,9 @@ export function useCountdown(options: CountdownOptions): Countdown {
   const config = options.config ?? COUNTDOWN;
   const { key, running } = options;
   const total = config.durationMs;
+  const initialElapsed = Math.min(total, Math.max(0, options.initialElapsedMs ?? 0));
 
-  const [seconds, setSeconds] = useState(() => secondsLeft(total));
+  const [seconds, setSeconds] = useState(() => secondsLeft(total - initialElapsed));
   const node = useRef<HTMLElement | null>(null);
   const fired = useRef(false);
   /** The running clock's deadline, so anything outside the hook can read the same one. */
@@ -78,17 +84,18 @@ export function useCountdown(options: CountdownOptions): Countdown {
   useEffect(() => {
     fired.current = false;
     deadline.current = null;
-    setSeconds(secondsLeft(total));
-    node.current?.style.setProperty('--sand', String(sandFill(0, config)));
-  }, [key, total, config]);
+    setSeconds(secondsLeft(total - initialElapsed));
+    node.current?.style.setProperty('--sand', String(sandFill(initialElapsed, config)));
+  }, [key, total, config, initialElapsed]);
 
   useEffect(() => {
     if (!running) return;
 
     // A fresh run means a fresh deadline: if a submission failed and the question is open again, the
-    // clock can reach zero a second time.
+    // clock can reach zero a second time. A resumed question starts this same deadline short by
+    // however much of it had already really passed, so refreshing the page can't buy more time.
     fired.current = false;
-    const end = performance.now() + total;
+    const end = performance.now() + (total - initialElapsed);
     deadline.current = end;
     let frame = 0;
     let alarm: ReturnType<typeof setTimeout> | undefined;
@@ -143,7 +150,7 @@ export function useCountdown(options: CountdownOptions): Countdown {
       window.removeEventListener('focus', recheck);
       window.removeEventListener('pageshow', recheck);
     };
-  }, [key, running, total]);
+  }, [key, running, total, initialElapsed]);
 
   const elapsedMs = useCallback(() => {
     const end = deadline.current;

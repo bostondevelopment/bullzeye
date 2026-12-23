@@ -11,9 +11,18 @@ export interface Stats {
   last: string;
 }
 
+/** A question opened but not yet answered: a mark left the moment it's shown, so a reload can find it again. */
+export interface PendingQuestion {
+  questionId: string;
+  questionIndex: number;
+  /** Wall-clock ms (Date.now()) when it opened -- the only clock that survives a reload. */
+  startedAt: number;
+}
+
 export interface DayProgress {
   receipts: GuessReceipt[];
   completed: boolean;
+  pending?: PendingQuestion | null;
 }
 
 export interface ProgressStore {
@@ -27,10 +36,18 @@ const UNITS_KEY = 'bullzeye:units:v1';
 const CURRENT_VERSION = 2;
 
 const StatsSchema = z.object({ streak: z.number(), best: z.number(), played: z.number(), last: z.string() });
+const PendingSchema = z.object({ questionId: z.string(), questionIndex: z.number(), startedAt: z.number() });
 const StoreSchema = z.object({
   schemaVersion: z.literal(CURRENT_VERSION),
   stats: StatsSchema,
-  days: z.record(z.string(), z.object({ receipts: z.array(GuessReceiptSchema), completed: z.boolean() })),
+  days: z.record(
+    z.string(),
+    z.object({
+      receipts: z.array(GuessReceiptSchema),
+      completed: z.boolean(),
+      pending: PendingSchema.nullable().default(null),
+    }),
+  ),
 });
 
 /**

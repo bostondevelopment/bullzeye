@@ -57,9 +57,58 @@ describe('loading', () => {
     });
     const s = gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts: [receipt], auto: true });
     expect(s.phase).toBe('ready');
-    const begun = gameReducer(s, { type: 'begin' });
+    const begun = gameReducer(s, { type: 'begin', elapsedMs: 0 });
     expect(begun.phase).toBe('ask');
     expect(begun.estimate).not.toBeNull();
+  });
+
+  it('a question still open and live when a resume finds it waits on the ready gate too, even with nothing answered yet', async () => {
+    const { puzzle, rules } = await loadFixtures();
+    const s = gameReducer(initialState, {
+      type: 'loaded',
+      puzzle,
+      rules,
+      receipts: [],
+      auto: true,
+      resumeElapsedMs: 9000,
+    });
+    expect(s.phase).toBe('ready');
+    expect(s.resumeElapsedMs).toBe(9000);
+  });
+
+  it('continuing seeds the clock with only the real time left, not a fresh one', async () => {
+    const { puzzle, rules } = await loadFixtures();
+    const s = gameReducer(initialState, {
+      type: 'loaded',
+      puzzle,
+      rules,
+      receipts: [],
+      auto: true,
+      resumeElapsedMs: 9000,
+    });
+    const begun = gameReducer(s, { type: 'begin', elapsedMs: 21000 });
+    expect(begun.phase).toBe('ask');
+    expect(begun.resumeElapsedMs).toBe(21000);
+  });
+
+  it('a question whose real time ran out while away is settled straight to its reveal', async () => {
+    const { puzzle, rules } = await loadFixtures();
+    const q = puzzle.questions[0];
+    if (!q) throw new Error('no question');
+    const receipt = await createGameApi(localTransport).submitGuess(puzzle.ref, {
+      questionId: q.id,
+      guess: { value: midGuess(q), system: 'metric' },
+    });
+    const s = gameReducer(initialState, {
+      type: 'loaded',
+      puzzle,
+      rules,
+      receipts: [receipt],
+      auto: true,
+      forceRevealLast: true,
+    });
+    expect(s.phase).toBe('reveal');
+    expect(s.receipts).toHaveLength(1);
   });
 
   it('an explicit start opens the first question even with saved receipts', async () => {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import { COUNTDOWN, secondsLeft } from '../domain/countdown';
 import { niceDate, puzzleNo } from '../domain/dates';
 import { legacyExactAccuracy } from '../domain/score';
 import type { GameApi } from './api/gameApi';
@@ -54,7 +55,12 @@ export function App(props: { api: GameApi }) {
   const liveKey = useRef(clockKey);
   liveKey.current = clockKey;
   const onExpire = useCallback(() => setExpiredKey(liveKey.current), []);
-  const clock = useCountdown({ key: clockKey, running: s.phase === 'ask' && !s.submitting, onExpire });
+  const clock = useCountdown({
+    key: clockKey,
+    running: s.phase === 'ask' && !s.submitting,
+    onExpire,
+    initialElapsedMs: s.resumeElapsedMs ?? 0,
+  });
   /**
    * When the guess last moved on the question now open, and whether it has moved at all.
    *
@@ -190,7 +196,10 @@ function Body(props: {
   }
   if (!puzzle || !s.rules) return null;
 
-  if (s.phase === 'ready')
+  if (s.phase === 'ready') {
+    // Set only when this question was already open and still live -- a null here means it was never
+    // started, so Continue opens it with a full, fresh clock rather than one it never earned.
+    const resumeSecondsLeft = s.resumeElapsedMs !== null ? secondsLeft(COUNTDOWN.durationMs - s.resumeElapsedMs) : null;
     return (
       <PlayScreen
         clock={props.clock}
@@ -200,9 +209,17 @@ function Body(props: {
         landed={false}
         onLand={props.onLand}
       >
-        {() => <ReadyScreen answered={s.receipts.length} total={puzzle.questions.length} onBegin={game.begin} />}
+        {() => (
+          <ReadyScreen
+            answered={s.receipts.length}
+            total={puzzle.questions.length}
+            resumeSecondsLeft={resumeSecondsLeft}
+            onBegin={game.begin}
+          />
+        )}
       </PlayScreen>
     );
+  }
 
   // Both halves of a question share one PlayScreen in one place in the tree, so Bully's picture is never rebuilt between them.
   if (s.phase === 'ask') {

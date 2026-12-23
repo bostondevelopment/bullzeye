@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'preact/hooks';
-import type { GuessReceipt, PuzzleDTO, PuzzleMode } from '../../contracts/api';
+import type { GuessReceipt, PuzzleDTO, PuzzleMode, QuestionDTO } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
 import { ApiError } from '../../contracts/errors';
+import { COUNTDOWN } from '../../domain/countdown';
 import { dayKey } from '../../domain/dates';
 import type { GameApi } from '../api/gameApi';
 import {
@@ -15,7 +16,15 @@ import {
   saveProgress,
   saveSystem,
 } from './progress';
-import { type Action, currentQuestion, type GameState, gameReducer, initialState, totalOf } from './reducer';
+import {
+  type Action,
+  currentQuestion,
+  defaultEstimateFor,
+  type GameState,
+  gameReducer,
+  initialState,
+  totalOf,
+} from './reducer';
 
 export interface GameController {
   state: GameState;
@@ -51,8 +60,26 @@ export function useGame(api: GameApi): GameController {
         const rules = latest.current.state.rules ?? (await api.getScoringRules());
         const today = dayKey(0);
         const puzzle = mode === 'daily' ? await api.getDailyPuzzle(today) : await api.getPracticePuzzle(newSeed());
-        const saved = mode === 'daily' ? (latest.current.progress.days[today]?.receipts ?? []) : [];
-        dispatch({ type: 'loaded', puzzle, rules, receipts: restoreReceipts(puzzle, saved), auto });
+        const day = mode === 'daily' ? latest.current.progress.days[today] : undefined;
+        let receipts = restoreReceipts(puzzle, day?.receipts ?? []);
+        let resumeElapsedMs: number | null = null;
+        let forceRevealLast = false;
+        const pending = day?.pending;
+        const nextQ = puzzle.questions[receipts.length];
+        if (pending && nextQ && pending.questionId === nextQ.id) {
+          const elapsed = Date.now() - pending.startedAt;
+          if (elapsed >= COUNTDOWN.durationMs) {
+            // Really out of time while away: settle it the same way an in-tab expiry already would,
+            // and land on its reveal -- "finished", with Next ready to go.
+            const receipt = await submitDefault(api, puzzle.ref, nextQ, latest.current.state.system);
+            receipts = [...receipts, receipt];
+            persistDay(puzzle, receipts, setProgress);
+            forceRevealLast = true;
+          } else {
+            resumeElapsedMs = elapsed;
+          }
+        }
+        dispatch({ type: 'loaded', puzzle, rules, receipts, auto, resumeElapsedMs, forceRevealLast });
       } catch (err) {
         dispatch({ type: 'failed', message: messageOf(err) });
       }
@@ -60,13 +87,42 @@ export function useGame(api: GameApi): GameController {
     [api, dispatch],
   );
 
-  // A fresh day with nothing saved stays on the intro screen, untouched, until the player picks
-  // Start or Practice. One already under way (or finished) loads quietly in the background, so
-  // reopening the tab lands on the resume gate or the summary rather than the bare intro.
+  // A fresh day with nothing saved, and nothing started, stays on the intro screen, untouched, until
+  // the player picks Start or Practice. One already under way (an answer saved, or its own question
+  // already open) -- or finished -- loads quietly in the background, so reopening the tab lands on
+  // the resume gate or the summary rather than the bare intro.
   useEffect(() => {
     const today = dayKey(0);
-    if ((latest.current.progress.days[today]?.receipts.length ?? 0) > 0) void load('daily', true);
+    const day = latest.current.progress.days[today];
+    if ((day?.receipts.length ?? 0) > 0 || day?.pending) void load('daily', true);
   }, [load]);
+
+  // The moment a daily question actually opens, mark it as started, with the real time it opened at
+  // -- not just the fact that it was submitted -- so a reload can never hand back a fresh clock for a
+  // question the player has already seen.
+  useEffect(() => {
+    if (state.mode !== 'daily' || state.phase !== 'ask' || !state.puzzle) return;
+    const q = state.puzzle.questions[state.receipts.length];
+    if (!q) return;
+    const key = state.puzzle.ref.key;
+    setProgress((prev) => {
+      const day = prev.days[key];
+      if (day?.pending?.questionId === q.id) return prev;
+      const next: ProgressStore = {
+        ...prev,
+        days: {
+          ...prev.days,
+          [key]: {
+            receipts: day?.receipts ?? [],
+            completed: day?.completed ?? false,
+            pending: { questionId: q.id, questionIndex: state.receipts.length, startedAt: Date.now() },
+          },
+        },
+      };
+      saveProgress(next);
+      return next;
+    });
+  }, [state.mode, state.phase, state.puzzle, state.receipts.length]);
 
   // Keeps stats/streak live if the daily is also open, or finished, in another tab.
   useEffect(() => {
@@ -94,6 +150,34 @@ export function useGame(api: GameApi): GameController {
     }
   }, [api, dispatch]);
 
+  /**
+   * The resume gate's Continue button. Reads the question's real start time fresh from storage --
+   * not the possibly-stale snapshot the gate was shown with -- so sitting on the gate itself still
+   * counts against the clock. Genuinely out of time by now, it settles the question on the spot,
+   * same as `load` already would; otherwise it opens the question with only what's really left.
+   */
+  const beginQuestion = useCallback(async () => {
+    const { state: s } = latest.current;
+    if (s.phase !== 'ready' || !s.puzzle || !s.rules) return;
+    const today = dayKey(0);
+    const pending = s.mode === 'daily' ? latest.current.progress.days[today]?.pending : undefined;
+    const elapsed = pending ? Date.now() - pending.startedAt : 0;
+    if (elapsed < COUNTDOWN.durationMs) {
+      dispatch({ type: 'begin', elapsedMs: elapsed });
+      return;
+    }
+    const q = currentQuestion(s);
+    if (!q) return;
+    try {
+      const receipt = await submitDefault(api, s.puzzle.ref, q, s.system);
+      const receipts = [...s.receipts, receipt];
+      if (s.mode === 'daily') persistDay(s.puzzle, receipts, setProgress);
+      dispatch({ type: 'loaded', puzzle: s.puzzle, rules: s.rules, receipts, auto: true, forceRevealLast: true });
+    } catch (err) {
+      dispatch({ type: 'failed', message: messageOf(err) });
+    }
+  }, [api, dispatch]);
+
   const today = dayKey(0);
   return {
     state,
@@ -101,7 +185,7 @@ export function useGame(api: GameApi): GameController {
     streak: liveStreak(progress, today),
     today,
     start: (mode) => void load(mode, false),
-    begin: () => dispatch({ type: 'begin' }),
+    begin: () => void beginQuestion(),
     setSystem: (system) => {
       saveSystem(system);
       dispatch({ type: 'setSystem', system });
@@ -114,7 +198,8 @@ export function useGame(api: GameApi): GameController {
 }
 
 /**
- * Saves the day's receipts. Records the completion once, when the fifth lands.
+ * Saves the day's receipts. Records the completion once, when the fifth lands. Always clears
+ * `pending`: whatever question was open just got answered, one way or another.
  * Reads the latest saved store fresh rather than trusting React state, so finishing the same
  * daily in two tabs at once can't double-count `played` — each save sees the other's write.
  */
@@ -128,11 +213,17 @@ function persistDay(
   setProgress(() => {
     const fresh = loadProgress();
     const wasCompleted = fresh.days[key]?.completed ?? false;
-    let next: ProgressStore = { ...fresh, days: { ...fresh.days, [key]: { receipts, completed } } };
+    let next: ProgressStore = { ...fresh, days: { ...fresh.days, [key]: { receipts, completed, pending: null } } };
     if (completed && !wasCompleted) next = recordCompletion(next, key, totalOf(receipts));
     saveProgress(next);
     return next;
   });
+}
+
+/** The guess a question is settled with when real time runs out before it is ever submitted. */
+function submitDefault(api: GameApi, ref: PuzzleDTO['ref'], q: QuestionDTO, system: UnitSystem): Promise<GuessReceipt> {
+  const estimate = defaultEstimateFor(q, system);
+  return api.submitGuess(ref, { questionId: q.id, guess: { value: estimate.value, system: estimate.system } });
 }
 
 /** Keeps saved receipts only if they match this puzzle, in order. Anything else starts the day afresh. */

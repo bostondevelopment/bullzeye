@@ -33,6 +33,12 @@ export interface GameState {
   submitting: boolean;
   notice: string | null;
   error: string | null;
+  /**
+   * How much of the open question's clock was already spent before this question was (re)opened —
+   * null for a genuinely fresh one. Set from a resume's real elapsed time, so a reload can never
+   * manufacture extra time; read by the countdown to pick its clock back up where it left off.
+   */
+  resumeElapsedMs: number | null;
 }
 
 export type Action =
@@ -44,6 +50,11 @@ export type Action =
       receipts: GuessReceipt[];
       /** A background resume, not a click: an unfinished round lands on `ready` rather than straight into `ask`. */
       auto: boolean;
+      /** The next question's real elapsed time, if it was already open and still live when this resume found it. */
+      resumeElapsedMs?: number | null;
+      /** The last of `receipts` was just auto-submitted because its real time ran out while away: show its
+       *  reveal instead of opening the next question or (if it was the last) going straight to `done`. */
+      forceRevealLast?: boolean;
     }
   | { type: 'failed'; message: string }
   | { type: 'setSystem'; system: UnitSystem }
@@ -53,7 +64,9 @@ export type Action =
   | { type: 'received'; receipt: GuessReceipt }
   | { type: 'submitFailed'; message: string }
   | { type: 'next' }
-  | { type: 'begin' };
+  /** The resume gate's Continue button. `elapsedMs` is the question's real elapsed time, freshly read at
+   *  the moment of the click (not a stale snapshot from when the gate first loaded). */
+  | { type: 'begin'; elapsedMs: number };
 
 export const initialState: GameState = {
   phase: 'intro',
@@ -66,6 +79,7 @@ export const initialState: GameState = {
   submitting: false,
   notice: null,
   error: null,
+  resumeElapsedMs: null,
 };
 
 /* ---- derived ---- */
@@ -91,6 +105,12 @@ export const totalOf = (receipts: GuessReceipt[]) => receipts.reduce((sum, r) =>
 /* ---- reducer ---- */
 
 const midpointValue = (ruler: RulerDTO) => sig3(fromPosition(0.5, ruler));
+
+/** The guess a question opens with, and the one it is scored on if nothing else ever replaces it. */
+export function defaultEstimateFor(q: QuestionDTO, chosen: UnitSystem): Estimate {
+  const sys = effectiveSystem(q, chosen);
+  return { value: midpointValue(presentationOf(q, sys).ruler), system: sys };
+}
 
 /** How far a guess may go past either end of the ruler. Set by the scoring bank. */
 const slackOf = (s: GameState) => s.rules?.input.maxGuessOutsideRulerDecades ?? 0;
@@ -129,22 +149,29 @@ export function gameReducer(s: GameState, a: Action): GameState {
     case 'loaded': {
       const n = a.puzzle.questions.length;
       const answered = a.receipts.length;
-      // A background resume of an unfinished round waits on `ready`, so its question's clock never
-      // starts until the player says so; an explicit start (fresh, answered 0) goes straight to asking.
-      const phase = answered >= n ? 'done' : a.auto && answered > 0 ? 'ready' : 'ask';
+      const resumeElapsedMs = a.resumeElapsedMs ?? null;
+      // A background resume of an unfinished round waits on `ready` -- whether it has earlier answers
+      // already in, or finds its own question still open and live -- so its clock never starts until
+      // the player says so. An explicit start (fresh, nothing open yet) goes straight to asking.
+      const phase = a.forceRevealLast
+        ? 'reveal'
+        : answered >= n
+          ? 'done'
+          : a.auto && (answered > 0 || resumeElapsedMs !== null)
+            ? 'ready'
+            : 'ask';
       const q = phase === 'ask' ? a.puzzle.questions[answered] : undefined;
-      const sys = q ? effectiveSystem(q, s.system) : 'metric';
-      const ruler = q ? presentationOf(q, sys).ruler : ({ scale: 'linear', min: 0, max: 1 } as const);
       return {
         ...s,
         phase,
         puzzle: a.puzzle,
         rules: a.rules,
         receipts: a.receipts,
-        estimate: q ? { value: midpointValue(ruler), system: sys } : null,
+        estimate: q ? defaultEstimateFor(q, s.system) : null,
         submitting: false,
         notice: null,
         error: null,
+        resumeElapsedMs: phase === 'ready' ? resumeElapsedMs : null,
       };
     }
 
@@ -184,7 +211,7 @@ export function gameReducer(s: GameState, a: Action): GameState {
 
     case 'received': {
       const receipts = [...s.receipts, a.receipt];
-      return { ...s, receipts, phase: 'reveal', submitting: false };
+      return { ...s, receipts, phase: 'reveal', submitting: false, resumeElapsedMs: null };
     }
 
     case 'submitFailed':
@@ -192,14 +219,14 @@ export function gameReducer(s: GameState, a: Action): GameState {
 
     case 'next': {
       const n = s.puzzle?.questions.length ?? 0;
-      if (s.receipts.length >= n) return { ...s, phase: 'done', estimate: null };
-      return { ...s, ...askPatch(s) };
+      if (s.receipts.length >= n) return { ...s, phase: 'done', estimate: null, resumeElapsedMs: null };
+      return { ...s, ...askPatch(s), resumeElapsedMs: null };
     }
 
-    // The resume gate's Continue button: starts the next question's clock, same as `next` once a
-    // round is known to be unfinished (checked when `ready` was entered).
+    // The resume gate's Continue button: starts the next question's clock, same as `next`, but seeded
+    // with however much of it was already spent -- so refreshing the gate itself can't buy more time.
     case 'begin':
-      return s.phase === 'ready' ? { ...s, ...askPatch(s) } : s;
+      return s.phase === 'ready' ? { ...s, ...askPatch(s), resumeElapsedMs: a.elapsedMs } : s;
   }
 }
 
@@ -207,7 +234,5 @@ export function gameReducer(s: GameState, a: Action): GameState {
 function askPatch(s: GameState): Pick<GameState, 'phase' | 'estimate' | 'notice'> {
   const q = currentQuestion(s);
   if (!q) return { phase: s.phase, estimate: s.estimate, notice: s.notice };
-  const sys = effectiveSystem(q, s.system);
-  const ruler = presentationOf(q, sys).ruler;
-  return { phase: 'ask', estimate: { value: midpointValue(ruler), system: sys }, notice: null };
+  return { phase: 'ask', estimate: defaultEstimateFor(q, s.system), notice: null };
 }
