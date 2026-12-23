@@ -6,14 +6,20 @@
 
     <!-- Google tag (GA4 property "BullzEye", stream bullzeye.gg). Loads first so no early page
          view or event is missed; gtag() itself is queued, so it's safe to call before this
-         finishes loading. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PSTFXDSM"></script>
+         finishes loading. The script is only fetched on the live site, so tests, local
+         development and previews are never counted. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
+      if (['bullzeye.gg', 'www.bullzeye.gg'].includes(location.hostname)) {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-PSTFXDSM';
+        document.head.appendChild(tag);
+      }
     </script>
 
     <title>BullzEye · Aim to Be Right</title>
