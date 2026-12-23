@@ -23,6 +23,8 @@ export interface GameController {
   streak: number;
   today: string;
   start(mode: PuzzleMode): void;
+  /** The resume gate's Continue button: opens the question `ready` is waiting on. */
+  begin(): void;
   setSystem(system: UnitSystem): void;
   setSlider(position: number): void;
   setTyped(value: number): void;
@@ -43,14 +45,14 @@ export function useGame(api: GameApi): GameController {
   }, []);
 
   const load = useCallback(
-    async (mode: PuzzleMode) => {
+    async (mode: PuzzleMode, auto: boolean) => {
       dispatch({ type: 'loading', mode });
       try {
         const rules = latest.current.state.rules ?? (await api.getScoringRules());
         const today = dayKey(0);
         const puzzle = mode === 'daily' ? await api.getDailyPuzzle(today) : await api.getPracticePuzzle(newSeed());
         const saved = mode === 'daily' ? (latest.current.progress.days[today]?.receipts ?? []) : [];
-        dispatch({ type: 'loaded', puzzle, rules, receipts: restoreReceipts(puzzle, saved) });
+        dispatch({ type: 'loaded', puzzle, rules, receipts: restoreReceipts(puzzle, saved), auto });
       } catch (err) {
         dispatch({ type: 'failed', message: messageOf(err) });
       }
@@ -58,8 +60,12 @@ export function useGame(api: GameApi): GameController {
     [api, dispatch],
   );
 
+  // A fresh day with nothing saved stays on the intro screen, untouched, until the player picks
+  // Start or Practice. One already under way (or finished) loads quietly in the background, so
+  // reopening the tab lands on the resume gate or the summary rather than the bare intro.
   useEffect(() => {
-    void load('daily');
+    const today = dayKey(0);
+    if ((latest.current.progress.days[today]?.receipts.length ?? 0) > 0) void load('daily', true);
   }, [load]);
 
   // Keeps stats/streak live if the daily is also open, or finished, in another tab.
@@ -94,7 +100,8 @@ export function useGame(api: GameApi): GameController {
     stats: progress.stats,
     streak: liveStreak(progress, today),
     today,
-    start: (mode) => void load(mode),
+    start: (mode) => void load(mode, false),
+    begin: () => dispatch({ type: 'begin' }),
     setSystem: (system) => {
       saveSystem(system);
       dispatch({ type: 'setSystem', system });

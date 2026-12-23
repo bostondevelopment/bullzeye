@@ -20,7 +20,7 @@ async function loadFixtures(): Promise<{ puzzle: PuzzleDTO; rules: ScoringRulesD
 
 async function readyState(receipts: GuessReceipt[] = []): Promise<GameState> {
   const { puzzle, rules } = await loadFixtures();
-  return gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts });
+  return gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts, auto: false });
 }
 
 describe('loading', () => {
@@ -41,8 +41,39 @@ describe('loading', () => {
         await api.submitGuess(puzzle.ref, { questionId: q.id, guess: { value: midGuess(q), system: 'metric' } }),
       );
     }
-    const s = gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts });
+    const s = gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts, auto: false });
     expect(s.phase).toBe('done');
+  });
+
+  it('a background resume of an unfinished round waits on the ready gate', async () => {
+    const api = createGameApi(localTransport);
+    const puzzle = await api.getDailyPuzzle(DAY);
+    const rules = await api.getScoringRules();
+    const q = puzzle.questions[0];
+    if (!q) throw new Error('no question');
+    const receipt = await api.submitGuess(puzzle.ref, {
+      questionId: q.id,
+      guess: { value: midGuess(q), system: 'metric' },
+    });
+    const s = gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts: [receipt], auto: true });
+    expect(s.phase).toBe('ready');
+    const begun = gameReducer(s, { type: 'begin' });
+    expect(begun.phase).toBe('ask');
+    expect(begun.estimate).not.toBeNull();
+  });
+
+  it('an explicit start opens the first question even with saved receipts', async () => {
+    const api = createGameApi(localTransport);
+    const puzzle = await api.getDailyPuzzle(DAY);
+    const rules = await api.getScoringRules();
+    const q = puzzle.questions[0];
+    if (!q) throw new Error('no question');
+    const receipt = await api.submitGuess(puzzle.ref, {
+      questionId: q.id,
+      guess: { value: midGuess(q), system: 'metric' },
+    });
+    const s = gameReducer(initialState, { type: 'loaded', puzzle, rules, receipts: [receipt], auto: false });
+    expect(s.phase).toBe('ask');
   });
 });
 

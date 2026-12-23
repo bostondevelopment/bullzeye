@@ -32,7 +32,7 @@ export function PlayScreen(p: PlayScreenProps) {
       </div>
       <div class="panel-zone">
         <div class="panel card">
-          <Progress answered={p.answered} total={p.total} current={p.shot === null} />
+          {p.total > 0 && <Progress answered={p.answered} total={p.total} current={p.shot === null} />}
           {p.children(landed)}
         </div>
       </div>

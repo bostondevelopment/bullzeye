@@ -48,6 +48,24 @@
 
 /* ---------- the panel in two columns, from tablet width ---------- */
 @media (min-width: 640px) {
+  /* the intro and resume gate: the blurb on the left, the buttons standing in a column on the right,
+     so a wide panel doesn't leave them stranded against empty space. */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 300px);
+    align-items: center;
+    gap: 10px 40px;
+  }
+  .intro .actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+  }
+  .intro .actions .btn {
+    padding: 18px 22px;
+    font-size: 16px;
+  }
+
   /* answering: question and guess on top; ruler beside the entry */
   .ask-grid {
     display: grid;

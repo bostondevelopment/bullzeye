@@ -8,7 +8,9 @@ import type { SceneClock } from './components/ShotScene';
 import { Settings } from './components/settings';
 import { AskScreen } from './screens/AskScreen';
 import { DoneScreen } from './screens/DoneScreen';
+import { IntroScreen } from './screens/IntroScreen';
 import { PlayScreen } from './screens/PlayScreen';
+import { ReadyScreen } from './screens/ReadyScreen';
 import { RevealScreen } from './screens/RevealScreen';
 import { liveStreak } from './state/progress';
 import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './state/reducer';
@@ -119,7 +121,13 @@ export function App(props: { api: GameApi }) {
   return (
     <>
       <div class="backdrop" aria-hidden="true" />
-      <div class={s.phase === 'ask' || s.phase === 'reveal' ? 'wrap playing' : 'wrap'}>
+      <div
+        class={
+          s.phase === 'intro' || s.phase === 'ready' || s.phase === 'ask' || s.phase === 'reveal'
+            ? 'wrap playing'
+            : 'wrap'
+        }
+      >
         <header class="top">
           <Logo />
           <Signs
@@ -154,6 +162,14 @@ function Body(props: {
   const s = game.state;
   const puzzle = s.puzzle;
 
+  // Nothing has loaded yet, on purpose: the clock stays off until the player chooses Daily or Practice.
+  if (s.phase === 'intro')
+    return (
+      <PlayScreen clock={props.clock} answered={0} total={0} shot={null} landed={false} onLand={props.onLand}>
+        {() => <IntroScreen onDaily={() => game.start('daily')} onPractice={() => game.start('practice')} />}
+      </PlayScreen>
+    );
+
   if (s.phase === 'loading')
     return (
       <p class="msg" role="status">
@@ -173,6 +189,20 @@ function Body(props: {
     );
   }
   if (!puzzle || !s.rules) return null;
+
+  if (s.phase === 'ready')
+    return (
+      <PlayScreen
+        clock={props.clock}
+        answered={s.receipts.length}
+        total={puzzle.questions.length}
+        shot={null}
+        landed={false}
+        onLand={props.onLand}
+      >
+        {() => <ReadyScreen answered={s.receipts.length} total={puzzle.questions.length} onBegin={game.begin} />}
+      </PlayScreen>
+    );
 
   // Both halves of a question share one PlayScreen in one place in the tree, so Bully's picture is never rebuilt between them.
   if (s.phase === 'ask') {

@@ -17,6 +17,17 @@ h2 {
 h2:focus {
   outline: none;
 }
+/* intro / ready gate */
+.intro .msg {
+  max-width: 54ch;
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.intro .actions {
+  margin-top: 20px;
+}
 .readout {
   display: flex;
   align-items: baseline;

@@ -12,7 +12,7 @@ import { sig3 } from '../../domain/format';
 import { fromPosition } from '../../domain/scale';
 import { convertBetween } from '../../domain/units';
 
-export type Phase = 'loading' | 'ask' | 'reveal' | 'done' | 'error';
+export type Phase = 'intro' | 'loading' | 'ready' | 'ask' | 'reveal' | 'done' | 'error';
 
 /** The player's current estimate, always in the unit system it is shown in. */
 export interface Estimate {
@@ -37,7 +37,14 @@ export interface GameState {
 
 export type Action =
   | { type: 'loading'; mode: PuzzleMode }
-  | { type: 'loaded'; puzzle: PuzzleDTO; rules: ScoringRulesDTO; receipts: GuessReceipt[] }
+  | {
+      type: 'loaded';
+      puzzle: PuzzleDTO;
+      rules: ScoringRulesDTO;
+      receipts: GuessReceipt[];
+      /** A background resume, not a click: an unfinished round lands on `ready` rather than straight into `ask`. */
+      auto: boolean;
+    }
   | { type: 'failed'; message: string }
   | { type: 'setSystem'; system: UnitSystem }
   | { type: 'setSlider'; position: number }
@@ -45,10 +52,11 @@ export type Action =
   | { type: 'submitting' }
   | { type: 'received'; receipt: GuessReceipt }
   | { type: 'submitFailed'; message: string }
-  | { type: 'next' };
+  | { type: 'next' }
+  | { type: 'begin' };
 
 export const initialState: GameState = {
-  phase: 'loading',
+  phase: 'intro',
   mode: 'daily',
   system: 'us',
   rules: null,
@@ -121,12 +129,15 @@ export function gameReducer(s: GameState, a: Action): GameState {
     case 'loaded': {
       const n = a.puzzle.questions.length;
       const answered = a.receipts.length;
-      const q = a.puzzle.questions[answered];
+      // A background resume of an unfinished round waits on `ready`, so its question's clock never
+      // starts until the player says so; an explicit start (fresh, answered 0) goes straight to asking.
+      const phase = answered >= n ? 'done' : a.auto && answered > 0 ? 'ready' : 'ask';
+      const q = phase === 'ask' ? a.puzzle.questions[answered] : undefined;
       const sys = q ? effectiveSystem(q, s.system) : 'metric';
       const ruler = q ? presentationOf(q, sys).ruler : ({ scale: 'linear', min: 0, max: 1 } as const);
       return {
         ...s,
-        phase: answered >= n ? 'done' : 'ask',
+        phase,
         puzzle: a.puzzle,
         rules: a.rules,
         receipts: a.receipts,
@@ -182,11 +193,21 @@ export function gameReducer(s: GameState, a: Action): GameState {
     case 'next': {
       const n = s.puzzle?.questions.length ?? 0;
       if (s.receipts.length >= n) return { ...s, phase: 'done', estimate: null };
-      const q = s.puzzle?.questions[s.receipts.length];
-      if (!q) return s;
-      const sys = effectiveSystem(q, s.system);
-      const ruler = presentationOf(q, sys).ruler;
-      return { ...s, phase: 'ask', estimate: { value: midpointValue(ruler), system: sys }, notice: null };
+      return { ...s, ...askPatch(s) };
     }
+
+    // The resume gate's Continue button: starts the next question's clock, same as `next` once a
+    // round is known to be unfinished (checked when `ready` was entered).
+    case 'begin':
+      return s.phase === 'ready' ? { ...s, ...askPatch(s) } : s;
   }
+}
+
+/** The patch that opens the current question for a guess, or nothing if there is none left to ask. */
+function askPatch(s: GameState): Pick<GameState, 'phase' | 'estimate' | 'notice'> {
+  const q = currentQuestion(s);
+  if (!q) return { phase: s.phase, estimate: s.estimate, notice: s.notice };
+  const sys = effectiveSystem(q, s.system);
+  const ruler = presentationOf(q, sys).ruler;
+  return { phase: 'ask', estimate: { value: midpointValue(ruler), system: sys }, notice: null };
 }
