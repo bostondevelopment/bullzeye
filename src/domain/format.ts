@@ -58,7 +58,9 @@ function unitSpellings(unit?: string): string[] {
   const base = key.split('/')[0] ?? key;
   const direct = table[key] ?? [key];
   const baseWords = key !== base ? (table[base] ?? []) : [];
-  return [...new Set([...direct, ...baseWords])].sort((a, b) => b.length - a.length);
+  // parseNum drops spaces before it looks for these, so a unit of two words ("hot dogs") has to match without one.
+  const words = [...direct, ...baseWords].map((word) => word.replace(/\s/g, ''));
+  return [...new Set(words)].sort((a, b) => b.length - a.length);
 }
 
 /**
@@ -91,10 +93,11 @@ function parseNumberAndSuffix(t: string, blocked: string | null): number | null 
  * spelled-out magnitudes ("1.7 million", "5 mil"), scientific notation ("1.2e6"), and a trailing copy of
  * `unit` ("828m", "50 states") -- the player already sees the unit on screen, so typing it back shouldn't
  * be an error. On a unit that collides with a magnitude letter (only "m" today), that bare letter always
- * reads as the unit; spell out "million" there instead. Returns null for junk or non-positive values.
+ * reads as the unit; spell out "million" there instead. A leading "$" is fine on a dollar question. Returns null for junk or non-positive values.
  */
 export function parseNum(s: string, unit?: string): number | null {
-  const t = s.trim().toLowerCase().replace(/[\s_]/g, '');
+  let t = s.trim().toLowerCase().replace(/[\s_]/g, '');
+  if (unit === 'dollars') t = t.replace(/^\$/, '');
   if (!t) return null;
   const blocked = collidingSuffix(unit);
 

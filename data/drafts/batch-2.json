@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "wombatpoop",
+      "short": "Wombat cube poops",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "Wombats poop in cubes. Up to how many cubes can one make in a night?",
+        "unit": "poops",
+        "value": 100
+      },
+      "fact": "Wombats are the only animals known to do this.",
+      "sources": [
+        "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975",
+        "https://en.wikipedia.org/wiki/Wombat_feces"
+      ]
+    },
+    {
+      "id": "antsperperson",
+      "short": "Ants per person",
+      "category": "animals",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "How many ants are there on Earth for every one human?",
+        "unit": "ants",
+        "value": 2500000
+      },
+      "fact": "In total, scientists estimate there are 20 quadrillion ants.",
+      "sources": [
+        "https://theconversation.com/earth-harbours-20-000-000-000-000-000-ants-and-they-weigh-more-than-wild-birds-and-mammals-combined-190831",
+        "https://en.wikipedia.org/wiki/Ant"
+      ]
+    },
+    {
+      "id": "honeyflowers",
+      "short": "Flowers for a pound of honey",
+      "category": "animals",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many flowers do bees have to visit to make one pound of honey?",
+        "unit": "flowers",
+        "value": 2000000
+      },
+      "fact": "The hive flies about 55,000 miles to do it. That is more than twice around the world.",
+      "sources": ["https://www.goldenblossomhoney.com/education_bees.php"]
+    },
+    {
+      "id": "godwitflight",
+      "short": "Longest nonstop bird flight",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the longest nonstop flight ever tracked for a bird, in kilometres?",
+        "unit": "km",
+        "value": 13560
+      },
+      "us": {
+        "prompt": "What is the longest nonstop flight ever tracked for a bird, in miles?",
+        "unit": "mi",
+        "value": 8426,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once.",
+      "sources": [
+        "https://usgs.gov/centers/alaska-science-center/news/juvenile-bar-tailed-godwit-b6-sets-world-record",
+        "https://en.wikipedia.org/wiki/Bar-tailed_godwit"
+      ]
+    },
+    {
+      "id": "snailrace",
+      "short": "Snail racing record",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many seconds did Archie the snail take to set the 13-inch World Snail Racing record?",
+        "unit": "seconds",
+        "value": 120
+      },
+      "fact": "His top speed was about 0.006 miles per hour.",
+      "sources": [
+        "https://guinnessworldrecords.com/world-records/70393-fastest-snail-racing",
+        "https://en.wikipedia.org/wiki/World_Snail_Racing_Championships",
+        "https://en.wikipedia.org/wiki/Snail_racing"
+      ]
+    },
+    {
+      "id": "racingpigeon",
+      "short": "Most expensive pigeon",
+      "category": "animals",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did someone pay in 2020 for New Kim, a racing pigeon?",
+        "unit": "dollars",
+        "value": 1900000
+      },
+      "fact": "She was the most expensive pigeon ever sold.",
+      "sources": [
+        "https://www.cbsnews.com/news/new-kim-racing-pigeon-sells-record-1-9-million-belgium",
+        "https://en.wikipedia.org/wiki/Racing_pigeon"
+      ]
+    },
+    {
+      "id": "tootsiepop",
+      "short": "Tootsie Pop licks",
+      "category": "science.silly",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many licks did a Purdue University licking machine need, on average, to reach the center of a Tootsie Pop?",
+        "unit": "licks",
+        "value": 364
+      },
+      "fact": "Students who tried it with their own tongues needed only 252.",
+      "sources": [
+        "https://tastingtable.com/1038767/these-studies-tried-to-determine-how-many-licks-to-the-center-of-a-tootsie-pop"
+      ]
+    },
+    {
+      "id": "bellybutton",
+      "short": "Belly button bacteria",
+      "category": "science.silly",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How many kinds of bacteria did scientists find living in 60 belly buttons?",
+        "unit": "species",
+        "value": 2368
+      },
+      "fact": "As many as 1,458 of them may be new to science.",
+      "sources": [
+        "https://news.ncsu.edu/2012/11/wms-belly-button-biodiversity/",
+        "https://www.nationalgeographic.com/science/article/121114-belly-button-bacteria-science-health-dunn"
+      ]
+    },
+    {
+      "id": "cloudweight",
+      "short": "Weight of a cloud",
+      "category": "science.silly",
+      "hard": 0.65,
+      "span": 6,
+      "metric": {
+        "prompt": "How much does a typical fluffy white cloud weigh, in kilograms?",
+        "unit": "kg",
+        "value": 500000
+      },
+      "us": {
+        "prompt": "How much does a typical fluffy white cloud weigh, in pounds?",
+        "unit": "lb",
+        "value": 1100000,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It floats because the air around and below it is even heavier.",
+      "sources": ["https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh"]
+    },
+    {
+      "id": "lightningheat",
+      "short": "Heat of lightning",
+      "category": "science.silly",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How hot can lightning make the air it passes through, in degrees Fahrenheit?",
+        "unit": "°F",
+        "value": 50000
+      },
+      "fact": "That is five times hotter than the surface of the Sun.",
+      "sources": ["https://www.weather.gov/safety/lightning-temperature"]
+    },
+    {
+      "id": "venusday",
+      "short": "A day on Venus",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Earth days does it take Venus to spin around once?",
+        "unit": "Earth days",
+        "value": 243
+      },
+      "fact": "That is longer than its whole year.",
+      "sources": ["https://science.nasa.gov/venus/venus-facts/"]
+    },
+    {
+      "id": "saturnmoons",
+      "short": "Saturn's moons",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 2,
+      "metric": {
+        "prompt": "How many confirmed moons does Saturn have, as of 2026?",
+        "unit": "moons",
+        "value": 293
+      },
+      "fact": "In March 2025, scientists announced 128 new ones all at once.",
+      "sources": ["https://science.nasa.gov/saturn/moons/", "https://en.wikipedia.org/wiki/Moons_of_Saturn"],
+      "note": "Grows as new moons are confirmed."
+    },
+    {
+      "id": "hotdogrecord",
+      "short": "Hot dog eating record",
+      "category": "food",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many hot dogs did Joey Chestnut eat in 10 minutes to set the Nathan's contest record in 2021?",
+        "unit": "hot dogs",
+        "value": 76
+      },
+      "fact": "That is more than seven a minute, buns included.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/546576-most-hot-dogs-eaten-at-a-nathans-hot-dog-eating-contest-male",
+        "https://en.wikipedia.org/wiki/Nathan%27s_Hot_Dog_Eating_Contest",
+        "https://en.wikipedia.org/wiki/Joey_Chestnut"
+      ]
+    },
+    {
+      "id": "giantpumpkin",
+      "short": "Heaviest pumpkin ever",
+      "category": "food",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How much did the heaviest pumpkin ever weigh, as of 2026, in kilograms?",
+        "unit": "kg",
+        "value": 1431.5
+      },
+      "us": {
+        "prompt": "How much did the heaviest pumpkin ever weigh, as of 2026, in pounds?",
+        "unit": "lb",
+        "value": 3156,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It was the first pumpkin ever to top 3,000 pounds.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/heaviest-pumpkin"],
+      "note": "Can be broken any October."
+    },
+    {
+      "id": "biggestpizza",
+      "short": "World's largest pizza",
+      "category": "food",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How big was the record-breaking pizza that YouTuber Airrack made with Pizza Hut in 2023, in square feet?",
+        "unit": "square feet",
+        "value": 13990
+      },
+      "fact": "It was topped with about 630,000 slices of pepperoni.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2023/1/youtuber-airrack-claims-slice-of-history-with-worlds-largest-pizza-735637"
+      ]
+    },
+    {
+      "id": "peanutbutter",
+      "short": "Peanuts in a jar",
+      "category": "food",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many peanuts does it take to make a 12-ounce jar of peanut butter?",
+        "unit": "peanuts",
+        "value": 540
+      },
+      "fact": "That is about 45 peanuts in every ounce.",
+      "sources": ["https://www.nationalpeanutboard.org/news/fun-facts"]
+    },
+    {
+      "id": "bigmacs",
+      "short": "Most Big Macs eaten",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Big Macs had Don Gorske, the record holder, eaten by 2025?",
+        "unit": "Big Macs",
+        "value": 35000
+      },
+      "fact": "He has eaten them almost every day since 1972.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2025/3/man-who-enjoys-daily-burgers-has-35000th-big-mac-since-1972-where-did-the-time-go",
+        "https://en.wikipedia.org/wiki/Don_Gorske"
+      ]
+    },
+    {
+      "id": "rubikmoves",
+      "short": "Solving a Rubik's Cube",
+      "category": "games.toys",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "If you played perfectly, what is the most moves you would ever need to solve a Rubik's Cube?",
+        "unit": "moves",
+        "value": 20
+      },
+      "fact": "It's called God's Number, and it took huge computers to prove it.",
+      "sources": ["https://www.cube20.org/", "https://en.wikipedia.org/wiki/Optimal_solutions_for_the_Rubik%27s_Cube"]
+    },
+    {
+      "id": "monopolymoney",
+      "short": "Monopoly money",
+      "category": "games.toys",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How much play money comes in a modern US Monopoly set?",
+        "unit": "dollars",
+        "value": 20580
+      },
+      "fact": "There are 30 of every bill, from $1 to $500.",
+      "sources": ["https://en.wikipedia.org/wiki/Monopoly_(game)", "https://en.wikipedia.org/wiki/Monopoly_money"]
+    },
+    {
+      "id": "pacmanperfect",
+      "short": "Perfect Pac-Man score",
+      "category": "games.video",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "What is a perfect score in the original Pac-Man arcade game?",
+        "unit": "points",
+        "value": 3333360
+      },
+      "fact": "You have to eat every dot, fruit and blue ghost on 255 levels, then part of a broken 256th.",
+      "sources": [
+        "https://spectrum.ieee.org/pacman-fever",
+        "https://en.wikipedia.org/wiki/Pac-Man",
+        "https://en.wikipedia.org/wiki/Billy_Mitchell_(gamer)"
+      ]
+    },
+    {
+      "id": "legocombos",
+      "short": "Six LEGO bricks",
+      "category": "games.toys",
+      "hard": 0.7,
+      "span": 6,
+      "metric": {
+        "prompt": "How many different ways can you snap together just six 2x4 LEGO bricks?",
+        "unit": "ways",
+        "value": 915103765
+      },
+      "fact": "A computer had to count them all.",
+      "sources": ["https://oeis.org/A112389", "https://en.wikipedia.org/wiki/Lego"]
+    },
+    {
+      "id": "brainrotplayers",
+      "short": "Steal a Brainrot players",
+      "category": "games.video",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many people were playing Steal a Brainrot at the same moment when it broke the record in October 2025?",
+        "unit": "players",
+        "value": 25400000
+      },
+      "fact": "Fortnite's biggest crowd was about 15 million.",
+      "sources": [
+        "https://www.pocketgamer.biz/robloxs-steal-a-brainrot-becomes-first-game-to-surpass-25m-concurrent-players",
+        "https://en.wikipedia.org/wiki/Steal_a_Brainrot"
+      ]
+    },
+    {
+      "id": "upballoons",
+      "short": "Balloons in Up",
+      "category": "screen.film",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many balloons did Pixar animate on the flying house in Up?",
+        "unit": "balloons",
+        "value": 10297
+      },
+      "fact": "For the takeoff scene, they doubled it to 20,622.",
+      "sources": [
+        "https://emanuellevy.com/review/up-pixars-technical-team-reaches-new-heights-5/",
+        "https://en.wikipedia.org/wiki/Up_(2009_film)"
+      ]
+    },
+    {
+      "id": "sulleyhair",
+      "short": "Sulley's hair",
+      "category": "screen.film",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "How many hairs does Sulley have in the first Monsters, Inc. movie?",
+        "unit": "hairs",
+        "value": 2320413
+      },
+      "fact": "Every one had to move when he did.",
+      "sources": [
+        "https://theweek.com/articles/474500/brave-pixars-other-incredibly-detailoriented-movies-by-numbers",
+        "https://en.wikipedia.org/wiki/Monsters,_Inc."
+      ]
+    },
+    {
+      "id": "elsahair",
+      "short": "Elsa's hair",
+      "category": "screen.film",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How many strands of computer-made hair does Elsa have in Frozen?",
+        "unit": "strands",
+        "value": 420000
+      },
+      "fact": "A real person has only around 100,000.",
+      "sources": [
+        "https://www.motionpictures.org/2013/11/a-tale-of-two-sisters-meet-the-creators-of-walt-disney-animation-studios-frozen/",
+        "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+      ]
+    },
+    {
+      "id": "babyyoda",
+      "short": "Baby Yoda puppet",
+      "category": "screen.tv",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many US dollars did the Baby Yoda puppet from The Mandalorian cost to make?",
+        "unit": "dollars",
+        "value": 5000000
+      },
+      "fact": "It takes two people to work him: one just for his eyes and mouth.",
+      "sources": [
+        "https://winteriscoming.net/2020/01/13/jon-favreau-reveals-baby-yoda-puppet-cost-5-million-dollars",
+        "https://en.wikipedia.org/wiki/Grogu"
+      ],
+      "note": "The figure is an actor repeating what the show's creator told him."
+    },
+    {
+      "id": "minecraftmovie",
+      "short": "A Minecraft Movie",
+      "category": "screen.film",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did A Minecraft Movie make in theaters worldwide?",
+        "unit": "dollars",
+        "value": 960387780
+      },
+      "fact": "It cost $150 million to make.",
+      "sources": [
+        "https://www.boxofficemojo.com/title/tt3566834/",
+        "https://www.the-numbers.com/movie/Minecraft-Movie-A-(2025)"
+      ]
+    },
+    {
+      "id": "mosttshirts",
+      "short": "Most T-shirts at once",
+      "category": "records",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most T-shirts anyone has worn at once?",
+        "unit": "T-shirts",
+        "value": 260
+      },
+      "fact": "A dad did it because his son asked if he could break a record.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-t-shirts-worn-at-once"]
+    },
+    {
+      "id": "rubberbandball",
+      "short": "Biggest rubber band ball",
+      "category": "records",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How much does the world's biggest rubber band ball weigh, as of 2026, in kilograms?",
+        "unit": "kg",
+        "value": 6045
+      },
+      "us": {
+        "prompt": "How much does the world's biggest rubber band ball weigh, as of 2026, in pounds?",
+        "unit": "lb",
+        "value": 13327,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "A South African fried chicken chain made it from more than 7.6 million rubber bands.",
+      "sources": [
+        "https://www.foodandhome.co.za/features/one-for-the-records-chicken-licken-breaks-guinness-world-record-with-6045-kg-rubber-band-ball",
+        "https://www.capetownetc.com/food-and-drink/chicken-licken-breaks-guinness-world-record-with-6-045kg-rubber-band-ball/"
+      ],
+      "note": "Broken twice in 2026, so it may be broken again."
+    },
+    {
+      "id": "pillowfight",
+      "short": "Biggest pillow fight",
+      "category": "records",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many people were in the world's biggest pillow fight?",
+        "unit": "people",
+        "value": 7681
+      },
+      "fact": "It happened in a football stadium in Minneapolis.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-pillow-fight"]
+    },
+    {
+      "id": "dominorecord",
+      "short": "Most dominoes toppled",
+      "category": "records",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many dominoes fell when a team broke the world record in 2009?",
+        "unit": "dominoes",
+        "value": 4491863
+      },
+      "fact": "It took 89 people to set them all up.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-dominoes-toppled-by-a-group"]
+    },
+    {
+      "id": "gangnamlimit",
+      "short": "Gangnam Style views",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "\"Gangnam Style\" passed the most views YouTube's counter could show. How many was that?",
+        "unit": "views",
+        "value": 2147483647
+      },
+      "fact": "YouTube had to upgrade it. The new limit is over 9 quintillion.",
+      "sources": ["https://www.bbc.com/news/world-asia-30288542", "https://en.wikipedia.org/wiki/Gangnam_Style"]
+    },
+    {
+      "id": "instagramegg",
+      "short": "The Instagram egg",
+      "category": "internet.memes",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many likes did a plain photo of an egg need to become the most-liked Instagram post in 2019?",
+        "unit": "likes",
+        "value": 18400000
+      },
+      "fact": "It beat a photo of Kylie Jenner's baby.",
+      "sources": [
+        "https://fortune.com/2019/01/14/instagram-egg-kylie-jenner/",
+        "https://en.wikipedia.org/wiki/Instagram_egg"
+      ]
+    },
+    {
+      "id": "firstemoji",
+      "short": "Early emoji",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many emoji were in the famous 1999 set from Japan that is now in an art museum?",
+        "unit": "emoji",
+        "value": 176
+      },
+      "fact": "You can see it at the Museum of Modern Art in New York.",
+      "sources": ["https://www.moma.org/collection/works/196070", "https://en.wikipedia.org/wiki/Emoji"]
+    },
+    {
+      "id": "youtubesold",
+      "short": "Google buys YouTube",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did Google pay for YouTube in 2006?",
+        "unit": "dollars",
+        "value": 1650000000
+      },
+      "fact": "YouTube was less than two years old.",
+      "sources": ["https://www.nbcnews.com/id/wbna15196982", "https://en.wikipedia.org/wiki/YouTube"]
+    },
+    {
+      "id": "shortestsong",
+      "short": "Shortest song ever",
+      "category": "arts.music",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "How many seconds long is the world's shortest recorded song?",
+        "unit": "seconds",
+        "value": 1.316
+      },
+      "fact": "All the words are: \"You suffer, but why?\"",
+      "sources": ["https://www.loudersound.com/music/tracks-singles/napalm-death-story-behind-the-song-you-suffer"]
+    },
+    {
+      "id": "longestconcert",
+      "short": "Longest concert ever",
+      "category": "arts.music",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "An organ in Germany is playing one very slow song. How many years will it take to finish?",
+        "unit": "years",
+        "value": 639
+      },
+      "fact": "It started in 2001. People travel there just to hear it change notes.",
+      "sources": [
+        "https://universes.art/en/specials/john-cage-organ-project-halberstadt",
+        "https://en.wikipedia.org/wiki/As_Slow_as_Possible"
+      ]
+    },
+    {
+      "id": "rapgod",
+      "short": "Words in \"Rap God\"",
+      "category": "arts.music",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many words does Eminem fit into \"Rap God\"?",
+        "unit": "words",
+        "value": 1560
+      },
+      "fact": "That is more than four words every second for six minutes.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/112754-most-words-in-a-hit-single",
+        "https://en.wikipedia.org/wiki/Rap_God"
+      ]
+    },
+    {
+      "id": "brunobrainrot",
+      "short": "Bruno Mars on Roblox",
+      "category": "arts.music",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many people watched Bruno Mars perform inside Steal a Brainrot on Roblox in 2026?",
+        "unit": "people",
+        "value": 12862161
+      },
+      "fact": "It set the record for the biggest video game concert by one artist.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/782027-largest-music-concert-in-a-videogame-by-a-single-artist"
+      ]
+    },
+    {
+      "id": "legocrush",
+      "short": "Crushing a LEGO brick",
+      "category": "howmany",
+      "hard": 0.65,
+      "span": 5,
+      "metric": {
+        "prompt": "How many LEGO bricks could you stack before the bottom one got crushed?",
+        "unit": "bricks",
+        "value": 375000
+      },
+      "fact": "The tower would be over two miles tall.",
+      "sources": ["https://www.bbc.com/news/magazine-20578627"]
+    },
+    {
+      "id": "earthsinsun",
+      "short": "Earths inside the Sun",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many Earths would it take to fill up the Sun?",
+        "unit": "Earths",
+        "value": 1300000
+      },
+      "fact": "But the Sun only weighs as much as about 330,000 Earths.",
+      "sources": ["https://science.nasa.gov/sun/facts/"]
+    },
+    {
+      "id": "balloonhouse",
+      "short": "A real balloon house",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "A TV crew built a real flying house like the one in Up. How many weather balloons did it take?",
+        "unit": "balloons",
+        "value": 300
+      },
+      "fact": "It floated to 10,000 feet with two people inside.",
+      "sources": ["https://www.archdaily.com/121243/balloon-house-takes-flight"]
+    },
+    {
+      "id": "dominotower",
+      "short": "Dominoes vs. a skyscraper",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Each domino is 1.5 times bigger than the last. Starting smaller than a Tic Tac, how many until one is as tall as the Empire State Building?",
+        "unit": "dominoes",
+        "value": 29
+      },
+      "fact": "A physicist worked it out after toppling 13 of them for real.",
+      "sources": ["https://physicsworld.com/a/how-many-dominoes-will-topple-a-cathedral-tower/"]
+    },
+    {
+      "id": "lostbathtoys",
+      "short": "Lost bath toys",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many rubber ducks and other bath toys fell off a ship into the Pacific in 1992?",
+        "unit": "bath toys",
+        "value": 28800
+      },
+      "fact": "Scientists used them to track ocean currents as they washed up around the world.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea",
+        "https://en.wikipedia.org/wiki/Friendly_Floatees_spill"
+      ]
+    },
+    {
+      "id": "molassesflood",
+      "short": "The Great Molasses Flood",
+      "category": "world.history",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many litres of sticky molasses flooded the streets of Boston in 1919?",
+        "unit": "litres",
+        "value": 8700000
+      },
+      "us": {
+        "prompt": "How many gallons of sticky molasses flooded the streets of Boston in 1919?",
+        "unit": "gallons",
+        "value": 2300000,
+        "fromMetric": 0.264172052358148
+      },
+      "fact": "It came from a single tank about 50 feet tall.",
+      "sources": [
+        "https://www.history.com/articles/the-great-molasses-flood-of-1919",
+        "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+      ],
+      "note": "A real disaster in which people died."
+    },
+    {
+      "id": "balloonfest",
+      "short": "Balloonfest",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many balloons did Cleveland let go at once in 1986, just to break a record?",
+        "unit": "balloons",
+        "value": 1400000
+      },
+      "fact": "The plan was for two million, but they stopped early.",
+      "sources": [
+        "https://rarehistoricalphotos.com/cleveland-balloons-1986/",
+        "https://en.wikipedia.org/wiki/Balloonfest_%2786"
+      ]
+    },
+    {
+      "id": "pisatower",
+      "short": "Building the Leaning Tower",
+      "category": "world.history",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many years did it take to finish building the Leaning Tower of Pisa?",
+        "unit": "years",
+        "value": 199
+      },
+      "fact": "It started leaning before they were done.",
+      "sources": [
+        "https://www.newworldencyclopedia.org/entry/Leaning_Tower_of_Pisa",
+        "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+      ]
+    },
+    {
+      "id": "bananaart",
+      "short": "The $$$ banana",
+      "category": "money",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did someone pay in 2024 for a banana taped to a wall?",
+        "unit": "dollars",
+        "value": 6200000
+      },
+      "fact": "Then he ate it.",
+      "sources": [
+        "https://www.npr.org/2024/11/21/nx-s1-5199568/a-duct-taped-banana-sells-for-6-2-million-at-an-art-auction",
+        "https://en.wikipedia.org/wiki/Comedian_(artwork)"
+      ]
+    },
+    {
+      "id": "bitcoinpizza",
+      "short": "The Bitcoin pizzas",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many bitcoins did a man pay for two pizzas in 2010?",
+        "unit": "bitcoins",
+        "value": 10000
+      },
+      "fact": "They were worth about $41 back then.",
+      "sources": ["https://bitcointalk.org/index.php?topic=137.0", "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"]
+    },
+    {
+      "id": "pikachucard",
+      "short": "Most expensive Pokémon card",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did a rare Pikachu card sell for in February 2026?",
+        "unit": "dollars",
+        "value": 16492000
+      },
+      "fact": "It was the most ever paid for a trading card at auction.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_most_expensive_cards_from_collectible_card_games",
+        "https://www.dogonews.com/2026/3/17/rare-pikachu-illustrator-card-sells-for-record-16-dollars-49-cents-million"
+      ]
+    }
+  ]
+}

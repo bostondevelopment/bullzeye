@@ -69,7 +69,7 @@ reference/               the original single-file prototype, kept for behaviour 
 
 ## Adding a question
 
-1. Add an entry to `data/questions.json`, with a `metric` presentation. Add a `us` presentation with `fromMetric` if it has a US version.
+1. Add an entry to `data/questions.json`, with a `category` (listed in `src/contracts/banks.ts`) and a `metric` presentation. Add a `us` presentation with `fromMetric` if it has a US version.
 2. Add the answer to `data/answers.json` with the same `id`. The US truth must equal the metric truth times `fromMetric`, within 1%.
 3. Run `npm test`. The bank checks reject a missing answer, a ruler wider than six decades, or inconsistent US values. Rulers are placed per puzzle, so the answer always sits inside its ruler.
 

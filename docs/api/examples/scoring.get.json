@@ -9,24 +9,23 @@
     "questionsPerPuzzle": 5,
     "halfLife": 0.2,
     "maxAccuracy": 100,
-    "maxBonus": 50,
-    "maxTotal": 750,
+    "maxTotal": 500,
     "scoringVersion": "normalized-v2",
     "ratings": [
       {
-        "minTotal": 650,
+        "minTotal": 425,
         "label": "Isotope grade"
       },
       {
-        "minTotal": 500,
+        "minTotal": 325,
         "label": "Sharp"
       },
       {
-        "minTotal": 350,
+        "minTotal": 225,
         "label": "Steady"
       },
       {
-        "minTotal": 200,
+        "minTotal": 125,
         "label": "Warming up"
       },
       {
@@ -36,20 +35,32 @@
     ],
     "shareSquares": [
       {
-        "minAccuracy": 80,
-        "square": "🟩"
+        "minAccuracy": 100,
+        "square": "🎯"
       },
       {
-        "minAccuracy": 50,
+        "minAccuracy": 90,
         "square": "🟨"
       },
       {
+        "minAccuracy": 80,
+        "square": "🟥"
+      },
+      {
+        "minAccuracy": 50,
+        "square": "🟦"
+      },
+      {
         "minAccuracy": 20,
-        "square": "🟧"
+        "square": "🟪"
+      },
+      {
+        "minAccuracy": 10,
+        "square": "⬜"
       },
       {
         "minAccuracy": 0,
-        "square": "🟥"
+        "square": "⬛"
       }
     ],
     "input": {

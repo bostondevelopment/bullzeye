@@ -59,7 +59,7 @@ describe('POST answers', () => {
     if (!q) throw new Error('no question');
     const r = await call('POST', `${API_BASE}/puzzles/daily/${DAY}/answers`, {
       questionId: q.id,
-      guess: { value: 100, system: 'metric' },
+      guess: { value: q.presentations.metric.ruler.max, system: 'metric' },
     });
     expect(r.status).toBe(200);
     const receipt = GuessReceiptSchema.parse(await r.json());

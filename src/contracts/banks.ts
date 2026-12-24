@@ -35,6 +35,50 @@ export const PresentationSchema = z
     }
   });
 
+/**
+ * What a question is about. One per question. The part before the dot is its family: a puzzle takes at most
+ * one question per family (see pickVaried), so "geo.mountain" and "geo.river" never share a day. Ids match the topic `ref`s in data/canon/tag.jsonl where one
+ * exists; the rest cover hand-written questions that have no canon row. Not sent to the client.
+ */
+export const CategorySchema = z.enum([
+  'animals',
+  'arts.books',
+  'arts.music',
+  'awards.emmy',
+  'awards.grammy',
+  'awards.oscar',
+  'food',
+  'games.toys',
+  'games.video',
+  'geo.building',
+  'geo.mountain',
+  'geo.population',
+  'geo.river',
+  'howmany',
+  'internet.memes',
+  'internet.video',
+  'internet.web',
+  'money',
+  'records',
+  'science.body',
+  'science.physics-chemistry',
+  'science.silly',
+  'science.space-earth',
+  'screen.anime',
+  'screen.film',
+  'screen.tv',
+  'sport.baseball',
+  'sport.college-basketball',
+  'sport.nba',
+  'sport.nfl',
+  'sport.olympics',
+  'sport.running',
+  'sport.tennis',
+  'world.history',
+  'world.organizations',
+]);
+export type Category = z.infer<typeof CategorySchema>;
+
 /** data/questions.json: what players see. */
 export const QuestionBankSchema = z.object({
   schemaVersion: z.literal(1),
@@ -42,6 +86,7 @@ export const QuestionBankSchema = z.object({
     z.object({
       id: z.string().regex(/^[a-z0-9]+$/),
       short: z.string().min(1),
+      category: CategorySchema.optional(),
       /** Crowd drift and spread factor, 0 to 1. */
       hard: z.number().min(0).max(1),
       presentations: z.object({ metric: PresentationSchema, us: PresentationSchema.optional() }),
@@ -63,6 +108,17 @@ export const AnswerBankSchema = z.object({
   ),
 });
 export type AnswerBank = z.infer<typeof AnswerBankSchema>;
+
+/**
+ * data/calendar.json: which questions run on which day. Only ever add days to the end: changing a day that has
+ * started changes a puzzle people are playing. `alreadyAsked` is what ran before the calendar began.
+ */
+export const CalendarSchema = z.object({
+  schemaVersion: z.literal(1),
+  alreadyAsked: z.array(z.string()),
+  days: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.array(z.string())),
+});
+export type CalendarBank = z.infer<typeof CalendarSchema>;
 
 /** data/scoring.json: the score bank. */
 export const ScoringBankSchema = z.object({

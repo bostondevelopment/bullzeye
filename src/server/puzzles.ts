@@ -1,7 +1,7 @@
 import type { PresentationDTO, PuzzleDTO, PuzzleRef, QuestionDTO, RulerDTO } from '../contracts/api';
 import type { UnitSystem } from '../contracts/banks';
+import { dailyIds, practiceIds } from '../domain/calendar';
 import { puzzleNo } from '../domain/dates';
-import { pickIds } from '../domain/pick';
 import { placeRuler } from '../domain/ruler';
 import type { LoadedBank } from './bank';
 
@@ -31,11 +31,8 @@ export function placedRuler(bank: LoadedBank, ref: PuzzleRef, questionId: string
 
 /** The question ids a puzzle contains. Deterministic from its reference, so no server state is needed. */
 export function puzzleQuestionIds(bank: LoadedBank, ref: PuzzleRef): string[] {
-  return pickIds(
-    bank.questions.map((q) => q.id),
-    ref.key,
-    bank.scoring.questionsPerPuzzle,
-  );
+  const pick = ref.mode === 'daily' ? dailyIds : practiceIds;
+  return pick(bank.calendar, bank.questions, ref.key, bank.scoring.questionsPerPuzzle);
 }
 
 /** Builds the playable puzzle. Contains rulers but no answers. */

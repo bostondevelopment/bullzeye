@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { lockButton, lockSlider, nextButton, openDaily, playRound, resumeRound, TODAY } from './helpers';
+import { HUNDREDS_DAY, lockButton, lockSlider, nextButton, openDaily, playRound, resumeRound, TODAY } from './helpers';
 
 test.describe('daily puzzle', () => {
   test('shows five questions and starts at zero', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('daily puzzle', () => {
   });
 
   test('a typed guess is locked as typed', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, HUNDREDS_DAY);
     await page.getByLabel('Or type a number').fill('500');
     await page.getByLabel('Or type a number').press('Tab');
     await expect(page.locator('.readout output')).toHaveText('500');

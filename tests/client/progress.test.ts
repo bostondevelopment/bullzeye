@@ -11,6 +11,7 @@ import {
 import { shotOf } from '../../src/client/state/selectors';
 import { restoreReceipts } from '../../src/client/state/useGame';
 import { ringFor } from '../../src/domain/placement';
+import { fromPosition } from '../../src/domain/scale';
 
 describe('streaks and stats', () => {
   it('consecutive days increment', () => {
@@ -98,9 +99,11 @@ describe('restoring a day', () => {
   it('keeps only receipts that match this puzzle, in order', async () => {
     const api = createGameApi(localTransport);
     const puzzle = await api.getDailyPuzzle('2026-12-20');
+    const q = puzzle.questions[0];
+    if (!q) throw new Error('no question');
     const first = await api.submitGuess(puzzle.ref, {
-      questionId: puzzle.questions[0]?.id ?? '',
-      guess: { value: 100, system: 'metric' },
+      questionId: q.id,
+      guess: { value: fromPosition(0.5, q.presentations.metric.ruler), system: 'metric' },
     });
     const wrongSecond = { ...first, questionId: 'not-in-puzzle' };
     expect(restoreReceipts(puzzle, [first, wrongSecond])).toEqual([first]);

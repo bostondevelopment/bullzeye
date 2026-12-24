@@ -4,6 +4,7 @@
     {
       "id": "bbcapdodgerstadium",
       "short": "Dodger Stadium",
+      "category": "sport.baseball",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -16,6 +17,7 @@
     {
       "id": "bbcapfenwaypark",
       "short": "Fenway Park",
+      "category": "sport.baseball",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -28,6 +30,7 @@
     {
       "id": "bbcaporaclepark",
       "short": "Oracle Park",
+      "category": "sport.baseball",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -40,6 +43,7 @@
     {
       "id": "bbcapwrigleyfield",
       "short": "Wrigley Field",
+      "category": "sport.baseball",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -52,6 +56,7 @@
     {
       "id": "bbcapyankeestadium",
       "short": "Yankee Stadium",
+      "category": "sport.baseball",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -64,6 +69,7 @@
     {
       "id": "bones",
       "short": "Human bones",
+      "category": "science.body",
       "hard": 0.3,
       "presentations": {
         "metric": {
@@ -74,26 +80,9 @@
       }
     },
     {
-      "id": "burj",
-      "short": "Burj Khalifa",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "How tall is the Burj Khalifa, in metres?",
-          "unit": "m",
-          "span": 4
-        },
-        "us": {
-          "prompt": "How tall is the Burj Khalifa, in feet?",
-          "unit": "ft",
-          "span": 4,
-          "fromMetric": 3.28084
-        }
-      }
-    },
-    {
       "id": "chromo",
       "short": "Human chromosomes",
+      "category": "science.body",
       "hard": 0.35,
       "presentations": {
         "metric": {
@@ -106,6 +95,7 @@
     {
       "id": "dino",
       "short": "Dinosaur extinction",
+      "category": "science.space-earth",
       "hard": 0.65,
       "presentations": {
         "metric": {
@@ -118,6 +108,7 @@
     {
       "id": "earth",
       "short": "Earth diameter",
+      "category": "science.space-earth",
       "hard": 0.6,
       "presentations": {
         "metric": {
@@ -136,6 +127,7 @@
     {
       "id": "earthage",
       "short": "Age of Earth",
+      "category": "science.space-earth",
       "hard": 0.6,
       "presentations": {
         "metric": {
@@ -148,6 +140,7 @@
     {
       "id": "eiffel",
       "short": "Eiffel Tower steps",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -160,6 +153,7 @@
     {
       "id": "elements",
       "short": "Periodic table",
+      "category": "science.physics-chemistry",
       "hard": 0.2,
       "presentations": {
         "metric": {
@@ -172,6 +166,7 @@
     {
       "id": "everest",
       "short": "Mount Everest",
+      "category": "geo.mountain",
       "hard": 0.4,
       "presentations": {
         "metric": {
@@ -190,6 +185,7 @@
     {
       "id": "fuji",
       "short": "Mount Fuji",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -206,26 +202,9 @@
       }
     },
     {
-      "id": "kili",
-      "short": "Kilimanjaro",
-      "hard": 0.45,
-      "presentations": {
-        "metric": {
-          "prompt": "How high is Mount Kilimanjaro, in metres?",
-          "unit": "m",
-          "span": 4
-        },
-        "us": {
-          "prompt": "How high is Mount Kilimanjaro, in feet?",
-          "unit": "ft",
-          "span": 3,
-          "fromMetric": 3.28084
-        }
-      }
-    },
-    {
       "id": "light",
       "short": "Speed of light",
+      "category": "science.physics-chemistry",
       "hard": 0.6,
       "presentations": {
         "metric": {
@@ -244,6 +223,7 @@
     {
       "id": "marathon",
       "short": "Marathon length",
+      "category": "sport.running",
       "hard": 0.4,
       "presentations": {
         "metric": {
@@ -262,6 +242,7 @@
     {
       "id": "moon",
       "short": "Distance to Moon",
+      "category": "science.space-earth",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -280,6 +261,7 @@
     {
       "id": "mtnannapurnai",
       "short": "Annapurna I",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -298,6 +280,7 @@
     {
       "id": "mtnbroadpeak",
       "short": "Broad Peak",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -316,6 +299,7 @@
     {
       "id": "mtnchooyu",
       "short": "Cho Oyu",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -334,6 +318,7 @@
     {
       "id": "mtndhaulagirii",
       "short": "Dhaulagiri I",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -352,6 +337,7 @@
     {
       "id": "mtngasherbrumi",
       "short": "Gasherbrum I",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -370,6 +356,7 @@
     {
       "id": "mtngasherbrumii",
       "short": "Gasherbrum II",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -388,6 +375,7 @@
     {
       "id": "mtnk2",
       "short": "K2",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -406,6 +394,7 @@
     {
       "id": "mtnkangchenjunga",
       "short": "Kangchenjunga",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -424,6 +413,7 @@
     {
       "id": "mtnlhotse",
       "short": "Lhotse",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -442,6 +432,7 @@
     {
       "id": "mtnmakalu",
       "short": "Makalu",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -460,6 +451,7 @@
     {
       "id": "mtnmanaslu",
       "short": "Manaslu",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -478,6 +470,7 @@
     {
       "id": "mtnnangaparbat",
       "short": "Nanga Parbat",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -496,6 +489,7 @@
     {
       "id": "mtnshishapangma",
       "short": "Shishapangma",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -514,6 +508,7 @@
     {
       "id": "oly2008",
       "short": "2008 Summer Olympics",
+      "category": "sport.olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -526,6 +521,7 @@
     {
       "id": "oly2012",
       "short": "2012 Summer Olympics",
+      "category": "sport.olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -538,6 +534,7 @@
     {
       "id": "oly2016",
       "short": "2016 Summer Olympics",
+      "category": "sport.olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -550,6 +547,7 @@
     {
       "id": "oly2021",
       "short": "2020 Summer Olympics",
+      "category": "sport.olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -562,6 +560,7 @@
     {
       "id": "oly2024",
       "short": "2024 Summer Olympics",
+      "category": "sport.olympics",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -574,6 +573,7 @@
     {
       "id": "piano",
       "short": "Piano keys",
+      "category": "arts.music",
       "hard": 0.3,
       "presentations": {
         "metric": {
@@ -586,6 +586,7 @@
     {
       "id": "popbrazil",
       "short": "Brazil",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -598,6 +599,7 @@
     {
       "id": "popegypt",
       "short": "Egypt",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -610,6 +612,7 @@
     {
       "id": "popjapan",
       "short": "Japan",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -622,6 +625,7 @@
     {
       "id": "popnigeria",
       "short": "Nigeria",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -634,6 +638,7 @@
     {
       "id": "popunitedkingdom",
       "short": "United Kingdom",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -646,6 +651,7 @@
     {
       "id": "sound",
       "short": "Speed of sound",
+      "category": "science.physics-chemistry",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -664,6 +670,7 @@
     {
       "id": "sun",
       "short": "Distance to Sun",
+      "category": "science.space-earth",
       "hard": 0.6,
       "presentations": {
         "metric": {
@@ -682,6 +689,7 @@
     {
       "id": "teeth",
       "short": "Adult teeth",
+      "category": "science.body",
       "hard": 0.2,
       "presentations": {
         "metric": {
@@ -694,6 +702,7 @@
     {
       "id": "titanic",
       "short": "Titanic length",
+      "category": "world.history",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -712,6 +721,7 @@
     {
       "id": "un",
       "short": "UN members",
+      "category": "world.organizations",
       "hard": 0.25,
       "presentations": {
         "metric": {
@@ -724,6 +734,7 @@
     {
       "id": "universe",
       "short": "Age of universe",
+      "category": "science.space-earth",
       "hard": 0.65,
       "presentations": {
         "metric": {
@@ -736,6 +747,7 @@
     {
       "id": "bldgabrajalbait",
       "short": "Abraj Al Bait",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -754,6 +766,7 @@
     {
       "id": "bldgburjkhalifa",
       "short": "Burj Khalifa",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -772,6 +785,7 @@
     {
       "id": "bldglotteworldtower",
       "short": "Lotte World Tower",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -790,6 +804,7 @@
     {
       "id": "bldgpinganfinancecentre",
       "short": "Ping An Finance Centre",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -808,6 +823,7 @@
     {
       "id": "bldgshanghaitower",
       "short": "Shanghai Tower",
+      "category": "geo.building",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -826,6 +842,7 @@
     {
       "id": "nflcaparrowheadstadium",
       "short": "Arrowhead Stadium",
+      "category": "sport.nfl",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -838,6 +855,7 @@
     {
       "id": "nflcapattstadium",
       "short": "AT&T Stadium",
+      "category": "sport.nfl",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -850,6 +868,7 @@
     {
       "id": "nflcaplambeaufield",
       "short": "Lambeau Field",
+      "category": "sport.nfl",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -862,6 +881,7 @@
     {
       "id": "nflcapmetlifestadium",
       "short": "MetLife Stadium",
+      "category": "sport.nfl",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -874,6 +894,7 @@
     {
       "id": "nflcapsofistadium",
       "short": "SoFi Stadium",
+      "category": "sport.nfl",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -886,6 +907,7 @@
     {
       "id": "pop2china",
       "short": "China",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -898,6 +920,7 @@
     {
       "id": "pop2india",
       "short": "India",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -910,6 +933,7 @@
     {
       "id": "pop2indonesia",
       "short": "Indonesia",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -922,6 +946,7 @@
     {
       "id": "pop2pakistan",
       "short": "Pakistan",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -934,6 +959,7 @@
     {
       "id": "pop2unitedstates",
       "short": "United States",
+      "category": "geo.population",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -946,6 +972,7 @@
     {
       "id": "hpaconcagua",
       "short": "Aconcagua",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -964,6 +991,7 @@
     {
       "id": "hpdenali",
       "short": "Denali",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -982,6 +1010,7 @@
     {
       "id": "hpmountelbrus",
       "short": "Mount Elbrus",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -1000,6 +1029,7 @@
     {
       "id": "hpmountkilimanjaro",
       "short": "Mount Kilimanjaro",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -1018,6 +1048,7 @@
     {
       "id": "hpvinsonmassif",
       "short": "Vinson Massif",
+      "category": "geo.mountain",
       "hard": 0.45,
       "presentations": {
         "metric": {
@@ -1036,6 +1067,7 @@
     {
       "id": "nbacapchasecenter",
       "short": "Chase Center",
+      "category": "sport.nba",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1048,6 +1080,7 @@
     {
       "id": "nbacapcryptocomarena",
       "short": "Crypto.com Arena",
+      "category": "sport.nba",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1060,6 +1093,7 @@
     {
       "id": "nbacapmadisonsquaregarden",
       "short": "Madison Square Garden",
+      "category": "sport.nba",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1072,6 +1106,7 @@
     {
       "id": "nbacaptdgarden",
       "short": "TD Garden",
+      "category": "sport.nba",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1084,6 +1119,7 @@
     {
       "id": "nbacapunitedcenter",
       "short": "United Center",
+      "category": "sport.nba",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1096,6 +1132,7 @@
     {
       "id": "riveramazon",
       "short": "Amazon",
+      "category": "geo.river",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1114,6 +1151,7 @@
     {
       "id": "rivermississippiriver",
       "short": "Mississippi River",
+      "category": "geo.river",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1132,6 +1170,7 @@
     {
       "id": "rivernile",
       "short": "Nile",
+      "category": "geo.river",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1150,6 +1189,7 @@
     {
       "id": "riveryangtze",
       "short": "Yangtze",
+      "category": "geo.river",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1168,6 +1208,7 @@
     {
       "id": "riveryenisei",
       "short": "Yenisei",
+      "category": "geo.river",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1186,6 +1227,7 @@
     {
       "id": "speedcheetah",
       "short": "Cheetah",
+      "category": "animals",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1204,6 +1246,7 @@
     {
       "id": "emmymerylstreep",
       "short": "Meryl Streep",
+      "category": "awards.emmy",
       "hard": 0.5,
       "presentations": {
         "metric": {
@@ -1216,6 +1259,7 @@
     {
       "id": "grammyalisonkrauss",
       "short": "Alison Krauss",
+      "category": "awards.grammy",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -1227,11 +1271,12 @@
     },
     {
       "id": "grammybeyonce",
-      "short": "Beyonc\u00e9",
+      "short": "Beyoncé",
+      "category": "awards.grammy",
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How many Grammy Awards has Beyonc\u00e9 won?",
+          "prompt": "How many Grammy Awards has Beyoncé won?",
           "unit": "count",
           "span": 2
         }
@@ -1240,6 +1285,7 @@
     {
       "id": "grammyquincyjones",
       "short": "Quincy Jones",
+      "category": "awards.grammy",
       "hard": 0.55,
       "presentations": {
         "metric": {
@@ -1252,11 +1298,1650 @@
     {
       "id": "oscarmerylstreep",
       "short": "Meryl Streep",
+      "category": "awards.oscar",
       "hard": 0.5,
       "presentations": {
         "metric": {
           "prompt": "How many Academy Awards (Oscars) has Meryl Streep won?",
           "unit": "count",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "mcheight",
+      "short": "Minecraft world height",
+      "category": "games.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many blocks tall is a Minecraft Overworld, from the very bottom to the build limit?",
+          "unit": "blocks",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "mcsales",
+      "short": "Minecraft copies sold",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many copies had Minecraft sold by October 2023?",
+          "unit": "copies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "tetris",
+      "short": "Beating Tetris",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What level did 13-year-old Blue Scuti reach in 2023 when he became the first person to crash NES Tetris?",
+          "unit": "levels",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pokemon",
+      "short": "Original Pokémon",
+      "category": "games.video",
+      "hard": 0.25,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Pokémon were in the original Red and Green games, counting the secret one?",
+          "unit": "Pokémon",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "onepiece",
+      "short": "One Piece episodes",
+      "category": "screen.anime",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of the One Piece anime had aired by the end of 2025?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "kpopdh",
+      "short": "KPop Demon Hunters",
+      "category": "screen.film",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many views did KPop Demon Hunters get on Netflix in its first 91 days?",
+          "unit": "views",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "insideout2",
+      "short": "Inside Out 2 box office",
+      "category": "screen.film",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did Inside Out 2 make in theaters worldwide?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "firstyt",
+      "short": "First YouTube video",
+      "category": "internet.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds long is the first video ever posted on YouTube?",
+          "unit": "seconds",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "babyshark",
+      "short": "Baby Shark views",
+      "category": "internet.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many YouTube views did Baby Shark Dance hit in January 2022, a number no video had ever reached?",
+          "unit": "views",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "beastgames",
+      "short": "Beast Games players",
+      "category": "internet.video",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many players started season 1 of MrBeast's Beast Games?",
+          "unit": "players",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "hummingbird",
+      "short": "Hummingbird heartbeat",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the fastest heartbeat scientists recorded in a blue-throated hummingbird, in beats per minute?",
+          "unit": "bpm",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "oldestcat",
+      "short": "Oldest cat ever",
+      "category": "animals",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years did the oldest cat ever live?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "apexstego",
+      "short": "Apex the Stegosaurus",
+      "category": "animals",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did someone pay for Apex the Stegosaurus skeleton in 2024?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "erastour",
+      "short": "Eras Tour tickets",
+      "category": "arts.music",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars in tickets did Taylor Swift's Eras Tour sell?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "dynamite",
+      "short": "BTS \"Dynamite\" views",
+      "category": "arts.music",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many YouTube views did BTS's \"Dynamite\" video get in its first 24 hours?",
+          "unit": "views",
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "pepperx",
+      "short": "Pepper X heat",
+      "category": "food",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Scoville heat units is Pepper X, named the world's hottest pepper in 2023?",
+          "unit": "SHU",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "cokesugar",
+      "short": "Sugar in a Coke",
+      "category": "food",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "A regular 12-ounce can of Coke in the US has how many grams of sugar?",
+          "unit": "g",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "curry",
+      "short": "Steph Curry threes",
+      "category": "sport.nba",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many three-pointers did Steph Curry make in his record 2015-16 regular season?",
+          "unit": "threes",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "clark",
+      "short": "Caitlin Clark points",
+      "category": "sport.college-basketball",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many points did Caitlin Clark score in her college career at Iowa?",
+          "unit": "points",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "legobiggest",
+      "short": "Biggest LEGO set",
+      "category": "games.toys",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many pieces are in the LEGO Sagrada Família, the biggest LEGO set as of 2026?",
+          "unit": "pieces",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "wombatpoop",
+      "short": "Wombat cube poops",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "Wombats poop in cubes. Up to how many cubes can one make in a night?",
+          "unit": "poops",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "antsperperson",
+      "short": "Ants per person",
+      "category": "animals",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How many ants are there on Earth for every one human?",
+          "unit": "ants",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "honeyflowers",
+      "short": "Flowers for a pound of honey",
+      "category": "animals",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many flowers do bees have to visit to make one pound of honey?",
+          "unit": "flowers",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "godwitflight",
+      "short": "Longest nonstop bird flight",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the longest nonstop flight ever tracked for a bird, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "What is the longest nonstop flight ever tracked for a bird, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "snailrace",
+      "short": "Snail racing record",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds did Archie the snail take to set the 13-inch World Snail Racing record?",
+          "unit": "seconds",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "racingpigeon",
+      "short": "Most expensive pigeon",
+      "category": "animals",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did someone pay in 2020 for New Kim, a racing pigeon?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "tootsiepop",
+      "short": "Tootsie Pop licks",
+      "category": "science.silly",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many licks did a Purdue University licking machine need, on average, to reach the center of a Tootsie Pop?",
+          "unit": "licks",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bellybutton",
+      "short": "Belly button bacteria",
+      "category": "science.silly",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many kinds of bacteria did scientists find living in 60 belly buttons?",
+          "unit": "species",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "cloudweight",
+      "short": "Weight of a cloud",
+      "category": "science.silly",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How much does a typical fluffy white cloud weigh, in kilograms?",
+          "unit": "kg",
+          "span": 6
+        },
+        "us": {
+          "prompt": "How much does a typical fluffy white cloud weigh, in pounds?",
+          "unit": "lb",
+          "span": 6,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "lightningheat",
+      "short": "Heat of lightning",
+      "category": "science.silly",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How hot can lightning make the air it passes through, in degrees Fahrenheit?",
+          "unit": "°F",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "venusday",
+      "short": "A day on Venus",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earth days does it take Venus to spin around once?",
+          "unit": "Earth days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "saturnmoons",
+      "short": "Saturn's moons",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many confirmed moons does Saturn have, as of 2026?",
+          "unit": "moons",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "hotdogrecord",
+      "short": "Hot dog eating record",
+      "category": "food",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many hot dogs did Joey Chestnut eat in 10 minutes to set the Nathan's contest record in 2021?",
+          "unit": "hot dogs",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "giantpumpkin",
+      "short": "Heaviest pumpkin ever",
+      "category": "food",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the heaviest pumpkin ever weigh, as of 2026, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How much did the heaviest pumpkin ever weigh, as of 2026, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "biggestpizza",
+      "short": "World's largest pizza",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How big was the record-breaking pizza that YouTuber Airrack made with Pizza Hut in 2023, in square feet?",
+          "unit": "square feet",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "peanutbutter",
+      "short": "Peanuts in a jar",
+      "category": "food",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many peanuts does it take to make a 12-ounce jar of peanut butter?",
+          "unit": "peanuts",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bigmacs",
+      "short": "Most Big Macs eaten",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Big Macs had Don Gorske, the record holder, eaten by 2025?",
+          "unit": "Big Macs",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "rubikmoves",
+      "short": "Solving a Rubik's Cube",
+      "category": "games.toys",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "If you played perfectly, what is the most moves you would ever need to solve a Rubik's Cube?",
+          "unit": "moves",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "monopolymoney",
+      "short": "Monopoly money",
+      "category": "games.toys",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How much play money comes in a modern US Monopoly set?",
+          "unit": "dollars",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "pacmanperfect",
+      "short": "Perfect Pac-Man score",
+      "category": "games.video",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What is a perfect score in the original Pac-Man arcade game?",
+          "unit": "points",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "legocombos",
+      "short": "Six LEGO bricks",
+      "category": "games.toys",
+      "hard": 0.7,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different ways can you snap together just six 2x4 LEGO bricks?",
+          "unit": "ways",
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "brainrotplayers",
+      "short": "Steal a Brainrot players",
+      "category": "games.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people were playing Steal a Brainrot at the same moment when it broke the record in October 2025?",
+          "unit": "players",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "upballoons",
+      "short": "Balloons in Up",
+      "category": "screen.film",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many balloons did Pixar animate on the flying house in Up?",
+          "unit": "balloons",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "sulleyhair",
+      "short": "Sulley's hair",
+      "category": "screen.film",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "How many hairs does Sulley have in the first Monsters, Inc. movie?",
+          "unit": "hairs",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "elsahair",
+      "short": "Elsa's hair",
+      "category": "screen.film",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many strands of computer-made hair does Elsa have in Frozen?",
+          "unit": "strands",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "babyyoda",
+      "short": "Baby Yoda puppet",
+      "category": "screen.tv",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many US dollars did the Baby Yoda puppet from The Mandalorian cost to make?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "minecraftmovie",
+      "short": "A Minecraft Movie",
+      "category": "screen.film",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did A Minecraft Movie make in theaters worldwide?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "mosttshirts",
+      "short": "Most T-shirts at once",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most T-shirts anyone has worn at once?",
+          "unit": "T-shirts",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "rubberbandball",
+      "short": "Biggest rubber band ball",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How much does the world's biggest rubber band ball weigh, as of 2026, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much does the world's biggest rubber band ball weigh, as of 2026, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "pillowfight",
+      "short": "Biggest pillow fight",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people were in the world's biggest pillow fight?",
+          "unit": "people",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "dominorecord",
+      "short": "Most dominoes toppled",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many dominoes fell when a team broke the world record in 2009?",
+          "unit": "dominoes",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "gangnamlimit",
+      "short": "Gangnam Style views",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "\"Gangnam Style\" passed the most views YouTube's counter could show. How many was that?",
+          "unit": "views",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "instagramegg",
+      "short": "The Instagram egg",
+      "category": "internet.memes",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many likes did a plain photo of an egg need to become the most-liked Instagram post in 2019?",
+          "unit": "likes",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "firstemoji",
+      "short": "Early emoji",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many emoji were in the famous 1999 set from Japan that is now in an art museum?",
+          "unit": "emoji",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "youtubesold",
+      "short": "Google buys YouTube",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did Google pay for YouTube in 2006?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "shortestsong",
+      "short": "Shortest song ever",
+      "category": "arts.music",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds long is the world's shortest recorded song?",
+          "unit": "seconds",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "longestconcert",
+      "short": "Longest concert ever",
+      "category": "arts.music",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "An organ in Germany is playing one very slow song. How many years will it take to finish?",
+          "unit": "years",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "rapgod",
+      "short": "Words in \"Rap God\"",
+      "category": "arts.music",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many words does Eminem fit into \"Rap God\"?",
+          "unit": "words",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "brunobrainrot",
+      "short": "Bruno Mars on Roblox",
+      "category": "arts.music",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people watched Bruno Mars perform inside Steal a Brainrot on Roblox in 2026?",
+          "unit": "people",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "legocrush",
+      "short": "Crushing a LEGO brick",
+      "category": "howmany",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How many LEGO bricks could you stack before the bottom one got crushed?",
+          "unit": "bricks",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "earthsinsun",
+      "short": "Earths inside the Sun",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earths would it take to fill up the Sun?",
+          "unit": "Earths",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "balloonhouse",
+      "short": "A real balloon house",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "A TV crew built a real flying house like the one in Up. How many weather balloons did it take?",
+          "unit": "balloons",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "dominotower",
+      "short": "Dominoes vs. a skyscraper",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Each domino is 1.5 times bigger than the last. Starting smaller than a Tic Tac, how many until one is as tall as the Empire State Building?",
+          "unit": "dominoes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "lostbathtoys",
+      "short": "Lost bath toys",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many rubber ducks and other bath toys fell off a ship into the Pacific in 1992?",
+          "unit": "bath toys",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "molassesflood",
+      "short": "The Great Molasses Flood",
+      "category": "world.history",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many litres of sticky molasses flooded the streets of Boston in 1919?",
+          "unit": "litres",
+          "span": 5
+        },
+        "us": {
+          "prompt": "How many gallons of sticky molasses flooded the streets of Boston in 1919?",
+          "unit": "gallons",
+          "span": 5,
+          "fromMetric": 0.264172052358148
+        }
+      }
+    },
+    {
+      "id": "balloonfest",
+      "short": "Balloonfest",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many balloons did Cleveland let go at once in 1986, just to break a record?",
+          "unit": "balloons",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "pisatower",
+      "short": "Building the Leaning Tower",
+      "category": "world.history",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years did it take to finish building the Leaning Tower of Pisa?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bananaart",
+      "short": "The $$$ banana",
+      "category": "money",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did someone pay in 2024 for a banana taped to a wall?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "bitcoinpizza",
+      "short": "The Bitcoin pizzas",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many bitcoins did a man pay for two pizzas in 2010?",
+          "unit": "bitcoins",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "pikachucard",
+      "short": "Most expensive Pokémon card",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did a rare Pikachu card sell for in February 2026?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "falcondive",
+      "short": "Fastest animal alive",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 3
+        },
+        "us": {
+          "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in miles per hour?",
+          "unit": "mph",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "penguindive",
+      "short": "Deepest penguin dive",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How deep was the deepest dive recorded for an emperor penguin in 1994, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How deep was the deepest dive recorded for an emperor penguin in 1994, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "batcave",
+      "short": "The biggest bat cave",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many bats spend the summer in Bracken Cave, Texas, the biggest bat colony in the world?",
+          "unit": "bats",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "dognose",
+      "short": "A dog's nose",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Up to how many smell receptors are in a dog's nose?",
+          "unit": "smell receptors",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "mmsdaily",
+      "short": "M&M's made in a day",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many M&M's are made in the US every day?",
+          "unit": "candies",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "instantnoodles",
+      "short": "Instant noodles",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many servings of instant noodles did the world eat in 2025?",
+          "unit": "servings",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "peeps",
+      "short": "Making a Peep",
+      "category": "food",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Back in 1953, how many hours did it take to make a marshmallow Peep by hand?",
+          "unit": "hours",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "longesthotdog",
+      "short": "Longest hot dog ever",
+      "category": "food",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How long was the world's longest hot dog, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long was the world's longest hot dog, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "minecraftsales",
+      "short": "Minecraft copies sold",
+      "category": "games.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many copies of Minecraft had been sold by October 2023?",
+          "unit": "copies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "scrabbleword",
+      "short": "Best Scrabble word",
+      "category": "games.toys",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most points anyone has scored with one word in a Scrabble tournament?",
+          "unit": "points",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "jengablocks",
+      "short": "Jenga blocks",
+      "category": "games.toys",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many wooden blocks are in a Jenga tower?",
+          "unit": "blocks",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "pokemoncards",
+      "short": "Pokémon cards ever made",
+      "category": "games.toys",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Pokémon cards had been made in total by March 2026?",
+          "unit": "cards",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "toystoryhours",
+      "short": "Making Toy Story",
+      "category": "screen.film",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many hours of computer time did it take to make the first Toy Story?",
+          "unit": "hours",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "wickedtulips",
+      "short": "Tulips in Wicked",
+      "category": "screen.film",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many real tulips were planted for the movie Wicked?",
+          "unit": "tulips",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "wonkasquirrels",
+      "short": "Wonka's squirrels",
+      "category": "screen.film",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many real squirrels were trained to crack nuts for the 2005 movie Charlie and the Chocolate Factory?",
+          "unit": "squirrels",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "jurassicminutes",
+      "short": "Dinosaurs in Jurassic Park",
+      "category": "screen.film",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many minutes are dinosaurs actually on screen in the first Jurassic Park movie?",
+          "unit": "minutes",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bubblegum",
+      "short": "Biggest bubblegum bubble",
+      "category": "records",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How wide was the biggest bubblegum bubble ever blown, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How wide was the biggest bubblegum bubble ever blown, in inches?",
+          "unit": "inches",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "tallestman",
+      "short": "Tallest person ever",
+      "category": "records",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was Robert Wadlow, the tallest person ever measured, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall was Robert Wadlow, the tallest person ever measured, in inches?",
+          "unit": "inches",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "rubberducks",
+      "short": "Most rubber ducks",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different rubber ducks are in the world's biggest collection, as of 2026?",
+          "unit": "rubber ducks",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "hulahoop",
+      "short": "Longest hula hoop session",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most hours anyone has hula hooped in one go?",
+          "unit": "hours",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "paperplane",
+      "short": "Longest paper plane flight",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the farthest a paper airplane has ever flown, as of 2026, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "What is the farthest a paper airplane has ever flown, as of 2026, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "googlesearches",
+      "short": "Google searches",
+      "category": "internet.web",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many searches did Google say it handles in a year, as of 2025?",
+          "unit": "searches",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "wikipediaarticles",
+      "short": "Wikipedia articles",
+      "category": "internet.web",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many articles did the English Wikipedia reach in May 2025?",
+          "unit": "articles",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "emojitotal",
+      "short": "All the emoji",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many emoji are there in total, as of 2026?",
+          "unit": "emoji",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "rplacepixels",
+      "short": "Pixels on r/place",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many pixels did people place on Reddit's giant shared canvas, r/place, in 2022?",
+          "unit": "pixels",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "harrypotterbooks",
+      "short": "Harry Potter books sold",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Harry Potter books had been sold by 2023?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "biggestorchestra",
+      "short": "Biggest orchestra ever",
+      "category": "arts.music",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many musicians were in the biggest orchestra ever, in Venezuela in 2021?",
+          "unit": "musicians",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "pianostrings",
+      "short": "Strings in a piano",
+      "category": "arts.music",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many strings are inside a piano?",
+          "unit": "strings",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "sharedbirthday",
+      "short": "Birthday twins",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people need to be in a room before two of them probably share a birthday?",
+          "unit": "people",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "earthstomoon",
+      "short": "Earths to the Moon",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earths could you line up in the space between Earth and the Moon?",
+          "unit": "Earths",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "papermoon",
+      "short": "Folding paper to the Moon",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "If you could keep folding a piece of paper in half, how many folds until it reached the Moon?",
+          "unit": "folds",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "balloonkid",
+      "short": "Balloons to lift a kid",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many party balloons would it take to lift a typical 4-year-old, according to MythBusters?",
+          "unit": "balloons",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "earthsinjupiter",
+      "short": "Earths inside Jupiter",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earths would it take to fill up Jupiter?",
+          "unit": "Earths",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "shortestwar",
+      "short": "Shortest war ever",
+      "category": "world.history",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many minutes did the shortest war in history last?",
+          "unit": "minutes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "greatwall",
+      "short": "The Great Wall of China",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the Great Wall of China, counting every section ever built, in kilometres?",
+          "unit": "km",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How long is the Great Wall of China, counting every section ever built, in miles?",
+          "unit": "mi",
+          "span": 4,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "pyramidblocks",
+      "short": "Blocks in the Great Pyramid",
+      "category": "world.history",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many stone blocks are in the Great Pyramid of Giza?",
+          "unit": "blocks",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "terracottaarmy",
+      "short": "The Terracotta Army",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many life-size clay soldiers were buried to guard China's first emperor?",
+          "unit": "soldiers",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "versaillesrooms",
+      "short": "Rooms in a palace",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many rooms are in the Palace of Versailles in France?",
+          "unit": "rooms",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "charliebitme",
+      "short": "Charlie Bit My Finger",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did the \"Charlie Bit My Finger\" video sell for in 2021?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "rubyslippers",
+      "short": "Dorothy's ruby slippers",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did a pair of Dorothy's ruby slippers from The Wizard of Oz sell for in 2024?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "pennycost",
+      "short": "Making a penny",
+      "category": "money",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many cents did it cost the US to make one penny in 2024?",
+          "unit": "cents",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "spacetoilet",
+      "short": "The space toilet",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did NASA spend on the new space toilet it launched in 2020?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "toothfairy",
+      "short": "Tooth Fairy prices",
+      "category": "money",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did the Tooth Fairy leave for a tooth, on average, in 2026?",
+          "unit": "dollars",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "flappybird",
+      "short": "Flappy Bird money",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars a day was Flappy Bird making at its peak in 2014?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longestspaceflight",
+      "short": "Longest trip in space",
+      "category": "science.space-earth",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most days in a row anyone has spent in space?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "spacesunrises",
+      "short": "Sunrises in space",
+      "category": "science.space-earth",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many sunrises do astronauts on the International Space Station see every day?",
+          "unit": "sunrises",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "moonrocks",
+      "short": "Moon rocks",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many kilograms of moon rocks and dust did the Apollo astronauts bring home?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How many pounds of moon rocks and dust did the Apollo astronauts bring home?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "ohtanicontract",
+      "short": "Ohtani's contract",
+      "category": "sport.baseball",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars is the contract Shohei Ohtani signed with the Dodgers in 2023 worth?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longesttennis",
+      "short": "Longest tennis match",
+      "category": "sport.tennis",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many minutes did the longest tennis match ever last?",
+          "unit": "minutes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "baseballstitches",
+      "short": "Stitches on a baseball",
+      "category": "sport.baseball",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many stitches are on a Major League baseball?",
+          "unit": "stitches",
           "span": 2
         }
       }

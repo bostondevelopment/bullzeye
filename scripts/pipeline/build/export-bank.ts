@@ -22,6 +22,7 @@ async function main() {
   const measureById = new Map(t.measures.map((m) => [m.id, m]));
   const observationById = new Map(t.observations.map((o) => [o.id, o]));
   const sourceById = new Map(t.sources.map((s) => [s.id, s]));
+  const topicRefById = new Map(t.tags.filter((g) => g.type === 'topic').map((g) => [g.id, g.ref]));
 
   const verified = t.questions.filter((q) => q.status === 'verified');
 
@@ -75,7 +76,9 @@ async function main() {
     // The shipped bank's id pattern (QuestionBankSchema) is stricter than canon's: /^[a-z0-9]+$/, no
     // hyphens. Canon ids keep hyphens for readability; strip them only at the export boundary.
     const shippedId = q.id.replace(/-/g, '');
-    questionsOut.push({ id: shippedId, short: q.short, hard: q.hard, presentations });
+    const topicTag = t.questionTags.find((qt) => qt.questionId === q.id && topicRefById.has(qt.tagId));
+    const category = topicTag && topicRefById.get(topicTag.tagId);
+    questionsOut.push({ id: shippedId, short: q.short, category, hard: q.hard, presentations });
     answersOut.push({ id: shippedId, truths });
   }
 

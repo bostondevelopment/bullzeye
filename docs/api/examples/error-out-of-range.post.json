@@ -3,7 +3,7 @@
     "method": "POST",
     "path": "/api/v1/puzzles/daily/2026-12-20/answers",
     "body": {
-      "questionId": "mtngasherbrumi",
+      "questionId": "falcondive",
       "guess": {
         "value": 1e30,
         "system": "us"
@@ -14,7 +14,7 @@
   "body": {
     "error": {
       "code": "guess_out_of_range",
-      "message": "guess is far outside the 56.518 to 565,176.376 ruler"
+      "message": "guess is far outside the 0.393 to 392.904 ruler"
     }
   }
 }

@@ -11,13 +11,13 @@ All responses are JSON. Every success body is validated against the zod schemas 
 
 ## Endpoints
 
-| Method | Path                                   | Purpose                                                            |
-| ------ | -------------------------------------- | ------------------------------------------------------------------ |
-| GET    | `/api/v1/health`                       | Liveness check                                                     |
-| GET    | `/api/v1/scoring`                      | Public scoring rules: maxima, ratings, share squares, input limits |
-| GET    | `/api/v1/puzzles/daily/{date}`         | The day's five questions, `date` as `YYYY-MM-DD`                   |
-| GET    | `/api/v1/puzzles/practice/{seed}`      | A practice puzzle, `seed` is 4 to 32 letters or digits             |
-| POST   | `/api/v1/puzzles/{mode}/{key}/answers` | Score one guess; returns the reveal                                |
+| Method | Path                                   | Purpose                                                                                                                                                                                 |
+| ------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/v1/health`                       | Liveness check                                                                                                                                                                          |
+| GET    | `/api/v1/scoring`                      | Public scoring rules: maxima, ratings, share squares, input limits                                                                                                                      |
+| GET    | `/api/v1/puzzles/daily/{date}`         | The day's five questions, `date` as `YYYY-MM-DD`                                                                                                                                        |
+| GET    | `/api/v1/puzzles/practice/{seed}`      | A practice puzzle, `seed` is 4 to 32 letters or digits. It holds only questions from days before the date the seed starts with (`YYYYMMDD`), or from before the calendar if it has none |
+| POST   | `/api/v1/puzzles/{mode}/{key}/answers` | Score one guess; returns the reveal                                                                                                                                                     |
 
 A puzzle never contains answers. The truth, the facts and the crowd arrive only in the receipt for a guess, so a player cannot read the answer key from the network.
 
@@ -35,7 +35,7 @@ Examples are in `docs/api/examples/`. They are real output from the handler, reg
 ### GuessRequest
 
 ```json
-{ "questionId": "burj", "guess": { "value": 2700, "system": "us" } }
+{ "questionId": "bldgburjkhalifa", "guess": { "value": 2700, "system": "us" } }
 ```
 
 `guess` is `null` when the time ran out with no answer. It scores 0, and the receipt's `guess` is `null` too.

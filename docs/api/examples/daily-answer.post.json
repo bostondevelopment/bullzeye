@@ -3,9 +3,9 @@
     "method": "POST",
     "path": "/api/v1/puzzles/daily/2026-12-20/answers",
     "body": {
-      "questionId": "mtngasherbrumi",
+      "questionId": "falcondive",
       "guess": {
-        "value": 5651.763755668871,
+        "value": 12.42470253774644,
         "system": "us"
       }
     }
@@ -16,40 +16,25 @@
       "mode": "daily",
       "key": "2026-12-20"
     },
-    "questionId": "mtngasherbrumi",
+    "questionId": "falcondive",
     "guess": {
-      "value": 5651.76,
+      "value": 12.4247,
       "system": "us",
       "outsideRuler": false
     },
     "truth": {
-      "metric": 8080,
-      "us": 26509
+      "metric": 389,
+      "us": 242
     },
     "fact": {
-      "metric": "Source: Wikidata: mountain elevations (P2044), Wikidata.",
-      "us": "Source: Wikidata: mountain elevations (P2044), Wikidata."
-    },
-    "crowd": {
-      "metric": {
-        "median": 17300,
-        "lo": 10267.284078918692,
-        "hi": 29291.59888946214
-      },
-      "us": {
-        "median": 56900,
-        "lo": 33685.078421789076,
-        "hi": 96100.37066345944
-      }
+      "metric": "That is about four times as fast as a car on the highway.",
+      "us": "That is about four times as fast as a car on the highway."
     },
     "score": {
-      "accuracy": 56,
-      "bonus": 0,
-      "total": 56,
-      "distance": 0.16780240843234612,
-      "crowdDistance": 0.08292973031499684,
-      "exactAccuracy": 55.90262592766083,
-      "exactCrowdAccuracy": 75.02021737617888,
+      "accuracy": 23,
+      "total": 23,
+      "distance": 0.42984315156170716,
+      "exactAccuracy": 22.54351278189708,
       "scoringVersion": "normalized-v2"
     }
   }

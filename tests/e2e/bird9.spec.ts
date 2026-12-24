@@ -8,7 +8,17 @@
  */
 
 import { expect, type Page, test } from '@playwright/test';
-import { lockSlider, lockTyped, nextButton, openDaily, playRound, resumeRound, shotSettled } from './helpers';
+import {
+  aimMiddle,
+  lockSlider,
+  lockTyped,
+  nextButton,
+  openDaily,
+  playRound,
+  readoutValue,
+  resumeRound,
+  shotSettled,
+} from './helpers';
 
 const bird = (page: Page) => page.locator('[data-bird="v9"]');
 const birdImage = (page: Page) => page.locator('[data-bird="v9"] image');
@@ -233,7 +243,9 @@ test.describe('it does not get in the way of the game', () => {
   test('the question, the timer and the controls still work', async ({ page }) => {
     await openWithBird(page);
     await expect(page.locator('.clock, .laurel-timer')).toBeVisible();
-    await lockTyped(page, '1000');
+    // The middle of whichever ruler the day deals, typed: a fixed number would be out of range on some questions.
+    await aimMiddle(page);
+    await lockTyped(page, String(await readoutValue(page)));
     await expect(page.locator('.verdict')).toBeVisible();
     await nextButton(page).click();
     await expect(page.locator('h2').first()).toBeVisible();

@@ -1,10 +1,13 @@
 import answersJson from '../../data/answers.json';
+import calendarJson from '../../data/calendar.json';
 import questionsJson from '../../data/questions.json';
 import scoringJson from '../../data/scoring.json';
 import type { ScoringRulesDTO } from '../contracts/api';
 import {
   type AnswerBank,
   AnswerBankSchema,
+  type CalendarBank,
+  CalendarSchema,
   type QuestionBank,
   QuestionBankSchema,
   type ScoringBank,
@@ -16,21 +19,27 @@ export interface LoadedBank {
   byId: Map<string, QuestionBank['questions'][number]>;
   answers: Map<string, AnswerBank['answers'][number]>;
   scoring: ScoringBank;
+  calendar: CalendarBank;
   rules: ScoringRulesDTO;
 }
 
-/** Validates the three banks and checks they agree with each other. Throws with every problem listed. */
+/** Validates the banks and checks they agree with each other. Throws with every problem listed. */
 export function loadBank(
-  raw: { questions: unknown; answers: unknown; scoring: unknown } = {
+  raw: { questions: unknown; answers: unknown; scoring: unknown; calendar: unknown } = {
     questions: questionsJson,
     answers: answersJson,
     scoring: scoringJson,
+    calendar: calendarJson,
   },
 ): LoadedBank {
   const questions = QuestionBankSchema.parse(raw.questions);
   const answers = AnswerBankSchema.parse(raw.answers);
   const scoring = ScoringBankSchema.parse(raw.scoring);
-  const problems = checkConsistency(questions, answers);
+  const calendar = CalendarSchema.parse(raw.calendar);
+  const problems = [
+    ...checkConsistency(questions, answers),
+    ...checkCalendar(calendar, questions, scoring.questionsPerPuzzle),
+  ];
   if (problems.length > 0) throw new Error(`Bank problems:\n${problems.join('\n')}`);
 
   const byId = new Map(questions.questions.map((q) => [q.id, q]));
@@ -40,6 +49,7 @@ export function loadBank(
     byId,
     answers: answerById,
     scoring,
+    calendar,
     rules: toRulesDTO(scoring),
   };
 }
@@ -59,6 +69,18 @@ export function toRulesDTO(s: ScoringBank): ScoringRulesDTO {
       maxGuessOutsideRulerDecades: s.scoring.maxGuessOutsideRulerDecades,
     },
   };
+}
+
+/** Every day needs a full set of questions that exist. */
+export function checkCalendar(calendar: CalendarBank, questions: QuestionBank, perPuzzle: number): string[] {
+  const known = new Set(questions.questions.map((q) => q.id));
+  const errs = calendar.alreadyAsked.filter((id) => !known.has(id)).map((id) => `[calendar] unknown question ${id}`);
+  for (const [day, ids] of Object.entries(calendar.days)) {
+    if (new Set(ids).size !== perPuzzle || ids.length !== perPuzzle)
+      errs.push(`[calendar ${day}] needs ${perPuzzle} different questions`);
+    for (const id of ids) if (!known.has(id)) errs.push(`[calendar ${day}] unknown question ${id}`);
+  }
+  return errs;
 }
 
 /** Cross-bank rules a schema cannot express. */

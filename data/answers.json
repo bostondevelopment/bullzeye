@@ -56,19 +56,6 @@
       }
     },
     {
-      "id": "burj",
-      "truths": {
-        "metric": {
-          "value": 828,
-          "fact": "The tower has 163 floors above ground."
-        },
-        "us": {
-          "value": 2717,
-          "fact": "The tower has 163 floors above ground."
-        }
-      }
-    },
-    {
       "id": "chromo",
       "truths": {
         "metric": {
@@ -149,19 +136,6 @@
         "us": {
           "value": 12389,
           "fact": "Fuji last erupted in 1707."
-        }
-      }
-    },
-    {
-      "id": "kili",
-      "truths": {
-        "metric": {
-          "value": 5895,
-          "fact": "It is Africa's highest peak and the tallest free-standing mountain in the world."
-        },
-        "us": {
-          "value": 19340,
-          "fact": "It is Africa's highest peak and the tallest free-standing mountain in the world."
         }
       }
     },
@@ -923,6 +897,1138 @@
         "metric": {
           "value": 3,
           "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+        }
+      }
+    },
+    {
+      "id": "mcheight",
+      "truths": {
+        "metric": {
+          "value": 384,
+          "fact": "It used to be 256. The Caves & Cliffs update added 64 blocks at the bottom and 64 at the top."
+        }
+      }
+    },
+    {
+      "id": "mcsales",
+      "truths": {
+        "metric": {
+          "value": 300000000,
+          "fact": "It was the first video game confirmed to pass 300 million. That's about nine copies for every ten people in the US."
+        }
+      }
+    },
+    {
+      "id": "tetris",
+      "truths": {
+        "metric": {
+          "value": 157,
+          "fact": "The game had been out for 34 years. He played so long that the code broke and the game froze."
+        }
+      }
+    },
+    {
+      "id": "pokemon",
+      "truths": {
+        "metric": {
+          "value": 151,
+          "fact": "The secret one is Mew. A programmer snuck it in as a prank right before the game came out."
+        }
+      }
+    },
+    {
+      "id": "onepiece",
+      "truths": {
+        "metric": {
+          "value": 1155,
+          "fact": "At about 24 minutes each, that's 19 days of watching with no sleep."
+        }
+      }
+    },
+    {
+      "id": "kpopdh",
+      "truths": {
+        "metric": {
+          "value": 325100000,
+          "fact": "It was the first thing on Netflix, movie or show, to pass 300 million views."
+        }
+      }
+    },
+    {
+      "id": "insideout2",
+      "truths": {
+        "metric": {
+          "value": 1698863816,
+          "fact": "More than $1 billion of that came from outside the US and Canada."
+        }
+      }
+    },
+    {
+      "id": "firstyt",
+      "truths": {
+        "metric": {
+          "value": 19,
+          "fact": "It's called \"Me at the zoo\": one of YouTube's founders standing in front of some elephants."
+        }
+      }
+    },
+    {
+      "id": "babyshark",
+      "truths": {
+        "metric": {
+          "value": 10000000000,
+          "fact": "That's more views than there are people on Earth."
+        }
+      }
+    },
+    {
+      "id": "beastgames",
+      "truths": {
+        "metric": {
+          "value": 1000,
+          "fact": "The show broke 44 Guinness World Records during filming."
+        }
+      }
+    },
+    {
+      "id": "hummingbird",
+      "truths": {
+        "metric": {
+          "value": 1260,
+          "fact": "That's 21 beats every second."
+        }
+      }
+    },
+    {
+      "id": "oldestcat",
+      "truths": {
+        "metric": {
+          "value": 38,
+          "fact": "Creme Puff from Texas was born in 1967 and lived long enough to see YouTube get invented."
+        }
+      }
+    },
+    {
+      "id": "apexstego",
+      "truths": {
+        "metric": {
+          "value": 44600000,
+          "fact": "Experts expected it to sell for $4 million to $6 million."
+        }
+      }
+    },
+    {
+      "id": "erastour",
+      "truths": {
+        "metric": {
+          "value": 2077618725,
+          "fact": "More than 10 million people went, across 149 shows."
+        }
+      }
+    },
+    {
+      "id": "dynamite",
+      "truths": {
+        "metric": {
+          "value": 101100000,
+          "fact": "It was the first video ever to pass 100 million in a day. That's over 1,100 views every second."
+        }
+      }
+    },
+    {
+      "id": "pepperx",
+      "truths": {
+        "metric": {
+          "value": 2693000,
+          "fact": "That's more than 300 times hotter than a jalapeño."
+        }
+      }
+    },
+    {
+      "id": "cokesugar",
+      "truths": {
+        "metric": {
+          "value": 39,
+          "fact": "That's more than nine teaspoons."
+        }
+      }
+    },
+    {
+      "id": "curry",
+      "truths": {
+        "metric": {
+          "value": 402,
+          "fact": "The old record was 286. That was his too."
+        }
+      }
+    },
+    {
+      "id": "clark",
+      "truths": {
+        "metric": {
+          "value": 3951,
+          "fact": "She passed the top Division I scorer, man or woman. His record had stood for more than 50 years."
+        }
+      }
+    },
+    {
+      "id": "legobiggest",
+      "truths": {
+        "metric": {
+          "value": 12060,
+          "fact": "At one piece every 10 seconds, you'd need more than 33 hours to build it."
+        }
+      }
+    },
+    {
+      "id": "wombatpoop",
+      "truths": {
+        "metric": {
+          "value": 100,
+          "fact": "Wombats are the only animals known to do this."
+        }
+      }
+    },
+    {
+      "id": "antsperperson",
+      "truths": {
+        "metric": {
+          "value": 2500000,
+          "fact": "In total, scientists estimate there are 20 quadrillion ants."
+        }
+      }
+    },
+    {
+      "id": "honeyflowers",
+      "truths": {
+        "metric": {
+          "value": 2000000,
+          "fact": "The hive flies about 55,000 miles to do it. That is more than twice around the world."
+        }
+      }
+    },
+    {
+      "id": "godwitflight",
+      "truths": {
+        "metric": {
+          "value": 13560,
+          "fact": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
+        },
+        "us": {
+          "value": 8426,
+          "fact": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
+        }
+      }
+    },
+    {
+      "id": "snailrace",
+      "truths": {
+        "metric": {
+          "value": 120,
+          "fact": "His top speed was about 0.006 miles per hour."
+        }
+      }
+    },
+    {
+      "id": "racingpigeon",
+      "truths": {
+        "metric": {
+          "value": 1900000,
+          "fact": "She was the most expensive pigeon ever sold."
+        }
+      }
+    },
+    {
+      "id": "tootsiepop",
+      "truths": {
+        "metric": {
+          "value": 364,
+          "fact": "Students who tried it with their own tongues needed only 252."
+        }
+      }
+    },
+    {
+      "id": "bellybutton",
+      "truths": {
+        "metric": {
+          "value": 2368,
+          "fact": "As many as 1,458 of them may be new to science."
+        }
+      }
+    },
+    {
+      "id": "cloudweight",
+      "truths": {
+        "metric": {
+          "value": 500000,
+          "fact": "It floats because the air around and below it is even heavier."
+        },
+        "us": {
+          "value": 1100000,
+          "fact": "It floats because the air around and below it is even heavier."
+        }
+      }
+    },
+    {
+      "id": "lightningheat",
+      "truths": {
+        "metric": {
+          "value": 50000,
+          "fact": "That is five times hotter than the surface of the Sun."
+        }
+      }
+    },
+    {
+      "id": "venusday",
+      "truths": {
+        "metric": {
+          "value": 243,
+          "fact": "That is longer than its whole year."
+        }
+      }
+    },
+    {
+      "id": "saturnmoons",
+      "truths": {
+        "metric": {
+          "value": 293,
+          "fact": "In March 2025, scientists announced 128 new ones all at once."
+        }
+      }
+    },
+    {
+      "id": "hotdogrecord",
+      "truths": {
+        "metric": {
+          "value": 76,
+          "fact": "That is more than seven a minute, buns included."
+        }
+      }
+    },
+    {
+      "id": "giantpumpkin",
+      "truths": {
+        "metric": {
+          "value": 1431.5,
+          "fact": "It was the first pumpkin ever to top 3,000 pounds."
+        },
+        "us": {
+          "value": 3156,
+          "fact": "It was the first pumpkin ever to top 3,000 pounds."
+        }
+      }
+    },
+    {
+      "id": "biggestpizza",
+      "truths": {
+        "metric": {
+          "value": 13990,
+          "fact": "It was topped with about 630,000 slices of pepperoni."
+        }
+      }
+    },
+    {
+      "id": "peanutbutter",
+      "truths": {
+        "metric": {
+          "value": 540,
+          "fact": "That is about 45 peanuts in every ounce."
+        }
+      }
+    },
+    {
+      "id": "bigmacs",
+      "truths": {
+        "metric": {
+          "value": 35000,
+          "fact": "He has eaten them almost every day since 1972."
+        }
+      }
+    },
+    {
+      "id": "rubikmoves",
+      "truths": {
+        "metric": {
+          "value": 20,
+          "fact": "It's called God's Number, and it took huge computers to prove it."
+        }
+      }
+    },
+    {
+      "id": "monopolymoney",
+      "truths": {
+        "metric": {
+          "value": 20580,
+          "fact": "There are 30 of every bill, from $1 to $500."
+        }
+      }
+    },
+    {
+      "id": "pacmanperfect",
+      "truths": {
+        "metric": {
+          "value": 3333360,
+          "fact": "You have to eat every dot, fruit and blue ghost on 255 levels, then part of a broken 256th."
+        }
+      }
+    },
+    {
+      "id": "legocombos",
+      "truths": {
+        "metric": {
+          "value": 915103765,
+          "fact": "A computer had to count them all."
+        }
+      }
+    },
+    {
+      "id": "brainrotplayers",
+      "truths": {
+        "metric": {
+          "value": 25400000,
+          "fact": "Fortnite's biggest crowd was about 15 million."
+        }
+      }
+    },
+    {
+      "id": "upballoons",
+      "truths": {
+        "metric": {
+          "value": 10297,
+          "fact": "For the takeoff scene, they doubled it to 20,622."
+        }
+      }
+    },
+    {
+      "id": "sulleyhair",
+      "truths": {
+        "metric": {
+          "value": 2320413,
+          "fact": "Every one had to move when he did."
+        }
+      }
+    },
+    {
+      "id": "elsahair",
+      "truths": {
+        "metric": {
+          "value": 420000,
+          "fact": "A real person has only around 100,000."
+        }
+      }
+    },
+    {
+      "id": "babyyoda",
+      "truths": {
+        "metric": {
+          "value": 5000000,
+          "fact": "It takes two people to work him: one just for his eyes and mouth."
+        }
+      }
+    },
+    {
+      "id": "minecraftmovie",
+      "truths": {
+        "metric": {
+          "value": 960387780,
+          "fact": "It cost $150 million to make."
+        }
+      }
+    },
+    {
+      "id": "mosttshirts",
+      "truths": {
+        "metric": {
+          "value": 260,
+          "fact": "A dad did it because his son asked if he could break a record."
+        }
+      }
+    },
+    {
+      "id": "rubberbandball",
+      "truths": {
+        "metric": {
+          "value": 6045,
+          "fact": "A South African fried chicken chain made it from more than 7.6 million rubber bands."
+        },
+        "us": {
+          "value": 13327,
+          "fact": "A South African fried chicken chain made it from more than 7.6 million rubber bands."
+        }
+      }
+    },
+    {
+      "id": "pillowfight",
+      "truths": {
+        "metric": {
+          "value": 7681,
+          "fact": "It happened in a football stadium in Minneapolis."
+        }
+      }
+    },
+    {
+      "id": "dominorecord",
+      "truths": {
+        "metric": {
+          "value": 4491863,
+          "fact": "It took 89 people to set them all up."
+        }
+      }
+    },
+    {
+      "id": "gangnamlimit",
+      "truths": {
+        "metric": {
+          "value": 2147483647,
+          "fact": "YouTube had to upgrade it. The new limit is over 9 quintillion."
+        }
+      }
+    },
+    {
+      "id": "instagramegg",
+      "truths": {
+        "metric": {
+          "value": 18400000,
+          "fact": "It beat a photo of Kylie Jenner's baby."
+        }
+      }
+    },
+    {
+      "id": "firstemoji",
+      "truths": {
+        "metric": {
+          "value": 176,
+          "fact": "You can see it at the Museum of Modern Art in New York."
+        }
+      }
+    },
+    {
+      "id": "youtubesold",
+      "truths": {
+        "metric": {
+          "value": 1650000000,
+          "fact": "YouTube was less than two years old."
+        }
+      }
+    },
+    {
+      "id": "shortestsong",
+      "truths": {
+        "metric": {
+          "value": 1.316,
+          "fact": "All the words are: \"You suffer, but why?\""
+        }
+      }
+    },
+    {
+      "id": "longestconcert",
+      "truths": {
+        "metric": {
+          "value": 639,
+          "fact": "It started in 2001. People travel there just to hear it change notes."
+        }
+      }
+    },
+    {
+      "id": "rapgod",
+      "truths": {
+        "metric": {
+          "value": 1560,
+          "fact": "That is more than four words every second for six minutes."
+        }
+      }
+    },
+    {
+      "id": "brunobrainrot",
+      "truths": {
+        "metric": {
+          "value": 12862161,
+          "fact": "It set the record for the biggest video game concert by one artist."
+        }
+      }
+    },
+    {
+      "id": "legocrush",
+      "truths": {
+        "metric": {
+          "value": 375000,
+          "fact": "The tower would be over two miles tall."
+        }
+      }
+    },
+    {
+      "id": "earthsinsun",
+      "truths": {
+        "metric": {
+          "value": 1300000,
+          "fact": "But the Sun only weighs as much as about 330,000 Earths."
+        }
+      }
+    },
+    {
+      "id": "balloonhouse",
+      "truths": {
+        "metric": {
+          "value": 300,
+          "fact": "It floated to 10,000 feet with two people inside."
+        }
+      }
+    },
+    {
+      "id": "dominotower",
+      "truths": {
+        "metric": {
+          "value": 29,
+          "fact": "A physicist worked it out after toppling 13 of them for real."
+        }
+      }
+    },
+    {
+      "id": "lostbathtoys",
+      "truths": {
+        "metric": {
+          "value": 28800,
+          "fact": "Scientists used them to track ocean currents as they washed up around the world."
+        }
+      }
+    },
+    {
+      "id": "molassesflood",
+      "truths": {
+        "metric": {
+          "value": 8700000,
+          "fact": "It came from a single tank about 50 feet tall."
+        },
+        "us": {
+          "value": 2300000,
+          "fact": "It came from a single tank about 50 feet tall."
+        }
+      }
+    },
+    {
+      "id": "balloonfest",
+      "truths": {
+        "metric": {
+          "value": 1400000,
+          "fact": "The plan was for two million, but they stopped early."
+        }
+      }
+    },
+    {
+      "id": "pisatower",
+      "truths": {
+        "metric": {
+          "value": 199,
+          "fact": "It started leaning before they were done."
+        }
+      }
+    },
+    {
+      "id": "bananaart",
+      "truths": {
+        "metric": {
+          "value": 6200000,
+          "fact": "Then he ate it."
+        }
+      }
+    },
+    {
+      "id": "bitcoinpizza",
+      "truths": {
+        "metric": {
+          "value": 10000,
+          "fact": "They were worth about $41 back then."
+        }
+      }
+    },
+    {
+      "id": "pikachucard",
+      "truths": {
+        "metric": {
+          "value": 16492000,
+          "fact": "It was the most ever paid for a trading card at auction."
+        }
+      }
+    },
+    {
+      "id": "falcondive",
+      "truths": {
+        "metric": {
+          "value": 389,
+          "fact": "That is about four times as fast as a car on the highway."
+        },
+        "us": {
+          "value": 242,
+          "fact": "That is about four times as fast as a car on the highway."
+        }
+      }
+    },
+    {
+      "id": "penguindive",
+      "truths": {
+        "metric": {
+          "value": 564,
+          "fact": "It stayed under for almost 22 minutes."
+        },
+        "us": {
+          "value": 1850,
+          "fact": "It stayed under for almost 22 minutes."
+        }
+      }
+    },
+    {
+      "id": "batcave",
+      "truths": {
+        "metric": {
+          "value": 20000000,
+          "fact": "They fly out together every evening to eat insects."
+        }
+      }
+    },
+    {
+      "id": "dognose",
+      "truths": {
+        "metric": {
+          "value": 300000000,
+          "fact": "Yours has only about 6 million."
+        }
+      }
+    },
+    {
+      "id": "mmsdaily",
+      "truths": {
+        "metric": {
+          "value": 400000000,
+          "fact": "About half of them come from one factory in New Jersey."
+        }
+      }
+    },
+    {
+      "id": "instantnoodles",
+      "truths": {
+        "metric": {
+          "value": 123400000000,
+          "fact": "That is about 15 for every person on Earth."
+        }
+      }
+    },
+    {
+      "id": "peeps",
+      "truths": {
+        "metric": {
+          "value": 27,
+          "fact": "Today it takes about six minutes."
+        }
+      }
+    },
+    {
+      "id": "longesthotdog",
+      "truths": {
+        "metric": {
+          "value": 203.8,
+          "fact": "That is about as long as seven basketball courts."
+        },
+        "us": {
+          "value": 668.6,
+          "fact": "That is about as long as seven basketball courts."
+        }
+      }
+    },
+    {
+      "id": "minecraftsales",
+      "truths": {
+        "metric": {
+          "value": 300000000,
+          "fact": "It is the best-selling video game of all time."
+        }
+      }
+    },
+    {
+      "id": "scrabbleword",
+      "truths": {
+        "metric": {
+          "value": 392,
+          "fact": "The word was CAZIQUES, and it covered two triple word squares."
+        }
+      }
+    },
+    {
+      "id": "jengablocks",
+      "truths": {
+        "metric": {
+          "value": 54,
+          "fact": "The name comes from a Swahili word that means \"to build\"."
+        }
+      }
+    },
+    {
+      "id": "pokemoncards",
+      "truths": {
+        "metric": {
+          "value": 85000000000,
+          "fact": "About 10 billion of them were made in the last year alone."
+        }
+      }
+    },
+    {
+      "id": "toystoryhours",
+      "truths": {
+        "metric": {
+          "value": 800000,
+          "fact": "A single frame could take as long as 30 hours."
+        }
+      }
+    },
+    {
+      "id": "wickedtulips",
+      "truths": {
+        "metric": {
+          "value": 9000000,
+          "fact": "They were grown in Norfolk, England, for the fields around Munchkinland."
+        }
+      }
+    },
+    {
+      "id": "wonkasquirrels",
+      "truths": {
+        "metric": {
+          "value": 40,
+          "fact": "They trained for 19 weeks for one scene."
+        }
+      }
+    },
+    {
+      "id": "jurassicminutes",
+      "truths": {
+        "metric": {
+          "value": 15,
+          "fact": "The whole movie is 127 minutes long."
+        }
+      }
+    },
+    {
+      "id": "bubblegum",
+      "truths": {
+        "metric": {
+          "value": 50.8,
+          "fact": "He did it without using his hands."
+        },
+        "us": {
+          "value": 20,
+          "fact": "He did it without using his hands."
+        }
+      }
+    },
+    {
+      "id": "tallestman",
+      "truths": {
+        "metric": {
+          "value": 272,
+          "fact": "That is 8 feet 11 inches. A basketball hoop is only about a foot higher."
+        },
+        "us": {
+          "value": 107.1,
+          "fact": "That is 8 feet 11 inches. A basketball hoop is only about a foot higher."
+        }
+      }
+    },
+    {
+      "id": "rubberducks",
+      "truths": {
+        "metric": {
+          "value": 12209,
+          "fact": "Charlotte Lee of Seattle has been collecting them for 33 years."
+        }
+      }
+    },
+    {
+      "id": "hulahoop",
+      "truths": {
+        "metric": {
+          "value": 100,
+          "fact": "She slept for only about four hours the whole time."
+        }
+      }
+    },
+    {
+      "id": "paperplane",
+      "truths": {
+        "metric": {
+          "value": 98.43,
+          "fact": "It was his ninth throw. The first eight did not make it."
+        },
+        "us": {
+          "value": 322.9,
+          "fact": "It was his ninth throw. The first eight did not make it."
+        }
+      }
+    },
+    {
+      "id": "googlesearches",
+      "truths": {
+        "metric": {
+          "value": 5000000000000,
+          "fact": "That is about 14 billion a day."
+        }
+      }
+    },
+    {
+      "id": "wikipediaarticles",
+      "truths": {
+        "metric": {
+          "value": 7000000,
+          "fact": "Reading one a minute without sleeping, you would need more than 13 years."
+        }
+      }
+    },
+    {
+      "id": "emojitotal",
+      "truths": {
+        "metric": {
+          "value": 3972,
+          "fact": "That counts every skin tone version."
+        }
+      }
+    },
+    {
+      "id": "rplacepixels",
+      "truths": {
+        "metric": {
+          "value": 160000000,
+          "fact": "More than 10 million people joined in, one pixel at a time."
+        }
+      }
+    },
+    {
+      "id": "harrypotterbooks",
+      "truths": {
+        "metric": {
+          "value": 600000000,
+          "fact": "It is the best-selling book series ever."
+        }
+      }
+    },
+    {
+      "id": "biggestorchestra",
+      "truths": {
+        "metric": {
+          "value": 8573,
+          "fact": "About 12,000 people played, but not all of them counted for the record."
+        }
+      }
+    },
+    {
+      "id": "pianostrings",
+      "truths": {
+        "metric": {
+          "value": 230,
+          "fact": "Most notes are played on three strings at once."
+        }
+      }
+    },
+    {
+      "id": "sharedbirthday",
+      "truths": {
+        "metric": {
+          "value": 23,
+          "fact": "With 70 people, it is almost certain."
+        }
+      }
+    },
+    {
+      "id": "earthstomoon",
+      "truths": {
+        "metric": {
+          "value": 30,
+          "fact": "Most pictures show the Moon much too close."
+        }
+      }
+    },
+    {
+      "id": "papermoon",
+      "truths": {
+        "metric": {
+          "value": 42,
+          "fact": "In real life, the record is 12 folds."
+        }
+      }
+    },
+    {
+      "id": "balloonkid",
+      "truths": {
+        "metric": {
+          "value": 3500,
+          "fact": "They worked it out by testing it with real balloons."
+        }
+      }
+    },
+    {
+      "id": "earthsinjupiter",
+      "truths": {
+        "metric": {
+          "value": 1321,
+          "fact": "Its biggest storm alone is wider than Earth."
+        }
+      }
+    },
+    {
+      "id": "shortestwar",
+      "truths": {
+        "metric": {
+          "value": 38,
+          "fact": "It was between Britain and Zanzibar in 1896."
+        }
+      }
+    },
+    {
+      "id": "greatwall",
+      "truths": {
+        "metric": {
+          "value": 21196,
+          "fact": "That is more than halfway around the world."
+        },
+        "us": {
+          "value": 13171,
+          "fact": "That is more than halfway around the world."
+        }
+      }
+    },
+    {
+      "id": "pyramidblocks",
+      "truths": {
+        "metric": {
+          "value": 2300000,
+          "fact": "It was the tallest thing people had built for more than 3,700 years."
+        }
+      }
+    },
+    {
+      "id": "terracottaarmy",
+      "truths": {
+        "metric": {
+          "value": 8000,
+          "fact": "Farmers found them by accident in 1974 while digging a well."
+        }
+      }
+    },
+    {
+      "id": "versaillesrooms",
+      "truths": {
+        "metric": {
+          "value": 2300,
+          "fact": "Imagine playing hide-and-seek there."
+        }
+      }
+    },
+    {
+      "id": "charliebitme",
+      "truths": {
+        "metric": {
+          "value": 760999,
+          "fact": "The buyer got it as an NFT."
+        }
+      }
+    },
+    {
+      "id": "rubyslippers",
+      "truths": {
+        "metric": {
+          "value": 32500000,
+          "fact": "This pair was once stolen from a museum and missing for 13 years."
+        }
+      }
+    },
+    {
+      "id": "pennycost",
+      "truths": {
+        "metric": {
+          "value": 3.69,
+          "fact": "The US stopped making them for everyday use in 2025."
+        }
+      }
+    },
+    {
+      "id": "spacetoilet",
+      "truths": {
+        "metric": {
+          "value": 23000000,
+          "fact": "It took six years to develop."
+        }
+      }
+    },
+    {
+      "id": "toothfairy",
+      "truths": {
+        "metric": {
+          "value": 5.84,
+          "fact": "In 1998 it was only $1.30."
+        }
+      }
+    },
+    {
+      "id": "flappybird",
+      "truths": {
+        "metric": {
+          "value": 50000,
+          "fact": "Its creator took it down anyway."
+        }
+      }
+    },
+    {
+      "id": "longestspaceflight",
+      "truths": {
+        "metric": {
+          "value": 437,
+          "fact": "Valeri Polyakov spent more than 14 months on the Mir space station."
+        }
+      }
+    },
+    {
+      "id": "spacesunrises",
+      "truths": {
+        "metric": {
+          "value": 16,
+          "fact": "They circle the whole Earth about every 90 minutes."
+        }
+      }
+    },
+    {
+      "id": "moonrocks",
+      "truths": {
+        "metric": {
+          "value": 382,
+          "fact": "Twelve astronauts collected them on six trips."
+        },
+        "us": {
+          "value": 842,
+          "fact": "Twelve astronauts collected them on six trips."
+        }
+      }
+    },
+    {
+      "id": "ohtanicontract",
+      "truths": {
+        "metric": {
+          "value": 700000000,
+          "fact": "It was the biggest contract in sports history at the time."
+        }
+      }
+    },
+    {
+      "id": "longesttennis",
+      "truths": {
+        "metric": {
+          "value": 665,
+          "fact": "It took three days, and the last set ended 70 to 68."
+        }
+      }
+    },
+    {
+      "id": "baseballstitches",
+      "truths": {
+        "metric": {
+          "value": 108,
+          "fact": "Every one is sewn by hand."
         }
       }
     }

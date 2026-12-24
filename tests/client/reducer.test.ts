@@ -174,18 +174,19 @@ describe('switching units', () => {
     if (!q) throw new Error('need a question with a US version');
     const onQuestion = { ...s, receipts: s.puzzle?.questions[0]?.id === q.id ? [] : s.receipts };
     const first = s.puzzle?.questions.findIndex((x) => x.id === q.id) ?? 0;
+    const guess = midGuess(q);
     const sized = {
       ...onQuestion,
       receipts: Array.from({ length: first }, () => ({}) as GuessReceipt),
-      estimate: { value: 100, system: 'metric' as const },
+      estimate: { value: guess, system: 'metric' as const },
       system: 'metric' as const,
     };
     const toUs = gameReducer(sized, { type: 'setSystem', system: 'us' });
     const factor = q.presentations.us?.fromMetric ?? 1;
     expect(toUs.estimate?.system).toBe('us');
-    expect(toUs.estimate?.value).toBeCloseTo(100 * factor, 0);
+    expect((toUs.estimate?.value ?? 0) / (guess * factor)).toBeCloseTo(1, 6);
     const back = gameReducer(toUs, { type: 'setSystem', system: 'metric' });
-    expect(back.estimate?.value).toBeCloseTo(100, 6);
+    expect((back.estimate?.value ?? 0) / guess).toBeCloseTo(1, 6);
   });
 
   it('a question with no US version stays in metric and the choice is remembered', async () => {
@@ -206,7 +207,10 @@ describe('locking in', () => {
     const s = await readyState();
     const q = s.puzzle?.questions[0];
     if (!q || !s.puzzle) throw new Error('no question');
-    const receipt = await api.submitGuess(s.puzzle.ref, { questionId: q.id, guess: { value: 100, system: 'metric' } });
+    const receipt = await api.submitGuess(s.puzzle.ref, {
+      questionId: q.id,
+      guess: { value: midGuess(q), system: 'metric' },
+    });
     const revealed = gameReducer(s, { type: 'received', receipt });
     expect(revealed.phase).toBe('reveal');
     const nextQ = gameReducer(revealed, { type: 'next' });

@@ -13,96 +13,86 @@
     "number": null,
     "questions": [
       {
-        "id": "kili",
-        "short": "Kilimanjaro",
+        "id": "everest",
+        "short": "Mount Everest",
         "presentations": {
           "metric": {
-            "prompt": "How high is Mount Kilimanjaro, in metres?",
+            "prompt": "How high is Mount Everest above sea level, in metres?",
             "unit": "m",
             "ruler": {
               "scale": "log",
-              "min": 8.804688586697647,
-              "max": 88046.88586697652
+              "min": 364.94969077061353,
+              "max": 3649496.9077061354
             }
           },
           "us": {
-            "prompt": "How high is Mount Kilimanjaro, in feet?",
+            "prompt": "How high is Mount Everest above sea level, in feet?",
             "unit": "ft",
             "ruler": {
               "scale": "log",
-              "min": 115.96181388260257,
-              "max": 115961.81388260245
+              "min": 2302.9685120610393,
+              "max": 23029685.120610416
             },
             "fromMetric": 3.28084
           }
         }
       },
       {
-        "id": "universe",
-        "short": "Age of universe",
+        "id": "oly2024",
+        "short": "2024 Summer Olympics",
         "presentations": {
           "metric": {
-            "prompt": "How old is the universe, in years?",
-            "unit": "years",
-            "ruler": {
-              "scale": "log",
-              "min": 74637.485531204,
-              "max": 74637485531.20384
-            }
-          }
-        }
-      },
-      {
-        "id": "bbcapyankeestadium",
-        "short": "Bbcap Yankee Stadium",
-        "presentations": {
-          "metric": {
-            "prompt": "What is the seating capacity of Yankee Stadium, home of the New York Yankees, in New York City?",
+            "prompt": "How many athletes took part in the 2024 Summer Olympics?",
             "unit": "count",
             "ruler": {
               "scale": "log",
-              "min": 9914.138918146158,
-              "max": 991413.8918146148
+              "min": 227.32855951290924,
+              "max": 22732.855951290923
             }
           }
         }
       },
       {
-        "id": "marathon",
-        "short": "Marathon length",
+        "id": "earthage",
+        "short": "Age of Earth",
         "presentations": {
           "metric": {
-            "prompt": "How long is a marathon, in metres?",
-            "unit": "m",
+            "prompt": "How old is the Earth, in years?",
+            "unit": "years",
             "ruler": {
               "scale": "log",
-              "min": 562.4397415465496,
-              "max": 5624397.415465496
+              "min": 410576416.607911,
+              "max": 410576416607911
             }
-          },
-          "us": {
-            "prompt": "How long is a marathon, in miles?",
-            "unit": "mi",
-            "ruler": {
-              "scale": "log",
-              "min": 14.74626383901635,
-              "max": 14746.263839016367
-            },
-            "fromMetric": 0.000621371
           }
         }
       },
       {
-        "id": "bones",
-        "short": "Human bones",
+        "id": "piano",
+        "short": "Piano keys",
         "presentations": {
           "metric": {
-            "prompt": "How many bones does an adult human have?",
-            "unit": "bones",
+            "prompt": "How many keys does a standard piano have?",
+            "unit": "keys",
             "ruler": {
               "scale": "log",
-              "min": 70.56396891854436,
-              "max": 70563.96891854428
+              "min": 1.7489645226394113,
+              "max": 1748.964522639411
+            }
+          }
+        }
+      },
+      {
+        "id": "grammybeyonce",
+        "short": "Beyoncé",
+        "presentations": {
+          "metric": {
+            "prompt": "How many Grammy Awards has Beyoncé won?",
+            "unit": "count",
+            "ruler": {
+              "scale": "log",
+              "min": 1.8287275178351685,
+              "max": 182.87275178351683
             }
           }
         }

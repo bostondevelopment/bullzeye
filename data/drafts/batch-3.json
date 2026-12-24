@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "falcondive",
+      "short": "Fastest animal alive",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 389
+      },
+      "us": {
+        "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in miles per hour?",
+        "unit": "mph",
+        "value": 242,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is about four times as fast as a car on the highway.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Peregrine_falcon",
+        "https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving"
+      ]
+    },
+    {
+      "id": "penguindive",
+      "short": "Deepest penguin dive",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How deep was the deepest dive recorded for an emperor penguin in 1994, in metres?",
+        "unit": "m",
+        "value": 564
+      },
+      "us": {
+        "prompt": "How deep was the deepest dive recorded for an emperor penguin in 1994, in feet?",
+        "unit": "ft",
+        "value": 1850,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It stayed under for almost 22 minutes.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Emperor_penguin",
+        "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/"
+      ]
+    },
+    {
+      "id": "batcave",
+      "short": "The biggest bat cave",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many bats spend the summer in Bracken Cave, Texas, the biggest bat colony in the world?",
+        "unit": "bats",
+        "value": 20000000
+      },
+      "fact": "They fly out together every evening to eat insects.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bracken_Cave",
+        "https://audubon.org/magazine/worlds-largest-bat-colony-benefits-birds-and-farms"
+      ],
+      "note": "Texas Parks and Wildlife says \"more than 15 million\"."
+    },
+    {
+      "id": "dognose",
+      "short": "A dog's nose",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "Up to how many smell receptors are in a dog's nose?",
+        "unit": "smell receptors",
+        "value": 300000000
+      },
+      "fact": "Yours has only about 6 million.",
+      "sources": ["https://www.pbs.org/wgbh/nova/article/dogs-sense-of-smell/"]
+    },
+    {
+      "id": "mmsdaily",
+      "short": "M&M's made in a day",
+      "category": "food",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many M&M's are made in the US every day?",
+        "unit": "candies",
+        "value": 400000000
+      },
+      "fact": "About half of them come from one factory in New Jersey.",
+      "sources": ["https://www.mashed.com/313583/the-ridiculous-number-of-mms-made-each-day"],
+      "note": "Press estimate. Mars does not publish an exact number."
+    },
+    {
+      "id": "instantnoodles",
+      "short": "Instant noodles",
+      "category": "food",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How many servings of instant noodles did the world eat in 2025?",
+        "unit": "servings",
+        "value": 123400000000
+      },
+      "fact": "That is about 15 for every person on Earth.",
+      "sources": ["https://instantnoodles.org/en/noodles/demand/table/"]
+    },
+    {
+      "id": "peeps",
+      "short": "Making a Peep",
+      "category": "food",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Back in 1953, how many hours did it take to make a marshmallow Peep by hand?",
+        "unit": "hours",
+        "value": 27
+      },
+      "fact": "Today it takes about six minutes.",
+      "sources": [
+        "https://www.nbcnewyork.com/holidays/the-great-easter-basket-question-to-peep-or-not-peep/6226544/",
+        "https://www.spokesman.com/stories/2005/mar/27/the-story-behind-peeps-hit-world-in-1953"
+      ]
+    },
+    {
+      "id": "longesthotdog",
+      "short": "Longest hot dog ever",
+      "category": "food",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How long was the world's longest hot dog, in metres?",
+        "unit": "m",
+        "value": 203.8
+      },
+      "us": {
+        "prompt": "How long was the world's longest hot dog, in feet?",
+        "unit": "ft",
+        "value": 668.6,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "That is about as long as seven basketball courts.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/longest-hot-dog"]
+    },
+    {
+      "id": "minecraftsales",
+      "short": "Minecraft copies sold",
+      "category": "games.video",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many copies of Minecraft had been sold by October 2023?",
+        "unit": "copies",
+        "value": 300000000
+      },
+      "fact": "It is the best-selling video game of all time.",
+      "sources": [
+        "https://www.theverge.com/2023/10/15/23916349/minecraft-mojang-sold-300-million-copies-live-2023",
+        "https://en.wikipedia.org/wiki/Minecraft"
+      ]
+    },
+    {
+      "id": "scrabbleword",
+      "short": "Best Scrabble word",
+      "category": "games.toys",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most points anyone has scored with one word in a Scrabble tournament?",
+        "unit": "points",
+        "value": 392
+      },
+      "fact": "The word was CAZIQUES, and it covered two triple word squares.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/84523-highest-scoring-single-play-in-scrabble",
+        "https://en.wikipedia.org/wiki/Scrabble"
+      ]
+    },
+    {
+      "id": "jengablocks",
+      "short": "Jenga blocks",
+      "category": "games.toys",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many wooden blocks are in a Jenga tower?",
+        "unit": "blocks",
+        "value": 54
+      },
+      "fact": "The name comes from a Swahili word that means \"to build\".",
+      "sources": ["https://www.museumofplay.org/toys/jenga/", "https://en.wikipedia.org/wiki/Jenga"]
+    },
+    {
+      "id": "pokemoncards",
+      "short": "Pokémon cards ever made",
+      "category": "games.toys",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Pokémon cards had been made in total by March 2026?",
+        "unit": "cards",
+        "value": 85000000000
+      },
+      "fact": "About 10 billion of them were made in the last year alone.",
+      "sources": [
+        "https://www.pokeguardian.com/3191786_pokemon-cards-continue-strong-sales-as-total-production-hits-85-billion",
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game"
+      ]
+    },
+    {
+      "id": "toystoryhours",
+      "short": "Making Toy Story",
+      "category": "screen.film",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many hours of computer time did it take to make the first Toy Story?",
+        "unit": "hours",
+        "value": 800000
+      },
+      "fact": "A single frame could take as long as 30 hours.",
+      "sources": ["https://www.wired.com/1995/12/toy-story/", "https://en.wikipedia.org/wiki/Toy_Story"]
+    },
+    {
+      "id": "wickedtulips",
+      "short": "Tulips in Wicked",
+      "category": "screen.film",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many real tulips were planted for the movie Wicked?",
+        "unit": "tulips",
+        "value": 9000000
+      },
+      "fact": "They were grown in Norfolk, England, for the fields around Munchkinland.",
+      "sources": [
+        "https://www.goodmorningamerica.com/culture/story/wicked-director-discusses-9-million-tulips-planted-create-114648638",
+        "https://en.wikipedia.org/wiki/Wicked_(2024_film)"
+      ]
+    },
+    {
+      "id": "wonkasquirrels",
+      "short": "Wonka's squirrels",
+      "category": "screen.film",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many real squirrels were trained to crack nuts for the 2005 movie Charlie and the Chocolate Factory?",
+        "unit": "squirrels",
+        "value": 40
+      },
+      "fact": "They trained for 19 weeks for one scene.",
+      "sources": [
+        "https://whatculture.com/film/10-even-more-movie-scenes-shot-for-real-2?page=3",
+        "https://fandomwire.com/this-475m-johnny-depp-movie-charlie-and-the-chocolate-factory-actually-trained-40-squirrels-to-attack-8-year-old-child-star-in-one-scene/"
+      ]
+    },
+    {
+      "id": "jurassicminutes",
+      "short": "Dinosaurs in Jurassic Park",
+      "category": "screen.film",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many minutes are dinosaurs actually on screen in the first Jurassic Park movie?",
+        "unit": "minutes",
+        "value": 15
+      },
+      "fact": "The whole movie is 127 minutes long.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+        "https://nofilmschool.com/jurassic-park-dinosaur-screen-time"
+      ]
+    },
+    {
+      "id": "bubblegum",
+      "short": "Biggest bubblegum bubble",
+      "category": "records",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How wide was the biggest bubblegum bubble ever blown, in centimetres?",
+        "unit": "cm",
+        "value": 50.8
+      },
+      "us": {
+        "prompt": "How wide was the biggest bubblegum bubble ever blown, in inches?",
+        "unit": "inches",
+        "value": 20,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "He did it without using his hands.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-bubblegum-bubble-blown"]
+    },
+    {
+      "id": "tallestman",
+      "short": "Tallest person ever",
+      "category": "records",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall was Robert Wadlow, the tallest person ever measured, in centimetres?",
+        "unit": "cm",
+        "value": 272
+      },
+      "us": {
+        "prompt": "How tall was Robert Wadlow, the tallest person ever measured, in inches?",
+        "unit": "inches",
+        "value": 107.1,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "That is 8 feet 11 inches. A basketball hoop is only about a foot higher.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/tallest-man-ever",
+        "https://en.wikipedia.org/wiki/Robert_Wadlow"
+      ]
+    },
+    {
+      "id": "rubberducks",
+      "short": "Most rubber ducks",
+      "category": "records",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many different rubber ducks are in the world's biggest collection, as of 2026?",
+        "unit": "rubber ducks",
+        "value": 12209
+      },
+      "fact": "Charlotte Lee of Seattle has been collecting them for 33 years.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-collection-of-rubber-ducks"],
+      "note": "Keeps growing."
+    },
+    {
+      "id": "hulahoop",
+      "short": "Longest hula hoop session",
+      "category": "records",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most hours anyone has hula hooped in one go?",
+        "unit": "hours",
+        "value": 100
+      },
+      "fact": "She slept for only about four hours the whole time.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/longest-marathon-hula-hooping",
+        "https://news.wttw.com/2020/04/06/it-s-official-chicagoan-jenny-doan-sets-new-world-record-hula-hooping"
+      ]
+    },
+    {
+      "id": "paperplane",
+      "short": "Longest paper plane flight",
+      "category": "records",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the farthest a paper airplane has ever flown, as of 2026, in metres?",
+        "unit": "m",
+        "value": 98.43
+      },
+      "us": {
+        "prompt": "What is the farthest a paper airplane has ever flown, as of 2026, in feet?",
+        "unit": "ft",
+        "value": 322.9,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It was his ninth throw. The first eight did not make it.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/farthest-flight-by-a-paper-aircraft"]
+    },
+    {
+      "id": "googlesearches",
+      "short": "Google searches",
+      "category": "internet.web",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many searches did Google say it handles in a year, as of 2025?",
+        "unit": "searches",
+        "value": 5000000000000
+      },
+      "fact": "That is about 14 billion a day.",
+      "sources": [
+        "https://searchengineland.com/google-5-trillion-searches-per-year-452928",
+        "https://www.seroundtable.com/google-5-trillion-searches-per-year-38995.html"
+      ]
+    },
+    {
+      "id": "wikipediaarticles",
+      "short": "Wikipedia articles",
+      "category": "internet.web",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many articles did the English Wikipedia reach in May 2025?",
+        "unit": "articles",
+        "value": 7000000
+      },
+      "fact": "Reading one a minute without sleeping, you would need more than 13 years.",
+      "sources": ["https://en.wikipedia.org/wiki/English_Wikipedia"]
+    },
+    {
+      "id": "emojitotal",
+      "short": "All the emoji",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many emoji are there in total, as of 2026?",
+        "unit": "emoji",
+        "value": 3972
+      },
+      "fact": "That counts every skin tone version.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_emojis", "https://emojipedia.org/stats"],
+      "note": "Grows with each Unicode release. Emojipedia listed 3,953 for the 2025 release."
+    },
+    {
+      "id": "rplacepixels",
+      "short": "Pixels on r/place",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many pixels did people place on Reddit's giant shared canvas, r/place, in 2022?",
+        "unit": "pixels",
+        "value": 160000000
+      },
+      "fact": "More than 10 million people joined in, one pixel at a time.",
+      "sources": [
+        "https://www.mediaweek.com.au/10-4-million-people-get-involved-as-r-place-returns-to-reddit",
+        "https://en.wikipedia.org/wiki/R/place"
+      ]
+    },
+    {
+      "id": "harrypotterbooks",
+      "short": "Harry Potter books sold",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Harry Potter books had been sold by 2023?",
+        "unit": "books",
+        "value": 600000000
+      },
+      "fact": "It is the best-selling book series ever.",
+      "sources": ["https://en.wikipedia.org/wiki/Harry_Potter"]
+    },
+    {
+      "id": "biggestorchestra",
+      "short": "Biggest orchestra ever",
+      "category": "arts.music",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many musicians were in the biggest orchestra ever, in Venezuela in 2021?",
+        "unit": "musicians",
+        "value": 8573
+      },
+      "fact": "About 12,000 people played, but not all of them counted for the record.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/largest-orchestra",
+        "https://www.euronews.com/culture/2021/11/23/venezuela-wins-guinness-record-for-world-s-largest-orchestra-with-12-000-musicians"
+      ]
+    },
+    {
+      "id": "pianostrings",
+      "short": "Strings in a piano",
+      "category": "arts.music",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "About how many strings are inside a piano?",
+        "unit": "strings",
+        "value": 230
+      },
+      "fact": "Most notes are played on three strings at once.",
+      "sources": [
+        "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism004.html",
+        "https://www.merriammusic.com/pianos/how-many-piano-keys-strings/"
+      ]
+    },
+    {
+      "id": "sharedbirthday",
+      "short": "Birthday twins",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many people need to be in a room before two of them probably share a birthday?",
+        "unit": "people",
+        "value": 23
+      },
+      "fact": "With 70 people, it is almost certain.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Birthday_problem",
+        "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+      ]
+    },
+    {
+      "id": "earthstomoon",
+      "short": "Earths to the Moon",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Earths could you line up in the space between Earth and the Moon?",
+        "unit": "Earths",
+        "value": 30
+      },
+      "fact": "Most pictures show the Moon much too close.",
+      "sources": ["https://science.nasa.gov/moon/facts/"]
+    },
+    {
+      "id": "papermoon",
+      "short": "Folding paper to the Moon",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 2,
+      "metric": {
+        "prompt": "If you could keep folding a piece of paper in half, how many folds until it reached the Moon?",
+        "unit": "folds",
+        "value": 42
+      },
+      "fact": "In real life, the record is 12 folds.",
+      "sources": [
+        "https://www.scientificamerican.com/article/how-many-paper-folds-would-get-you-to-the-moon/",
+        "https://bigthink.com/starts-with-a-bang/paper-folding-to-the-moon/"
+      ]
+    },
+    {
+      "id": "balloonkid",
+      "short": "Balloons to lift a kid",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many party balloons would it take to lift a typical 4-year-old, according to MythBusters?",
+        "unit": "balloons",
+        "value": 3500
+      },
+      "fact": "They worked it out by testing it with real balloons.",
+      "sources": ["https://www.nbcnews.com/science/cosmic-log/balloon-science-lesson-flna6c10404217"]
+    },
+    {
+      "id": "earthsinjupiter",
+      "short": "Earths inside Jupiter",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Earths would it take to fill up Jupiter?",
+        "unit": "Earths",
+        "value": 1321
+      },
+      "fact": "Its biggest storm alone is wider than Earth.",
+      "sources": ["https://en.wikipedia.org/wiki/Jupiter"]
+    },
+    {
+      "id": "shortestwar",
+      "short": "Shortest war ever",
+      "category": "world.history",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many minutes did the shortest war in history last?",
+        "unit": "minutes",
+        "value": 38
+      },
+      "fact": "It was between Britain and Zanzibar in 1896.",
+      "sources": ["https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"],
+      "note": "Some historians say up to 45 minutes."
+    },
+    {
+      "id": "greatwall",
+      "short": "The Great Wall of China",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How long is the Great Wall of China, counting every section ever built, in kilometres?",
+        "unit": "km",
+        "value": 21196
+      },
+      "us": {
+        "prompt": "How long is the Great Wall of China, counting every section ever built, in miles?",
+        "unit": "mi",
+        "value": 13171,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is more than halfway around the world.",
+      "sources": ["https://en.wikipedia.org/wiki/Great_Wall_of_China"]
+    },
+    {
+      "id": "pyramidblocks",
+      "short": "Blocks in the Great Pyramid",
+      "category": "world.history",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many stone blocks are in the Great Pyramid of Giza?",
+        "unit": "blocks",
+        "value": 2300000
+      },
+      "fact": "It was the tallest thing people had built for more than 3,700 years.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/giza-pyramids",
+        "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      ]
+    },
+    {
+      "id": "terracottaarmy",
+      "short": "The Terracotta Army",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many life-size clay soldiers were buried to guard China's first emperor?",
+        "unit": "soldiers",
+        "value": 8000
+      },
+      "fact": "Farmers found them by accident in 1974 while digging a well.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/emperor-qin",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ]
+    },
+    {
+      "id": "versaillesrooms",
+      "short": "Rooms in a palace",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many rooms are in the Palace of Versailles in France?",
+        "unit": "rooms",
+        "value": 2300
+      },
+      "fact": "Imagine playing hide-and-seek there.",
+      "sources": [
+        "https://en.chateauversailles.fr/discover/estate/palace",
+        "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+      ]
+    },
+    {
+      "id": "charliebitme",
+      "short": "Charlie Bit My Finger",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did the \"Charlie Bit My Finger\" video sell for in 2021?",
+        "unit": "dollars",
+        "value": 760999
+      },
+      "fact": "The buyer got it as an NFT.",
+      "sources": ["https://www.bbc.com/news/newsbeat-57227290", "https://en.wikipedia.org/wiki/Charlie_Bit_My_Finger"]
+    },
+    {
+      "id": "rubyslippers",
+      "short": "Dorothy's ruby slippers",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did a pair of Dorothy's ruby slippers from The Wizard of Oz sell for in 2024?",
+        "unit": "dollars",
+        "value": 32500000
+      },
+      "fact": "This pair was once stolen from a museum and missing for 13 years.",
+      "sources": ["https://en.wikipedia.org/wiki/Ruby_slippers"]
+    },
+    {
+      "id": "pennycost",
+      "short": "Making a penny",
+      "category": "money",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many cents did it cost the US to make one penny in 2024?",
+        "unit": "cents",
+        "value": 3.69
+      },
+      "fact": "The US stopped making them for everyday use in 2025.",
+      "sources": [
+        "https://www.coinnews.net/2025/02/10/penny-costs-3-69-cents-to-make-in-2024/",
+        "https://en.wikipedia.org/wiki/Penny_(United_States_coin)"
+      ]
+    },
+    {
+      "id": "spacetoilet",
+      "short": "The space toilet",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did NASA spend on the new space toilet it launched in 2020?",
+        "unit": "dollars",
+        "value": 23000000
+      },
+      "fact": "It took six years to develop.",
+      "sources": [
+        "https://www.space.com/nasa-space-toilet-ready-for-launch",
+        "https://www.smithsonianmag.com/science-nature/nasa-just-sent-new-23-million-space-toilet-international-space-station-180976037/"
+      ]
+    },
+    {
+      "id": "toothfairy",
+      "short": "Tooth Fairy prices",
+      "category": "money",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "How many US dollars did the Tooth Fairy leave for a tooth, on average, in 2026?",
+        "unit": "dollars",
+        "value": 5.84
+      },
+      "fact": "In 1998 it was only $1.30.",
+      "sources": [
+        "https://www.deltadental.com/about-us/press-center/2026-press-releases/the-tooth-fairy-gives-kids-a-raise/",
+        "https://www.axios.com/2026/02/25/tooth-fairy-going-rate-2026"
+      ]
+    },
+    {
+      "id": "flappybird",
+      "short": "Flappy Bird money",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars a day was Flappy Bird making at its peak in 2014?",
+        "unit": "dollars",
+        "value": 50000
+      },
+      "fact": "Its creator took it down anyway.",
+      "sources": [
+        "https://www.theverge.com/2014/2/5/5383708/flappy-bird-revenue-50-k-per-day-dong-nguyen-interview",
+        "https://en.wikipedia.org/wiki/Flappy_Bird"
+      ]
+    },
+    {
+      "id": "longestspaceflight",
+      "short": "Longest trip in space",
+      "category": "science.space-earth",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most days in a row anyone has spent in space?",
+        "unit": "days",
+        "value": 437
+      },
+      "fact": "Valeri Polyakov spent more than 14 months on the Mir space station.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Valeri_Polyakov",
+        "https://www.astronomy.com/space-exploration/valeri-polyakov-record-breaking-cosmonaut-dies-at-age-80/"
+      ]
+    },
+    {
+      "id": "spacesunrises",
+      "short": "Sunrises in space",
+      "category": "science.space-earth",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many sunrises do astronauts on the International Space Station see every day?",
+        "unit": "sunrises",
+        "value": 16
+      },
+      "fact": "They circle the whole Earth about every 90 minutes.",
+      "sources": ["https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"]
+    },
+    {
+      "id": "moonrocks",
+      "short": "Moon rocks",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many kilograms of moon rocks and dust did the Apollo astronauts bring home?",
+        "unit": "kg",
+        "value": 382
+      },
+      "us": {
+        "prompt": "How many pounds of moon rocks and dust did the Apollo astronauts bring home?",
+        "unit": "lb",
+        "value": 842,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "Twelve astronauts collected them on six trips.",
+      "sources": ["https://curator.jsc.nasa.gov/lunar/", "https://en.wikipedia.org/wiki/Apollo_program"]
+    },
+    {
+      "id": "ohtanicontract",
+      "short": "Ohtani's contract",
+      "category": "sport.baseball",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars is the contract Shohei Ohtani signed with the Dodgers in 2023 worth?",
+        "unit": "dollars",
+        "value": 700000000
+      },
+      "fact": "It was the biggest contract in sports history at the time.",
+      "sources": ["https://en.wikipedia.org/wiki/Shohei_Ohtani"]
+    },
+    {
+      "id": "longesttennis",
+      "short": "Longest tennis match",
+      "category": "sport.tennis",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many minutes did the longest tennis match ever last?",
+        "unit": "minutes",
+        "value": 665
+      },
+      "fact": "It took three days, and the last set ended 70 to 68.",
+      "sources": ["https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships"]
+    },
+    {
+      "id": "baseballstitches",
+      "short": "Stitches on a baseball",
+      "category": "sport.baseball",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many stitches are on a Major League baseball?",
+        "unit": "stitches",
+        "value": 108
+      },
+      "fact": "Every one is sewn by hand.",
+      "sources": ["https://en.wikipedia.org/wiki/Baseball_(ball)"]
+    }
+  ]
+}

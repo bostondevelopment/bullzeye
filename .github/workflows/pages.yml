@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Warn when fresh daily questions are running out
+        run: npm run calendar
 
   e2e:
     name: Browser end-to-end tests

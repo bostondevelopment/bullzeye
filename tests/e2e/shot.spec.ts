@@ -1,9 +1,10 @@
 import { expect, type Page, test } from '@playwright/test';
 import answers from '../../data/answers.json' with { type: 'json' };
+import calendar from '../../data/calendar.json' with { type: 'json' };
 import questions from '../../data/questions.json' with { type: 'json' };
 import scoring from '../../data/scoring.json' with { type: 'json' };
+import { dailyIds } from '../../src/domain/calendar';
 import { dayKey, shiftKey } from '../../src/domain/dates';
-import { pickIds } from '../../src/domain/pick';
 import { placeRuler, type Ruler } from '../../src/domain/ruler';
 import {
   choose,
@@ -18,56 +19,49 @@ import {
   unitToggle,
 } from './helpers';
 
-/**
- * Every guess below is worked out from one question's ruler, so these tests need a day whose
- * puzzle opens with that question. Which day that is cannot be pinned: pickIds shuffles the whole
- * bank for each date key, so adding questions deals this one to a different day. The day also has
- * to leave room for a miss, because the truth sits at a seeded point between 5% and 95% of the
- * ruler, and when it sits near one end no guess past that end is both far enough to fall off the
- * target and close enough to be accepted. Searching for a day that fits, rather than pinning one,
- * is what keeps these tests working as the bank grows.
- */
-const QUESTION = 'mtngasherbrumi';
-/** That question in US units, the default display system, on a ruler 4 decades wide. */
-const TRUTH = answers.answers.find((a) => a.id === QUESTION)?.truths.us?.value ?? Number.NaN;
-const SPAN_DECADES = 4;
 const { halfLife, maxAccuracy, maxGuessOutsideRulerDecades, truthMinFraction, truthMaxFraction } = scoring.scoring;
+
+/** Every guess below is worked out from one question's ruler, this many decades wide. */
+const SPAN_DECADES = 4;
 
 /** Accuracy halves every `halfLife` of the ruler's width, and under 10 the arrow is off the target. */
 const OFF_DECADES = SPAN_DECADES * halfLife * Math.log2(maxAccuracy / 10);
 
 /** How far from the truth a guess may sit on one side and still be accepted, in decades. */
-const roomPast = (ruler: Ruler, high: boolean) =>
-  (high ? ruler.maxExp - Math.log10(TRUTH) : Math.log10(TRUTH) - ruler.minExp) + maxGuessOutsideRulerDecades;
+const roomBeyond = (truth: number, ruler: Ruler, high: boolean) =>
+  (high ? ruler.maxExp - Math.log10(truth) : Math.log10(truth) - ruler.minExp) + maxGuessOutsideRulerDecades;
 
-const rulerOn = (key: string) =>
-  placeRuler(TRUTH, SPAN_DECADES, `daily|${key}|${QUESTION}|us`, {
-    minFraction: truthMinFraction,
-    maxFraction: truthMaxFraction,
-  });
-
-/** The first day from the pinned one that serves the question with room to miss off either end. */
-function dayForQuestion(): { day: Date; ruler: Ruler } {
-  const ids = questions.questions.map((q) => q.id);
-  // One day in `ids.length` opens with the question and about half of those place the ruler well,
-  // so the search scales with the bank: fifty times the bank is ample headroom and costs nothing.
-  const horizon = ids.length * 50;
+/**
+ * The first day from the pinned one that opens with a question in US units, the default display system, on a ruler
+ * SPAN_DECADES wide, with room to miss off either end. The truth sits at a seeded point between 5% and 95% of the
+ * ruler, and when it sits near one end no guess past that end is both far enough to fall off the target and close
+ * enough to be accepted. Searching for a day that fits, rather than pinning one, is what keeps these tests working
+ * as the bank and the calendar grow.
+ */
+function dayWithRoomToMiss(): { day: Date; ruler: Ruler; truth: number } {
+  const horizon = questions.questions.length * 50;
   let key = dayKey(0, TODAY);
   for (let i = 0; i < horizon; i++) {
-    if (pickIds(ids, key, scoring.questionsPerPuzzle)[0] === QUESTION) {
-      const ruler = rulerOn(key);
+    const id = dailyIds(calendar, questions.questions, key, scoring.questionsPerPuzzle)[0];
+    const truth = answers.answers.find((a) => a.id === id)?.truths.us?.value;
+    if (truth && questions.questions.find((q) => q.id === id)?.presentations.us?.span === SPAN_DECADES) {
+      const ruler = placeRuler(truth, SPAN_DECADES, `daily|${key}|${id}|us`, {
+        minFraction: truthMinFraction,
+        maxFraction: truthMaxFraction,
+      });
       // A third of a decade of margin, so the misses below sit inside the accepted range, not on its edge.
-      if ([true, false].every((high) => roomPast(ruler, high) > OFF_DECADES + 0.3)) {
+      if ([true, false].every((high) => roomBeyond(truth, ruler, high) > OFF_DECADES + 0.3)) {
         const [y, m, d] = key.split('-').map(Number) as [number, number, number];
-        return { day: new Date(y, m - 1, d, 12), ruler };
+        return { day: new Date(y, m - 1, d, 12), ruler, truth };
       }
     }
     key = shiftKey(key, 1);
   }
-  throw new Error(`No day within ${horizon} of ${dayKey(0, TODAY)} serves ${QUESTION} with room to miss`);
+  throw new Error(`No day within ${horizon} of ${dayKey(0, TODAY)} opens with room to miss`);
 }
 
-const { day: DAY, ruler: RULER } = dayForQuestion();
+const { day: DAY, ruler: RULER, truth: TRUTH } = dayWithRoomToMiss();
+const roomPast = (ruler: Ruler, high: boolean) => roomBeyond(TRUTH, ruler, high);
 
 /** The guess that scores about this accuracy: accuracy halves every `halfLife` of this ruler's width. */
 const guessFor = (accuracy: number, high = true) =>

@@ -114,3 +114,19 @@ describe('labels and ruler', () => {
     expect(edge(0.5)).toBe('');
   });
 });
+
+describe('dollar answers', () => {
+  it('accepts a leading $ on a dollar question only', () => {
+    expect(parseNum('$1.7b', 'dollars')).toBe(1.7e9);
+    expect(parseNum('$44,600,000', 'dollars')).toBe(44_600_000);
+    expect(parseNum('$5', 'm')).toBeNull();
+  });
+});
+
+describe('units of two words', () => {
+  it('accepts the unit typed back, as it does for one word', () => {
+    expect(parseNum('76 hot dogs', 'hot dogs')).toBe(76);
+    expect(parseNum('35k Big Macs', 'Big Macs')).toBe(35_000);
+    expect(parseNum('76 cats', 'hot dogs')).toBeNull();
+  });
+});

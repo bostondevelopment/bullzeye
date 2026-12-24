@@ -1,8 +1,43 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { dayKey, puzzleNo } from '../../src/domain/dates';
+import answers from '../../data/answers.json' with { type: 'json' };
+import calendar from '../../data/calendar.json' with { type: 'json' };
+import questions from '../../data/questions.json' with { type: 'json' };
+import scoring from '../../data/scoring.json' with { type: 'json' };
+import { dailyIds } from '../../src/domain/calendar';
+import { dayKey, puzzleNo, shiftKey } from '../../src/domain/dates';
+import { placeRuler } from '../../src/domain/ruler';
 
 /** Pinned clock: local noon on 20 December 2026, so the daily puzzle and its number are stable. */
 export const TODAY = new Date(2026, 11, 20, 12);
+
+/**
+ * The first day from the pinned one whose opening ruler, in the default units, covers 250 to 500, for tests
+ * that type a plain number and expect it kept as typed. Searched for, not pinned: any change to the bank
+ * deals different questions to every day.
+ */
+function dayForTypedHundreds(): Date {
+  const { truthMinFraction: minFraction, truthMaxFraction: maxFraction } = scoring.scoring;
+  let key = dayKey(0, TODAY);
+  for (let i = 0; i < questions.questions.length * 50; i++) {
+    const id = dailyIds(calendar, questions.questions, key, scoring.questionsPerPuzzle)[0];
+    const q = questions.questions.find((x) => x.id === id);
+    const truths = answers.answers.find((a) => a.id === id)?.truths;
+    const system = q?.presentations.us ? 'us' : 'metric';
+    const span = q?.presentations[system]?.span;
+    const truth = truths?.[system]?.value;
+    if (span && truth) {
+      const ruler = placeRuler(truth, span, `daily|${key}|${id}|${system}`, { minFraction, maxFraction });
+      if (ruler.minExp <= Math.log10(250) && ruler.maxExp >= Math.log10(500)) {
+        const [y, m, d] = key.split('-').map(Number) as [number, number, number];
+        return new Date(y, m - 1, d, 12);
+      }
+    }
+    key = shiftKey(key, 1);
+  }
+  throw new Error('No day opens with a ruler that covers 250 to 500');
+}
+
+export const HUNDREDS_DAY = dayForTypedHundreds();
 
 /**
  * Opens a daily puzzle, the pinned day's by default. Tests written around a particular question

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'preact/hoo
 import type { GuessReceipt, PuzzleDTO, PuzzleMode, QuestionDTO } from '../../contracts/api';
 import type { UnitSystem } from '../../contracts/banks';
 import { ApiError } from '../../contracts/errors';
+import { practiceSeed } from '../../domain/calendar';
 import { COUNTDOWN } from '../../domain/countdown';
 import { dayKey } from '../../domain/dates';
 import { track } from '../analytics';
@@ -70,7 +71,7 @@ export function useGame(api: GameApi): GameController {
       try {
         const rules = latest.current.state.rules ?? (await api.getScoringRules());
         const today = dayKey(0);
-        const puzzle = mode === 'daily' ? await api.getDailyPuzzle(today) : await api.getPracticePuzzle(newSeed());
+        const puzzle = mode === 'daily' ? await api.getDailyPuzzle(today) : await api.getPracticePuzzle(newSeed(today));
         const day = mode === 'daily' ? latest.current.progress.days[today] : undefined;
         let receipts = restoreReceipts(puzzle, day?.receipts ?? []);
         let resumeElapsedMs: number | null = null;
@@ -274,4 +275,4 @@ export function messageOf(err: unknown): string {
   return 'Something went wrong. Check your connection and try again.';
 }
 
-const newSeed = () => `${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`;
+const newSeed = (today: string) => practiceSeed(today, Math.random().toString(36).slice(2, 10).padEnd(8, '0'));

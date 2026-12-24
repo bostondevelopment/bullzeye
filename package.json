@@ -17,6 +17,8 @@
     "format": "biome check --write .",
     "check": "npm run lint && npm run typecheck && npm run test",
     "api:examples": "tsx scripts/generate-api-examples.ts",
+    "calendar": "tsx scripts/calendar.ts",
+    "calendar:extend": "tsx scripts/calendar.ts --extend",
     "questions:check": "tsx scripts/check-question-bank.ts",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",

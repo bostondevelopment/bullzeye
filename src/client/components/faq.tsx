@@ -38,7 +38,7 @@ const ENTRIES: { q: string; a: ComponentChildren }[] = [
   },
   {
     q: 'Daily or practice?',
-    a: 'The daily game has the same five questions for everyone and counts toward your streak. Practice rounds are for fun and do not count.',
+    a: 'The daily game has the same five questions for everyone and counts toward your streak. Practice rounds reuse questions from past days, are just for fun and do not count.',
   },
   {
     q: 'Where is my streak saved?',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PUBLIC_HOST, PUBLIC_URL } from '../../src/contracts/site';
-import { pickIds } from '../../src/domain/pick';
+import { pickIds, pickVaried } from '../../src/domain/pick';
 import { buildShareText as shareText } from '../../src/domain/share';
 import { loadBank } from '../../src/server/bank';
 
@@ -20,6 +20,26 @@ describe('pickIds', () => {
     const sets = new Set<string>();
     for (let d = 1; d <= 20; d++) sets.add(pickIds(ids, `2026-12-${String(d).padStart(2, '0')}`, 5).join());
     expect(sets.size).toBeGreaterThan(15);
+  });
+});
+
+describe('pickVaried', () => {
+  const family = new Map(bank.questions.map((q) => [q.id, q.category?.split('.')[0]]));
+
+  it('never puts two questions of one family in a puzzle', () => {
+    for (let d = 0; d < 500; d++) {
+      const picked = pickVaried(bank.questions, `day${d}`, 5);
+      expect(new Set(picked.map((id) => family.get(id))).size).toBe(5);
+    }
+  });
+  it('still serves every question', () => {
+    const seen = new Set<string>();
+    for (let d = 0; d < 2000; d++) for (const id of pickVaried(bank.questions, `day${d}`, 5)) seen.add(id);
+    expect(seen.size).toBe(bank.questions.length);
+  });
+  it('fills the puzzle when there are too few families', () => {
+    const few = ['a', 'b', 'c'].map((id) => ({ id, category: 'geo.river' }));
+    expect(new Set(pickVaried(few, 'k', 3)).size).toBe(3);
   });
 });
 

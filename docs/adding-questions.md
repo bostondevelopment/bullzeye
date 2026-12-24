@@ -58,6 +58,7 @@ Variety comes from three things:
    {
      "id": "example",
      "short": "Short label",
+     "category": "games.video",
      "hard": 0.4,
      "presentations": {
        "metric": { "prompt": "How ... in metres?", "unit": "m", "span": 4 }
@@ -66,6 +67,7 @@ Variety comes from three things:
    ```
 
    - `id` is lowercase letters and digits only, and unique.
+   - `category` comes from the list in `src/contracts/banks.ts`. The part before the dot is its family, and a puzzle takes at most one question per family. Families are what limit the calendar: a big family can only be used once a day, so add to small ones first.
    - Add `us` only if a US version is natural. It needs its own `span` and `fromMetric`, the factor that converts the metric answer to US units.
 
 5. **Write the answer** in `data/answers.json`:
@@ -85,7 +87,17 @@ Variety comes from three things:
 
    Fix anything reported. If a check fails only because of the bank's shape, adjust your choice of answer or span, not the thresholds. Thresholds live in `scripts/check-question-bank.ts`. Change them only with a reason in the commit message.
 
-7. **Report.** In the commit or hand-off, give the new question ids, their decades and spans, and the output of `npm run questions:check`.
+7. **Schedule them.**
+
+   ```bash
+   npm run calendar:extend
+   ```
+
+   This adds days to the end of `data/calendar.json`, using each question once and at most one per family a day. It never changes a day that is already there, and neither should you: players may have started it. Questions that cannot make a varied day wait for the next batch. `npm run calendar` shows how many days are left and warns below 30.
+
+   If the calendar runs out, the daily game replays past days, oldest first, until more are added. Never delete a question that is on the calendar: the bank will not load.
+
+8. **Report.** In the commit or hand-off, give the new question ids, their decades and spans, and the output of `npm run questions:check`.
 
 ## What the checker measures
 
@@ -104,4 +116,4 @@ It also reports the median distance of answers from the ruler's centre, and the 
 
 ## Agent instructions (copy into the agent's prompt)
 
-> Add questions to the BullzEye bank following docs/adding-questions.md. Before adding anything, run `npm run questions:check` and note the thin decades and spans. Choose answers that fill thin decades and use spans from 2 to 6, varying them. Verify each fact against a primary or official source and record it. Never write `minExp` or `maxExp`; the ruler is placed automatically. Add entries to data/questions.json and data/answers.json. Then run `npm run questions:check` and `npm test`, and fix any failure by changing the answers or spans, not the thresholds. Report the new ids, their decades and spans, and the checker output.
+> Add questions to the BullzEye bank following docs/adding-questions.md. Before adding anything, run `npm run questions:check` and note the thin decades and spans. Choose answers that fill thin decades and use spans from 2 to 6, varying them. Verify each fact against a primary or official source and record it. Never write `minExp` or `maxExp`; the ruler is placed automatically. Add entries to data/questions.json and data/answers.json. Then run `npm run questions:check` and `npm test`, and fix any failure by changing the answers or spans, not the thresholds. Then run `npm run calendar:extend`. Report the new ids, their decades and spans, and the checker output.

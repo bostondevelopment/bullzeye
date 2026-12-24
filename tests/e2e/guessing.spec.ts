@@ -1,5 +1,15 @@
 import { expect, type Page, test } from '@playwright/test';
-import { aimMiddle, choose, lockButton, lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
+import {
+  aimMiddle,
+  choose,
+  HUNDREDS_DAY,
+  lockButton,
+  lockSlider,
+  nextButton,
+  openDaily,
+  readoutValue,
+  unitToggle,
+} from './helpers';
 
 test.describe('before there is an answer', () => {
   const slider = (page: Page) => page.getByRole('slider');
@@ -134,7 +144,7 @@ test.describe('before there is an answer', () => {
   });
 
   test('a number in the box is enough to lock in', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, HUNDREDS_DAY);
     await page.getByLabel('Or type a number').fill('300');
     await lockButton(page).click();
     await expect(page.locator('.trio .y dd')).toHaveText('300');
@@ -165,7 +175,7 @@ test.describe('guessing', () => {
   });
 
   test('a typed number updates the readout and the slider', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, HUNDREDS_DAY);
     await page.getByLabel('Or type a number').fill('250');
     await page.getByLabel('Or type a number').press('Tab');
     await expect(page.locator('.readout output')).toHaveText('250');
@@ -190,7 +200,7 @@ test.describe('guessing', () => {
   });
 
   test('Enter in the field locks the guess from the keyboard alone', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, HUNDREDS_DAY);
     await page.getByLabel('Or type a number').fill('300');
     await page.keyboard.press('Enter');
     await expect(page.locator('.verdict')).toBeVisible();
