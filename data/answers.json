@@ -1004,7 +1004,7 @@
       "truths": {
         "metric": {
           "value": 38,
-          "fact": "Creme Puff from Texas was born in 1967 and lived long enough to see YouTube get invented."
+          "fact": "She was born in 1967 and lived long enough to see YouTube get invented."
         }
       }
     },
@@ -1112,11 +1112,11 @@
       "truths": {
         "metric": {
           "value": 13560,
-          "fact": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
+          "fact": "It took 11 days. No other bird has been tracked flying farther without a stop."
         },
         "us": {
           "value": 8426,
-          "fact": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
+          "fact": "It took 11 days. No other bird has been tracked flying farther without a stop."
         }
       }
     },
@@ -1398,7 +1398,7 @@
       "truths": {
         "metric": {
           "value": 176,
-          "fact": "You can see it at the Museum of Modern Art in New York."
+          "fact": "They are now in the Museum of Modern Art in New York."
         }
       }
     },
@@ -1528,7 +1528,7 @@
       "truths": {
         "metric": {
           "value": 6200000,
-          "fact": "Then he ate it."
+          "fact": "The man who bought it ate the banana."
         }
       }
     },
@@ -1648,7 +1648,7 @@
       "truths": {
         "metric": {
           "value": 392,
-          "fact": "The word was CAZIQUES, and it covered two triple word squares."
+          "fact": "It covered two triple word squares at once."
         }
       }
     },
@@ -1876,7 +1876,7 @@
       "truths": {
         "metric": {
           "value": 38,
-          "fact": "It was between Britain and Zanzibar in 1896."
+          "fact": "It started at about 9 in the morning and was over before 10."
         }
       }
     },
@@ -1979,7 +1979,7 @@
       "truths": {
         "metric": {
           "value": 437,
-          "fact": "Valeri Polyakov spent more than 14 months on the Mir space station."
+          "fact": "That is more than 14 months."
         }
       }
     },
@@ -2219,7 +2219,7 @@
       "truths": {
         "metric": {
           "value": 68,
-          "fact": "Charles Osborne hiccuped from 1922 to 1990."
+          "fact": "He hiccuped from 1922 to 1990."
         }
       }
     },
@@ -2237,11 +2237,11 @@
       "truths": {
         "metric": {
           "value": 37.21,
-          "fact": "Her name was Olympia, and she stood in Bethel, Maine."
+          "fact": "She was named after Olympia Snowe, a senator from Maine."
         },
         "us": {
           "value": 122.1,
-          "fact": "Her name was Olympia, and she stood in Bethel, Maine."
+          "fact": "She was named after Olympia Snowe, a senator from Maine."
         }
       }
     },
@@ -2442,7 +2442,7 @@
       "truths": {
         "metric": {
           "value": 100000000000000,
-          "fact": "Prices were rising so fast that the money was almost worthless."
+          "fact": "It was not even enough to pay for a bus ride."
         }
       }
     },
@@ -2513,7 +2513,7 @@
       "truths": {
         "metric": {
           "value": 149,
-          "fact": "The players were protesting a referee's decision."
+          "fact": "The other team, AS Adema, just stood around and watched."
         }
       }
     },
@@ -2743,7 +2743,7 @@
       "truths": {
         "metric": {
           "value": 122,
-          "fact": "Jeanne Calment was born before the telephone was invented."
+          "fact": "She was born before the telephone was invented."
         }
       }
     },
@@ -2922,11 +2922,11 @@
       "truths": {
         "metric": {
           "value": 829,
-          "fact": "It stretched from Texas to near Kansas City."
+          "fact": "A weather satellite in space measured it."
         },
         "us": {
           "value": 515,
-          "fact": "It stretched from Texas to near Kansas City."
+          "fact": "A weather satellite in space measured it."
         }
       }
     },
@@ -2974,7 +2974,7 @@
       "truths": {
         "metric": {
           "value": 54,
-          "fact": "Shizo Kanakuri crossed the finish line in 1967, at age 75."
+          "fact": "He crossed the finish line in 1967, at age 75."
         }
       }
     },
@@ -3001,11 +3001,11 @@
       "truths": {
         "metric": {
           "value": 26.21,
-          "fact": "Sebastian Steudtner rode it in Nazaré, Portugal."
+          "fact": "A partner towed him fast enough to catch it."
         },
         "us": {
           "value": 86,
-          "fact": "Sebastian Steudtner rode it in Nazaré, Portugal."
+          "fact": "A partner towed him fast enough to catch it."
         }
       }
     },
@@ -3014,11 +3014,1464 @@
       "truths": {
         "metric": {
           "value": 263.4,
-          "fact": "Sam Groth of Australia hit it in 2012."
+          "fact": "He still lost the match."
         },
         "us": {
           "value": 163.7,
-          "fact": "Sam Groth of Australia hit it in 2012."
+          "fact": "He still lost the match."
+        }
+      }
+    },
+    {
+      "id": "messigoals",
+      "truths": {
+        "metric": {
+          "value": 91,
+          "fact": "That is about one goal every four days."
+        }
+      }
+    },
+    {
+      "id": "worldcupcrowd",
+      "truths": {
+        "metric": {
+          "value": 173850,
+          "fact": "Uruguay beat Brazil, and almost the whole stadium was heartbroken."
+        }
+      }
+    },
+    {
+      "id": "paultheoctopus",
+      "truths": {
+        "metric": {
+          "value": 8,
+          "fact": "He did not get a single one wrong at that World Cup."
+        }
+      }
+    },
+    {
+      "id": "neymartransfer",
+      "truths": {
+        "metric": {
+          "value": 222000000,
+          "fact": "It was more than double the old record."
+        }
+      }
+    },
+    {
+      "id": "fifamembers",
+      "truths": {
+        "metric": {
+          "value": 211,
+          "fact": "That is 18 more than the United Nations has."
+        }
+      }
+    },
+    {
+      "id": "ashchampion",
+      "truths": {
+        "metric": {
+          "value": 25,
+          "fact": "He still looked like a kid when he won."
+        }
+      }
+    },
+    {
+      "id": "overninethousand",
+      "truths": {
+        "metric": {
+          "value": 9000,
+          "fact": "In the original Japanese show, he says 8,000."
+        }
+      }
+    },
+    {
+      "id": "narutoepisodes",
+      "truths": {
+        "metric": {
+          "value": 720,
+          "fact": "Watching them all would take about 11 days with no sleep."
+        }
+      }
+    },
+    {
+      "id": "onepiecemanga",
+      "truths": {
+        "metric": {
+          "value": 600000000,
+          "fact": "No other comic book series sold in volumes has topped it."
+        }
+      }
+    },
+    {
+      "id": "demonslayermovie",
+      "truths": {
+        "metric": {
+          "value": 793594078,
+          "fact": "It cost only about $20 million to make."
+        }
+      }
+    },
+    {
+      "id": "colossaltitan",
+      "truths": {
+        "metric": {
+          "value": 60,
+          "fact": "It is tall enough to look over the city's giant walls."
+        },
+        "us": {
+          "value": 197,
+          "fact": "It is tall enough to look over the city's giant walls."
+        }
+      }
+    },
+    {
+      "id": "hellokitty",
+      "truths": {
+        "metric": {
+          "value": 5,
+          "fact": "She weighs as much as three apples."
+        }
+      }
+    },
+    {
+      "id": "squidgameplayers",
+      "truths": {
+        "metric": {
+          "value": 456,
+          "fact": "MrBeast used the same number of people in his real-life version."
+        }
+      }
+    },
+    {
+      "id": "bigbird",
+      "truths": {
+        "metric": {
+          "value": 249,
+          "fact": "He is supposed to be only six years old."
+        },
+        "us": {
+          "value": 98,
+          "fact": "He is supposed to be only six years old."
+        }
+      }
+    },
+    {
+      "id": "jeopardystreak",
+      "truths": {
+        "metric": {
+          "value": 74,
+          "fact": "Now he hosts the show."
+        }
+      }
+    },
+    {
+      "id": "wednesdayviews",
+      "truths": {
+        "metric": {
+          "value": 252100000,
+          "fact": "Jenna Ortega made up the famous dance herself."
+        }
+      }
+    },
+    {
+      "id": "friendsepisodes",
+      "truths": {
+        "metric": {
+          "value": 236,
+          "fact": "They were made over ten seasons."
+        }
+      }
+    },
+    {
+      "id": "fortniteplayers",
+      "truths": {
+        "metric": {
+          "value": 100,
+          "fact": "Only one player or team is left at the end."
+        }
+      }
+    },
+    {
+      "id": "amongus",
+      "truths": {
+        "metric": {
+          "value": 500000000,
+          "fact": "It came out in 2018, but it took two years to get famous."
+        }
+      }
+    },
+    {
+      "id": "minecraftwidth",
+      "truths": {
+        "metric": {
+          "value": 60000000,
+          "fact": "If each block is one metre, that is wider than the real Earth."
+        }
+      }
+    },
+    {
+      "id": "nintendoage",
+      "truths": {
+        "metric": {
+          "value": 137,
+          "fact": "It started out making playing cards."
+        }
+      }
+    },
+    {
+      "id": "buriedatari",
+      "truths": {
+        "metric": {
+          "value": 728000,
+          "fact": "People dug some of them up again in 2014."
+        }
+      }
+    },
+    {
+      "id": "switchsales",
+      "truths": {
+        "metric": {
+          "value": 157200000,
+          "fact": "That is almost one for every two people in the US. Switch 2 is not counted."
+        }
+      }
+    },
+    {
+      "id": "mariospeedrun",
+      "truths": {
+        "metric": {
+          "value": 294.299,
+          "fact": "That is less than five minutes for the whole game."
+        }
+      }
+    },
+    {
+      "id": "mrbeastcounting",
+      "truths": {
+        "metric": {
+          "value": 40,
+          "fact": "It was his first huge hit on YouTube."
+        }
+      }
+    },
+    {
+      "id": "twitchrecord",
+      "truths": {
+        "metric": {
+          "value": 9200000,
+          "fact": "They were watching streamers box each other in Spain."
+        }
+      }
+    },
+    {
+      "id": "tweetlength",
+      "truths": {
+        "metric": {
+          "value": 140,
+          "fact": "The limit doubled to 280 in 2017."
+        }
+      }
+    },
+    {
+      "id": "voicedotcom",
+      "truths": {
+        "metric": {
+          "value": 30000000,
+          "fact": "That works out to $6 million a letter, not counting the .com."
+        }
+      }
+    },
+    {
+      "id": "grumpycat",
+      "truths": {
+        "metric": {
+          "value": 710000,
+          "fact": "Her real name was Tardar Sauce."
+        }
+      }
+    },
+    {
+      "id": "youtubevideos",
+      "truths": {
+        "metric": {
+          "value": 20000000000,
+          "fact": "It all started with one 19-second clip at a zoo."
+        }
+      }
+    },
+    {
+      "id": "oscarweight",
+      "truths": {
+        "metric": {
+          "value": 3.86,
+          "fact": "It is bronze on the inside and gold on the outside."
+        },
+        "us": {
+          "value": 8.5,
+          "fact": "It is bronze on the inside and gold on the outside."
+        }
+      }
+    },
+    {
+      "id": "disneyoscars",
+      "truths": {
+        "metric": {
+          "value": 26,
+          "fact": "No one else has ever won as many."
+        }
+      }
+    },
+    {
+      "id": "youngestoscar",
+      "truths": {
+        "metric": {
+          "value": 10,
+          "fact": "Tatum O'Neal won it in 1974 for a movie she made with her dad."
+        }
+      }
+    },
+    {
+      "id": "youngestnobel",
+      "truths": {
+        "metric": {
+          "value": 17,
+          "fact": "She is the youngest person ever to win a Nobel Prize."
+        }
+      }
+    },
+    {
+      "id": "slimejump",
+      "truths": {
+        "metric": {
+          "value": 37854,
+          "fact": "The show has been sliming famous people for decades."
+        },
+        "us": {
+          "value": 10000,
+          "fact": "The show has been sliming famous people for decades."
+        }
+      }
+    },
+    {
+      "id": "priciestpainting",
+      "truths": {
+        "metric": {
+          "value": 450300000,
+          "fact": "In 1958 it sold for only £45, because no one knew Leonardo da Vinci had painted it."
+        }
+      }
+    },
+    {
+      "id": "rushmoreheads",
+      "truths": {
+        "metric": {
+          "value": 18.3,
+          "fact": "Workers blasted away most of the rock with dynamite."
+        },
+        "us": {
+          "value": 60,
+          "fact": "Workers blasted away most of the rock with dynamite."
+        }
+      }
+    },
+    {
+      "id": "shakespearewords",
+      "truths": {
+        "metric": {
+          "value": 1700,
+          "fact": "People may have been saying some of them before he wrote them down."
+        }
+      }
+    },
+    {
+      "id": "dogman",
+      "truths": {
+        "metric": {
+          "value": 70000000,
+          "fact": "He has the head of a dog and the body of a police officer."
+        }
+      }
+    },
+    {
+      "id": "whereswaldo",
+      "truths": {
+        "metric": {
+          "value": 73000000,
+          "fact": "In Britain, where he comes from, his name is Wally."
+        }
+      }
+    },
+    {
+      "id": "tonyhawk",
+      "truths": {
+        "metric": {
+          "value": 900,
+          "fact": "That is two and a half full spins in the air."
+        }
+      }
+    },
+    {
+      "id": "hardestslapshot",
+      "truths": {
+        "metric": {
+          "value": 175.1,
+          "fact": "He was also one of the tallest NHL players ever."
+        },
+        "us": {
+          "value": 108.8,
+          "fact": "He was also one of the tallest NHL players ever."
+        }
+      }
+    },
+    {
+      "id": "perfectbracket",
+      "truths": {
+        "metric": {
+          "value": 120200000000,
+          "fact": "If you just guess, it is about one in nine quintillion."
+        }
+      }
+    },
+    {
+      "id": "surfboardcrowd",
+      "truths": {
+        "metric": {
+          "value": 66,
+          "fact": "The board was 42 feet long."
+        }
+      }
+    },
+    {
+      "id": "holeinone",
+      "truths": {
+        "metric": {
+          "value": 12500,
+          "fact": "For a pro, it is about one in 2,500."
+        }
+      }
+    },
+    {
+      "id": "fastestpitstop",
+      "truths": {
+        "metric": {
+          "value": 1.8,
+          "fact": "The crew changed all four tires in that time."
+        }
+      }
+    },
+    {
+      "id": "usainbolt",
+      "truths": {
+        "metric": {
+          "value": 44.72,
+          "fact": "He did it while setting the 100-metre world record in 2009."
+        },
+        "us": {
+          "value": 27.8,
+          "fact": "He did it while setting the 100-metre world record in 2009."
+        }
+      }
+    },
+    {
+      "id": "perfectbowling",
+      "truths": {
+        "metric": {
+          "value": 300,
+          "fact": "You need 12 strikes in a row."
+        }
+      }
+    },
+    {
+      "id": "galliummelt",
+      "truths": {
+        "metric": {
+          "value": 85.6,
+          "fact": "Pranksters make spoons out of it that melt in hot tea."
+        }
+      }
+    },
+    {
+      "id": "swedenislands",
+      "truths": {
+        "metric": {
+          "value": 267570,
+          "fact": "People live on fewer than 1,000 of them."
+        }
+      }
+    },
+    {
+      "id": "handbones",
+      "truths": {
+        "metric": {
+          "value": 27,
+          "fact": "Your two hands hold about a quarter of all your bones."
+        }
+      }
+    },
+    {
+      "id": "breathhold",
+      "truths": {
+        "metric": {
+          "value": 29,
+          "fact": "Most people can manage only a minute or two."
+        }
+      }
+    },
+    {
+      "id": "smallintestine",
+      "truths": {
+        "metric": {
+          "value": 6.7,
+          "fact": "It folds up many times to fit inside you."
+        },
+        "us": {
+          "value": 22,
+          "fact": "It folds up many times to fit inside you."
+        }
+      }
+    },
+    {
+      "id": "redbloodcell",
+      "truths": {
+        "metric": {
+          "value": 120,
+          "fact": "Your body makes about two million new ones every second."
+        }
+      }
+    },
+    {
+      "id": "heartbeats",
+      "truths": {
+        "metric": {
+          "value": 100000,
+          "fact": "That is about 35 million beats a year."
+        }
+      }
+    },
+    {
+      "id": "longestnails",
+      "truths": {
+        "metric": {
+          "value": 1306.58,
+          "fact": "She stopped cutting them in 1997."
+        },
+        "us": {
+          "value": 42.9,
+          "fact": "She stopped cutting them in 1997."
+        }
+      }
+    },
+    {
+      "id": "pitchdrop",
+      "truths": {
+        "metric": {
+          "value": 9,
+          "fact": "It looks solid, and you can smash it with a hammer."
+        }
+      }
+    },
+    {
+      "id": "atomsmasher",
+      "truths": {
+        "metric": {
+          "value": 27,
+          "fact": "It is underground, below two countries: France and Switzerland."
+        },
+        "us": {
+          "value": 16.8,
+          "fact": "It is underground, below two countries: France and Switzerland."
+        }
+      }
+    },
+    {
+      "id": "tungstenmelt",
+      "truths": {
+        "metric": {
+          "value": 6192,
+          "fact": "That is why old light bulbs had tungsten wires inside."
+        }
+      }
+    },
+    {
+      "id": "underwatersound",
+      "truths": {
+        "metric": {
+          "value": 1481,
+          "fact": "That is more than four times as fast as it goes through air."
+        },
+        "us": {
+          "value": 4859,
+          "fact": "That is more than four times as fast as it goes through air."
+        }
+      }
+    },
+    {
+      "id": "oldestbulb",
+      "truths": {
+        "metric": {
+          "value": 125,
+          "fact": "It was first switched on in 1901 and has been off only a few times."
+        }
+      }
+    },
+    {
+      "id": "krakatoa",
+      "truths": {
+        "metric": {
+          "value": 4800,
+          "fact": "The blast wave went around the whole planet more than three times."
+        },
+        "us": {
+          "value": 3000,
+          "fact": "The blast wave went around the whole planet more than three times."
+        }
+      }
+    },
+    {
+      "id": "philippines",
+      "truths": {
+        "metric": {
+          "value": 7641,
+          "fact": "Visiting one a day would take you more than 20 years."
+        }
+      }
+    },
+    {
+      "id": "hawaiiislands",
+      "truths": {
+        "metric": {
+          "value": 137,
+          "fact": "Most maps show only the eight big ones."
+        }
+      }
+    },
+    {
+      "id": "easterislandheads",
+      "truths": {
+        "metric": {
+          "value": 900,
+          "fact": "Many of the \"heads\" have whole bodies buried underground."
+        }
+      }
+    },
+    {
+      "id": "mcdonalds",
+      "truths": {
+        "metric": {
+          "value": 45356,
+          "fact": "They are in more than 100 countries."
+        }
+      }
+    },
+    {
+      "id": "interpol",
+      "truths": {
+        "metric": {
+          "value": 196,
+          "fact": "That is three more than the United Nations has."
+        }
+      }
+    },
+    {
+      "id": "europeanunion",
+      "truths": {
+        "metric": {
+          "value": 27,
+          "fact": "There were 28 until the United Kingdom left in 2020."
+        }
+      }
+    },
+    {
+      "id": "oldestnobel",
+      "truths": {
+        "metric": {
+          "value": 97,
+          "fact": "Those batteries are in phones, laptops and electric cars."
+        }
+      }
+    },
+    {
+      "id": "youngestgrammy",
+      "truths": {
+        "metric": {
+          "value": 8,
+          "fact": "She sang with her two sisters."
+        }
+      }
+    },
+    {
+      "id": "lotroscars",
+      "truths": {
+        "metric": {
+          "value": 11,
+          "fact": "It won every single one it was up for."
+        }
+      }
+    },
+    {
+      "id": "gameawards",
+      "truths": {
+        "metric": {
+          "value": 9,
+          "fact": "No game had ever won that many in one night."
+        }
+      }
+    },
+    {
+      "id": "spellingbee",
+      "truths": {
+        "metric": {
+          "value": 8,
+          "fact": "They all made it through 20 rounds."
+        }
+      }
+    },
+    {
+      "id": "walkoffame",
+      "truths": {
+        "metric": {
+          "value": 2866,
+          "fact": "Robert Downey Jr. got the newest one."
+        }
+      }
+    },
+    {
+      "id": "soupcans",
+      "truths": {
+        "metric": {
+          "value": 32,
+          "fact": "When they were first shown, they sat on shelves like in a store."
+        }
+      }
+    },
+    {
+      "id": "bayeuxtapestry",
+      "truths": {
+        "metric": {
+          "value": 70,
+          "fact": "It is almost 1,000 years old, and it was all sewn by hand."
+        },
+        "us": {
+          "value": 230,
+          "fact": "It is almost 1,000 years old, and it was all sewn by hand."
+        }
+      }
+    },
+    {
+      "id": "banksyshredder",
+      "truths": {
+        "metric": {
+          "value": 18582000,
+          "fact": "The first buyer had paid only about £1 million."
+        }
+      }
+    },
+    {
+      "id": "ladyliberty",
+      "truths": {
+        "metric": {
+          "value": 93,
+          "fact": "Her pointing finger alone is 8 feet long."
+        },
+        "us": {
+          "value": 305,
+          "fact": "Her pointing finger alone is 8 feet long."
+        }
+      }
+    },
+    {
+      "id": "sagradafamilia",
+      "truths": {
+        "metric": {
+          "value": 144,
+          "fact": "They started in 1882. That is longer than it took to build the Great Pyramid."
+        }
+      }
+    },
+    {
+      "id": "overduebook",
+      "truths": {
+        "metric": {
+          "value": 288,
+          "fact": "Someone borrowed it way back in the 1660s."
+        }
+      }
+    },
+    {
+      "id": "firstharrypotter",
+      "truths": {
+        "metric": {
+          "value": 500,
+          "fact": "Libraries got 300 of them."
+        }
+      }
+    },
+    {
+      "id": "babysittersclub",
+      "truths": {
+        "metric": {
+          "value": 190000000,
+          "fact": "The first one came out in 1986."
+        }
+      }
+    },
+    {
+      "id": "dahlwords",
+      "truths": {
+        "metric": {
+          "value": 500,
+          "fact": "Snozzcumber and Oompa-Loompa are two of them."
+        }
+      }
+    },
+    {
+      "id": "bobross",
+      "truths": {
+        "metric": {
+          "value": 403,
+          "fact": "He called his mistakes \"happy little accidents\"."
+        }
+      }
+    },
+    {
+      "id": "mashfinale",
+      "truths": {
+        "metric": {
+          "value": 106000000,
+          "fact": "The show ran for 11 seasons."
+        }
+      }
+    },
+    {
+      "id": "spiritedaway",
+      "truths": {
+        "metric": {
+          "value": 396000000,
+          "fact": "It also won the Oscar for best animated movie."
+        }
+      }
+    },
+    {
+      "id": "doraemon",
+      "truths": {
+        "metric": {
+          "value": 1787,
+          "fact": "Doraemon is a robot cat from the future."
+        }
+      }
+    },
+    {
+      "id": "mononokecels",
+      "truths": {
+        "metric": {
+          "value": 144000,
+          "fact": "That is more than for any other Studio Ghibli movie."
+        }
+      }
+    },
+    {
+      "id": "twitchplayspokemon",
+      "truths": {
+        "metric": {
+          "value": 16,
+          "fact": "More than a million people pressed buttons."
+        }
+      }
+    },
+    {
+      "id": "waybackmachine",
+      "truths": {
+        "metric": {
+          "value": 1000000000000,
+          "fact": "You can use it to see what a website looked like years ago."
+        }
+      }
+    },
+    {
+      "id": "boatymcboatface",
+      "truths": {
+        "metric": {
+          "value": 124109,
+          "fact": "It won easily, but the ship was named after David Attenborough instead."
+        }
+      }
+    },
+    {
+      "id": "potatosalad",
+      "truths": {
+        "metric": {
+          "value": 55492,
+          "fact": "He used it to throw a giant potato salad party."
+        }
+      }
+    },
+    {
+      "id": "longestputt",
+      "truths": {
+        "metric": {
+          "value": 142.2,
+          "fact": "It rolled farther than a football field."
+        },
+        "us": {
+          "value": 466.5,
+          "fact": "It rolled farther than a football field."
+        }
+      }
+    },
+    {
+      "id": "longesthockeygame",
+      "truths": {
+        "metric": {
+          "value": 176.5,
+          "fact": "It ended at 2:25 in the morning. The final score was 1 to 0."
+        }
+      }
+    },
+    {
+      "id": "hamiltonwins",
+      "truths": {
+        "metric": {
+          "value": 106,
+          "fact": "No driver has ever won more."
+        }
+      }
+    },
+    {
+      "id": "badmintonsmash",
+      "truths": {
+        "metric": {
+          "value": 565,
+          "fact": "That is much faster than a Formula 1 car."
+        },
+        "us": {
+          "value": 351,
+          "fact": "That is much faster than a Formula 1 car."
+        }
+      }
+    },
+    {
+      "id": "longestrace",
+      "truths": {
+        "metric": {
+          "value": 4989,
+          "fact": "Runners circle the same city block thousands of times."
+        },
+        "us": {
+          "value": 3100,
+          "fact": "Runners circle the same city block thousands of times."
+        }
+      }
+    },
+    {
+      "id": "youngestgrandmaster",
+      "truths": {
+        "metric": {
+          "value": 12,
+          "fact": "He broke a record that had stood for 19 years."
+        }
+      }
+    },
+    {
+      "id": "heaviestsumo",
+      "truths": {
+        "metric": {
+          "value": 292.6,
+          "fact": "That is about as much as four grown men."
+        },
+        "us": {
+          "value": 645,
+          "fact": "That is about as much as four grown men."
+        }
+      }
+    },
+    {
+      "id": "billionseconds",
+      "truths": {
+        "metric": {
+          "value": 31.7,
+          "fact": "A million seconds is only about 12 days."
+        }
+      }
+    },
+    {
+      "id": "dollarchange",
+      "truths": {
+        "metric": {
+          "value": 292,
+          "fact": "One of the ways is just 100 pennies."
+        }
+      }
+    },
+    {
+      "id": "tictactoegames",
+      "truths": {
+        "metric": {
+          "value": 255168,
+          "fact": "If both players play perfectly, every game ends in a tie."
+        }
+      }
+    },
+    {
+      "id": "sudokuclues",
+      "truths": {
+        "metric": {
+          "value": 17,
+          "fact": "A full sudoku has 81 squares, so 64 would be blank."
+        }
+      }
+    },
+    {
+      "id": "chesssquares",
+      "truths": {
+        "metric": {
+          "value": 204,
+          "fact": "Most people stop at 64."
+        }
+      }
+    },
+    {
+      "id": "pingpongboat",
+      "truths": {
+        "metric": {
+          "value": 27000,
+          "fact": "The idea came from an old Donald Duck comic."
+        }
+      }
+    },
+    {
+      "id": "rhodeislands",
+      "truths": {
+        "metric": {
+          "value": 431,
+          "fact": "They are the smallest and biggest US states."
+        }
+      }
+    },
+    {
+      "id": "libertyeverest",
+      "truths": {
+        "metric": {
+          "value": 95,
+          "fact": "Everest is about 5.5 miles high."
+        }
+      }
+    },
+    {
+      "id": "drivemoon",
+      "truths": {
+        "metric": {
+          "value": 166,
+          "fact": "Astronauts got there in about three days."
+        }
+      }
+    },
+    {
+      "id": "drivesun",
+      "truths": {
+        "metric": {
+          "value": 177,
+          "fact": "Light makes the same trip in about eight minutes."
+        }
+      }
+    },
+    {
+      "id": "poundofdollars",
+      "truths": {
+        "metric": {
+          "value": 454,
+          "fact": "Every US bill weighs the same, even a $100 bill."
+        }
+      }
+    },
+    {
+      "id": "pennymile",
+      "truths": {
+        "metric": {
+          "value": 84480,
+          "fact": "All that would be worth only $844.80."
+        }
+      }
+    },
+    {
+      "id": "poolwater",
+      "truths": {
+        "metric": {
+          "value": 2500000,
+          "fact": "That is enough for thousands and thousands of baths."
+        },
+        "us": {
+          "value": 660000,
+          "fact": "That is enough for thousands and thousands of baths."
+        }
+      }
+    },
+    {
+      "id": "classhandshakes",
+      "truths": {
+        "metric": {
+          "value": 435,
+          "fact": "Add just one more kid and you need 30 more handshakes."
+        }
+      }
+    },
+    {
+      "id": "twelvedays",
+      "truths": {
+        "metric": {
+          "value": 364,
+          "fact": "That is one for every day of the year, minus one."
+        }
+      }
+    },
+    {
+      "id": "doublingpenny",
+      "truths": {
+        "metric": {
+          "value": 5368709,
+          "fact": "On day 10 you would get only $5.12."
+        }
+      }
+    },
+    {
+      "id": "smurfs",
+      "truths": {
+        "metric": {
+          "value": 3076,
+          "fact": "It happened in a small town in France."
+        }
+      }
+    },
+    {
+      "id": "bodyspoons",
+      "truths": {
+        "metric": {
+          "value": 96,
+          "fact": "He broke his own record of 88."
+        }
+      }
+    },
+    {
+      "id": "lightningman",
+      "truths": {
+        "metric": {
+          "value": 7,
+          "fact": "He lived through every one of them."
+        }
+      }
+    },
+    {
+      "id": "fastesttoilet",
+      "truths": {
+        "metric": {
+          "value": 113.5,
+          "fact": "That is highway speed, on a toilet."
+        },
+        "us": {
+          "value": 70.5,
+          "fact": "That is highway speed, on a toilet."
+        }
+      }
+    },
+    {
+      "id": "giantyoyo",
+      "truths": {
+        "metric": {
+          "value": 2095.6,
+          "fact": "They needed a giant crane to make it go up and down."
+        },
+        "us": {
+          "value": 4620,
+          "fact": "They needed a giant crane to make it go up and down."
+        }
+      }
+    },
+    {
+      "id": "shortestman",
+      "truths": {
+        "metric": {
+          "value": 54.6,
+          "fact": "That is only a little longer than a newborn baby."
+        },
+        "us": {
+          "value": 21.5,
+          "fact": "That is only a little longer than a newborn baby."
+        }
+      }
+    },
+    {
+      "id": "pogojumps",
+      "truths": {
+        "metric": {
+          "value": 115170,
+          "fact": "At two jumps a second, that would take about 16 hours."
+        }
+      }
+    },
+    {
+      "id": "fastestclaps",
+      "truths": {
+        "metric": {
+          "value": 1140,
+          "fact": "That is 19 claps every second."
+        }
+      }
+    },
+    {
+      "id": "biggestfeet",
+      "truths": {
+        "metric": {
+          "value": 40.57,
+          "fact": "That is longer than a big ruler."
+        },
+        "us": {
+          "value": 15.97,
+          "fact": "That is longer than a big ruler."
+        }
+      }
+    },
+    {
+      "id": "longesttongue",
+      "truths": {
+        "metric": {
+          "value": 10.1,
+          "fact": "That is longer than a new crayon."
+        },
+        "us": {
+          "value": 3.97,
+          "fact": "That is longer than a new crayon."
+        }
+      }
+    },
+    {
+      "id": "heaviestwatermelon",
+      "truths": {
+        "metric": {
+          "value": 159,
+          "fact": "It was grown in Tennessee in 2013."
+        },
+        "us": {
+          "value": 350.5,
+          "fact": "It was grown in Tennessee in 2013."
+        }
+      }
+    },
+    {
+      "id": "biggestchocolate",
+      "truths": {
+        "metric": {
+          "value": 5792.5,
+          "fact": "It was about as heavy as an elephant."
+        },
+        "us": {
+          "value": 12770,
+          "fact": "It was about as heavy as an elephant."
+        }
+      }
+    },
+    {
+      "id": "kitkatflavors",
+      "truths": {
+        "metric": {
+          "value": 400,
+          "fact": "Most were sold for only a short time or in one area."
+        }
+      }
+    },
+    {
+      "id": "superbowlwings",
+      "truths": {
+        "metric": {
+          "value": 1480000000,
+          "fact": "That is more than four for every person in the country."
+        }
+      }
+    },
+    {
+      "id": "costcohotdogs",
+      "truths": {
+        "metric": {
+          "value": 245000000,
+          "fact": "The price has been the same since the 1980s."
+        }
+      }
+    },
+    {
+      "id": "fiveguysburgers",
+      "truths": {
+        "metric": {
+          "value": 250000,
+          "fact": "There are 15 free toppings to choose from."
+        }
+      }
+    },
+    {
+      "id": "icecreamscoops",
+      "truths": {
+        "metric": {
+          "value": 132,
+          "fact": "It was done in Turkey in 2025."
+        }
+      }
+    },
+    {
+      "id": "weddingcake",
+      "truths": {
+        "metric": {
+          "value": 6818,
+          "fact": "That is about as heavy as four cars."
+        },
+        "us": {
+          "value": 15032,
+          "fact": "That is about as heavy as four cars."
+        }
+      }
+    },
+    {
+      "id": "supermancomic",
+      "truths": {
+        "metric": {
+          "value": 15000000,
+          "fact": "It cost 10 cents when it was new."
+        }
+      }
+    },
+    {
+      "id": "lennontooth",
+      "truths": {
+        "metric": {
+          "value": 23010,
+          "fact": "Lennon, one of the Beatles, had given it to his housekeeper."
+        }
+      }
+    },
+    {
+      "id": "firstiphone",
+      "truths": {
+        "metric": {
+          "value": 190373,
+          "fact": "It cost $499 when it was new in 2007."
+        }
+      }
+    },
+    {
+      "id": "beeplenft",
+      "truths": {
+        "metric": {
+          "value": 69300000,
+          "fact": "It is made of 5,000 smaller pictures, one for every day."
+        }
+      }
+    },
+    {
+      "id": "priciestcar",
+      "truths": {
+        "metric": {
+          "value": 135000000,
+          "fact": "Only two like it were ever made."
+        }
+      }
+    },
+    {
+      "id": "kidneystone",
+      "truths": {
+        "metric": {
+          "value": 25000,
+          "fact": "He gave the money to charity."
+        }
+      }
+    },
+    {
+      "id": "powerballjackpot",
+      "truths": {
+        "metric": {
+          "value": 2040000000,
+          "fact": "The odds of winning were about 1 in 292 million."
+        }
+      }
+    },
+    {
+      "id": "johnwilliams",
+      "truths": {
+        "metric": {
+          "value": 54,
+          "fact": "He has won five of them."
+        }
+      }
+    },
+    {
+      "id": "sinnersoscars",
+      "truths": {
+        "metric": {
+          "value": 16,
+          "fact": "No movie had ever been up for more than 14."
+        }
+      }
+    },
+    {
+      "id": "thrillergrammys",
+      "truths": {
+        "metric": {
+          "value": 8,
+          "fact": "Most of them were for his album Thriller."
+        }
+      }
+    },
+    {
+      "id": "spongebobblimps",
+      "truths": {
+        "metric": {
+          "value": 23,
+          "fact": "No other show or person has won as many."
+        }
+      }
+    },
+    {
+      "id": "simpsonsemmys",
+      "truths": {
+        "metric": {
+          "value": 37,
+          "fact": "The show started in 1989."
+        }
+      }
+    },
+    {
+      "id": "tallestdog",
+      "truths": {
+        "metric": {
+          "value": 111.8,
+          "fact": "He was a Great Dane from Michigan."
+        },
+        "us": {
+          "value": 44,
+          "fact": "He was a Great Dane from Michigan."
+        }
+      }
+    },
+    {
+      "id": "chaserdog",
+      "truths": {
+        "metric": {
+          "value": 1022,
+          "fact": "No other animal has been tested with a bigger memory for words."
+        }
+      }
+    },
+    {
+      "id": "oldesttortoise",
+      "truths": {
+        "metric": {
+          "value": 194,
+          "fact": "He hatched before the first photo of a person was taken."
+        }
+      }
+    },
+    {
+      "id": "emuwar",
+      "truths": {
+        "metric": {
+          "value": 20000,
+          "fact": "The emus won."
         }
       }
     }

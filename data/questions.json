@@ -170,12 +170,12 @@
       "hard": 0.4,
       "presentations": {
         "metric": {
-          "prompt": "How high is Mount Everest above sea level, in metres?",
+          "prompt": "How high above sea level is Mount Everest, the tallest mountain in the world, on the border of Nepal and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Mount Everest above sea level, in feet?",
+          "prompt": "How high above sea level is Mount Everest, the tallest mountain in the world, on the border of Nepal and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.28084
@@ -189,12 +189,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Mount Fuji, in metres?",
+          "prompt": "How high above sea level is Mount Fuji, the highest mountain in Japan, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Mount Fuji, in feet?",
+          "prompt": "How high above sea level is Mount Fuji, the highest mountain in Japan, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.28084
@@ -265,12 +265,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Annapurna I above sea level, in metres?",
+          "prompt": "How high above sea level is Annapurna I, a mountain in Nepal, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Annapurna I above sea level, in feet?",
+          "prompt": "How high above sea level is Annapurna I, a mountain in Nepal, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -284,12 +284,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Broad Peak above sea level, in metres?",
+          "prompt": "How high above sea level is Broad Peak, a mountain on the border of Pakistan and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Broad Peak above sea level, in feet?",
+          "prompt": "How high above sea level is Broad Peak, a mountain on the border of Pakistan and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -303,12 +303,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Cho Oyu above sea level, in metres?",
+          "prompt": "How high above sea level is Cho Oyu, a mountain on the border of Nepal and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Cho Oyu above sea level, in feet?",
+          "prompt": "How high above sea level is Cho Oyu, a mountain on the border of Nepal and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -322,12 +322,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Dhaulagiri I above sea level, in metres?",
+          "prompt": "How high above sea level is Dhaulagiri I, a mountain in Nepal, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Dhaulagiri I above sea level, in feet?",
+          "prompt": "How high above sea level is Dhaulagiri I, a mountain in Nepal, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -341,12 +341,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Gasherbrum I above sea level, in metres?",
+          "prompt": "How high above sea level is Gasherbrum I, a mountain on the border of Pakistan and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Gasherbrum I above sea level, in feet?",
+          "prompt": "How high above sea level is Gasherbrum I, a mountain on the border of Pakistan and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -360,12 +360,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Gasherbrum II above sea level, in metres?",
+          "prompt": "How high above sea level is Gasherbrum II, a mountain on the border of Pakistan and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Gasherbrum II above sea level, in feet?",
+          "prompt": "How high above sea level is Gasherbrum II, a mountain on the border of Pakistan and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -379,12 +379,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is K2 above sea level, in metres?",
+          "prompt": "How high above sea level is K2, a mountain on the border of Pakistan and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is K2 above sea level, in feet?",
+          "prompt": "How high above sea level is K2, a mountain on the border of Pakistan and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -398,12 +398,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Kangchenjunga above sea level, in metres?",
+          "prompt": "How high above sea level is Kangchenjunga, a mountain on the border of Nepal and India, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Kangchenjunga above sea level, in feet?",
+          "prompt": "How high above sea level is Kangchenjunga, a mountain on the border of Nepal and India, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -417,12 +417,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Lhotse above sea level, in metres?",
+          "prompt": "How high above sea level is Lhotse, a mountain on the border of Nepal and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Lhotse above sea level, in feet?",
+          "prompt": "How high above sea level is Lhotse, a mountain on the border of Nepal and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -436,12 +436,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Makalu above sea level, in metres?",
+          "prompt": "How high above sea level is Makalu, a mountain on the border of Nepal and China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Makalu above sea level, in feet?",
+          "prompt": "How high above sea level is Makalu, a mountain on the border of Nepal and China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -455,12 +455,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Manaslu above sea level, in metres?",
+          "prompt": "How high above sea level is Manaslu, a mountain in Nepal, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Manaslu above sea level, in feet?",
+          "prompt": "How high above sea level is Manaslu, a mountain in Nepal, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -474,12 +474,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Nanga Parbat above sea level, in metres?",
+          "prompt": "How high above sea level is Nanga Parbat, a mountain in Pakistan, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Nanga Parbat above sea level, in feet?",
+          "prompt": "How high above sea level is Nanga Parbat, a mountain in Pakistan, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -493,12 +493,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Shishapangma above sea level, in metres?",
+          "prompt": "How high above sea level is Shishapangma, a mountain in Tibet, China, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Shishapangma above sea level, in feet?",
+          "prompt": "How high above sea level is Shishapangma, a mountain in Tibet, China, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -751,12 +751,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How tall is Abraj Al Bait, in metres?",
+          "prompt": "How tall is Abraj Al Bait, a hotel and clock tower in Mecca, Saudi Arabia, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall is Abraj Al Bait, in feet?",
+          "prompt": "How tall is Abraj Al Bait, a hotel and clock tower in Mecca, Saudi Arabia, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.280839895013123
@@ -770,12 +770,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How tall is Burj Khalifa, in metres?",
+          "prompt": "How tall is Burj Khalifa, a skyscraper in Dubai, United Arab Emirates, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall is Burj Khalifa, in feet?",
+          "prompt": "How tall is Burj Khalifa, a skyscraper in Dubai, United Arab Emirates, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.280839895013123
@@ -789,12 +789,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How tall is Lotte World Tower, in metres?",
+          "prompt": "How tall is Lotte World Tower, a skyscraper in Seoul, South Korea, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall is Lotte World Tower, in feet?",
+          "prompt": "How tall is Lotte World Tower, a skyscraper in Seoul, South Korea, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.280839895013123
@@ -808,12 +808,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How tall is Ping An Finance Centre, in metres?",
+          "prompt": "How tall is the Ping An Finance Centre, a skyscraper in Shenzhen, China, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall is Ping An Finance Centre, in feet?",
+          "prompt": "How tall is the Ping An Finance Centre, a skyscraper in Shenzhen, China, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.2808398950131235
@@ -827,12 +827,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How tall is Shanghai Tower, in metres?",
+          "prompt": "How tall is Shanghai Tower, a skyscraper in Shanghai, China, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall is Shanghai Tower, in feet?",
+          "prompt": "How tall is Shanghai Tower, a skyscraper in Shanghai, China, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.2808398950131235
@@ -976,12 +976,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Aconcagua above sea level, in metres?",
+          "prompt": "How high above sea level is Aconcagua, a mountain in Argentina and the highest in South America, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Aconcagua above sea level, in feet?",
+          "prompt": "How high above sea level is Aconcagua, a mountain in Argentina and the highest in South America, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -995,12 +995,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Denali above sea level, in metres?",
+          "prompt": "How high above sea level is Denali, a mountain in Alaska and the highest in North America, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Denali above sea level, in feet?",
+          "prompt": "How high above sea level is Denali, a mountain in Alaska and the highest in North America, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -1014,12 +1014,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Mount Elbrus above sea level, in metres?",
+          "prompt": "How high above sea level is Mount Elbrus, a mountain in Russia and the highest in Europe, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Mount Elbrus above sea level, in feet?",
+          "prompt": "How high above sea level is Mount Elbrus, a mountain in Russia and the highest in Europe, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -1033,12 +1033,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Mount Kilimanjaro above sea level, in metres?",
+          "prompt": "How high above sea level is Mount Kilimanjaro, a mountain in Tanzania and the highest in Africa, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Mount Kilimanjaro above sea level, in feet?",
+          "prompt": "How high above sea level is Mount Kilimanjaro, a mountain in Tanzania and the highest in Africa, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.280839895013123
@@ -1052,12 +1052,12 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How high is Vinson Massif above sea level, in metres?",
+          "prompt": "How high above sea level is Vinson Massif, the highest mountain in Antarctica, in metres?",
           "unit": "m",
           "span": 4
         },
         "us": {
-          "prompt": "How high is Vinson Massif above sea level, in feet?",
+          "prompt": "How high above sea level is Vinson Massif, the highest mountain in Antarctica, in feet?",
           "unit": "ft",
           "span": 4,
           "fromMetric": 3.2808398950131235
@@ -1136,12 +1136,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long is the Amazon, in kilometres?",
+          "prompt": "How long is the Amazon, the giant river in South America, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long is the Amazon, in miles?",
+          "prompt": "How long is the Amazon, the giant river in South America, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -1155,12 +1155,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long is the Mississippi River, in kilometres?",
+          "prompt": "How long is the Mississippi River, in the United States, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long is the Mississippi River, in miles?",
+          "prompt": "How long is the Mississippi River, in the United States, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -1174,12 +1174,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long is the Nile, in kilometres?",
+          "prompt": "How long is the Nile, the giant river in Africa, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long is the Nile, in miles?",
+          "prompt": "How long is the Nile, the giant river in Africa, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -1193,12 +1193,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long is the Yangtze, in kilometres?",
+          "prompt": "How long is the Yangtze, the longest river in China, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long is the Yangtze, in miles?",
+          "prompt": "How long is the Yangtze, the longest river in China, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -1212,12 +1212,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long is the Yenisei, in kilometres?",
+          "prompt": "How long is the Yenisei, a river in Russia and Mongolia, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long is the Yenisei, in miles?",
+          "prompt": "How long is the Yenisei, a river in Russia and Mongolia, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.6213711922373338
@@ -1458,7 +1458,7 @@
       "hard": 0.35,
       "presentations": {
         "metric": {
-          "prompt": "How many years did the oldest cat ever live?",
+          "prompt": "Creme Puff, a cat from Texas, lived longer than any other cat on record. How many years did she live?",
           "unit": "years",
           "span": 2
         }
@@ -1614,12 +1614,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "What is the longest nonstop flight ever tracked for a bird, in kilometres?",
+          "prompt": "A bird called a bar-tailed godwit flew from Alaska to Tasmania, Australia, without landing once. How far did it fly, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "What is the longest nonstop flight ever tracked for a bird, in miles?",
+          "prompt": "A bird called a bar-tailed godwit flew from Alaska to Tasmania, Australia, without landing once. How far did it fly, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -1672,7 +1672,7 @@
       "hard": 0.55,
       "presentations": {
         "metric": {
-          "prompt": "How many kinds of bacteria did scientists find living in 60 belly buttons?",
+          "prompt": "For the Belly Button Biodiversity project, scientists tested 60 people's belly buttons. How many kinds of bacteria did they find?",
           "unit": "species",
           "span": 4
         }
@@ -1685,12 +1685,12 @@
       "hard": 0.65,
       "presentations": {
         "metric": {
-          "prompt": "How much does a typical fluffy white cloud weigh, in kilograms?",
+          "prompt": "About how much does a fluffy white cloud weigh if it is 1 kilometre long, wide and tall, in kilograms?",
           "unit": "kg",
           "span": 6
         },
         "us": {
-          "prompt": "How much does a typical fluffy white cloud weigh, in pounds?",
+          "prompt": "About how much does a fluffy white cloud weigh if it is 0.6 miles long, wide and tall, in pounds?",
           "unit": "lb",
           "span": 6,
           "fromMetric": 2.20462262184878
@@ -1989,7 +1989,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How many dominoes fell when a team broke the world record in 2009?",
+          "prompt": "On Domino Day 2009 in the Netherlands, a team broke the world record for falling dominoes. How many fell?",
           "unit": "dominoes",
           "span": 4
         }
@@ -2028,7 +2028,7 @@
       "hard": 0.4,
       "presentations": {
         "metric": {
-          "prompt": "How many emoji were in the famous 1999 set from Japan that is now in an art museum?",
+          "prompt": "In 1999, the Japanese phone company NTT DOCOMO made a famous set of emoji. How many were in it?",
           "unit": "emoji",
           "span": 3
         }
@@ -2054,7 +2054,7 @@
       "hard": 0.3,
       "presentations": {
         "metric": {
-          "prompt": "How many seconds long is the world's shortest recorded song?",
+          "prompt": "The world's shortest recorded song is \"You Suffer\" by the band Napalm Death. How many seconds long is it?",
           "unit": "seconds",
           "span": 2
         }
@@ -2067,7 +2067,7 @@
       "hard": 0.55,
       "presentations": {
         "metric": {
-          "prompt": "An organ in Germany is playing one very slow song. How many years will it take to finish?",
+          "prompt": "An organ in Halberstadt, Germany, is playing John Cage's song \"As Slow as Possible\". How many years will it take to finish?",
           "unit": "years",
           "span": 4
         }
@@ -2132,7 +2132,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "A TV crew built a real flying house like the one in Up. How many weather balloons did it take?",
+          "prompt": "In 2011, a National Geographic TV crew built a real flying house like the one in Up. How many weather balloons did it take?",
           "unit": "balloons",
           "span": 4
         }
@@ -2216,7 +2216,7 @@
       "hard": 0.55,
       "presentations": {
         "metric": {
-          "prompt": "How many US dollars did someone pay in 2024 for a banana taped to a wall?",
+          "prompt": "Maurizio Cattelan's artwork \"Comedian\" is a banana taped to a wall. How many US dollars did someone pay for it in 2024?",
           "unit": "dollars",
           "span": 5
         }
@@ -2242,7 +2242,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How many US dollars did a rare Pikachu card sell for in February 2026?",
+          "prompt": "In February 2026, Logan Paul sold his rare Pikachu Illustrator card. How many US dollars did it sell for?",
           "unit": "dollars",
           "span": 5
         }
@@ -2390,7 +2390,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "What is the most points anyone has scored with one word in a Scrabble tournament?",
+          "prompt": "In 1982, Karl Khoshnaw played the best-scoring word ever in a Scrabble tournament: CAZIQUES. How many points did he get?",
           "unit": "points",
           "span": 3
         }
@@ -2720,7 +2720,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How many minutes did the shortest war in history last?",
+          "prompt": "The shortest war in history was between Britain and Zanzibar in 1896. How many minutes did it last?",
           "unit": "minutes",
           "span": 3
         }
@@ -2869,7 +2869,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "What is the most days in a row anyone has spent in space?",
+          "prompt": "Valeri Polyakov took the longest trip in space ever, on the Mir space station. How many days did he stay?",
           "unit": "days",
           "span": 3
         }
@@ -2927,7 +2927,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How many minutes did the longest tennis match ever last?",
+          "prompt": "John Isner and Nicolas Mahut played the longest tennis match ever at Wimbledon in 2010. How many minutes did it last?",
           "unit": "minutes",
           "span": 3
         }
@@ -2953,12 +2953,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How much did the biggest whale heart ever weighed come to, in kilograms?",
+          "prompt": "The biggest heart ever weighed came from a blue whale that washed up on shore. How much did it weigh, in kilograms?",
           "unit": "kg",
           "span": 3
         },
         "us": {
-          "prompt": "How much did the biggest whale heart ever weighed come to, in pounds?",
+          "prompt": "The biggest heart ever weighed came from a blue whale that washed up on shore. How much did it weigh, in pounds?",
           "unit": "lb",
           "span": 3,
           "fromMetric": 2.20462262184878
@@ -3107,7 +3107,7 @@
       "hard": 0.55,
       "presentations": {
         "metric": {
-          "prompt": "How many thousandths of a second did the fastest robot take to solve a puzzle cube, as of 2026?",
+          "prompt": "In November 2026, a Mitsubishi Electric robot set the record for solving a Rubik's Cube. How many thousandths of a second did it take?",
           "unit": "milliseconds",
           "span": 3
         }
@@ -3217,7 +3217,7 @@
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How many years did the longest case of hiccups last?",
+          "prompt": "Charles Osborne, a farmer from Iowa, had the longest case of hiccups ever. How many years did it last?",
           "unit": "years",
           "span": 2
         }
@@ -3243,12 +3243,12 @@
       "hard": 0.4,
       "presentations": {
         "metric": {
-          "prompt": "How tall was the tallest snow person ever built, in metres?",
+          "prompt": "Olympia, the tallest snow person ever built, stood in Bethel, Maine, in 2008. How tall was she, in metres?",
           "unit": "m",
           "span": 3
         },
         "us": {
-          "prompt": "How tall was the tallest snow person ever built, in feet?",
+          "prompt": "Olympia, the tallest snow person ever built, stood in Bethel, Maine, in 2008. How tall was she, in feet?",
           "unit": "ft",
           "span": 3,
           "fromMetric": 3.28083989501312
@@ -3514,7 +3514,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "In 2004, a 10-year-old grilled cheese sandwich that seemed to have a face on it sold on eBay. For how many US dollars?",
+          "prompt": "In 2004, a 10-year-old grilled cheese sandwich that seemed to show the Virgin Mary's face sold on eBay. For how many US dollars?",
           "unit": "dollars",
           "span": 4
         }
@@ -3527,7 +3527,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How many US dollars did the first handheld cell phone in stores cost in 1984?",
+          "prompt": "The Motorola DynaTAC was the first handheld cell phone sold in stores. How many US dollars did it cost in 1984?",
           "unit": "dollars",
           "span": 3
         }
@@ -3540,7 +3540,7 @@
       "hard": 0.6,
       "presentations": {
         "metric": {
-          "prompt": "Zimbabwe once printed a banknote with a gigantic number on it. How many Zimbabwe dollars was it?",
+          "prompt": "In 2009, prices in Zimbabwe rose so fast that it printed a banknote with a gigantic number on it. How many Zimbabwe dollars was it?",
           "unit": "dollars",
           "span": 5
         }
@@ -3553,7 +3553,7 @@
       "hard": 0.55,
       "presentations": {
         "metric": {
-          "prompt": "One giant fungus in Oregon may be the biggest living thing on Earth. How many acres does it cover?",
+          "prompt": "A giant fungus in Oregon's Malheur National Forest may be the biggest living thing on Earth. How many acres does it cover?",
           "unit": "acres",
           "span": 4
         }
@@ -3643,7 +3643,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "A soccer team in Madagascar kept scoring on itself on purpose. How many goals did it lose by?",
+          "prompt": "In 2002, the Madagascar soccer team SO l'Emyrne kept scoring on itself on purpose to protest a referee. How many goals did it lose by?",
           "unit": "goals",
           "span": 3
         }
@@ -3977,7 +3977,7 @@
       "hard": 0.25,
       "presentations": {
         "metric": {
-          "prompt": "How many years did the oldest person ever live?",
+          "prompt": "Jeanne Calment of France lived longer than anyone else on record. How many years did she live?",
           "unit": "years",
           "span": 2
         }
@@ -4184,7 +4184,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "In 2005, a student sold ads on one web page, a few pixels at a time. How many US dollars did it bring in?",
+          "prompt": "In 2005, student Alex Tew sold ads on his Million Dollar Homepage, a few pixels at a time. How many US dollars did it bring in?",
           "unit": "dollars",
           "span": 5
         }
@@ -4236,12 +4236,12 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "How long was the longest lightning flash ever recorded, in kilometres?",
+          "prompt": "In 2017, the longest lightning flash ever recorded stretched from Texas to near Kansas City. How long was it, in kilometres?",
           "unit": "km",
           "span": 3
         },
         "us": {
-          "prompt": "How long was the longest lightning flash ever recorded, in miles?",
+          "prompt": "In 2017, the longest lightning flash ever recorded stretched from Texas to near Kansas City. How long was it, in miles?",
           "unit": "mi",
           "span": 3,
           "fromMetric": 0.621371192237334
@@ -4312,7 +4312,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "A runner quit the 1912 Olympic marathon without telling anyone, then came back to finish it. How many years did it take him?",
+          "prompt": "Japan's Shizo Kanakuri quit the 1912 Olympic marathon in Stockholm without telling anyone, then came back to finish it. How many years did it take him?",
           "unit": "years",
           "span": 2
         }
@@ -4351,12 +4351,12 @@
       "hard": 0.4,
       "presentations": {
         "metric": {
-          "prompt": "How tall was the biggest wave ever surfed, as of 2026, in metres?",
+          "prompt": "In 2020, Sebastian Steudtner surfed a giant wave in Nazaré, Portugal. It was still the record in 2026. How tall was it, in metres?",
           "unit": "m",
           "span": 2
         },
         "us": {
-          "prompt": "How tall was the biggest wave ever surfed, as of 2026, in feet?",
+          "prompt": "In 2020, Sebastian Steudtner surfed a giant wave in Nazaré, Portugal. It was still the record in 2026. How tall was it, in feet?",
           "unit": "ft",
           "span": 2,
           "fromMetric": 3.28083989501312
@@ -4370,15 +4370,2120 @@
       "hard": 0.4,
       "presentations": {
         "metric": {
-          "prompt": "How fast was the fastest tennis serve ever recorded, in kilometres per hour?",
+          "prompt": "In 2012, Sam Groth of Australia hit the fastest tennis serve ever recorded. How fast was it, in kilometres per hour?",
           "unit": "km/h",
           "span": 3
         },
         "us": {
-          "prompt": "How fast was the fastest tennis serve ever recorded, in miles per hour?",
+          "prompt": "In 2012, Sam Groth of Australia hit the fastest tennis serve ever recorded. How fast was it, in miles per hour?",
           "unit": "mph",
           "span": 3,
           "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "messigoals",
+      "short": "Messi's biggest year",
+      "category": "sport.soccer",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many goals did Lionel Messi score in 2012, his record year?",
+          "unit": "goals",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "worldcupcrowd",
+      "short": "A gigantic soccer crowd",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people were at the last match of the 1950 World Cup in Brazil?",
+          "unit": "people",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "paultheoctopus",
+      "short": "Paul the psychic octopus",
+      "category": "sport.soccer",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Paul the octopus \"predicted\" 2010 World Cup winners by picking a snack box. How many matches did he get right?",
+          "unit": "matches",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "neymartransfer",
+      "short": "Neymar's price tag",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many euros did Paris Saint-Germain pay to get Neymar in 2017?",
+          "unit": "euros",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "fifamembers",
+      "short": "Soccer teams of the world",
+      "category": "sport.soccer",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many countries and territories belong to FIFA, the group that runs world soccer?",
+          "unit": "members",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "ashchampion",
+      "short": "Ash finally wins",
+      "category": "screen.anime",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years was the Pokémon show on TV before Ash finally became world champion?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "overninethousand",
+      "short": "Goku's power level",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In a famous Dragon Ball Z meme, Vegeta yells that Goku's power level is over what number?",
+          "unit": "power level",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "narutoepisodes",
+      "short": "Naruto episodes",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of Naruto are there, counting Naruto: Shippuden?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "onepiecemanga",
+      "short": "One Piece books",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many copies of the One Piece comic books were there worldwide by March 2026?",
+          "unit": "copies",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "demonslayermovie",
+      "short": "Demon Slayer at the movies",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did Demon Slayer: Infinity Castle make in theaters worldwide?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "colossaltitan",
+      "short": "The Colossal Titan",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is the Colossal Titan in Attack on Titan, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is the Colossal Titan in Attack on Titan, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "hellokitty",
+      "short": "Hello Kitty's height",
+      "category": "screen.anime",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "Hello Kitty's official height is measured in apples. How many apples tall is she?",
+          "unit": "apples",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "squidgameplayers",
+      "short": "Squid Game players",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many players start the contest in the first season of Squid Game?",
+          "unit": "players",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bigbird",
+      "short": "Big Bird",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Big Bird from Sesame Street, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is Big Bird from Sesame Street, in inches?",
+          "unit": "inches",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "jeopardystreak",
+      "short": "Jeopardy! winning streak",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many games in a row did Ken Jennings win on Jeopardy! in 2004?",
+          "unit": "games",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "wednesdayviews",
+      "short": "Wednesday on Netflix",
+      "category": "screen.tv",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many views did season 1 of Wednesday get on Netflix in its first 91 days?",
+          "unit": "views",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "friendsepisodes",
+      "short": "Friends episodes",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of Friends are there?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "fortniteplayers",
+      "short": "A Fortnite match",
+      "category": "games.video",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "Up to how many players drop into one Fortnite Battle Royale match?",
+          "unit": "players",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "amongus",
+      "short": "Among Us",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people were playing Among Us in November 2020?",
+          "unit": "players",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "minecraftwidth",
+      "short": "How wide is Minecraft?",
+      "category": "games.video",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many blocks wide is a Minecraft world, from one edge to the other?",
+          "unit": "blocks",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "nintendoage",
+      "short": "How old is Nintendo?",
+      "category": "games.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2026, how many years old did Nintendo turn?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "buriedatari",
+      "short": "Buried video games",
+      "category": "games.video",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "Atari once buried its unsold video games in the New Mexico desert. How many cartridges went in the hole?",
+          "unit": "cartridges",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "switchsales",
+      "short": "Nintendo Switch sales",
+      "category": "games.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Nintendo Switch consoles had been sold by the end of September 2026?",
+          "unit": "consoles",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "mariospeedrun",
+      "short": "Fastest Super Mario Bros.",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many seconds did the fastest player ever take to beat Super Mario Bros., as of 2026?",
+          "unit": "seconds",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "mrbeastcounting",
+      "short": "MrBeast counts",
+      "category": "internet.video",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many hours did it take MrBeast to count out loud to 100,000?",
+          "unit": "hours",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "twitchrecord",
+      "short": "Biggest Twitch stream",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people watched at the same time when Ibai set the Twitch record in July 2025?",
+          "unit": "viewers",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "tweetlength",
+      "short": "The first tweets",
+      "category": "internet.web",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many characters long could a tweet be when Twitter started?",
+          "unit": "characters",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "voicedotcom",
+      "short": "A website name",
+      "category": "internet.web",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did someone pay for the website name Voice.com in 2019?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "grumpycat",
+      "short": "Grumpy Cat goes to court",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2018, Grumpy Cat's owners won in court against Grenade, a company that misused her face to sell coffee drinks. How many US dollars did they get?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "youtubevideos",
+      "short": "All the videos on YouTube",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many videos had been uploaded to YouTube by its 20th birthday in 2025?",
+          "unit": "videos",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "oscarweight",
+      "short": "How heavy is an Oscar?",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How much does an Oscar statue weigh, in kilograms?",
+          "unit": "kg",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How much does an Oscar statue weigh, in pounds?",
+          "unit": "lb",
+          "span": 2,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "disneyoscars",
+      "short": "Walt Disney's Oscars",
+      "category": "awards.oscar",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Oscars did Walt Disney win, counting honorary ones?",
+          "unit": "Oscars",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "youngestoscar",
+      "short": "Youngest Oscar winner",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Tatum O'Neal is the youngest person to win an Oscar for acting, for the movie Paper Moon. How old was she when she won?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "youngestnobel",
+      "short": "Youngest Nobel winner",
+      "category": "awards.nobel",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How old was Malala Yousafzai when she won the Nobel Peace Prize?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "slimejump",
+      "short": "A pool of slime",
+      "category": "awards.kidschoice",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "At the 2006 Kids' Choice Awards, Olympic skier Ryan St. Onge jumped into a giant pool of green slime. How many litres of slime was it?",
+          "unit": "litres",
+          "span": 4
+        },
+        "us": {
+          "prompt": "At the 2006 Kids' Choice Awards, Olympic skier Ryan St. Onge jumped into a giant pool of green slime. How many gallons of slime was it?",
+          "unit": "gallons",
+          "span": 4,
+          "fromMetric": 0.264172052358148
+        }
+      }
+    },
+    {
+      "id": "priciestpainting",
+      "short": "Most expensive painting",
+      "category": "arts.art",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Leonardo da Vinci's \"Salvator Mundi\" is the most expensive painting ever auctioned. How many US dollars did it sell for in 2017?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "rushmoreheads",
+      "short": "Mount Rushmore",
+      "category": "arts.art",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is each president's head on Mount Rushmore, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is each president's head on Mount Rushmore, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "shakespearewords",
+      "short": "Shakespeare's new words",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many English words show up for the first time in Shakespeare's writing?",
+          "unit": "words",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "dogman",
+      "short": "Dog Man books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Dog Man books were in print by September 2026?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "whereswaldo",
+      "short": "Where's Waldo?",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Where's Waldo? books had been sold by 2007?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "tonyhawk",
+      "short": "Tony Hawk's famous trick",
+      "category": "sport.skateboarding",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "At the 1999 X Games, Tony Hawk landed a spin no skateboarder had ever landed at a contest. How many degrees did he turn?",
+          "unit": "degrees",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "hardestslapshot",
+      "short": "Hardest hockey shot",
+      "category": "sport.hockey",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2012, Zdeno Chara took the hardest shot ever recorded in the NHL's skills contest. How fast was it, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 2
+        },
+        "us": {
+          "prompt": "In 2012, Zdeno Chara took the hardest shot ever recorded in the NHL's skills contest. How fast was it, in miles per hour?",
+          "unit": "mph",
+          "span": 2,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "perfectbracket",
+      "short": "A perfect March Madness bracket",
+      "category": "sport.college-basketball",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "Even if you know basketball, your odds of a perfect March Madness bracket are one in how many?",
+          "unit": "brackets",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "surfboardcrowd",
+      "short": "One crowded surfboard",
+      "category": "sport.surfing",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2015, a crowd in Huntington Beach, California, set the record for most people riding one surfboard. How many were on it?",
+          "unit": "surfers",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "holeinone",
+      "short": "Hole in one",
+      "category": "sport.golf",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "An average golfer's odds of a hole in one are about one in how many?",
+          "unit": "shots",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "fastestpitstop",
+      "short": "Fastest pit stop",
+      "category": "sport.racing",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "At the 2023 Qatar Grand Prix, McLaren's crew set the Formula 1 record for the fastest pit stop. How many seconds did it take?",
+          "unit": "seconds",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "usainbolt",
+      "short": "Usain Bolt's top speed",
+      "category": "sport.running",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast was Usain Bolt running at his very fastest, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How fast was Usain Bolt running at his very fastest, in miles per hour?",
+          "unit": "mph",
+          "span": 2,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "perfectbowling",
+      "short": "A perfect bowling game",
+      "category": "sport.bowling",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "What is a perfect score in bowling?",
+          "unit": "points",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "galliummelt",
+      "short": "Metal that melts in your hand",
+      "category": "science.physics-chemistry",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Gallium is a metal that can melt in your hand. How hot does it have to get, in degrees Fahrenheit?",
+          "unit": "°F",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "swedenislands",
+      "short": "Islands of Sweden",
+      "category": "geo.island",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many islands does Sweden have?",
+          "unit": "islands",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "handbones",
+      "short": "Bones in your hand",
+      "category": "science.body",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many bones are in one human hand?",
+          "unit": "bones",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "breathhold",
+      "short": "Longest breath hold",
+      "category": "science.body",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2025, Vitomir Maričić of Croatia set the record for holding your breath underwater. About how many minutes did he last?",
+          "unit": "minutes",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "smallintestine",
+      "short": "Your small intestine",
+      "category": "science.body",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how long is your small intestine, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "About how long is your small intestine, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "redbloodcell",
+      "short": "Life of a blood cell",
+      "category": "science.body",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many days does a red blood cell live?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "heartbeats",
+      "short": "Heartbeats in a day",
+      "category": "science.body",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many times does your heart beat in one day?",
+          "unit": "beats",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longestnails",
+      "short": "Longest fingernails ever",
+      "category": "science.body",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Diana Armstrong of Minneapolis grew the longest fingernails ever. If you add up all ten, how long are they, in centimetres?",
+          "unit": "cm",
+          "span": 3
+        },
+        "us": {
+          "prompt": "Diana Armstrong of Minneapolis grew the longest fingernails ever. If you add up all ten, how long are they, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 0.0328083989501312
+        }
+      }
+    },
+    {
+      "id": "pitchdrop",
+      "short": "The slowest drip ever",
+      "category": "science.physics-chemistry",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "As of 2026, how many drops of super-thick goo have fallen since 1927 as part of the Pitch Drop Experiment at the University of Queensland in Brisbane, Australia?",
+          "unit": "drops",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "atomsmasher",
+      "short": "A giant atom smasher",
+      "category": "science.physics-chemistry",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the ring of the Large Hadron Collider, the world's biggest atom smasher, in kilometres?",
+          "unit": "km",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How long is the ring of the Large Hadron Collider, the world's biggest atom smasher, in miles?",
+          "unit": "mi",
+          "span": 2,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "tungstenmelt",
+      "short": "The hardest metal to melt",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Tungsten is the hardest metal to melt. How hot does it have to get, in degrees Fahrenheit?",
+          "unit": "°F",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "underwatersound",
+      "short": "Sound underwater",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast does sound travel through fresh water at room temperature, in metres per second?",
+          "unit": "m/s",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How fast does sound travel through fresh water at room temperature, in feet per second?",
+          "unit": "ft/s",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "oldestbulb",
+      "short": "The light bulb that won't quit",
+      "category": "science.physics-chemistry",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "The Centennial Light is a very old light bulb at a fire station in Livermore, California. As of 2026, how many years old is it?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "krakatoa",
+      "short": "The loudest boom",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How far away did people hear the Krakatoa volcano explode in 1883, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How far away did people hear the Krakatoa volcano explode in 1883, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "philippines",
+      "short": "Islands of the Philippines",
+      "category": "geo.island",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many islands make up the Philippines?",
+          "unit": "islands",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "hawaiiislands",
+      "short": "Islands of Hawaii",
+      "category": "geo.island",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many islands does Hawaii have, counting all the tiny ones?",
+          "unit": "islands",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "easterislandheads",
+      "short": "Easter Island heads",
+      "category": "geo.island",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many giant stone statues are on Easter Island?",
+          "unit": "statues",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "mcdonalds",
+      "short": "McDonald's everywhere",
+      "category": "world.organizations",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many McDonald's restaurants were there in the world at the end of 2025?",
+          "unit": "restaurants",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "interpol",
+      "short": "The world's police club",
+      "category": "world.organizations",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many countries belong to INTERPOL, the group that helps police catch criminals around the world?",
+          "unit": "countries",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "europeanunion",
+      "short": "The European Union",
+      "category": "world.organizations",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many countries are in the European Union, as of 2026?",
+          "unit": "countries",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "oldestnobel",
+      "short": "Oldest Nobel winner",
+      "category": "awards.nobel",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "John Goodenough, who helped invent lithium-ion batteries, is the oldest person ever to win a Nobel Prize. How old was he?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "youngestgrammy",
+      "short": "Youngest Grammy winner",
+      "category": "awards.grammy",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Leah Peasall sang on the O Brother, Where Art Thou? album and became the youngest person ever to win a Grammy. How old was she?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "lotroscars",
+      "short": "Lord of the Rings Oscars",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Oscars did The Lord of the Rings: The Return of the King win?",
+          "unit": "Oscars",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "gameawards",
+      "short": "Game Awards record",
+      "category": "awards.games",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many prizes did Clair Obscur: Expedition 33 win at The Game Awards in 2025?",
+          "unit": "awards",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "spellingbee",
+      "short": "The spelling bee tie",
+      "category": "awards.spelling",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "The 2019 National Spelling Bee ended in a giant tie. How many kids won?",
+          "unit": "winners",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "walkoffame",
+      "short": "Hollywood Walk of Fame",
+      "category": "awards.fame",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many stars were on the Hollywood Walk of Fame by mid-December 2026?",
+          "unit": "stars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "soupcans",
+      "short": "Andy Warhol's soup cans",
+      "category": "arts.art",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Andy Warhol painted one soup can for every flavor Campbell's sold. How many paintings was that?",
+          "unit": "paintings",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "bayeuxtapestry",
+      "short": "A super long picture",
+      "category": "arts.art",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "The Bayeux Tapestry tells the story of a battle in 1066, like a giant comic strip. How long is it, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "The Bayeux Tapestry tells the story of a battle in 1066, like a giant comic strip. How long is it, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "banksyshredder",
+      "short": "The painting that shredded itself",
+      "category": "arts.art",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Banksy's \"Girl with Balloon\" shredded itself right after it was sold at Sotheby's in London. How many British pounds did it sell for again in 2021?",
+          "unit": "pounds",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "ladyliberty",
+      "short": "Statue of Liberty",
+      "category": "arts.art",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is the Statue of Liberty from the ground to the tip of her torch, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is the Statue of Liberty from the ground to the tip of her torch, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "sagradafamilia",
+      "short": "The church that took forever",
+      "category": "arts.art",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "As of 2026, how many years have builders been working on the Sagrada Família church in Barcelona, Spain?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "overduebook",
+      "short": "Most overdue library book",
+      "category": "arts.books",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "The most overdue library book ever returned was borrowed from Sidney Sussex College in Cambridge, England. How many years late was it?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "firstharrypotter",
+      "short": "The first Harry Potter books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many hardback copies of the very first Harry Potter book were printed at the start?",
+          "unit": "copies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "babysittersclub",
+      "short": "The Baby-Sitters Club",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Baby-Sitters Club books have been sold?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "dahlwords",
+      "short": "Roald Dahl's made-up words",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many new words did Roald Dahl make up for his books?",
+          "unit": "words",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bobross",
+      "short": "Bob Ross",
+      "category": "screen.tv",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of his painting show did Bob Ross make?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "mashfinale",
+      "short": "The most-watched last episode",
+      "category": "screen.tv",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people in the US watched the last episode of the TV show M*A*S*H in 1983?",
+          "unit": "people",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "spiritedaway",
+      "short": "Spirited Away",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars has Spirited Away made in movie theaters worldwide?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "doraemon",
+      "short": "Doraemon episodes",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes did the 1979 Doraemon cartoon have, not counting specials?",
+          "unit": "episodes",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "mononokecels",
+      "short": "Princess Mononoke drawings",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many hand-painted sheets did it take to make the movie Princess Mononoke?",
+          "unit": "drawings",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "twitchplayspokemon",
+      "short": "Twitch Plays Pokémon",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2014, a huge crowd on Twitch played one game of Pokémon Red together. About how many days did it take to win?",
+          "unit": "days",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "waybackmachine",
+      "short": "Saving the internet",
+      "category": "internet.web",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many old web pages had the Wayback Machine saved by October 2025?",
+          "unit": "web pages",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "boatymcboatface",
+      "short": "Boaty McBoatface",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people voted to name a British research ship Boaty McBoatface in 2016?",
+          "unit": "votes",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "potatosalad",
+      "short": "The $10 potato salad",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2014, Zack Brown of Ohio asked for $10 on Kickstarter to make potato salad. How many US dollars did people give him?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longestputt",
+      "short": "Longest golf putt",
+      "category": "sport.golf",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2025, Henry Grillo made the longest golf putt ever, just for the record, not in a tournament. How long was it, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "In 2025, Henry Grillo made the longest golf putt ever, just for the record, not in a tournament. How long was it, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "longesthockeygame",
+      "short": "Longest hockey game",
+      "category": "sport.hockey",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "The Detroit Red Wings and Montreal Maroons played the longest NHL game ever in 1936. How many minutes of play did it take?",
+          "unit": "minutes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "hamiltonwins",
+      "short": "Lewis Hamilton's wins",
+      "category": "sport.racing",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Formula 1 races had Lewis Hamilton won by the end of 2026?",
+          "unit": "races",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "badmintonsmash",
+      "short": "Fastest badminton smash",
+      "category": "sport.badminton",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2023, India's Satwiksairaj Rankireddy hit the fastest badminton smash ever recorded. How fast was it, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 3
+        },
+        "us": {
+          "prompt": "In 2023, India's Satwiksairaj Rankireddy hit the fastest badminton smash ever recorded. How fast was it, in miles per hour?",
+          "unit": "mph",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "longestrace",
+      "short": "Longest footrace",
+      "category": "sport.running",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "The Self-Transcendence race in Queens, New York, is the longest official footrace in the world. How long is it, in kilometres?",
+          "unit": "km",
+          "span": 4
+        },
+        "us": {
+          "prompt": "The Self-Transcendence race in Queens, New York, is the longest official footrace in the world. How long is it, in miles?",
+          "unit": "mi",
+          "span": 4,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "youngestgrandmaster",
+      "short": "Youngest chess grandmaster",
+      "category": "sport.chess",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2021, Abhimanyu Mishra of New Jersey became the youngest chess grandmaster ever. How old was he?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "heaviestsumo",
+      "short": "Heaviest sumo wrestler",
+      "category": "sport.sumo",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "Orora, from Russia, was the heaviest professional sumo wrestler ever. How much did he weigh, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "Orora, from Russia, was the heaviest professional sumo wrestler ever. How much did he weigh, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "billionseconds",
+      "short": "A billion seconds",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many years does it take for a billion seconds to go by?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "dollarchange",
+      "short": "Change for a dollar",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different ways can you make one dollar using half dollars, quarters, dimes, nickels and pennies?",
+          "unit": "ways",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "tictactoegames",
+      "short": "Tic-tac-toe games",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different games of tic-tac-toe are possible, counting every order of moves?",
+          "unit": "games",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "sudokuclues",
+      "short": "The emptiest sudoku",
+      "category": "howmany",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the fewest numbers a sudoku can start with and still have only one answer?",
+          "unit": "numbers",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "chesssquares",
+      "short": "Squares on a chessboard",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many squares of every size can you find on a chessboard, from the tiny ones up to the whole board?",
+          "unit": "squares",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "pingpongboat",
+      "short": "Ping-pong ball rescue",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many ping-pong balls did the MythBusters need to float a sunken boat?",
+          "unit": "balls",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "rhodeislands",
+      "short": "Rhode Islands in Alaska",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Rhode Islands could fit inside Alaska?",
+          "unit": "Rhode Islands",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "libertyeverest",
+      "short": "Statues up Mount Everest",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Statues of Liberty, stacked with their bases, would reach as high as Mount Everest?",
+          "unit": "statues",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "drivemoon",
+      "short": "Road trip to the Moon",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "If you could drive to the Moon at 60 miles (97 km) an hour without stopping, how many days would it take?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "drivesun",
+      "short": "Road trip to the Sun",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "If you could drive to the Sun at 60 miles (97 km) an hour without stopping, how many years would it take?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "poundofdollars",
+      "short": "A pound of dollar bills",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollar bills would it take to weigh one pound?",
+          "unit": "bills",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "pennymile",
+      "short": "A mile of pennies",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US pennies, laid edge to edge, would it take to make a line one mile long?",
+          "unit": "pennies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "poolwater",
+      "short": "Fill an Olympic pool",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many litres of water does it take to fill an Olympic swimming pool?",
+          "unit": "litres",
+          "span": 5
+        },
+        "us": {
+          "prompt": "About how many gallons of water does it take to fill an Olympic swimming pool?",
+          "unit": "gallons",
+          "span": 5,
+          "fromMetric": 0.264172052358148
+        }
+      }
+    },
+    {
+      "id": "classhandshakes",
+      "short": "Everybody shakes hands",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "If 30 kids in a class all shake hands with each other once, how many handshakes is that?",
+          "unit": "handshakes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "twelvedays",
+      "short": "The Twelve Days of Christmas",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "If you got every gift in \"The Twelve Days of Christmas\" each time it is sung, how many presents would you get?",
+          "unit": "presents",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "doublingpenny",
+      "short": "The doubling penny",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "You get 1 cent on day one, 2 cents on day two, then 4, doubling every day. How many dollars do you get on day 30?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "smurfs",
+      "short": "Most people dressed as Smurfs",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most people ever dressed as Smurfs in one place, according to Guinness as of 2026?",
+          "unit": "people",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "bodyspoons",
+      "short": "Spoons stuck to a body",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2025, Abolfazl Saber Mokhtari of Iran broke the record for most spoons balanced on the body. How many spoons was it?",
+          "unit": "spoons",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "lightningman",
+      "short": "Struck by lightning",
+      "category": "records",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many times was park ranger Roy Sullivan hit by lightning?",
+          "unit": "times",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "fastesttoilet",
+      "short": "The fastest toilet",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2018, a British team drove the world's fastest toilet down an airfield in England. How fast did it go, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 3
+        },
+        "us": {
+          "prompt": "In 2018, a British team drove the world's fastest toilet down an airfield in England. How fast did it go, in miles per hour?",
+          "unit": "mph",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "giantyoyo",
+      "short": "The biggest yo-yo",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2012, Beth Johnson showed off the world's biggest working yo-yo in Cincinnati, Ohio. How much does it weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "In 2012, Beth Johnson showed off the world's biggest working yo-yo in Cincinnati, Ohio. How much does it weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "shortestman",
+      "short": "The shortest adult ever",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "Chandra Bahadur Dangi of Nepal was the shortest adult ever measured. How tall was he, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "Chandra Bahadur Dangi of Nepal was the shortest adult ever measured. How tall was he, in inches?",
+          "unit": "in",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "pogojumps",
+      "short": "Pogo stick jumps",
+      "category": "records",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "At Pogopalooza 2023, James Roumeliotis set the record for most pogo stick jumps in a row. How many did he do?",
+          "unit": "jumps",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "fastestclaps",
+      "short": "Fastest clapping",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2022, Dalton Meyer of Illinois broke the record for most claps in one minute. How many was it?",
+          "unit": "claps",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "biggestfeet",
+      "short": "The biggest feet",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is the longest foot of anyone alive, as of 2026, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How long is the longest foot of anyone alive, as of 2026, in inches?",
+          "unit": "in",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "longesttongue",
+      "short": "The longest tongue",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "Nick Stoeberl of California has the world's longest tongue. How far can it stick out past his lips, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "Nick Stoeberl of California has the world's longest tongue. How far can it stick out past his lips, in inches?",
+          "unit": "in",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "heaviestwatermelon",
+      "short": "The heaviest watermelon",
+      "category": "food",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the heaviest watermelon ever weigh, as of 2026, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How much did the heaviest watermelon ever weigh, as of 2026, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "biggestchocolate",
+      "short": "The biggest chocolate bar",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2011, the British candy company Thorntons made the world's biggest chocolate bar. How much did it weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "In 2011, the British candy company Thorntons made the world's biggest chocolate bar. How much did it weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "kitkatflavors",
+      "short": "Kit Kats in Japan",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many flavors of Kit Kat have been sold in Japan?",
+          "unit": "flavors",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "superbowlwings",
+      "short": "Super Bowl chicken wings",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many chicken wings were Americans expected to eat for the 2026 Super Bowl?",
+          "unit": "wings",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "costcohotdogs",
+      "short": "Costco hot dogs",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many of its $1.50 hot dog and soda deals did Costco sell in its 2025 budget year?",
+          "unit": "hot dogs",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "fiveguysburgers",
+      "short": "Ways to order a burger",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "Five Guys lets you pick any toppings you want. About how many ways does it say you can order a burger?",
+          "unit": "ways",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "icecreamscoops",
+      "short": "Ice cream tower",
+      "category": "food",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most scoops of ice cream anyone has balanced on one cone, as of 2026?",
+          "unit": "scoops",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "weddingcake",
+      "short": "The biggest wedding cake",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2004, chefs at the Mohegan Sun hotel in Connecticut made the world's biggest wedding cake. How much did it weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "In 2004, chefs at the Mohegan Sun hotel in Connecticut made the world's biggest wedding cake. How much did it weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "supermancomic",
+      "short": "The priciest comic book",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Action Comics #1, from 1938, was the first comic book with Superman in it. How many US dollars did someone pay for a copy in 2026?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "lennontooth",
+      "short": "A rock star's rotten tooth",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many British pounds did a dentist pay for John Lennon's rotten tooth in 2011?",
+          "unit": "pounds",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "firstiphone",
+      "short": "An unopened first iPhone",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did a never-opened first iPhone sell for in 2023?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "beeplenft",
+      "short": "A picture you can't touch",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2021, the digital artist Beeple sold an NFT called \"Everydays\" at the auction house Christie's. How many US dollars did it sell for?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "priciestcar",
+      "short": "The most expensive car",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "A 1955 Mercedes-Benz 300 SLR is the most expensive car ever sold. How many euros did it sell for in 2022?",
+          "unit": "euros",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "kidneystone",
+      "short": "Captain Kirk's kidney stone",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2006, William Shatner, the actor who played Captain Kirk, sold his kidney stone to an online casino. How many US dollars did he get?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "powerballjackpot",
+      "short": "The biggest lottery prize",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2022, one Powerball ticket in California won the biggest lottery prize ever. How many US dollars was it?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "johnwilliams",
+      "short": "John Williams at the Oscars",
+      "category": "awards.oscar",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "John Williams wrote the music for Star Wars and Jaws. How many Oscars has he been up for, as of 2026?",
+          "unit": "nominations",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "sinnersoscars",
+      "short": "Sinners at the Oscars",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Oscars was the movie Sinners up for in 2026?",
+          "unit": "nominations",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "thrillergrammys",
+      "short": "Michael Jackson's big night",
+      "category": "awards.grammy",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Grammys did Michael Jackson win in one night in 1984?",
+          "unit": "Grammys",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "spongebobblimps",
+      "short": "SpongeBob's trophies",
+      "category": "awards.kidschoice",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Kids' Choice Awards has SpongeBob SquarePants won, as of 2026?",
+          "unit": "awards",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "simpsonsemmys",
+      "short": "Emmys for The Simpsons",
+      "category": "awards.emmy",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Primetime Emmy Awards has The Simpsons won, as of 2026?",
+          "unit": "Emmys",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "tallestdog",
+      "short": "The tallest dog",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was Zeus, the tallest dog ever, from the ground to his shoulders, in centimetres?",
+          "unit": "cm",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall was Zeus, the tallest dog ever, from the ground to his shoulders, in inches?",
+          "unit": "in",
+          "span": 3,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "chaserdog",
+      "short": "The smartest dog",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Chaser, a border collie trained by psychologist John Pilley, learned the names of her toys. How many did she know?",
+          "unit": "toys",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "oldesttortoise",
+      "short": "The oldest land animal",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "Jonathan, a giant tortoise on the island of Saint Helena, is the oldest land animal alive. As of 2026, about how many years old is he?",
+          "unit": "years old",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "emuwar",
+      "short": "The war against emus",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In the Great Emu War of 1932, Australia sent soldiers to stop a crowd of giant birds. About how many emus were there?",
+          "unit": "emus",
+          "span": 4
         }
       }
     }

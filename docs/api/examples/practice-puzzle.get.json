@@ -17,7 +17,7 @@
         "short": "Mount Everest",
         "presentations": {
           "metric": {
-            "prompt": "How high is Mount Everest above sea level, in metres?",
+            "prompt": "How high above sea level is Mount Everest, the tallest mountain in the world, on the border of Nepal and China, in metres?",
             "unit": "m",
             "ruler": {
               "scale": "log",
@@ -26,7 +26,7 @@
             }
           },
           "us": {
-            "prompt": "How high is Mount Everest above sea level, in feet?",
+            "prompt": "How high above sea level is Mount Everest, the tallest mountain in the world, on the border of Nepal and China, in feet?",
             "unit": "ft",
             "ruler": {
               "scale": "log",

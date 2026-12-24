@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "handbones",
+      "short": "Bones in your hand",
+      "category": "science.body",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many bones are in one human hand?",
+        "unit": "bones",
+        "value": 27
+      },
+      "fact": "Your two hands hold about a quarter of all your bones.",
+      "sources": [
+        "https://my.clevelandclinic.org/health/body/25060-anatomy-of-the-hand-and-wrist",
+        "https://en.wikipedia.org/wiki/Hand"
+      ],
+      "note": "Counts the wrist, but not the tiny extra bones some people have."
+    },
+    {
+      "id": "breathhold",
+      "short": "Longest breath hold",
+      "category": "science.body",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2025, Vitomir Maričić of Croatia set the record for holding your breath underwater. About how many minutes did he last?",
+        "unit": "minutes",
+        "value": 29
+      },
+      "fact": "Most people can manage only a minute or two.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/longest-time-breath-held-voluntarily-(male)",
+        "https://en.wikipedia.org/wiki/Static_apnea"
+      ],
+      "note": "Exactly 29 minutes 3 seconds. Kids should not try this."
+    },
+    {
+      "id": "smallintestine",
+      "short": "Your small intestine",
+      "category": "science.body",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "About how long is your small intestine, in metres?",
+        "unit": "m",
+        "value": 6.7
+      },
+      "us": {
+        "prompt": "About how long is your small intestine, in feet?",
+        "unit": "ft",
+        "value": 22,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It folds up many times to fit inside you.",
+      "sources": [
+        "https://my.clevelandclinic.org/health/body/22135-small-intestine",
+        "https://en.wikipedia.org/wiki/Small_intestine"
+      ],
+      "note": "Wikipedia says about 21 feet."
+    },
+    {
+      "id": "redbloodcell",
+      "short": "Life of a blood cell",
+      "category": "science.body",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many days does a red blood cell live?",
+        "unit": "days",
+        "value": 120
+      },
+      "fact": "Your body makes about two million new ones every second.",
+      "sources": [
+        "https://my.clevelandclinic.org/health/body/21691-function-of-red-blood-cells",
+        "https://en.wikipedia.org/wiki/Red_blood_cell"
+      ]
+    },
+    {
+      "id": "heartbeats",
+      "short": "Heartbeats in a day",
+      "category": "science.body",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many times does your heart beat in one day?",
+        "unit": "beats",
+        "value": 100000
+      },
+      "fact": "That is about 35 million beats a year.",
+      "sources": ["https://www.pbs.org/wgbh/nova/heart/heartfacts.html"]
+    },
+    {
+      "id": "longestnails",
+      "short": "Longest fingernails ever",
+      "category": "science.body",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Diana Armstrong of Minneapolis grew the longest fingernails ever. If you add up all ten, how long are they, in centimetres?",
+        "unit": "cm",
+        "value": 1306.58
+      },
+      "us": {
+        "prompt": "Diana Armstrong of Minneapolis grew the longest fingernails ever. If you add up all ten, how long are they, in feet?",
+        "unit": "ft",
+        "value": 42.9,
+        "fromMetric": 0.0328083989501312
+      },
+      "fact": "She stopped cutting them in 1997.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/longest-fingernails-(female)-ever",
+        "https://en.wikipedia.org/wiki/Diana_Armstrong_(world_record_holder)"
+      ],
+      "note": "She grew them in memory of her daughter. The question leaves that out."
+    },
+    {
+      "id": "pitchdrop",
+      "short": "The slowest drip ever",
+      "category": "science.physics-chemistry",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "As of 2026, how many drops of super-thick goo have fallen since 1927 as part of the Pitch Drop Experiment at the University of Queensland in Brisbane, Australia?",
+        "unit": "drops",
+        "value": 9
+      },
+      "fact": "It looks solid, and you can smash it with a hammer.",
+      "sources": ["https://smp.uq.edu.au/pitch-drop-experiment", "https://en.wikipedia.org/wiki/Pitch_drop_experiment"],
+      "note": "A tenth drop is still forming. Recheck once a year."
+    },
+    {
+      "id": "atomsmasher",
+      "short": "A giant atom smasher",
+      "category": "science.physics-chemistry",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How long is the ring of the Large Hadron Collider, the world's biggest atom smasher, in kilometres?",
+        "unit": "km",
+        "value": 27
+      },
+      "us": {
+        "prompt": "How long is the ring of the Large Hadron Collider, the world's biggest atom smasher, in miles?",
+        "unit": "mi",
+        "value": 16.8,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "It is underground, below two countries: France and Switzerland.",
+      "sources": [
+        "https://home.cern/science/accelerators/large-hadron-collider",
+        "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
+      ]
+    },
+    {
+      "id": "tungstenmelt",
+      "short": "The hardest metal to melt",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Tungsten is the hardest metal to melt. How hot does it have to get, in degrees Fahrenheit?",
+        "unit": "°F",
+        "value": 6192
+      },
+      "fact": "That is why old light bulbs had tungsten wires inside.",
+      "sources": ["https://en.wikipedia.org/wiki/Tungsten"]
+    },
+    {
+      "id": "underwatersound",
+      "short": "Sound underwater",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How fast does sound travel through fresh water at room temperature, in metres per second?",
+        "unit": "m/s",
+        "value": 1481
+      },
+      "us": {
+        "prompt": "How fast does sound travel through fresh water at room temperature, in feet per second?",
+        "unit": "ft/s",
+        "value": 4859,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "That is more than four times as fast as it goes through air.",
+      "sources": ["https://en.wikipedia.org/wiki/Speed_of_sound"]
+    },
+    {
+      "id": "oldestbulb",
+      "short": "The light bulb that won't quit",
+      "category": "science.physics-chemistry",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "The Centennial Light is a very old light bulb at a fire station in Livermore, California. As of 2026, how many years old is it?",
+        "unit": "years",
+        "value": 125
+      },
+      "fact": "It was first switched on in 1901 and has been off only a few times.",
+      "sources": ["https://www.centennialbulb.org/facts.htm", "https://en.wikipedia.org/wiki/Centennial_Light"]
+    },
+    {
+      "id": "krakatoa",
+      "short": "The loudest boom",
+      "category": "science.physics-chemistry",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How far away did people hear the Krakatoa volcano explode in 1883, in kilometres?",
+        "unit": "km",
+        "value": 4800
+      },
+      "us": {
+        "prompt": "How far away did people hear the Krakatoa volcano explode in 1883, in miles?",
+        "unit": "mi",
+        "value": 3000,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "The blast wave went around the whole planet more than three times.",
+      "sources": ["https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"],
+      "note": "A real disaster in which many people died."
+    },
+    {
+      "id": "philippines",
+      "short": "Islands of the Philippines",
+      "category": "geo.island",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many islands make up the Philippines?",
+        "unit": "islands",
+        "value": 7641
+      },
+      "fact": "Visiting one a day would take you more than 20 years.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Philippines",
+        "https://en.wikipedia.org/wiki/List_of_islands_of_the_Philippines"
+      ]
+    },
+    {
+      "id": "hawaiiislands",
+      "short": "Islands of Hawaii",
+      "category": "geo.island",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many islands does Hawaii have, counting all the tiny ones?",
+        "unit": "islands",
+        "value": 137
+      },
+      "fact": "Most maps show only the eight big ones.",
+      "sources": ["https://en.wikipedia.org/wiki/Hawaii"]
+    },
+    {
+      "id": "easterislandheads",
+      "short": "Easter Island heads",
+      "category": "geo.island",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many giant stone statues are on Easter Island?",
+        "unit": "statues",
+        "value": 900
+      },
+      "fact": "Many of the \"heads\" have whole bodies buried underground.",
+      "sources": ["https://en.wikipedia.org/wiki/Moai"],
+      "note": "The source says \"more than 900\"."
+    },
+    {
+      "id": "mcdonalds",
+      "short": "McDonald's everywhere",
+      "category": "world.organizations",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many McDonald's restaurants were there in the world at the end of 2025?",
+        "unit": "restaurants",
+        "value": 45356
+      },
+      "fact": "They are in more than 100 countries.",
+      "sources": ["https://en.wikipedia.org/wiki/McDonald%27s"]
+    },
+    {
+      "id": "interpol",
+      "short": "The world's police club",
+      "category": "world.organizations",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many countries belong to INTERPOL, the group that helps police catch criminals around the world?",
+        "unit": "countries",
+        "value": 196
+      },
+      "fact": "That is three more than the United Nations has.",
+      "sources": ["https://www.interpol.int/en/Who-we-are/Member-countries"]
+    },
+    {
+      "id": "europeanunion",
+      "short": "The European Union",
+      "category": "world.organizations",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many countries are in the European Union, as of 2026?",
+        "unit": "countries",
+        "value": 27
+      },
+      "fact": "There were 28 until the United Kingdom left in 2020.",
+      "sources": ["https://european-union.europa.eu/easy-read_en", "https://en.wikipedia.org/wiki/European_Union"]
+    },
+    {
+      "id": "oldestnobel",
+      "short": "Oldest Nobel winner",
+      "category": "awards.nobel",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "John Goodenough, who helped invent lithium-ion batteries, is the oldest person ever to win a Nobel Prize. How old was he?",
+        "unit": "years old",
+        "value": 97
+      },
+      "fact": "Those batteries are in phones, laptops and electric cars.",
+      "sources": [
+        "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/",
+        "https://en.wikipedia.org/wiki/John_B._Goodenough"
+      ]
+    },
+    {
+      "id": "youngestgrammy",
+      "short": "Youngest Grammy winner",
+      "category": "awards.grammy",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Leah Peasall sang on the O Brother, Where Art Thou? album and became the youngest person ever to win a Grammy. How old was she?",
+        "unit": "years old",
+        "value": 8
+      },
+      "fact": "She sang with her two sisters.",
+      "sources": ["https://en.wikipedia.org/wiki/Grammy_Award_records"]
+    },
+    {
+      "id": "lotroscars",
+      "short": "Lord of the Rings Oscars",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Oscars did The Lord of the Rings: The Return of the King win?",
+        "unit": "Oscars",
+        "value": 11
+      },
+      "fact": "It won every single one it was up for.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+        "https://en.wikipedia.org/wiki/List_of_Academy_Award%E2%80%93winning_films"
+      ]
+    },
+    {
+      "id": "gameawards",
+      "short": "Game Awards record",
+      "category": "awards.games",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many prizes did Clair Obscur: Expedition 33 win at The Game Awards in 2025?",
+        "unit": "awards",
+        "value": 9
+      },
+      "fact": "No game had ever won that many in one night.",
+      "sources": ["https://en.wikipedia.org/wiki/The_Game_Awards_2025"]
+    },
+    {
+      "id": "spellingbee",
+      "short": "The spelling bee tie",
+      "category": "awards.spelling",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "The 2019 National Spelling Bee ended in a giant tie. How many kids won?",
+        "unit": "winners",
+        "value": 8
+      },
+      "fact": "They all made it through 20 rounds.",
+      "sources": [
+        "https://www.npr.org/2019/05/31/728515896/a-first-for-the-national-spelling-bee-8-champions-win",
+        "https://en.wikipedia.org/wiki/92nd_Scripps_National_Spelling_Bee"
+      ]
+    },
+    {
+      "id": "walkoffame",
+      "short": "Hollywood Walk of Fame",
+      "category": "awards.fame",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many stars were on the Hollywood Walk of Fame by mid-December 2026?",
+        "unit": "stars",
+        "value": 2866
+      },
+      "fact": "Robert Downey Jr. got the newest one.",
+      "sources": ["https://walkoffame.com/", "https://en.wikipedia.org/wiki/Hollywood_Walk_of_Fame"],
+      "note": "New stars are added about twice a month, so the date matters."
+    },
+    {
+      "id": "soupcans",
+      "short": "Andy Warhol's soup cans",
+      "category": "arts.art",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Andy Warhol painted one soup can for every flavor Campbell's sold. How many paintings was that?",
+        "unit": "paintings",
+        "value": 32
+      },
+      "fact": "When they were first shown, they sat on shelves like in a store.",
+      "sources": ["https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans"]
+    },
+    {
+      "id": "bayeuxtapestry",
+      "short": "A super long picture",
+      "category": "arts.art",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "The Bayeux Tapestry tells the story of a battle in 1066, like a giant comic strip. How long is it, in metres?",
+        "unit": "m",
+        "value": 70
+      },
+      "us": {
+        "prompt": "The Bayeux Tapestry tells the story of a battle in 1066, like a giant comic strip. How long is it, in feet?",
+        "unit": "ft",
+        "value": 230,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It is almost 1,000 years old, and it was all sewn by hand.",
+      "sources": [
+        "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/",
+        "https://en.wikipedia.org/wiki/Bayeux_Tapestry"
+      ]
+    },
+    {
+      "id": "banksyshredder",
+      "short": "The painting that shredded itself",
+      "category": "arts.art",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "Banksy's \"Girl with Balloon\" shredded itself right after it was sold at Sotheby's in London. How many British pounds did it sell for again in 2021?",
+        "unit": "pounds",
+        "value": 18582000
+      },
+      "fact": "The first buyer had paid only about £1 million.",
+      "sources": ["https://en.wikipedia.org/wiki/Love_is_in_the_Bin"]
+    },
+    {
+      "id": "ladyliberty",
+      "short": "Statue of Liberty",
+      "category": "arts.art",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is the Statue of Liberty from the ground to the tip of her torch, in metres?",
+        "unit": "m",
+        "value": 93
+      },
+      "us": {
+        "prompt": "How tall is the Statue of Liberty from the ground to the tip of her torch, in feet?",
+        "unit": "ft",
+        "value": 305,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Her pointing finger alone is 8 feet long.",
+      "sources": [
+        "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+        "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+      ]
+    },
+    {
+      "id": "sagradafamilia",
+      "short": "The church that took forever",
+      "category": "arts.art",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "As of 2026, how many years have builders been working on the Sagrada Família church in Barcelona, Spain?",
+        "unit": "years",
+        "value": 144
+      },
+      "fact": "They started in 1882. That is longer than it took to build the Great Pyramid.",
+      "sources": ["https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"]
+    },
+    {
+      "id": "overduebook",
+      "short": "Most overdue library book",
+      "category": "arts.books",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "The most overdue library book ever returned was borrowed from Sidney Sussex College in Cambridge, England. How many years late was it?",
+        "unit": "years",
+        "value": 288
+      },
+      "fact": "Someone borrowed it way back in the 1660s.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/67353-most-overdue-library-book",
+        "https://www.sid.cam.ac.uk/life/lib/most_overdue_book"
+      ],
+      "note": "A 2022 magazine reported one that was 313 years late, but Guinness still lists 288."
+    },
+    {
+      "id": "firstharrypotter",
+      "short": "The first Harry Potter books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many hardback copies of the very first Harry Potter book were printed at the start?",
+        "unit": "copies",
+        "value": 500
+      },
+      "fact": "Libraries got 300 of them.",
+      "sources": ["https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone"],
+      "note": "Some articles say 1,000, which may count paperbacks."
+    },
+    {
+      "id": "babysittersclub",
+      "short": "The Baby-Sitters Club",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many Baby-Sitters Club books have been sold?",
+        "unit": "books",
+        "value": 190000000
+      },
+      "fact": "The first one came out in 1986.",
+      "sources": ["https://en.wikipedia.org/wiki/The_Baby-Sitters_Club"],
+      "note": "The source says \"more than 190 million\"."
+    },
+    {
+      "id": "dahlwords",
+      "short": "Roald Dahl's made-up words",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many new words did Roald Dahl make up for his books?",
+        "unit": "words",
+        "value": 500
+      },
+      "fact": "Snozzcumber and Oompa-Loompa are two of them.",
+      "sources": ["https://en.wikipedia.org/wiki/Roald_Dahl"],
+      "note": "The source says \"over 500\"."
+    },
+    {
+      "id": "bobross",
+      "short": "Bob Ross",
+      "category": "screen.tv",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many episodes of his painting show did Bob Ross make?",
+        "unit": "episodes",
+        "value": 403
+      },
+      "fact": "He called his mistakes \"happy little accidents\".",
+      "sources": ["https://en.wikipedia.org/wiki/The_Joy_of_Painting"]
+    },
+    {
+      "id": "mashfinale",
+      "short": "The most-watched last episode",
+      "category": "screen.tv",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many people in the US watched the last episode of the TV show M*A*S*H in 1983?",
+        "unit": "people",
+        "value": 106000000
+      },
+      "fact": "The show ran for 11 seasons.",
+      "sources": ["https://en.wikipedia.org/wiki/Goodbye,_Farewell_and_Amen"],
+      "note": "The average audience. About 121 million saw at least part of it."
+    },
+    {
+      "id": "spiritedaway",
+      "short": "Spirited Away",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars has Spirited Away made in movie theaters worldwide?",
+        "unit": "dollars",
+        "value": 396000000
+      },
+      "fact": "It also won the Oscar for best animated movie.",
+      "sources": ["https://en.wikipedia.org/wiki/Spirited_Away"]
+    },
+    {
+      "id": "doraemon",
+      "short": "Doraemon episodes",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many episodes did the 1979 Doraemon cartoon have, not counting specials?",
+        "unit": "episodes",
+        "value": 1787
+      },
+      "fact": "Doraemon is a robot cat from the future.",
+      "sources": ["https://en.wikipedia.org/wiki/Doraemon_(1979_TV_series)"]
+    },
+    {
+      "id": "mononokecels",
+      "short": "Princess Mononoke drawings",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many hand-painted sheets did it take to make the movie Princess Mononoke?",
+        "unit": "drawings",
+        "value": 144000
+      },
+      "fact": "That is more than for any other Studio Ghibli movie.",
+      "sources": ["https://en.wikipedia.org/wiki/Princess_Mononoke"]
+    },
+    {
+      "id": "twitchplayspokemon",
+      "short": "Twitch Plays Pokémon",
+      "category": "internet.memes",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2014, a huge crowd on Twitch played one game of Pokémon Red together. About how many days did it take to win?",
+        "unit": "days",
+        "value": 16
+      },
+      "fact": "More than a million people pressed buttons.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/most-participants-on-a-single-player-online-videogame",
+        "https://en.wikipedia.org/wiki/Twitch_Plays_Pok%C3%A9mon"
+      ]
+    },
+    {
+      "id": "waybackmachine",
+      "short": "Saving the internet",
+      "category": "internet.web",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many old web pages had the Wayback Machine saved by October 2025?",
+        "unit": "web pages",
+        "value": 1000000000000
+      },
+      "fact": "You can use it to see what a website looked like years ago.",
+      "sources": ["https://blog.archive.org/trillion/", "https://en.wikipedia.org/wiki/Wayback_Machine"]
+    },
+    {
+      "id": "boatymcboatface",
+      "short": "Boaty McBoatface",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many people voted to name a British research ship Boaty McBoatface in 2016?",
+        "unit": "votes",
+        "value": 124109
+      },
+      "fact": "It won easily, but the ship was named after David Attenborough instead.",
+      "sources": [
+        "https://www.iflscience.com/boaty-mcboatface-winner-antarctic-ship-name-vote-dont-get-your-hopes-35112",
+        "https://www.npr.org/sections/thetwo-way/2016/05/06/477010650/boaty-by-another-name-sir-david-attenborough-is-chosen-for-british-research-ship"
+      ]
+    },
+    {
+      "id": "potatosalad",
+      "short": "The $10 potato salad",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2014, Zack Brown of Ohio asked for $10 on Kickstarter to make potato salad. How many US dollars did people give him?",
+        "unit": "dollars",
+        "value": 55492
+      },
+      "fact": "He used it to throw a giant potato salad party.",
+      "sources": [
+        "https://www.adweek.com/digital/kickstarter-social-stats-potato-salad/",
+        "https://knowyourmeme.com/memes/events/the-potato-salad-kickstarter"
+      ]
+    },
+    {
+      "id": "longestputt",
+      "short": "Longest golf putt",
+      "category": "sport.golf",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "In 2025, Henry Grillo made the longest golf putt ever, just for the record, not in a tournament. How long was it, in metres?",
+        "unit": "m",
+        "value": 142.2
+      },
+      "us": {
+        "prompt": "In 2025, Henry Grillo made the longest golf putt ever, just for the record, not in a tournament. How long was it, in feet?",
+        "unit": "ft",
+        "value": 466.5,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It rolled farther than a football field.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/longest-golf-putt-(non-tournament)"]
+    },
+    {
+      "id": "longesthockeygame",
+      "short": "Longest hockey game",
+      "category": "sport.hockey",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "The Detroit Red Wings and Montreal Maroons played the longest NHL game ever in 1936. How many minutes of play did it take?",
+        "unit": "minutes",
+        "value": 176.5
+      },
+      "fact": "It ended at 2:25 in the morning. The final score was 1 to 0.",
+      "sources": [
+        "https://www.nhl.com/news/detroit-red-wings-win-longest-overtime-playoff-game-in-nhl-history-289219150",
+        "https://en.wikipedia.org/wiki/1935%E2%80%9336_Montreal_Maroons_season"
+      ]
+    },
+    {
+      "id": "hamiltonwins",
+      "short": "Lewis Hamilton's wins",
+      "category": "sport.racing",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Formula 1 races had Lewis Hamilton won by the end of 2026?",
+        "unit": "races",
+        "value": 106
+      },
+      "fact": "No driver has ever won more.",
+      "sources": ["https://www.formula1.com/en/drivers/lewis-hamilton", "https://en.wikipedia.org/wiki/Lewis_Hamilton"],
+      "note": "Goes up if he wins again, so the date matters."
+    },
+    {
+      "id": "badmintonsmash",
+      "short": "Fastest badminton smash",
+      "category": "sport.badminton",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "In 2023, India's Satwiksairaj Rankireddy hit the fastest badminton smash ever recorded. How fast was it, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 565
+      },
+      "us": {
+        "prompt": "In 2023, India's Satwiksairaj Rankireddy hit the fastest badminton smash ever recorded. How fast was it, in miles per hour?",
+        "unit": "mph",
+        "value": 351,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is much faster than a Formula 1 car.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male",
+        "https://en.wikipedia.org/wiki/Satwiksairaj_Rankireddy"
+      ],
+      "note": "Measured in a test, not in a match."
+    },
+    {
+      "id": "longestrace",
+      "short": "Longest footrace",
+      "category": "sport.running",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "The Self-Transcendence race in Queens, New York, is the longest official footrace in the world. How long is it, in kilometres?",
+        "unit": "km",
+        "value": 4989
+      },
+      "us": {
+        "prompt": "The Self-Transcendence race in Queens, New York, is the longest official footrace in the world. How long is it, in miles?",
+        "unit": "mi",
+        "value": 3100,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "Runners circle the same city block thousands of times.",
+      "sources": [
+        "https://3100.srichinmoyraces.org/",
+        "https://en.wikipedia.org/wiki/Self-Transcendence_3100_Mile_Race"
+      ],
+      "note": "The race calls itself the longest certified footrace."
+    },
+    {
+      "id": "youngestgrandmaster",
+      "short": "Youngest chess grandmaster",
+      "category": "sport.chess",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2021, Abhimanyu Mishra of New Jersey became the youngest chess grandmaster ever. How old was he?",
+        "unit": "years old",
+        "value": 12
+      },
+      "fact": "He broke a record that had stood for 19 years.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Abhimanyu_Mishra",
+        "https://en.wikipedia.org/wiki/List_of_youngest_grandmasters"
+      ]
+    },
+    {
+      "id": "heaviestsumo",
+      "short": "Heaviest sumo wrestler",
+      "category": "sport.sumo",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "Orora, from Russia, was the heaviest professional sumo wrestler ever. How much did he weigh, in kilograms?",
+        "unit": "kg",
+        "value": 292.6
+      },
+      "us": {
+        "prompt": "Orora, from Russia, was the heaviest professional sumo wrestler ever. How much did he weigh, in pounds?",
+        "unit": "lb",
+        "value": 645,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "That is about as much as four grown men.",
+      "sources": ["https://en.wikipedia.org/wiki/Orora_Satoshi"]
+    }
+  ]
+}

@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "billionseconds",
+      "short": "A billion seconds",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "About how many years does it take for a billion seconds to go by?",
+        "unit": "years",
+        "value": 31.7
+      },
+      "fact": "A million seconds is only about 12 days.",
+      "sources": ["https://en.wikipedia.org/wiki/Year"],
+      "note": "Worked out from the length of a year."
+    },
+    {
+      "id": "dollarchange",
+      "short": "Change for a dollar",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many different ways can you make one dollar using half dollars, quarters, dimes, nickels and pennies?",
+        "unit": "ways",
+        "value": 292
+      },
+      "fact": "One of the ways is just 100 pennies.",
+      "sources": ["https://en.wikipedia.org/wiki/Change-making_problem"],
+      "note": "Counted by computer. It is 293 if a dollar coin counts too."
+    },
+    {
+      "id": "tictactoegames",
+      "short": "Tic-tac-toe games",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many different games of tic-tac-toe are possible, counting every order of moves?",
+        "unit": "games",
+        "value": 255168
+      },
+      "fact": "If both players play perfectly, every game ends in a tie.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Game_complexity",
+        "https://www.jesperjuul.net/ludologist/2003/12/28/255168-ways-of-playing-tic-tac-toe/"
+      ],
+      "note": "Also counted by computer."
+    },
+    {
+      "id": "sudokuclues",
+      "short": "The emptiest sudoku",
+      "category": "howmany",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "What is the fewest numbers a sudoku can start with and still have only one answer?",
+        "unit": "numbers",
+        "value": 17
+      },
+      "fact": "A full sudoku has 81 squares, so 64 would be blank.",
+      "sources": ["https://en.wikipedia.org/wiki/Mathematics_of_Sudoku"]
+    },
+    {
+      "id": "chesssquares",
+      "short": "Squares on a chessboard",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many squares of every size can you find on a chessboard, from the tiny ones up to the whole board?",
+        "unit": "squares",
+        "value": 204
+      },
+      "fact": "Most people stop at 64.",
+      "sources": ["https://en.wikipedia.org/wiki/Mathematical_chess_problem"],
+      "note": "Worked out: 1 + 4 + 9 + 16 + 25 + 36 + 49 + 64."
+    },
+    {
+      "id": "pingpongboat",
+      "short": "Ping-pong ball rescue",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many ping-pong balls did the MythBusters need to float a sunken boat?",
+        "unit": "balls",
+        "value": 27000
+      },
+      "fact": "The idea came from an old Donald Duck comic.",
+      "sources": [
+        "https://ffden-2.phys.uaf.edu/104_2012_web_projects/Benjamin_Renshaw/mythbusters.html",
+        "https://www.imdb.com/title/tt0768492"
+      ],
+      "note": "One TV listing says 50,000."
+    },
+    {
+      "id": "rhodeislands",
+      "short": "Rhode Islands in Alaska",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Rhode Islands could fit inside Alaska?",
+        "unit": "Rhode Islands",
+        "value": 431
+      },
+      "fact": "They are the smallest and biggest US states.",
+      "sources": ["https://en.wikipedia.org/wiki/Alaska", "https://en.wikipedia.org/wiki/Rhode_Island"],
+      "note": "Worked out from total area, water included."
+    },
+    {
+      "id": "libertyeverest",
+      "short": "Statues up Mount Everest",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Statues of Liberty, stacked with their bases, would reach as high as Mount Everest?",
+        "unit": "statues",
+        "value": 95
+      },
+      "fact": "Everest is about 5.5 miles high.",
+      "sources": [
+        "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+        "https://en.wikipedia.org/wiki/Mount_Everest"
+      ],
+      "note": "Worked out: 8,849 m divided by 93 m."
+    },
+    {
+      "id": "drivemoon",
+      "short": "Road trip to the Moon",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "If you could drive to the Moon at 60 miles (97 km) an hour without stopping, how many days would it take?",
+        "unit": "days",
+        "value": 166
+      },
+      "fact": "Astronauts got there in about three days.",
+      "sources": ["https://en.wikipedia.org/wiki/Lunar_distance"],
+      "note": "Worked out from the average distance."
+    },
+    {
+      "id": "drivesun",
+      "short": "Road trip to the Sun",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "If you could drive to the Sun at 60 miles (97 km) an hour without stopping, how many years would it take?",
+        "unit": "years",
+        "value": 177
+      },
+      "fact": "Light makes the same trip in about eight minutes.",
+      "sources": ["https://en.wikipedia.org/wiki/Astronomical_unit"],
+      "note": "Worked out from the average distance."
+    },
+    {
+      "id": "poundofdollars",
+      "short": "A pound of dollar bills",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many US dollar bills would it take to weigh one pound?",
+        "unit": "bills",
+        "value": 454
+      },
+      "fact": "Every US bill weighs the same, even a $100 bill.",
+      "sources": ["https://en.wikipedia.org/wiki/United_States_one-dollar_bill"],
+      "note": "Worked out: a bill weighs about one gram."
+    },
+    {
+      "id": "pennymile",
+      "short": "A mile of pennies",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US pennies, laid edge to edge, would it take to make a line one mile long?",
+        "unit": "pennies",
+        "value": 84480
+      },
+      "fact": "All that would be worth only $844.80.",
+      "sources": ["https://en.wikipedia.org/wiki/Penny_(United_States_coin)"],
+      "note": "Worked out: a penny is 0.75 inches wide."
+    },
+    {
+      "id": "poolwater",
+      "short": "Fill an Olympic pool",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many litres of water does it take to fill an Olympic swimming pool?",
+        "unit": "litres",
+        "value": 2500000
+      },
+      "us": {
+        "prompt": "About how many gallons of water does it take to fill an Olympic swimming pool?",
+        "unit": "gallons",
+        "value": 660000,
+        "fromMetric": 0.264172052358148
+      },
+      "fact": "That is enough for thousands and thousands of baths.",
+      "sources": ["https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"],
+      "note": "For a pool 2 metres deep. Many are deeper."
+    },
+    {
+      "id": "classhandshakes",
+      "short": "Everybody shakes hands",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "If 30 kids in a class all shake hands with each other once, how many handshakes is that?",
+        "unit": "handshakes",
+        "value": 435
+      },
+      "fact": "Add just one more kid and you need 30 more handshakes.",
+      "sources": ["https://en.wikipedia.org/wiki/Handshaking_lemma"],
+      "note": "Worked out: 30 times 29, divided by 2."
+    },
+    {
+      "id": "twelvedays",
+      "short": "The Twelve Days of Christmas",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "If you got every gift in \"The Twelve Days of Christmas\" each time it is sung, how many presents would you get?",
+        "unit": "presents",
+        "value": 364
+      },
+      "fact": "That is one for every day of the year, minus one.",
+      "sources": ["https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"]
+    },
+    {
+      "id": "doublingpenny",
+      "short": "The doubling penny",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "You get 1 cent on day one, 2 cents on day two, then 4, doubling every day. How many dollars do you get on day 30?",
+        "unit": "dollars",
+        "value": 5368709
+      },
+      "fact": "On day 10 you would get only $5.12.",
+      "sources": ["https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem"],
+      "note": "Worked out: 2 to the 29th power, in cents."
+    },
+    {
+      "id": "smurfs",
+      "short": "Most people dressed as Smurfs",
+      "category": "records",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most people ever dressed as Smurfs in one place, according to Guinness as of 2026?",
+        "unit": "people",
+        "value": 3076
+      },
+      "fact": "It happened in a small town in France.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-people-dressed-as-smurfs"],
+      "note": "The same town claimed 3,549 in 2020, but Guinness lists 3,076."
+    },
+    {
+      "id": "bodyspoons",
+      "short": "Spoons stuck to a body",
+      "category": "records",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2025, Abolfazl Saber Mokhtari of Iran broke the record for most spoons balanced on the body. How many spoons was it?",
+        "unit": "spoons",
+        "value": 96
+      },
+      "fact": "He broke his own record of 88.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/103131-most-spoons-balanced-on-the-body",
+        "https://www.upi.com/Odd_News/2025/05/21/iran-Guinness-World-Records-spoons-balanced/3351747843033/"
+      ]
+    },
+    {
+      "id": "lightningman",
+      "short": "Struck by lightning",
+      "category": "records",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many times was park ranger Roy Sullivan hit by lightning?",
+        "unit": "times",
+        "value": 7
+      },
+      "fact": "He lived through every one of them.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/most-lightning-strikes-survived",
+        "https://en.wikipedia.org/wiki/Roy_Sullivan"
+      ],
+      "note": "He later died by suicide. The question leaves that out."
+    },
+    {
+      "id": "fastesttoilet",
+      "short": "The fastest toilet",
+      "category": "records",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "In 2018, a British team drove the world's fastest toilet down an airfield in England. How fast did it go, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 113.5
+      },
+      "us": {
+        "prompt": "In 2018, a British team drove the world's fastest toilet down an airfield in England. How fast did it go, in miles per hour?",
+        "unit": "mph",
+        "value": 70.5,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is highway speed, on a toilet.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/fastest-toilet"]
+    },
+    {
+      "id": "giantyoyo",
+      "short": "The biggest yo-yo",
+      "category": "records",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2012, Beth Johnson showed off the world's biggest working yo-yo in Cincinnati, Ohio. How much does it weigh, in kilograms?",
+        "unit": "kg",
+        "value": 2095.6
+      },
+      "us": {
+        "prompt": "In 2012, Beth Johnson showed off the world's biggest working yo-yo in Cincinnati, Ohio. How much does it weigh, in pounds?",
+        "unit": "lb",
+        "value": 4620,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "They needed a giant crane to make it go up and down.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-yo-yo"]
+    },
+    {
+      "id": "shortestman",
+      "short": "The shortest adult ever",
+      "category": "records",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "Chandra Bahadur Dangi of Nepal was the shortest adult ever measured. How tall was he, in centimetres?",
+        "unit": "cm",
+        "value": 54.6
+      },
+      "us": {
+        "prompt": "Chandra Bahadur Dangi of Nepal was the shortest adult ever measured. How tall was he, in inches?",
+        "unit": "in",
+        "value": 21.5,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "That is only a little longer than a newborn baby.",
+      "sources": ["https://en.wikipedia.org/wiki/Chandra_Bahadur_Dangi"]
+    },
+    {
+      "id": "pogojumps",
+      "short": "Pogo stick jumps",
+      "category": "records",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "At Pogopalooza 2023, James Roumeliotis set the record for most pogo stick jumps in a row. How many did he do?",
+        "unit": "jumps",
+        "value": 115170
+      },
+      "fact": "At two jumps a second, that would take about 16 hours.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-consecutive-jumps-on-a-pogo-stick"]
+    },
+    {
+      "id": "fastestclaps",
+      "short": "Fastest clapping",
+      "category": "records",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "In 2022, Dalton Meyer of Illinois broke the record for most claps in one minute. How many was it?",
+        "unit": "claps",
+        "value": 1140
+      },
+      "fact": "That is 19 claps every second.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-claps-in-a-minute"]
+    },
+    {
+      "id": "biggestfeet",
+      "short": "The biggest feet",
+      "category": "records",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How long is the longest foot of anyone alive, as of 2026, in centimetres?",
+        "unit": "cm",
+        "value": 40.57
+      },
+      "us": {
+        "prompt": "How long is the longest foot of anyone alive, as of 2026, in inches?",
+        "unit": "in",
+        "value": 15.97,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "That is longer than a big ruler.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-feet-on-a-living-person-male"],
+      "note": "Guinness gives 40.57 in one place and 40.55 in another."
+    },
+    {
+      "id": "longesttongue",
+      "short": "The longest tongue",
+      "category": "records",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "Nick Stoeberl of California has the world's longest tongue. How far can it stick out past his lips, in centimetres?",
+        "unit": "cm",
+        "value": 10.1
+      },
+      "us": {
+        "prompt": "Nick Stoeberl of California has the world's longest tongue. How far can it stick out past his lips, in inches?",
+        "unit": "in",
+        "value": 3.97,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "That is longer than a new crayon.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/longest-tongue"]
+    },
+    {
+      "id": "heaviestwatermelon",
+      "short": "The heaviest watermelon",
+      "category": "food",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How much did the heaviest watermelon ever weigh, as of 2026, in kilograms?",
+        "unit": "kg",
+        "value": 159
+      },
+      "us": {
+        "prompt": "How much did the heaviest watermelon ever weigh, as of 2026, in pounds?",
+        "unit": "lb",
+        "value": 350.5,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It was grown in Tennessee in 2013.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/heaviest-watermelon",
+        "https://en.wikipedia.org/wiki/Watermelon"
+      ]
+    },
+    {
+      "id": "biggestchocolate",
+      "short": "The biggest chocolate bar",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2011, the British candy company Thorntons made the world's biggest chocolate bar. How much did it weigh, in kilograms?",
+        "unit": "kg",
+        "value": 5792.5
+      },
+      "us": {
+        "prompt": "In 2011, the British candy company Thorntons made the world's biggest chocolate bar. How much did it weigh, in pounds?",
+        "unit": "lb",
+        "value": 12770,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It was about as heavy as an elephant.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/largest-chocolate-bar",
+        "https://en.wikipedia.org/wiki/Chocolate_bar"
+      ]
+    },
+    {
+      "id": "kitkatflavors",
+      "short": "Kit Kats in Japan",
+      "category": "food",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many flavors of Kit Kat have been sold in Japan?",
+        "unit": "flavors",
+        "value": 400
+      },
+      "fact": "Most were sold for only a short time or in one area.",
+      "sources": ["https://en.wikipedia.org/wiki/Kit_Kats_in_Japan"],
+      "note": "The source says \"more than 400\" since 2000."
+    },
+    {
+      "id": "superbowlwings",
+      "short": "Super Bowl chicken wings",
+      "category": "food",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many chicken wings were Americans expected to eat for the 2026 Super Bowl?",
+        "unit": "wings",
+        "value": 1480000000
+      },
+      "fact": "That is more than four for every person in the country.",
+      "sources": [
+        "https://www.nationalchickencouncil.org/americans-to-eat-1-48-billion-chicken-wings-for-super-bowl-lx/"
+      ],
+      "note": "A forecast from a chicken industry group."
+    },
+    {
+      "id": "costcohotdogs",
+      "short": "Costco hot dogs",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many of its $1.50 hot dog and soda deals did Costco sell in its 2025 budget year?",
+        "unit": "hot dogs",
+        "value": 245000000
+      },
+      "fact": "The price has been the same since the 1980s.",
+      "sources": [
+        "https://www.cfodive.com/news/costco-cfo-calls-hot-dog-combo-important-amid-economic-uncertainty/761297/",
+        "https://www.mashed.com/2096043/costco-hot-dog-soda-combo-sales-2025"
+      ]
+    },
+    {
+      "id": "fiveguysburgers",
+      "short": "Ways to order a burger",
+      "category": "food",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "Five Guys lets you pick any toppings you want. About how many ways does it say you can order a burger?",
+        "unit": "ways",
+        "value": 250000
+      },
+      "fact": "There are 15 free toppings to choose from.",
+      "sources": ["https://mashed.com/290337/the-ridiculous-number-of-ways-you-can-customize-a-five-guys-burger"],
+      "note": "The company's own claim, \"over 250,000\"."
+    },
+    {
+      "id": "icecreamscoops",
+      "short": "Ice cream tower",
+      "category": "food",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most scoops of ice cream anyone has balanced on one cone, as of 2026?",
+        "unit": "scoops",
+        "value": 132
+      },
+      "fact": "It was done in Turkey in 2025.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-ice-cream-scoops-balanced-on-a-cone"]
+    },
+    {
+      "id": "weddingcake",
+      "short": "The biggest wedding cake",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2004, chefs at the Mohegan Sun hotel in Connecticut made the world's biggest wedding cake. How much did it weigh, in kilograms?",
+        "unit": "kg",
+        "value": 6818
+      },
+      "us": {
+        "prompt": "In 2004, chefs at the Mohegan Sun hotel in Connecticut made the world's biggest wedding cake. How much did it weigh, in pounds?",
+        "unit": "lb",
+        "value": 15032,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "That is about as heavy as four cars.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-wedding-cake"]
+    },
+    {
+      "id": "supermancomic",
+      "short": "The priciest comic book",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "Action Comics #1, from 1938, was the first comic book with Superman in it. How many US dollars did someone pay for a copy in 2026?",
+        "unit": "dollars",
+        "value": 15000000
+      },
+      "fact": "It cost 10 cents when it was new.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/71169-most-expensive-comic",
+        "https://www.cgccomics.com/news/article/14820/action-comics-superman-record/"
+      ]
+    },
+    {
+      "id": "lennontooth",
+      "short": "A rock star's rotten tooth",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many British pounds did a dentist pay for John Lennon's rotten tooth in 2011?",
+        "unit": "pounds",
+        "value": 23010
+      },
+      "fact": "Lennon, one of the Beatles, had given it to his housekeeper.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/most-expensive-tooth-sold-at-auction",
+        "https://www.cbsnews.com/news/john-lennons-tooth-sells-for-more-than-31000"
+      ],
+      "note": "With fees. The price before fees was 19,500."
+    },
+    {
+      "id": "firstiphone",
+      "short": "An unopened first iPhone",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did a never-opened first iPhone sell for in 2023?",
+        "unit": "dollars",
+        "value": 190373
+      },
+      "fact": "It cost $499 when it was new in 2007.",
+      "sources": ["https://en.wikipedia.org/wiki/IPhone_(1st_generation)"]
+    },
+    {
+      "id": "beeplenft",
+      "short": "A picture you can't touch",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2021, the digital artist Beeple sold an NFT called \"Everydays\" at the auction house Christie's. How many US dollars did it sell for?",
+        "unit": "dollars",
+        "value": 69300000
+      },
+      "fact": "It is made of 5,000 smaller pictures, one for every day.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Everydays:_the_First_5000_Days",
+        "https://www.cnbc.com/2021/03/11/most-expensive-nft-ever-sold-auctions-for-over-60-million.html"
+      ]
+    },
+    {
+      "id": "priciestcar",
+      "short": "The most expensive car",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "A 1955 Mercedes-Benz 300 SLR is the most expensive car ever sold. How many euros did it sell for in 2022?",
+        "unit": "euros",
+        "value": 135000000
+      },
+      "fact": "Only two like it were ever made.",
+      "sources": ["https://en.wikipedia.org/wiki/Mercedes-Benz_300_SLR"]
+    },
+    {
+      "id": "kidneystone",
+      "short": "Captain Kirk's kidney stone",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2006, William Shatner, the actor who played Captain Kirk, sold his kidney stone to an online casino. How many US dollars did he get?",
+        "unit": "dollars",
+        "value": 25000
+      },
+      "fact": "He gave the money to charity.",
+      "sources": ["https://en.wikipedia.org/wiki/William_Shatner"]
+    },
+    {
+      "id": "powerballjackpot",
+      "short": "The biggest lottery prize",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2022, one Powerball ticket in California won the biggest lottery prize ever. How many US dollars was it?",
+        "unit": "dollars",
+        "value": 2040000000
+      },
+      "fact": "The odds of winning were about 1 in 292 million.",
+      "sources": ["https://en.wikipedia.org/wiki/Lottery_jackpot_records", "https://en.wikipedia.org/wiki/Powerball"]
+    },
+    {
+      "id": "johnwilliams",
+      "short": "John Williams at the Oscars",
+      "category": "awards.oscar",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "John Williams wrote the music for Star Wars and Jaws. How many Oscars has he been up for, as of 2026?",
+        "unit": "nominations",
+        "value": 54
+      },
+      "fact": "He has won five of them.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Academy_Award_records",
+        "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_John_Williams"
+      ]
+    },
+    {
+      "id": "sinnersoscars",
+      "short": "Sinners at the Oscars",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Oscars was the movie Sinners up for in 2026?",
+        "unit": "nominations",
+        "value": 16
+      },
+      "fact": "No movie had ever been up for more than 14.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/98th_Academy_Awards",
+        "https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+      ]
+    },
+    {
+      "id": "thrillergrammys",
+      "short": "Michael Jackson's big night",
+      "category": "awards.grammy",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Grammys did Michael Jackson win in one night in 1984?",
+        "unit": "Grammys",
+        "value": 8
+      },
+      "fact": "Most of them were for his album Thriller.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thriller_(album)",
+        "https://en.wikipedia.org/wiki/Grammy_Award_records"
+      ]
+    },
+    {
+      "id": "spongebobblimps",
+      "short": "SpongeBob's trophies",
+      "category": "awards.kidschoice",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Kids' Choice Awards has SpongeBob SquarePants won, as of 2026?",
+        "unit": "awards",
+        "value": 23
+      },
+      "fact": "No other show or person has won as many.",
+      "sources": ["https://en.wikipedia.org/wiki/Nickelodeon_Kids%27_Choice_Awards"]
+    },
+    {
+      "id": "simpsonsemmys",
+      "short": "Emmys for The Simpsons",
+      "category": "awards.emmy",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Primetime Emmy Awards has The Simpsons won, as of 2026?",
+        "unit": "Emmys",
+        "value": 37
+      },
+      "fact": "The show started in 1989.",
+      "sources": ["https://en.wikipedia.org/wiki/The_Simpsons"]
+    },
+    {
+      "id": "tallestdog",
+      "short": "The tallest dog",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How tall was Zeus, the tallest dog ever, from the ground to his shoulders, in centimetres?",
+        "unit": "cm",
+        "value": 111.8
+      },
+      "us": {
+        "prompt": "How tall was Zeus, the tallest dog ever, from the ground to his shoulders, in inches?",
+        "unit": "in",
+        "value": 44,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "He was a Great Dane from Michigan.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/tallest-dog-ever"]
+    },
+    {
+      "id": "chaserdog",
+      "short": "The smartest dog",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Chaser, a border collie trained by psychologist John Pilley, learned the names of her toys. How many did she know?",
+        "unit": "toys",
+        "value": 1022
+      },
+      "fact": "No other animal has been tested with a bigger memory for words.",
+      "sources": ["https://en.wikipedia.org/wiki/Chaser_(dog)"]
+    },
+    {
+      "id": "oldesttortoise",
+      "short": "The oldest land animal",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "Jonathan, a giant tortoise on the island of Saint Helena, is the oldest land animal alive. As of 2026, about how many years old is he?",
+        "unit": "years old",
+        "value": 194
+      },
+      "fact": "He hatched before the first photo of a person was taken.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2022/1/190-year-old-jonathan-becomes-worlds-oldest-tortoise-ever-688683",
+        "https://en.wikipedia.org/wiki/Jonathan_(tortoise)"
+      ],
+      "note": "He hatched around 1832, so his age is an estimate."
+    },
+    {
+      "id": "emuwar",
+      "short": "The war against emus",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In the Great Emu War of 1932, Australia sent soldiers to stop a crowd of giant birds. About how many emus were there?",
+        "unit": "emus",
+        "value": 20000
+      },
+      "fact": "The emus won.",
+      "sources": ["https://en.wikipedia.org/wiki/Emu_War"]
+    }
+  ]
+}

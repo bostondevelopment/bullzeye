@@ -3,9 +3,9 @@
     "method": "POST",
     "path": "/api/v1/puzzles/daily/2026-12-20/answers",
     "body": {
-      "questionId": "godwitflight",
+      "questionId": "cloudweight",
       "guess": {
-        "value": 456.31631847986176,
+        "value": 3538791.7000662885,
         "system": "us"
       }
     }
@@ -16,25 +16,25 @@
       "mode": "daily",
       "key": "2026-12-20"
     },
-    "questionId": "godwitflight",
+    "questionId": "cloudweight",
     "guess": {
-      "value": 456.316,
+      "value": 3538790,
       "system": "us",
       "outsideRuler": false
     },
     "truth": {
-      "metric": 13560,
-      "us": 8426
+      "metric": 500000,
+      "us": 1100000
     },
     "fact": {
-      "metric": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once.",
-      "us": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
+      "metric": "It floats because the air around and below it is even heavier.",
+      "us": "It floats because the air around and below it is even heavier."
     },
     "score": {
-      "accuracy": 23,
-      "total": 23,
-      "distance": 0.42211858596698376,
-      "exactAccuracy": 23.155183097278243,
+      "accuracy": 75,
+      "total": 75,
+      "distance": 0.08457701770048015,
+      "exactAccuracy": 74.59314248506793,
       "scoringVersion": "normalized-v2"
     }
   }

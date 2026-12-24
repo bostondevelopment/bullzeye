@@ -13,86 +13,96 @@
     "number": 5,
     "questions": [
       {
-        "id": "papermoon",
-        "short": "Folding paper to the Moon",
+        "id": "spellingbee",
+        "short": "The spelling bee tie",
         "presentations": {
           "metric": {
-            "prompt": "If you could keep folding a piece of paper in half, how many folds until it reached the Moon?",
-            "unit": "folds",
+            "prompt": "The 2019 National Spelling Bee ended in a giant tie. How many kids won?",
+            "unit": "winners",
             "ruler": {
               "scale": "log",
-              "min": 29.419277310128592,
-              "max": 2941.927731012859
+              "min": 1.6054471000186363,
+              "max": 160.54471000186356
             }
           }
         }
       },
       {
-        "id": "godwitflight",
-        "short": "Longest nonstop bird flight",
+        "id": "fortniteplayers",
+        "short": "A Fortnite match",
         "presentations": {
           "metric": {
-            "prompt": "What is the longest nonstop flight ever tracked for a bird, in kilometres?",
-            "unit": "km",
+            "prompt": "Up to how many players drop into one Fortnite Battle Royale match?",
+            "unit": "players",
             "ruler": {
               "scale": "log",
-              "min": 95.7899617851774,
-              "max": 95789.96178517744
+              "min": 3.046589914129667,
+              "max": 304.6589914129668
+            }
+          }
+        }
+      },
+      {
+        "id": "cloudweight",
+        "short": "Weight of a cloud",
+        "presentations": {
+          "metric": {
+            "prompt": "About how much does a fluffy white cloud weigh if it is 1 kilometre long, wide and tall, in kilograms?",
+            "unit": "kg",
+            "ruler": {
+              "scale": "log",
+              "min": 22746.731433003366,
+              "max": 22746731433.00332
             }
           },
           "us": {
-            "prompt": "What is the longest nonstop flight ever tracked for a bird, in miles?",
-            "unit": "mi",
+            "prompt": "About how much does a fluffy white cloud weigh if it is 0.6 miles long, wide and tall, in pounds?",
+            "unit": "lb",
             "ruler": {
               "scale": "log",
-              "min": 14.429988998991465,
-              "max": 14429.988998991459
+              "min": 3538.79170006629,
+              "max": 3538791700.066287
             },
-            "fromMetric": 0.621371192237334
+            "fromMetric": 2.20462262184878
           }
         }
       },
       {
-        "id": "legobiggest",
-        "short": "Biggest LEGO set",
+        "id": "mtnk2",
+        "short": "K2",
         "presentations": {
           "metric": {
-            "prompt": "How many pieces are in the LEGO Sagrada Família, the biggest LEGO set as of 2026?",
-            "unit": "pieces",
+            "prompt": "How high above sea level is K2, a mountain on the border of Pakistan and China, in metres?",
+            "unit": "m",
             "ruler": {
               "scale": "log",
-              "min": 9.05055058370813,
-              "max": 90505.50583708122
+              "min": 20.66074606712834,
+              "max": 206607.4606712836
             }
+          },
+          "us": {
+            "prompt": "How high above sea level is K2, a mountain on the border of Pakistan and China, in feet?",
+            "unit": "ft",
+            "ruler": {
+              "scale": "log",
+              "min": 8213.07899544131,
+              "max": 82130789.95441319
+            },
+            "fromMetric": 3.280839895013123
           }
         }
       },
       {
-        "id": "messinapkin",
-        "short": "Messi's napkin",
+        "id": "doraemon",
+        "short": "Doraemon episodes",
         "presentations": {
           "metric": {
-            "prompt": "Lionel Messi's first deal with Barcelona was written on a napkin. How many US dollars did it sell for in 2024?",
-            "unit": "dollars",
+            "prompt": "How many episodes did the 1979 Doraemon cartoon have, not counting specials?",
+            "unit": "episodes",
             "ruler": {
               "scale": "log",
-              "min": 17608.201522862888,
-              "max": 1760820152.2862926
-            }
-          }
-        }
-      },
-      {
-        "id": "insideout2",
-        "short": "Inside Out 2 box office",
-        "presentations": {
-          "metric": {
-            "prompt": "How many US dollars did Inside Out 2 make in theaters worldwide?",
-            "unit": "dollars",
-            "ruler": {
-              "scale": "log",
-              "min": 273067.491026542,
-              "max": 2730674910.26542
+              "min": 181.65861553504786,
+              "max": 1816586.1553504767
             }
           }
         }

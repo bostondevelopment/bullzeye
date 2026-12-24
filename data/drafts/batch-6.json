@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "messigoals",
+      "short": "Messi's biggest year",
+      "category": "sport.soccer",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many goals did Lionel Messi score in 2012, his record year?",
+        "unit": "goals",
+        "value": 91
+      },
+      "fact": "That is about one goal every four days.",
+      "sources": ["https://en.wikipedia.org/wiki/Lionel_Messi"]
+    },
+    {
+      "id": "worldcupcrowd",
+      "short": "A gigantic soccer crowd",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many people were at the last match of the 1950 World Cup in Brazil?",
+        "unit": "people",
+        "value": 173850
+      },
+      "fact": "Uruguay beat Brazil, and almost the whole stadium was heartbroken.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup",
+        "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
+      ],
+      "note": "This is the official count. Some people think even more got in."
+    },
+    {
+      "id": "paultheoctopus",
+      "short": "Paul the psychic octopus",
+      "category": "sport.soccer",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Paul the octopus \"predicted\" 2010 World Cup winners by picking a snack box. How many matches did he get right?",
+        "unit": "matches",
+        "value": 8
+      },
+      "fact": "He did not get a single one wrong at that World Cup.",
+      "sources": ["https://www.bbc.com/news/world-europe-11626050", "https://en.wikipedia.org/wiki/Paul_the_Octopus"]
+    },
+    {
+      "id": "neymartransfer",
+      "short": "Neymar's price tag",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many euros did Paris Saint-Germain pay to get Neymar in 2017?",
+        "unit": "euros",
+        "value": 222000000
+      },
+      "fact": "It was more than double the old record.",
+      "sources": ["https://www.bbc.com/sport/football/40762417", "https://en.wikipedia.org/wiki/Neymar"]
+    },
+    {
+      "id": "fifamembers",
+      "short": "Soccer teams of the world",
+      "category": "sport.soccer",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many countries and territories belong to FIFA, the group that runs world soccer?",
+        "unit": "members",
+        "value": 211
+      },
+      "fact": "That is 18 more than the United Nations has.",
+      "sources": ["https://inside.fifa.com/associations", "https://en.wikipedia.org/wiki/FIFA"]
+    },
+    {
+      "id": "ashchampion",
+      "short": "Ash finally wins",
+      "category": "screen.anime",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many years was the Pokémon show on TV before Ash finally became world champion?",
+        "unit": "years",
+        "value": 25
+      },
+      "fact": "He still looked like a kid when he won.",
+      "sources": ["https://en.wikipedia.org/wiki/Ash_Ketchum"]
+    },
+    {
+      "id": "overninethousand",
+      "short": "Goku's power level",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "In a famous Dragon Ball Z meme, Vegeta yells that Goku's power level is over what number?",
+        "unit": "power level",
+        "value": 9000
+      },
+      "fact": "In the original Japanese show, he says 8,000.",
+      "sources": ["https://en.wikipedia.org/wiki/It%27s_Over_9000!", "https://knowyourmeme.com/memes/its-over-9000"],
+      "note": "The answer is for the English version, which is the one the meme uses."
+    },
+    {
+      "id": "narutoepisodes",
+      "short": "Naruto episodes",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many episodes of Naruto are there, counting Naruto: Shippuden?",
+        "unit": "episodes",
+        "value": 720
+      },
+      "fact": "Watching them all would take about 11 days with no sleep.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Naruto_(TV_series)",
+        "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes"
+      ],
+      "note": "Added up from 220 and 500. The sequel, Boruto, is not counted."
+    },
+    {
+      "id": "onepiecemanga",
+      "short": "One Piece books",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many copies of the One Piece comic books were there worldwide by March 2026?",
+        "unit": "copies",
+        "value": 600000000
+      },
+      "fact": "No other comic book series sold in volumes has topped it.",
+      "sources": [
+        "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=1223",
+        "https://en.wikipedia.org/wiki/One_Piece"
+      ],
+      "note": "Sources say \"over 600 million\". This counts copies in circulation."
+    },
+    {
+      "id": "demonslayermovie",
+      "short": "Demon Slayer at the movies",
+      "category": "screen.anime",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did Demon Slayer: Infinity Castle make in theaters worldwide?",
+        "unit": "dollars",
+        "value": 793594078
+      },
+      "fact": "It cost only about $20 million to make.",
+      "sources": [
+        "https://www.boxofficemojo.com/title/tt32820897/",
+        "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_%E2%80%93_The_Movie:_Infinity_Castle"
+      ]
+    },
+    {
+      "id": "colossaltitan",
+      "short": "The Colossal Titan",
+      "category": "screen.anime",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is the Colossal Titan in Attack on Titan, in metres?",
+        "unit": "m",
+        "value": 60
+      },
+      "us": {
+        "prompt": "How tall is the Colossal Titan in Attack on Titan, in feet?",
+        "unit": "ft",
+        "value": 197,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It is tall enough to look over the city's giant walls.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_Attack_on_Titan_characters"]
+    },
+    {
+      "id": "hellokitty",
+      "short": "Hello Kitty's height",
+      "category": "screen.anime",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "Hello Kitty's official height is measured in apples. How many apples tall is she?",
+        "unit": "apples",
+        "value": 5
+      },
+      "fact": "She weighs as much as three apples.",
+      "sources": ["https://en.wikipedia.org/wiki/Hello_Kitty"]
+    },
+    {
+      "id": "squidgameplayers",
+      "short": "Squid Game players",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many players start the contest in the first season of Squid Game?",
+        "unit": "players",
+        "value": 456
+      },
+      "fact": "MrBeast used the same number of people in his real-life version.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Squid_Game",
+        "https://en.wikipedia.org/wiki/List_of_Squid_Game_characters"
+      ],
+      "note": "The show is for older viewers. The question itself is harmless."
+    },
+    {
+      "id": "bigbird",
+      "short": "Big Bird",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is Big Bird from Sesame Street, in centimetres?",
+        "unit": "cm",
+        "value": 249
+      },
+      "us": {
+        "prompt": "How tall is Big Bird from Sesame Street, in inches?",
+        "unit": "inches",
+        "value": 98,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "He is supposed to be only six years old.",
+      "sources": [
+        "https://sesameworkshop.org/our-work/shows/sesame-street/sesame-street-characters/",
+        "https://en.wikipedia.org/wiki/Big_Bird"
+      ]
+    },
+    {
+      "id": "jeopardystreak",
+      "short": "Jeopardy! winning streak",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many games in a row did Ken Jennings win on Jeopardy! in 2004?",
+        "unit": "games",
+        "value": 74
+      },
+      "fact": "Now he hosts the show.",
+      "sources": ["https://en.wikipedia.org/wiki/Ken_Jennings"]
+    },
+    {
+      "id": "wednesdayviews",
+      "short": "Wednesday on Netflix",
+      "category": "screen.tv",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many views did season 1 of Wednesday get on Netflix in its first 91 days?",
+        "unit": "views",
+        "value": 252100000
+      },
+      "fact": "Jenna Ortega made up the famous dance herself.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_most-watched_Netflix_original_programming",
+        "https://en.wikipedia.org/wiki/Wednesday_(TV_series)"
+      ]
+    },
+    {
+      "id": "friendsepisodes",
+      "short": "Friends episodes",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many episodes of Friends are there?",
+        "unit": "episodes",
+        "value": 236
+      },
+      "fact": "They were made over ten seasons.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_Friends_episodes", "https://epguides.com/Friends/"]
+    },
+    {
+      "id": "fortniteplayers",
+      "short": "A Fortnite match",
+      "category": "games.video",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "Up to how many players drop into one Fortnite Battle Royale match?",
+        "unit": "players",
+        "value": 100
+      },
+      "fact": "Only one player or team is left at the end.",
+      "sources": ["https://en.wikipedia.org/wiki/Fortnite_Battle_Royale"]
+    },
+    {
+      "id": "amongus",
+      "short": "Among Us",
+      "category": "games.video",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many people were playing Among Us in November 2020?",
+        "unit": "players",
+        "value": 500000000
+      },
+      "fact": "It came out in 2018, but it took two years to get famous.",
+      "sources": ["https://en.wikipedia.org/wiki/Among_Us"],
+      "note": "An estimate from a research company."
+    },
+    {
+      "id": "minecraftwidth",
+      "short": "How wide is Minecraft?",
+      "category": "games.video",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many blocks wide is a Minecraft world, from one edge to the other?",
+        "unit": "blocks",
+        "value": 60000000
+      },
+      "fact": "If each block is one metre, that is wider than the real Earth.",
+      "sources": ["https://minecraft.wiki/w/World_border", "https://en.wikipedia.org/wiki/Minecraft"]
+    },
+    {
+      "id": "nintendoage",
+      "short": "How old is Nintendo?",
+      "category": "games.video",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2026, how many years old did Nintendo turn?",
+        "unit": "years",
+        "value": 137
+      },
+      "fact": "It started out making playing cards.",
+      "sources": [
+        "https://www.nintendo.co.jp/corporate/en/history/index.html",
+        "https://en.wikipedia.org/wiki/Nintendo"
+      ]
+    },
+    {
+      "id": "buriedatari",
+      "short": "Buried video games",
+      "category": "games.video",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "Atari once buried its unsold video games in the New Mexico desert. How many cartridges went in the hole?",
+        "unit": "cartridges",
+        "value": 728000
+      },
+      "fact": "People dug some of them up again in 2014.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Atari_video_game_burial",
+        "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)"
+      ],
+      "note": "The number comes from the Atari manager who was in charge of the burial."
+    },
+    {
+      "id": "switchsales",
+      "short": "Nintendo Switch sales",
+      "category": "games.video",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Nintendo Switch consoles had been sold by the end of September 2026?",
+        "unit": "consoles",
+        "value": 157200000
+      },
+      "fact": "That is almost one for every two people in the US. Switch 2 is not counted.",
+      "sources": [
+        "https://www.nintendo.co.jp/ir/en/finance/hard_soft/",
+        "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+      ]
+    },
+    {
+      "id": "mariospeedrun",
+      "short": "Fastest Super Mario Bros.",
+      "category": "games.video",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many seconds did the fastest player ever take to beat Super Mario Bros., as of 2026?",
+        "unit": "seconds",
+        "value": 294.299
+      },
+      "fact": "That is less than five minutes for the whole game.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+        "https://en.wikipedia.org/wiki/Super_Mario_Bros._speedrunning"
+      ],
+      "note": "Set on 31 October 2026. The record moves by tiny fractions of a second."
+    },
+    {
+      "id": "mrbeastcounting",
+      "short": "MrBeast counts",
+      "category": "internet.video",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many hours did it take MrBeast to count out loud to 100,000?",
+        "unit": "hours",
+        "value": 40
+      },
+      "fact": "It was his first huge hit on YouTube.",
+      "sources": [
+        "https://www.businessinsider.com/mrbeast-youtube-jimmy-donaldson-net-worth-life-career-challenges-teamtrees-2019-11",
+        "https://en.wikipedia.org/wiki/MrBeast"
+      ]
+    },
+    {
+      "id": "twitchrecord",
+      "short": "Biggest Twitch stream",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many people watched at the same time when Ibai set the Twitch record in July 2025?",
+        "unit": "viewers",
+        "value": 9200000
+      },
+      "fact": "They were watching streamers box each other in Spain.",
+      "sources": ["https://en.wikipedia.org/wiki/Ibai_Llanos", "https://en.wikipedia.org/wiki/La_Velada_del_A%C3%B1o"],
+      "note": "Counts run from 9.19 to 9.3 million."
+    },
+    {
+      "id": "tweetlength",
+      "short": "The first tweets",
+      "category": "internet.web",
+      "hard": 0.35,
+      "span": 3,
+      "metric": {
+        "prompt": "How many characters long could a tweet be when Twitter started?",
+        "unit": "characters",
+        "value": 140
+      },
+      "fact": "The limit doubled to 280 in 2017.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Twitter",
+        "https://www.theverge.com/2017/11/7/16616076/twitter-280-characters-global-rollout"
+      ]
+    },
+    {
+      "id": "voicedotcom",
+      "short": "A website name",
+      "category": "internet.web",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did someone pay for the website name Voice.com in 2019?",
+        "unit": "dollars",
+        "value": 30000000
+      },
+      "fact": "That works out to $6 million a letter, not counting the .com.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_most_expensive_domain_names"]
+    },
+    {
+      "id": "grumpycat",
+      "short": "Grumpy Cat goes to court",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "In 2018, Grumpy Cat's owners won in court against Grenade, a company that misused her face to sell coffee drinks. How many US dollars did they get?",
+        "unit": "dollars",
+        "value": 710000
+      },
+      "fact": "Her real name was Tardar Sauce.",
+      "sources": ["https://www.bbc.com/news/world-us-canada-42808521", "https://en.wikipedia.org/wiki/Grumpy_Cat"]
+    },
+    {
+      "id": "youtubevideos",
+      "short": "All the videos on YouTube",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many videos had been uploaded to YouTube by its 20th birthday in 2025?",
+        "unit": "videos",
+        "value": 20000000000
+      },
+      "fact": "It all started with one 19-second clip at a zoo.",
+      "sources": ["https://blog.youtube/news-and-events/happy-birthday-youtube-20/"],
+      "note": "YouTube says \"over 20 billion\"."
+    },
+    {
+      "id": "oscarweight",
+      "short": "How heavy is an Oscar?",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How much does an Oscar statue weigh, in kilograms?",
+        "unit": "kg",
+        "value": 3.86
+      },
+      "us": {
+        "prompt": "How much does an Oscar statue weigh, in pounds?",
+        "unit": "lb",
+        "value": 8.5,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It is bronze on the inside and gold on the outside.",
+      "sources": ["https://en.wikipedia.org/wiki/Academy_Awards"]
+    },
+    {
+      "id": "disneyoscars",
+      "short": "Walt Disney's Oscars",
+      "category": "awards.oscar",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Oscars did Walt Disney win, counting honorary ones?",
+        "unit": "Oscars",
+        "value": 26
+      },
+      "fact": "No one else has ever won as many.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Walt_Disney",
+        "https://en.wikipedia.org/wiki/List_of_Academy_Awards_for_Walt_Disney"
+      ],
+      "note": "22 were won in competition and 4 were honorary."
+    },
+    {
+      "id": "youngestoscar",
+      "short": "Youngest Oscar winner",
+      "category": "awards.oscar",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Tatum O'Neal is the youngest person to win an Oscar for acting, for the movie Paper Moon. How old was she when she won?",
+        "unit": "years old",
+        "value": 10
+      },
+      "fact": "Tatum O'Neal won it in 1974 for a movie she made with her dad.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tatum_O%27Neal",
+        "https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+      ]
+    },
+    {
+      "id": "youngestnobel",
+      "short": "Youngest Nobel winner",
+      "category": "awards.nobel",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How old was Malala Yousafzai when she won the Nobel Peace Prize?",
+        "unit": "years old",
+        "value": 17
+      },
+      "fact": "She is the youngest person ever to win a Nobel Prize.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Malala_Yousafzai",
+        "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+      ]
+    },
+    {
+      "id": "slimejump",
+      "short": "A pool of slime",
+      "category": "awards.kidschoice",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "At the 2006 Kids' Choice Awards, Olympic skier Ryan St. Onge jumped into a giant pool of green slime. How many litres of slime was it?",
+        "unit": "litres",
+        "value": 37854
+      },
+      "us": {
+        "prompt": "At the 2006 Kids' Choice Awards, Olympic skier Ryan St. Onge jumped into a giant pool of green slime. How many gallons of slime was it?",
+        "unit": "gallons",
+        "value": 10000,
+        "fromMetric": 0.264172052358148
+      },
+      "fact": "The show has been sliming famous people for decades.",
+      "sources": ["https://en.wikipedia.org/wiki/Nickelodeon_Kids%27_Choice_Awards"]
+    },
+    {
+      "id": "priciestpainting",
+      "short": "Most expensive painting",
+      "category": "arts.art",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "Leonardo da Vinci's \"Salvator Mundi\" is the most expensive painting ever auctioned. How many US dollars did it sell for in 2017?",
+        "unit": "dollars",
+        "value": 450300000
+      },
+      "fact": "In 1958 it sold for only £45, because no one knew Leonardo da Vinci had painted it.",
+      "sources": ["https://en.wikipedia.org/wiki/Salvator_Mundi_(Leonardo)"],
+      "note": "Some experts still argue about how much of it Leonardo painted."
+    },
+    {
+      "id": "rushmoreheads",
+      "short": "Mount Rushmore",
+      "category": "arts.art",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is each president's head on Mount Rushmore, in metres?",
+        "unit": "m",
+        "value": 18.3
+      },
+      "us": {
+        "prompt": "How tall is each president's head on Mount Rushmore, in feet?",
+        "unit": "ft",
+        "value": 60,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Workers blasted away most of the rock with dynamite.",
+      "sources": ["https://en.wikipedia.org/wiki/Mount_Rushmore"]
+    },
+    {
+      "id": "shakespearewords",
+      "short": "Shakespeare's new words",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many English words show up for the first time in Shakespeare's writing?",
+        "unit": "words",
+        "value": 1700
+      },
+      "fact": "People may have been saying some of them before he wrote them down.",
+      "sources": ["https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/shakespeares-words/"]
+    },
+    {
+      "id": "dogman",
+      "short": "Dog Man books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many Dog Man books were in print by September 2026?",
+        "unit": "books",
+        "value": 70000000
+      },
+      "fact": "He has the head of a dog and the body of a police officer.",
+      "sources": [
+        "https://www.scholastic.com/newsroom/all-news/press-release/scholastic-celebrates-a-decade-of-dav-pilkey-s-dog-man--one-of-t.html"
+      ],
+      "note": "Scholastic says \"more than 70 million\"."
+    },
+    {
+      "id": "whereswaldo",
+      "short": "Where's Waldo?",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Where's Waldo? books had been sold by 2007?",
+        "unit": "books",
+        "value": 73000000
+      },
+      "fact": "In Britain, where he comes from, his name is Wally.",
+      "sources": ["https://en.wikipedia.org/wiki/Where%27s_Wally%3F"],
+      "note": "The source says \"more than 73 million\"."
+    },
+    {
+      "id": "tonyhawk",
+      "short": "Tony Hawk's famous trick",
+      "category": "sport.skateboarding",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "At the 1999 X Games, Tony Hawk landed a spin no skateboarder had ever landed at a contest. How many degrees did he turn?",
+        "unit": "degrees",
+        "value": 900
+      },
+      "fact": "That is two and a half full spins in the air.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tony_Hawk",
+        "https://www.guinnessworldrecords.com/world-records/first-900-on-a-skateboard"
+      ]
+    },
+    {
+      "id": "hardestslapshot",
+      "short": "Hardest hockey shot",
+      "category": "sport.hockey",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "In 2012, Zdeno Chara took the hardest shot ever recorded in the NHL's skills contest. How fast was it, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 175.1
+      },
+      "us": {
+        "prompt": "In 2012, Zdeno Chara took the hardest shot ever recorded in the NHL's skills contest. How fast was it, in miles per hour?",
+        "unit": "mph",
+        "value": 108.8,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "He was also one of the tallest NHL players ever.",
+      "sources": ["https://en.wikipedia.org/wiki/Zdeno_Ch%C3%A1ra", "https://en.wikipedia.org/wiki/Slapshot"],
+      "note": "Shots in other leagues have been clocked faster."
+    },
+    {
+      "id": "perfectbracket",
+      "short": "A perfect March Madness bracket",
+      "category": "sport.college-basketball",
+      "hard": 0.65,
+      "span": 5,
+      "metric": {
+        "prompt": "Even if you know basketball, your odds of a perfect March Madness bracket are one in how many?",
+        "unit": "brackets",
+        "value": 120200000000
+      },
+      "fact": "If you just guess, it is about one in nine quintillion.",
+      "sources": [
+        "https://www.ncaa.com/news/basketball-men/bracketiq/2026-02-18/perfect-ncaa-bracket-absurd-odds-march-madness-dream"
+      ],
+      "note": "The NCAA's own estimate. Others get different odds."
+    },
+    {
+      "id": "surfboardcrowd",
+      "short": "One crowded surfboard",
+      "category": "sport.surfing",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "In 2015, a crowd in Huntington Beach, California, set the record for most people riding one surfboard. How many were on it?",
+        "unit": "surfers",
+        "value": 66
+      },
+      "fact": "The board was 42 feet long.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/most-people-riding-a-surfboard",
+        "https://www.npr.org/2015/06/22/416389959/66-surfers-on-a-single-board-break-surfing-record"
+      ]
+    },
+    {
+      "id": "holeinone",
+      "short": "Hole in one",
+      "category": "sport.golf",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "An average golfer's odds of a hole in one are about one in how many?",
+        "unit": "shots",
+        "value": 12500
+      },
+      "fact": "For a pro, it is about one in 2,500.",
+      "sources": ["https://en.wikipedia.org/wiki/Hole_in_one"],
+      "note": "An estimate from companies that insure hole-in-one prizes."
+    },
+    {
+      "id": "fastestpitstop",
+      "short": "Fastest pit stop",
+      "category": "sport.racing",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "At the 2023 Qatar Grand Prix, McLaren's crew set the Formula 1 record for the fastest pit stop. How many seconds did it take?",
+        "unit": "seconds",
+        "value": 1.8
+      },
+      "fact": "The crew changed all four tires in that time.",
+      "sources": ["https://en.wikipedia.org/wiki/Pit_stop"]
+    },
+    {
+      "id": "usainbolt",
+      "short": "Usain Bolt's top speed",
+      "category": "sport.running",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How fast was Usain Bolt running at his very fastest, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 44.72
+      },
+      "us": {
+        "prompt": "How fast was Usain Bolt running at his very fastest, in miles per hour?",
+        "unit": "mph",
+        "value": 27.8,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "He did it while setting the 100-metre world record in 2009.",
+      "sources": ["https://en.wikipedia.org/wiki/Footspeed", "https://en.wikipedia.org/wiki/Usain_Bolt"]
+    },
+    {
+      "id": "perfectbowling",
+      "short": "A perfect bowling game",
+      "category": "sport.bowling",
+      "hard": 0.35,
+      "span": 3,
+      "metric": {
+        "prompt": "What is a perfect score in bowling?",
+        "unit": "points",
+        "value": 300
+      },
+      "fact": "You need 12 strikes in a row.",
+      "sources": ["https://en.wikipedia.org/wiki/Perfect_game_(bowling)"]
+    },
+    {
+      "id": "galliummelt",
+      "short": "Metal that melts in your hand",
+      "category": "science.physics-chemistry",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Gallium is a metal that can melt in your hand. How hot does it have to get, in degrees Fahrenheit?",
+        "unit": "°F",
+        "value": 85.6
+      },
+      "fact": "Pranksters make spoons out of it that melt in hot tea.",
+      "sources": ["https://en.wikipedia.org/wiki/Gallium"]
+    },
+    {
+      "id": "swedenislands",
+      "short": "Islands of Sweden",
+      "category": "geo.island",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How many islands does Sweden have?",
+        "unit": "islands",
+        "value": 267570
+      },
+      "fact": "People live on fewer than 1,000 of them.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_islands_of_Sweden",
+        "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_islands"
+      ],
+      "note": "Counts tiny ones too."
+    }
+  ]
+}
