@@ -6,7 +6,7 @@
       "truths": {
         "metric": {
           "value": 56000,
-          "fact": "Source: Wikidata: ballpark seating capacity (P1083), Wikidata."
+          "fact": "It has more seats than any other baseball stadium in the world."
         }
       }
     },
@@ -15,7 +15,7 @@
       "truths": {
         "metric": {
           "value": 37499,
-          "fact": "Source: Wikidata: ballpark seating capacity (P1083), Wikidata."
+          "fact": "Its giant left-field wall is 37 feet (11 metres) tall. Fans call it the Green Monster."
         }
       }
     },
@@ -24,7 +24,7 @@
       "truths": {
         "metric": {
           "value": 41915,
-          "fact": "Source: Wikidata: ballpark seating capacity (P1083), Wikidata."
+          "fact": "Some home runs splash into the bay, where fans wait in boats to scoop them up."
         }
       }
     },
@@ -33,7 +33,7 @@
       "truths": {
         "metric": {
           "value": 41072,
-          "fact": "Source: Wikidata: ballpark seating capacity (P1083), Wikidata."
+          "fact": "Ivy covers the outfield wall. If a ball gets stuck in it, the batter gets a double."
         }
       }
     },
@@ -183,11 +183,11 @@
       "truths": {
         "metric": {
           "value": 8091,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "In 1950, it became the first mountain over 8,000 metres that anyone had climbed."
         },
         "us": {
           "value": 26545,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "In 1950, it became the first mountain over 8,000 metres that anyone had climbed."
         }
       }
     },
@@ -196,11 +196,11 @@
       "truths": {
         "metric": {
           "value": 8051,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It got its name because its top is about a mile long."
         },
         "us": {
           "value": 26414,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It got its name because its top is about a mile long."
         }
       }
     },
@@ -209,11 +209,11 @@
       "truths": {
         "metric": {
           "value": 8188,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"Turquoise Goddess\" in Tibetan."
         },
         "us": {
           "value": 26864,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"Turquoise Goddess\" in Tibetan."
         }
       }
     },
@@ -222,11 +222,11 @@
       "truths": {
         "metric": {
           "value": 8167,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It is the highest mountain that sits entirely inside one country."
         },
         "us": {
           "value": 26795,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It is the highest mountain that sits entirely inside one country."
         }
       }
     },
@@ -235,11 +235,11 @@
       "truths": {
         "metric": {
           "value": 8080,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "An explorer nicknamed it Hidden Peak because it is so far from everything."
         },
         "us": {
           "value": 26509,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "An explorer nicknamed it Hidden Peak because it is so far from everything."
         }
       }
     },
@@ -248,11 +248,11 @@
       "truths": {
         "metric": {
           "value": 8034,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "In 2011, three climbers became the first to reach the top in winter. They survived an avalanche, too."
         },
         "us": {
           "value": 26358,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "In 2011, three climbers became the first to reach the top in winter. They survived an avalanche, too."
         }
       }
     },
@@ -261,11 +261,11 @@
       "truths": {
         "metric": {
           "value": 8611,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Nobody reached the top in winter until 2021, when ten climbers from Nepal did it together."
         },
         "us": {
           "value": 28251,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Nobody reached the top in winter until 2021, when ten climbers from Nepal did it together."
         }
       }
     },
@@ -274,11 +274,11 @@
       "truths": {
         "metric": {
           "value": 8586,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "The first climbers stopped just below the top to keep a promise. The mountain is sacred to people nearby."
         },
         "us": {
           "value": 28169,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "The first climbers stopped just below the top to keep a promise. The mountain is sacred to people nearby."
         }
       }
     },
@@ -287,11 +287,11 @@
       "truths": {
         "metric": {
           "value": 8516,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"South Peak\". It is right next to Mount Everest."
         },
         "us": {
           "value": 27940,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"South Peak\". It is right next to Mount Everest."
         }
       }
     },
@@ -300,11 +300,11 @@
       "truths": {
         "metric": {
           "value": 8485,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It is shaped like a giant four-sided pyramid."
         },
         "us": {
           "value": 27838,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It is shaped like a giant four-sided pyramid."
         }
       }
     },
@@ -313,11 +313,11 @@
       "truths": {
         "metric": {
           "value": 8163,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"mountain of the spirit\"."
         },
         "us": {
           "value": 26781,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"mountain of the spirit\"."
         }
       }
     },
@@ -326,11 +326,11 @@
       "truths": {
         "metric": {
           "value": 8126,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"naked mountain\"."
         },
         "us": {
           "value": 26660,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "Its name means \"naked mountain\"."
         }
       }
     },
@@ -339,11 +339,11 @@
       "truths": {
         "metric": {
           "value": 8027,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It was the last of the world's 14 tallest mountains to be climbed, in 1964."
         },
         "us": {
           "value": 26335,
-          "fact": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+          "fact": "It was the last of the world's 14 tallest mountains to be climbed, in 1964."
         }
       }
     },
@@ -352,7 +352,7 @@
       "truths": {
         "metric": {
           "value": 10942,
-          "fact": "Source: Wikidata: Olympic Games participants (P1132), Wikidata (as of 2008)."
+          "fact": "The Games in Beijing opened on 8/8/08 at 8 in the evening, because 8 is a lucky number in China."
         }
       }
     },
@@ -361,7 +361,7 @@
       "truths": {
         "metric": {
           "value": 10568,
-          "fact": "Source: Wikidata: Olympic Games participants (P1132), Wikidata (as of 2012)."
+          "fact": "With these Games in London, every country allowed to compete had sent a woman to the Olympics at least once."
         }
       }
     },
@@ -370,7 +370,7 @@
       "truths": {
         "metric": {
           "value": 11238,
-          "fact": "Source: Wikidata: Olympic Games participants (P1132), Wikidata (as of 2016)."
+          "fact": "These Games in Rio de Janeiro had the first Olympic team made up of refugees."
         }
       }
     },
@@ -379,7 +379,7 @@
       "truths": {
         "metric": {
           "value": 11420,
-          "fact": "Source: Wikidata: Olympic Games participants (P1132), Wikidata (as of 2021)."
+          "fact": "They were held in Tokyo a year late. The medals were made from old phones and other recycled electronics."
         }
       }
     },
@@ -388,7 +388,7 @@
       "truths": {
         "metric": {
           "value": 10500,
-          "fact": "Source: Wikidata: Olympic Games participants (P1132), Wikidata (as of 2024)."
+          "fact": "Every medal at these Games in Paris had a piece of the real Eiffel Tower in it."
         }
       }
     },
@@ -406,7 +406,7 @@
       "truths": {
         "metric": {
           "value": 214211951,
-          "fact": "Source: Wikidata: country population (P1082), Wikidata (as of 2026-07)."
+          "fact": "Brazil speaks Portuguese, but it has almost 20 times as many people as Portugal."
         }
       }
     },
@@ -415,7 +415,7 @@
       "truths": {
         "metric": {
           "value": 114500000,
-          "fact": "Source: Wikidata: country population (P1082), Wikidata (as of 2026)."
+          "fact": "Most of Egypt is desert, so almost everyone lives close to the Nile River."
         }
       }
     },
@@ -424,7 +424,7 @@
       "truths": {
         "metric": {
           "value": 123802000,
-          "fact": "Source: Wikidata: country population (P1082), Wikidata (as of 2024-10)."
+          "fact": "More than one in four people in Japan is 65 or older."
         }
       }
     },
@@ -433,7 +433,7 @@
       "truths": {
         "metric": {
           "value": 218529286,
-          "fact": "Source: World Bank, total population, 2021."
+          "fact": "People in Nigeria speak more than 500 different languages."
         }
       }
     },
@@ -442,7 +442,7 @@
       "truths": {
         "metric": {
           "value": 67326569,
-          "fact": "Source: Wikidata: country population (P1082), Wikidata (as of 2021)."
+          "fact": "It is made up of four countries: England, Scotland, Wales and Northern Ireland."
         }
       }
     },
@@ -517,11 +517,11 @@
       "truths": {
         "metric": {
           "value": 607,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It has the biggest clock faces in the world. Each one is 43 metres (141 feet) wide."
         },
         "us": {
           "value": 1991,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It has the biggest clock faces in the world. Each one is 43 metres (141 feet) wide."
         }
       }
     },
@@ -530,11 +530,11 @@
       "truths": {
         "metric": {
           "value": 828,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It is so tall that people near the top see the sun set a few minutes later than people on the ground."
         },
         "us": {
           "value": 2717,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It is so tall that people near the top see the sun set a few minutes later than people on the ground."
         }
       }
     },
@@ -543,11 +543,11 @@
       "truths": {
         "metric": {
           "value": 555.7,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "On the 118th floor, you can stand on glass and look straight down."
         },
         "us": {
           "value": 1823,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "On the 118th floor, you can stand on glass and look straight down."
         }
       }
     },
@@ -556,11 +556,11 @@
       "truths": {
         "metric": {
           "value": 599.05,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It was going to have a giant antenna on top, but builders worried that planes might hit it."
         },
         "us": {
           "value": 1965,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "It was going to have a giant antenna on top, but builders worried that planes might hit it."
         }
       }
     },
@@ -569,11 +569,11 @@
       "truths": {
         "metric": {
           "value": 632,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "The whole building twists as it goes up, like a giant piece of licorice."
         },
         "us": {
           "value": 2073,
-          "fact": "Source: Wikidata: building height (P2048), Wikidata."
+          "fact": "The whole building twists as it goes up, like a giant piece of licorice."
         }
       }
     },
@@ -582,7 +582,7 @@
       "truths": {
         "metric": {
           "value": 76416,
-          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+          "fact": "Fans here once yelled as loud as 142.2 decibels, the loudest ever at an outdoor stadium."
         }
       }
     },
@@ -600,7 +600,7 @@
       "truths": {
         "metric": {
           "value": 80750,
-          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+          "fact": "When it snows, people from the town get paid to come and shovel out the seats."
         }
       }
     },
@@ -609,7 +609,7 @@
       "truths": {
         "metric": {
           "value": 82500,
-          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+          "fact": "The final of the 2026 World Cup was played here."
         }
       }
     },
@@ -618,7 +618,7 @@
       "truths": {
         "metric": {
           "value": 70240,
-          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+          "fact": "The Rams won the Super Bowl here in 2022, on their own home field."
         }
       }
     },
@@ -627,7 +627,7 @@
       "truths": {
         "metric": {
           "value": 1404890000,
-          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2025)."
+          "fact": "In 2022, China's population got smaller for the first time in about 60 years."
         }
       }
     },
@@ -636,7 +636,7 @@
       "truths": {
         "metric": {
           "value": 1402617695,
-          "fact": "Source: World Bank, total population, 2020."
+          "fact": "A few years later, India passed China to become the country with the most people."
         }
       }
     },
@@ -645,7 +645,7 @@
       "truths": {
         "metric": {
           "value": 275439000,
-          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2021)."
+          "fact": "People in Indonesia speak more than 700 different languages."
         }
       }
     },
@@ -654,7 +654,7 @@
       "truths": {
         "metric": {
           "value": 255219554,
-          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2025)."
+          "fact": "One city in Pakistan, Sialkot, makes more than half of the world's soccer balls."
         }
       }
     },
@@ -663,7 +663,7 @@
       "truths": {
         "metric": {
           "value": 340110988,
-          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2024-07)."
+          "fact": "About one in every nine Americans lives in California."
         }
       }
     },
@@ -672,11 +672,11 @@
       "truths": {
         "metric": {
           "value": 6962,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is the highest mountain in the world outside of Asia."
         },
         "us": {
           "value": 22841,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is the highest mountain in the world outside of Asia."
         }
       }
     },
@@ -685,11 +685,11 @@
       "truths": {
         "metric": {
           "value": 6190,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It towers about 18,000 feet (5,500 metres) above the land around it."
         },
         "us": {
           "value": 20308,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It towers about 18,000 feet (5,500 metres) above the land around it."
         }
       }
     },
@@ -698,11 +698,11 @@
       "truths": {
         "metric": {
           "value": 5642,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is a sleeping volcano with two tops."
         },
         "us": {
           "value": 18510,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is a sleeping volcano with two tops."
         }
       }
     },
@@ -711,11 +711,11 @@
       "truths": {
         "metric": {
           "value": 5895,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is a sleeping volcano that stands all by itself, not in a row of mountains."
         },
         "us": {
           "value": 19341,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "It is a sleeping volcano that stands all by itself, not in a row of mountains."
         }
       }
     },
@@ -724,11 +724,11 @@
       "truths": {
         "metric": {
           "value": 4892,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "Nobody knew for sure it was there until Navy planes spotted it in 1958."
         },
         "us": {
           "value": 16050,
-          "fact": "Source: Wikidata: mountain elevations (P2044), batch 2, Wikidata."
+          "fact": "Nobody knew for sure it was there until Navy planes spotted it in 1958."
         }
       }
     },
@@ -737,7 +737,7 @@
       "truths": {
         "metric": {
           "value": 18000,
-          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+          "fact": "It opened in 2019. Before that, the Warriors played across the bay in Oakland."
         }
       }
     },
@@ -746,7 +746,7 @@
       "truths": {
         "metric": {
           "value": 19060,
-          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+          "fact": "It used to be called Staples Center."
         }
       }
     },
@@ -755,7 +755,7 @@
       "truths": {
         "metric": {
           "value": 19812,
-          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+          "fact": "It is not a garden, and it sits on top of a busy train station."
         }
       }
     },
@@ -773,7 +773,7 @@
       "truths": {
         "metric": {
           "value": 23500,
-          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+          "fact": "There is a statue of Michael Jordan here, flying through the air for a dunk."
         }
       }
     },
@@ -782,11 +782,11 @@
       "truths": {
         "metric": {
           "value": 6400,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Not one bridge crosses the main part of the river."
         },
         "us": {
           "value": 3977,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Not one bridge crosses the main part of the river."
         }
       }
     },
@@ -795,11 +795,11 @@
       "truths": {
         "metric": {
           "value": 3766,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Water that starts at the top of the river takes about three months to reach the sea."
         },
         "us": {
           "value": 2340,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Water that starts at the top of the river takes about three months to reach the sea."
         }
       }
     },
@@ -808,11 +808,11 @@
       "truths": {
         "metric": {
           "value": 6650,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "It flows north, so on most maps it runs up the page."
         },
         "us": {
           "value": 4132,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "It flows north, so on most maps it runs up the page."
         }
       }
     },
@@ -821,11 +821,11 @@
       "truths": {
         "metric": {
           "value": 6300,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "The biggest power station in the world is a dam on this river."
         },
         "us": {
           "value": 3915,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "The biggest power station in the world is a dam on this river."
         }
       }
     },
@@ -834,11 +834,11 @@
       "truths": {
         "metric": {
           "value": 3487,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Water from Lake Baikal, the deepest lake in the world, ends up in this river."
         },
         "us": {
           "value": 2167,
-          "fact": "Source: Wikidata: river length (P2043), Wikidata."
+          "fact": "Water from Lake Baikal, the deepest lake in the world, ends up in this river."
         }
       }
     },
@@ -860,7 +860,7 @@
       "truths": {
         "metric": {
           "value": 4,
-          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+          "fact": "She won one for Angels in America, where she played four parts, including an old rabbi."
         }
       }
     },
@@ -869,7 +869,7 @@
       "truths": {
         "metric": {
           "value": 27,
-          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+          "fact": "She started learning the violin when she was five."
         }
       }
     },
@@ -878,7 +878,7 @@
       "truths": {
         "metric": {
           "value": 35,
-          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+          "fact": "Nobody else has won that many."
         }
       }
     },
@@ -887,7 +887,7 @@
       "truths": {
         "metric": {
           "value": 28,
-          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+          "fact": "He helped Michael Jackson make Thriller, one of the best-selling albums ever."
         }
       }
     },
@@ -896,7 +896,7 @@
       "truths": {
         "metric": {
           "value": 3,
-          "fact": "Source: Wikipedia: \"List of awards and nominations received by...\" infobox win counts, Wikipedia."
+          "fact": "She has been up for an acting Oscar 21 times, more than anyone else."
         }
       }
     },

@@ -1084,7 +1084,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "What is the seating capacity of Crypto.com Arena, home of the Los Angeles Lakers and Clippers, in Los Angeles?",
+          "prompt": "What is the seating capacity of Crypto.com Arena, home of the Los Angeles Lakers, in Los Angeles?",
           "unit": "count",
           "span": 2
         }
