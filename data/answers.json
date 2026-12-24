@@ -41,8 +41,8 @@
       "id": "bbcapyankeestadium",
       "truths": {
         "metric": {
-          "value": 49642,
-          "fact": "Source: Wikidata: ballpark seating capacity (P1083), Wikidata."
+          "value": 46537,
+          "fact": "With standing room, it can hold 52,325 people."
         }
       }
     },
@@ -432,8 +432,8 @@
       "id": "popnigeria",
       "truths": {
         "metric": {
-          "value": 211400708,
-          "fact": "Source: Wikidata: country population (P1082), Wikidata (as of 2021-06)."
+          "value": 218529286,
+          "fact": "Source: World Bank, total population, 2021."
         }
       }
     },
@@ -590,8 +590,8 @@
       "id": "nflcapattstadium",
       "truths": {
         "metric": {
-          "value": 90000,
-          "fact": "Source: Wikidata: NFL stadium seating capacity (P1083), Wikidata."
+          "value": 80000,
+          "fact": "With standing room, it can hold more than 100,000 people."
         }
       }
     },
@@ -635,8 +635,8 @@
       "id": "pop2india",
       "truths": {
         "metric": {
-          "value": 1326093247,
-          "fact": "Source: Wikidata: country population (P1082), batch 2, Wikidata (as of 2020-07)."
+          "value": 1402617695,
+          "fact": "Source: World Bank, total population, 2020."
         }
       }
     },
@@ -763,8 +763,8 @@
       "id": "nbacaptdgarden",
       "truths": {
         "metric": {
-          "value": 18624,
-          "fact": "Source: Wikidata: NBA arena seating capacity (P1083), Wikidata."
+          "value": 19156,
+          "fact": "It held 18,624 for basketball until 2019, when more seats were added."
         }
       }
     },
@@ -846,12 +846,12 @@
       "id": "speedcheetah",
       "truths": {
         "metric": {
-          "value": 432,
-          "fact": "Source: Wikidata: animal top speed (P2052), Wikidata."
+          "value": 104,
+          "fact": "It can go from standing still to 60 miles per hour in less than three seconds."
         },
         "us": {
-          "value": 268,
-          "fact": "Source: Wikidata: animal top speed (P2052), Wikidata."
+          "value": 65,
+          "fact": "It can go from standing still to 60 miles per hour in less than three seconds."
         }
       }
     },
@@ -2682,15 +2682,6 @@
       }
     },
     {
-      "id": "harrypotterwands",
-      "truths": {
-        "metric": {
-          "value": 3000,
-          "fact": "Daniel Radcliffe wore out 60 or 70 of them by himself."
-        }
-      }
-    },
-    {
       "id": "titanictank",
       "truths": {
         "metric": {
@@ -2762,15 +2753,6 @@
         "metric": {
           "value": 2000000,
           "fact": "Only about 3,000 actually showed up."
-        }
-      }
-    },
-    {
-      "id": "icebucket",
-      "truths": {
-        "metric": {
-          "value": 17000000,
-          "fact": "It raised $115 million for the ALS Association."
         }
       }
     },

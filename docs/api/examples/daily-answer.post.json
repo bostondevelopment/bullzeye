@@ -3,9 +3,9 @@
     "method": "POST",
     "path": "/api/v1/puzzles/daily/2026-12-20/answers",
     "body": {
-      "questionId": "mtngasherbrumi",
+      "questionId": "godwitflight",
       "guess": {
-        "value": 5651.763755668871,
+        "value": 456.31631847986176,
         "system": "us"
       }
     }
@@ -16,25 +16,25 @@
       "mode": "daily",
       "key": "2026-12-20"
     },
-    "questionId": "mtngasherbrumi",
+    "questionId": "godwitflight",
     "guess": {
-      "value": 5651.76,
+      "value": 456.316,
       "system": "us",
       "outsideRuler": false
     },
     "truth": {
-      "metric": 8080,
-      "us": 26509
+      "metric": 13560,
+      "us": 8426
     },
     "fact": {
-      "metric": "Source: Wikidata: mountain elevations (P2044), Wikidata.",
-      "us": "Source: Wikidata: mountain elevations (P2044), Wikidata."
+      "metric": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once.",
+      "us": "A young bar-tailed godwit flew from Alaska to Tasmania in 11 days without landing once."
     },
     "score": {
-      "accuracy": 56,
-      "total": 56,
-      "distance": 0.16780240843234612,
-      "exactAccuracy": 55.90262592766083,
+      "accuracy": 23,
+      "total": 23,
+      "distance": 0.42211858596698376,
+      "exactAccuracy": 23.155183097278243,
       "scoringVersion": "normalized-v2"
     }
   }

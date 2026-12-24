@@ -117,3 +117,16 @@ It also reports the median distance of answers from the ruler's centre, and the 
 ## Agent instructions (copy into the agent's prompt)
 
 > Add questions to the BullzEye bank following docs/adding-questions.md. Before adding anything, run `npm run questions:check` and note the thin decades and spans. Choose answers that fill thin decades and use spans from 2 to 6, varying them. Verify each fact against a primary or official source and record it. Never write `minExp` or `maxExp`; the ruler is placed automatically. Add entries to data/questions.json and data/answers.json. Then run `npm run questions:check` and `npm test`, and fix any failure by changing the answers or spans, not the thresholds. Then run `npm run calendar:extend`. Report the new ids, their decades and spans, and the checker output.
+
+## Corrections made on 2026-12-24
+
+These answers came from Wikidata and were wrong or out of date. The canon files under `data/canon` still hold the old values, so do not rebuild the bank from them without correcting these first.
+
+| Question             | Now                  | Source                                                                      |
+| -------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `speedcheetah`       | 104 km/h             | [Wikipedia: Cheetah](https://en.wikipedia.org/wiki/Cheetah)                 |
+| `nflcapattstadium`   | 80,000               | [Wikipedia: AT&T Stadium](https://en.wikipedia.org/wiki/AT%26T_Stadium)     |
+| `bbcapyankeestadium` | 46,537               | [Wikipedia: Yankee Stadium](https://en.wikipedia.org/wiki/Yankee_Stadium)   |
+| `nbacaptdgarden`     | 19,156               | [Wikipedia: TD Garden](https://en.wikipedia.org/wiki/TD_Garden)             |
+| `pop2india`          | 1,402,617,695 (2020) | [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN) |
+| `popnigeria`         | 218,529,286 (2021)   | [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NG) |

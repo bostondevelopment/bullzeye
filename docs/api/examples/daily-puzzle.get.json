@@ -13,86 +13,86 @@
     "number": 5,
     "questions": [
       {
-        "id": "wrightflight",
-        "short": "First airplane flight",
+        "id": "papermoon",
+        "short": "Folding paper to the Moon",
         "presentations": {
           "metric": {
-            "prompt": "In 1903, how many seconds did the Wright brothers' first airplane flight last?",
-            "unit": "seconds",
+            "prompt": "If you could keep folding a piece of paper in half, how many folds until it reached the Moon?",
+            "unit": "folds",
             "ruler": {
               "scale": "log",
-              "min": 1.6068524526111576,
-              "max": 160.68524526111582
+              "min": 29.419277310128592,
+              "max": 2941.927731012859
             }
           }
         }
       },
       {
-        "id": "wimbledonballs",
-        "short": "Tennis balls at Wimbledon",
+        "id": "godwitflight",
+        "short": "Longest nonstop bird flight",
         "presentations": {
           "metric": {
-            "prompt": "About how many tennis balls does Wimbledon use in one tournament?",
-            "unit": "balls",
+            "prompt": "What is the longest nonstop flight ever tracked for a bird, in kilometres?",
+            "unit": "km",
             "ruler": {
               "scale": "log",
-              "min": 18.739758939358005,
-              "max": 187397.58939357987
-            }
-          }
-        }
-      },
-      {
-        "id": "mtngasherbrumi",
-        "short": "Gasherbrum I",
-        "presentations": {
-          "metric": {
-            "prompt": "How high is Gasherbrum I above sea level, in metres?",
-            "unit": "m",
-            "ruler": {
-              "scale": "log",
-              "min": 3.3927745365724613,
-              "max": 33927.745365724586
+              "min": 95.7899617851774,
+              "max": 95789.96178517744
             }
           },
           "us": {
-            "prompt": "How high is Gasherbrum I above sea level, in feet?",
-            "unit": "ft",
+            "prompt": "What is the longest nonstop flight ever tracked for a bird, in miles?",
+            "unit": "mi",
             "ruler": {
               "scale": "log",
-              "min": 56.517637556688726,
-              "max": 565176.375566887
+              "min": 14.429988998991465,
+              "max": 14429.988998991459
             },
-            "fromMetric": 3.280839895013123
+            "fromMetric": 0.621371192237334
           }
         }
       },
       {
-        "id": "pixelpage",
-        "short": "Selling tiny ads",
+        "id": "legobiggest",
+        "short": "Biggest LEGO set",
         "presentations": {
           "metric": {
-            "prompt": "In 2005, a student sold ads on one web page, a few pixels at a time. How many US dollars did it bring in?",
-            "unit": "dollars",
+            "prompt": "How many pieces are in the LEGO Sagrada Família, the biggest LEGO set as of 2026?",
+            "unit": "pieces",
             "ruler": {
               "scale": "log",
-              "min": 14827.297449445628,
-              "max": 1482729744.9445598
+              "min": 9.05055058370813,
+              "max": 90505.50583708122
             }
           }
         }
       },
       {
-        "id": "oscarmerylstreep",
-        "short": "Meryl Streep",
+        "id": "messinapkin",
+        "short": "Messi's napkin",
         "presentations": {
           "metric": {
-            "prompt": "How many Academy Awards (Oscars) has Meryl Streep won?",
-            "unit": "count",
+            "prompt": "Lionel Messi's first deal with Barcelona was written on a napkin. How many US dollars did it sell for in 2024?",
+            "unit": "dollars",
             "ruler": {
               "scale": "log",
-              "min": 0.10875118552255877,
-              "max": 10.87511855225588
+              "min": 17608.201522862888,
+              "max": 1760820152.2862926
+            }
+          }
+        }
+      },
+      {
+        "id": "insideout2",
+        "short": "Inside Out 2 box office",
+        "presentations": {
+          "metric": {
+            "prompt": "How many US dollars did Inside Out 2 make in theaters worldwide?",
+            "unit": "dollars",
+            "ruler": {
+              "scale": "log",
+              "min": 273067.491026542,
+              "max": 2730674910.26542
             }
           }
         }

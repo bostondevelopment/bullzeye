@@ -3888,19 +3888,6 @@
       }
     },
     {
-      "id": "harrypotterwands",
-      "short": "Harry Potter wands",
-      "category": "screen.film",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "About how many wands were made for the Harry Potter movies?",
-          "unit": "wands",
-          "span": 4
-        }
-      }
-    },
-    {
       "id": "titanictank",
       "short": "Titanic's giant pool",
       "category": "screen.film",
@@ -4010,19 +3997,6 @@
       }
     },
     {
-      "id": "icebucket",
-      "short": "Ice Bucket Challenge",
-      "category": "internet.video",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "About how many Ice Bucket Challenge videos did people post on Facebook in the summer of 2014?",
-          "unit": "videos",
-          "span": 5
-        }
-      }
-    },
-    {
       "id": "peopleonline",
       "short": "People on the internet",
       "category": "internet.web",
@@ -4042,7 +4016,7 @@
       "hard": 0.5,
       "presentations": {
         "metric": {
-          "prompt": "About how many Goosebumps books had been sold by 2022?",
+          "prompt": "About how many Goosebumps books were in print by 2022?",
           "unit": "books",
           "span": 4
         }

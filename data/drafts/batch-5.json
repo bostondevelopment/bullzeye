@@ -278,7 +278,7 @@
         "https://mugglenet.com/?p=108779",
         "https://www.hollywoodreporter.com/movies/movie-news/harry-potter-25-surprising-facts-209338"
       ],
-      "note": "The prop maker has guessed a much higher number."
+      "note": "The prop maker has guessed a much higher number. Cut from the game on 2026-12-24 because sources disagree too much."
     },
     {
       "id": "titanictank",
@@ -424,7 +424,7 @@
         "https://www.nature.com/nature/journal/v550/n7676_supp_out/full/550S113a.html",
         "https://digital.bentley.umich.edu/midaily/midaily.2015.09.16.001/13"
       ],
-      "note": "Wikipedia has a lower early count of 2.4 million."
+      "note": "Wikipedia has a lower early count of 2.4 million. Cut from the game on 2026-12-24 because sources disagree too much."
     },
     {
       "id": "peopleonline",
@@ -447,7 +447,7 @@
       "hard": 0.5,
       "span": 4,
       "metric": {
-        "prompt": "About how many Goosebumps books had been sold by 2022?",
+        "prompt": "About how many Goosebumps books were in print by 2022?",
         "unit": "books",
         "value": 400000000
       },

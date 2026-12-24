@@ -1,6 +1,6 @@
 # Question batch 5: sources
 
-All 50 were added to the game on 2026-12-24.
+All 50 were added to the game on 2026-12-24. Two were cut the same day because sources disagree too much: Harry Potter wands (16) and the Ice Bucket Challenge (24).
 
 ## Places
 
@@ -79,7 +79,7 @@ All 50 were added to the game on 2026-12-24.
 
 | #   | Question                                               | Answer            | Fun fact                                     |
 | --- | ------------------------------------------------------ | ----------------- | -------------------------------------------- |
-| 26  | About how many Goosebumps books had been sold by 2022? | 400,000,000 books | R.L. Stine began the series in 1992.         |
+| 26  | About how many Goosebumps books were in print by 2022? | 400,000,000 books | R.L. Stine began the series in 1992.         |
 | 27  | How many copies has The Very Hungry Caterpillar sold?  | 55,000,000 books  | You can read it in about 70 languages.       |
 | 28  | How tall is Michelangelo's statue of David, in feet?   | 17 ft (5.17 m)    | He carved it from one giant block of marble. |
 
