@@ -1,6 +1,6 @@
-import { useRef } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import type { RulerDTO } from '../../contracts/api';
-import { edge, fmt, tickLabel } from '../../domain/format';
+import { edge, fmt, sig3, tickLabel } from '../../domain/format';
 import { fromPosition, toPosition } from '../../domain/scale';
 
 /**
@@ -80,7 +80,19 @@ export function AskRuler(props: {
   label: string;
   onChange(position: number): void;
 }) {
-  const { ruler, position } = props;
+  const { ruler } = props;
+  // The answer is rounded, and on a short ruler one step of the slider is smaller than the rounding. Placed by the
+  // answer alone, the handle would snap back and the arrow keys would stick. So it stays where it was moved to, for as
+  // long as that is still the answer.
+  const [moved, setMoved] = useState<number | null>(null);
+  const roundedPosition = (p: number) => Math.max(0, Math.min(1, toPosition(sig3(fromPosition(p, ruler)), ruler)));
+  const stillThere =
+    moved !== null && props.position !== null && Math.abs(roundedPosition(moved) - props.position) < 1e-9;
+  const position = stillThere ? moved : props.position;
+  const move = (p: number) => {
+    setMoved(p);
+    props.onChange(p);
+  };
   const kind = ruler.scale === 'log' ? 'log' : 'linear';
   const unset = position === null;
   const input = useRef<HTMLInputElement>(null);
@@ -90,7 +102,7 @@ export function AskRuler(props: {
     const box = input.current?.getBoundingClientRect();
     if (!box) return;
     const p = (clientX - box.left - PAD) / (box.width - 2 * PAD);
-    props.onChange(Math.round(Math.max(0, Math.min(1, p)) * 1000) / 1000);
+    move(Math.round(Math.max(0, Math.min(1, p)) * 1000) / 1000);
   };
 
   const onDown = (e: PointerEvent) => {
@@ -146,7 +158,7 @@ export function AskRuler(props: {
           const el = e.currentTarget as HTMLInputElement;
           // Some browsers move the handle for a press being followed above. That press has the say.
           if (press.current) el.value = String(Math.round((position ?? 0) * 1000));
-          else props.onChange(Number(el.value) / 1000);
+          else move(Number(el.value) / 1000);
         }}
       />
     </div>

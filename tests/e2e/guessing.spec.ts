@@ -168,10 +168,15 @@ test.describe('guessing', () => {
     await aimMiddle(page);
     await slider.focus();
     const before = await readoutValue(page);
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
-    const after = await readoutValue(page);
-    expect(after).toBeGreaterThan(before);
+    const start = Number(await slider.inputValue());
+    // Every press counts, even where a step is too small to change the rounded answer.
+    for (let i = 1; i <= 50; i++) {
+      await page.keyboard.press('ArrowRight');
+      expect(Number(await slider.inputValue())).toBe(start + i);
+    }
+    expect(await readoutValue(page)).toBeGreaterThan(before);
+    await page.keyboard.press('ArrowLeft');
+    expect(Number(await slider.inputValue())).toBe(start + 49);
   });
 
   test('a typed number updates the readout and the slider', async ({ page }) => {
