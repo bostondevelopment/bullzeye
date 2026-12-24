@@ -90,3 +90,4 @@ A change that fails any job does not reach the live site.
 - [API v1](docs/api.md)
 - [Design rules](docs/design.md)
 - [Original product spec](docs/BUILD_PLAN.md)
+- [Marketing strategy and research](docs/marketing/README.md)
