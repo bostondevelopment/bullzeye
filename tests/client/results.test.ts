@@ -65,6 +65,11 @@ describe('facts and sources', () => {
     expect(revealViewOf(receipt('Ten is a number.'), question, 'us').sources).toEqual([]);
   });
 
+  it('are recorded for every question in the bank', () => {
+    const { questions, sources } = loadBank();
+    expect(questions.filter((q) => !sources[q.id]).map((q) => q.id)).toEqual([]);
+  });
+
   it('are sent with a scored guess, and never with the puzzle', async () => {
     const api = createGameApi(localTransport);
     const puzzle = await api.getDailyPuzzle('2026-12-20');

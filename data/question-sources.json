@@ -31,6 +31,78 @@
         "url": "https://en.wikipedia.org/wiki/Yankee_Stadium"
       }
     ],
+    "bones": [
+      {
+        "title": "Wikipedia: Human skeleton",
+        "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+      }
+    ],
+    "chromo": [
+      {
+        "title": "National Human Genome Research Institute",
+        "url": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet"
+      }
+    ],
+    "dino": [
+      {
+        "title": "Wikipedia: Cretaceous–Paleogene extinction event",
+        "url": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+      }
+    ],
+    "earth": [
+      {
+        "title": "NASA",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      }
+    ],
+    "earthage": [
+      {
+        "title": "US Geological Survey",
+        "url": "https://pubs.usgs.gov/gip/geotime/age.html"
+      }
+    ],
+    "eiffel": [
+      {
+        "title": "The Eiffel Tower",
+        "url": "https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way"
+      }
+    ],
+    "elements": [
+      {
+        "title": "Wikipedia: Chemical element",
+        "url": "https://en.wikipedia.org/wiki/Chemical_element"
+      }
+    ],
+    "everest": [
+      {
+        "title": "Wikipedia: Mount Everest",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+      }
+    ],
+    "fuji": [
+      {
+        "title": "Wikipedia: Mount Fuji",
+        "url": "https://en.wikipedia.org/wiki/Mount_Fuji"
+      }
+    ],
+    "light": [
+      {
+        "title": "Space.com",
+        "url": "https://www.space.com/15830-light-speed.html"
+      }
+    ],
+    "marathon": [
+      {
+        "title": "Wikipedia: Marathon",
+        "url": "https://en.wikipedia.org/wiki/Marathon"
+      }
+    ],
+    "moon": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/moon/facts/"
+      }
+    ],
     "mtnannapurnai": [
       {
         "title": "Wikidata: Annapurna I",
@@ -139,6 +211,12 @@
         "url": "https://www.wikidata.org/wiki/Q995653"
       }
     ],
+    "piano": [
+      {
+        "title": "Wikipedia: Piano",
+        "url": "https://en.wikipedia.org/wiki/Piano"
+      }
+    ],
     "popbrazil": [
       {
         "title": "Wikidata: Brazil",
@@ -167,6 +245,42 @@
       {
         "title": "Wikidata: United Kingdom",
         "url": "https://www.wikidata.org/wiki/Q145"
+      }
+    ],
+    "sound": [
+      {
+        "title": "Wikipedia: Speed of sound",
+        "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+      }
+    ],
+    "sun": [
+      {
+        "title": "Wikipedia: Astronomical unit",
+        "url": "https://en.wikipedia.org/wiki/Astronomical_unit"
+      }
+    ],
+    "teeth": [
+      {
+        "title": "Wikipedia: Human tooth",
+        "url": "https://en.wikipedia.org/wiki/Human_tooth"
+      }
+    ],
+    "titanic": [
+      {
+        "title": "Wikipedia: Titanic",
+        "url": "https://en.wikipedia.org/wiki/Titanic"
+      }
+    ],
+    "un": [
+      {
+        "title": "United Nations",
+        "url": "https://www.un.org/en/about-us/growth-in-un-membership"
+      }
+    ],
+    "universe": [
+      {
+        "title": "Wikipedia: Age of the universe",
+        "url": "https://en.wikipedia.org/wiki/Age_of_the_universe"
       }
     ],
     "bldgabrajalbait": [
@@ -383,6 +497,126 @@
       {
         "title": "Wikipedia: List of awards and nominations received by Meryl Streep",
         "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Meryl_Streep"
+      }
+    ],
+    "mcheight": [
+      {
+        "title": "Minecraft",
+        "url": "https://www.minecraft.net/en-us/article/caves---cliffs--part-ii-out-today-java"
+      }
+    ],
+    "mcsales": [
+      {
+        "title": "PC Gamer",
+        "url": "https://www.pcgamer.com/minecraft-is-the-first-videogame-ever-to-sell-more-than-300-million-copies/"
+      }
+    ],
+    "tetris": [
+      {
+        "title": "Wikipedia: Blue Scuti",
+        "url": "https://en.wikipedia.org/wiki/Blue_Scuti"
+      }
+    ],
+    "pokemon": [
+      {
+        "title": "Wikipedia: Pokémon Red, Blue, and Yellow",
+        "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
+      }
+    ],
+    "onepiece": [
+      {
+        "title": "Wikipedia: One Piece season 21",
+        "url": "https://en.wikipedia.org/wiki/One_Piece_season_21"
+      }
+    ],
+    "kpopdh": [
+      {
+        "title": "Netflix",
+        "url": "https://www.netflix.com/tudum/top10/most-popular"
+      }
+    ],
+    "insideout2": [
+      {
+        "title": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt22022452/"
+      }
+    ],
+    "firstyt": [
+      {
+        "title": "Wikipedia: Me at the zoo",
+        "url": "https://en.wikipedia.org/wiki/Me_at_the_zoo"
+      }
+    ],
+    "babyshark": [
+      {
+        "title": "Wikipedia: Baby Shark",
+        "url": "https://en.wikipedia.org/wiki/Baby_Shark"
+      }
+    ],
+    "beastgames": [
+      {
+        "title": "Wikipedia: Beast Games",
+        "url": "https://en.wikipedia.org/wiki/Beast_Games"
+      }
+    ],
+    "hummingbird": [
+      {
+        "title": "Wikipedia: Hummingbird",
+        "url": "https://en.wikipedia.org/wiki/Hummingbird"
+      }
+    ],
+    "oldestcat": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever"
+      }
+    ],
+    "apexstego": [
+      {
+        "title": "Wikipedia: Apex (dinosaur)",
+        "url": "https://en.wikipedia.org/wiki/Apex_(dinosaur)"
+      }
+    ],
+    "erastour": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/69631-highest-grossing-music-tour"
+      }
+    ],
+    "dynamite": [
+      {
+        "title": "Wikipedia: Dynamite (BTS song)",
+        "url": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"
+      }
+    ],
+    "pepperx": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/news/2023/10/pepper-x-dethrones-carolina-reaper-as-worlds-hottest-chilli-pepper-759706"
+      }
+    ],
+    "cokesugar": [
+      {
+        "title": "Coca-Cola",
+        "url": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola"
+      }
+    ],
+    "curry": [
+      {
+        "title": "Wikipedia: Stephen Curry",
+        "url": "https://en.wikipedia.org/wiki/Stephen_Curry"
+      }
+    ],
+    "clark": [
+      {
+        "title": "Wikipedia: Caitlin Clark",
+        "url": "https://en.wikipedia.org/wiki/Caitlin_Clark"
+      }
+    ],
+    "legobiggest": [
+      {
+        "title": "LEGO",
+        "url": "https://www.lego.com/en-us/product/sagrada-familia-21065"
       }
     ],
     "wombatpoop": [
@@ -627,7 +861,7 @@
     ],
     "minecraftmovie": [
       {
-        "title": "boxofficemojo.com",
+        "title": "Box Office Mojo",
         "url": "https://www.boxofficemojo.com/title/tt3566834/"
       },
       {
@@ -1177,7 +1411,7 @@
     ],
     "spacetoilet": [
       {
-        "title": "space.com",
+        "title": "Space.com",
         "url": "https://www.space.com/nasa-space-toilet-ready-for-launch"
       },
       {
@@ -2097,7 +2331,7 @@
     ],
     "demonslayermovie": [
       {
-        "title": "boxofficemojo.com",
+        "title": "Box Office Mojo",
         "url": "https://www.boxofficemojo.com/title/tt32820897/"
       },
       {

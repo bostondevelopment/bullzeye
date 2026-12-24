@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "sources for questions already in the bank; each page was checked for the answer on 2026-12-24",
+  "questions": [
+    {
+      "id": "bones",
+      "sources": ["https://en.wikipedia.org/wiki/Human_skeleton"]
+    },
+    {
+      "id": "chromo",
+      "sources": ["https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet"]
+    },
+    {
+      "id": "dino",
+      "sources": ["https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"]
+    },
+    {
+      "id": "earth",
+      "sources": ["https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"],
+      "note": "The page gives a mean radius of 6,371 km; the answer is twice that."
+    },
+    {
+      "id": "earthage",
+      "sources": ["https://pubs.usgs.gov/gip/geotime/age.html"]
+    },
+    {
+      "id": "eiffel",
+      "sources": ["https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way"]
+    },
+    {
+      "id": "elements",
+      "sources": ["https://en.wikipedia.org/wiki/Chemical_element"]
+    },
+    {
+      "id": "everest",
+      "sources": ["https://en.wikipedia.org/wiki/Mount_Everest"]
+    },
+    {
+      "id": "fuji",
+      "sources": ["https://en.wikipedia.org/wiki/Mount_Fuji"]
+    },
+    {
+      "id": "light",
+      "sources": ["https://www.space.com/15830-light-speed.html"]
+    },
+    {
+      "id": "marathon",
+      "sources": ["https://en.wikipedia.org/wiki/Marathon"]
+    },
+    {
+      "id": "moon",
+      "sources": ["https://science.nasa.gov/moon/facts/"]
+    },
+    {
+      "id": "piano",
+      "sources": ["https://en.wikipedia.org/wiki/Piano"]
+    },
+    {
+      "id": "sound",
+      "sources": ["https://en.wikipedia.org/wiki/Speed_of_sound"]
+    },
+    {
+      "id": "sun",
+      "sources": ["https://en.wikipedia.org/wiki/Astronomical_unit"]
+    },
+    {
+      "id": "teeth",
+      "sources": ["https://en.wikipedia.org/wiki/Human_tooth"]
+    },
+    {
+      "id": "titanic",
+      "sources": ["https://en.wikipedia.org/wiki/Titanic"]
+    },
+    {
+      "id": "un",
+      "sources": ["https://www.un.org/en/about-us/growth-in-un-membership"]
+    },
+    {
+      "id": "universe",
+      "sources": ["https://en.wikipedia.org/wiki/Age_of_the_universe"]
+    },
+    {
+      "id": "mcheight",
+      "sources": ["https://www.minecraft.net/en-us/article/caves---cliffs--part-ii-out-today-java"]
+    },
+    {
+      "id": "mcsales",
+      "sources": ["https://www.pcgamer.com/minecraft-is-the-first-videogame-ever-to-sell-more-than-300-million-copies/"]
+    },
+    {
+      "id": "tetris",
+      "sources": ["https://en.wikipedia.org/wiki/Blue_Scuti"]
+    },
+    {
+      "id": "pokemon",
+      "sources": ["https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"]
+    },
+    {
+      "id": "onepiece",
+      "sources": ["https://en.wikipedia.org/wiki/One_Piece_season_21"]
+    },
+    {
+      "id": "kpopdh",
+      "sources": ["https://www.netflix.com/tudum/top10/most-popular"]
+    },
+    {
+      "id": "insideout2",
+      "sources": ["https://www.boxofficemojo.com/title/tt22022452/"]
+    },
+    {
+      "id": "firstyt",
+      "sources": ["https://en.wikipedia.org/wiki/Me_at_the_zoo"]
+    },
+    {
+      "id": "babyshark",
+      "sources": ["https://en.wikipedia.org/wiki/Baby_Shark"]
+    },
+    {
+      "id": "beastgames",
+      "sources": ["https://en.wikipedia.org/wiki/Beast_Games"]
+    },
+    {
+      "id": "hummingbird",
+      "sources": ["https://en.wikipedia.org/wiki/Hummingbird"]
+    },
+    {
+      "id": "oldestcat",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/oldest-cat-ever"]
+    },
+    {
+      "id": "apexstego",
+      "sources": ["https://en.wikipedia.org/wiki/Apex_(dinosaur)"]
+    },
+    {
+      "id": "erastour",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/69631-highest-grossing-music-tour"]
+    },
+    {
+      "id": "dynamite",
+      "sources": ["https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"]
+    },
+    {
+      "id": "pepperx",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2023/10/pepper-x-dethrones-carolina-reaper-as-worlds-hottest-chilli-pepper-759706"
+      ]
+    },
+    {
+      "id": "cokesugar",
+      "sources": ["https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola"]
+    },
+    {
+      "id": "curry",
+      "sources": ["https://en.wikipedia.org/wiki/Stephen_Curry"]
+    },
+    {
+      "id": "clark",
+      "sources": ["https://en.wikipedia.org/wiki/Caitlin_Clark"]
+    },
+    {
+      "id": "legobiggest",
+      "sources": ["https://www.lego.com/en-us/product/sagrada-familia-21065"]
+    }
+  ]
+}

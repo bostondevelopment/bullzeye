@@ -25,6 +25,18 @@ const PUBLISHERS: Record<string, string> = {
   'bbc.com': 'BBC',
   'npr.org': 'NPR',
   'nationalgeographic.com': 'National Geographic',
+  'nssdc.gsfc.nasa.gov': 'NASA',
+  'genome.gov': 'National Human Genome Research Institute',
+  'pubs.usgs.gov': 'US Geological Survey',
+  'un.org': 'United Nations',
+  'toureiffel.paris': 'The Eiffel Tower',
+  'space.com': 'Space.com',
+  'minecraft.net': 'Minecraft',
+  'pcgamer.com': 'PC Gamer',
+  'netflix.com': 'Netflix',
+  'boxofficemojo.com': 'Box Office Mojo',
+  'coca-cola.com': 'Coca-Cola',
+  'lego.com': 'LEGO',
 };
 
 /** Names a link by its publisher, and by its article where that is a Wikipedia page. */
