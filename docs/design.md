@@ -31,7 +31,7 @@ Body text must reach 4.5:1 contrast in both themes.
 
 ## Layout
 
-- One column, 640 px maximum, at least 16 px of gutter.
+- One column, 720 px maximum, at least 16 px of gutter. The results use two columns, 1040 px together, from 900 px up.
 - No horizontal scroll at 360 px. Ruler labels must never clip.
 - Cards have a 2 px radius, a 4 px ink top border and a 1 px rule border.
 
@@ -78,6 +78,18 @@ Body text must reach 4.5:1 contrast in both themes.
 - Skip cuts to the landing. Reduced motion keeps the landing and Bully's reaction. The next question cuts off whatever is still ringing.
 - On an iPhone, sound follows the silent switch and mixes with the player's own music.
 - Every recording is CC0, kept with its credits in `scripts/sound/sources`. To change one, edit `scripts/sound/build-clips.py` and run it. Do not edit `src/client/sound/clips` by hand.
+- Outside the shot there is a sound for locking in, for 10 seconds left, for each of the last five seconds, for time running out, and for the end of a round: great for the top two ratings, poor for the bottom one, fine for the rest. Seconds missed while the page was hidden are never caught up, and opening a finished round is silent.
+- `#sound-lab`, on the dev server only, plays candidate recordings beside the current ones, and `/?mix` plays the real game with the picks made there. `build-clips.py --lab` cuts the candidates. Neither is in the production build. What was chosen is `PICKED` in that script.
+
+## Results
+
+- The score, target, share card and stats come first, then every question. From 900 px up the two stand side by side.
+- Each question shows its number as on the target, the full text as asked in the current units, the points, Truth, You, the caption, the bar, the fun fact and the source. A fact or source that is not recorded is left out, never made up.
+- Facts and sources arrive on the receipt, after a question is scored, and never with the puzzle. The receipt is saved, so a return visit has them too. A receipt saved before sources were sent may show none, or a name with no link.
+- Sources are in `data/question-sources.json`, built from `data/drafts` and `data/canon` by `npm run questions:sources`. Source links open in a new tab.
+- Today's daily results live at `#results`; everything else, practice included, is at the bare address. `state/useResultsUrl.ts` keeps the address and the screen in step.
+- Coming back after finishing today's daily starts on the results. Without a finished daily, `#results` opens the front door, or the resume gate if a round is under way. Neither starts a clock.
+- Back from the results reaches the front door, which offers the results and a practice round. Back from practice started on the results returns to them.
 
 ## Accessibility
 

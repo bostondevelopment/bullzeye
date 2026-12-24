@@ -1,0 +1,3199 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "bbcapdodgerstadium": [
+      {
+        "title": "Wikidata: Dodger Stadium",
+        "url": "https://www.wikidata.org/wiki/Q247420"
+      }
+    ],
+    "bbcapfenwaypark": [
+      {
+        "title": "Wikidata: Fenway Park",
+        "url": "https://www.wikidata.org/wiki/Q49136"
+      }
+    ],
+    "bbcaporaclepark": [
+      {
+        "title": "Wikidata: Oracle Park",
+        "url": "https://www.wikidata.org/wiki/Q298585"
+      }
+    ],
+    "bbcapwrigleyfield": [
+      {
+        "title": "Wikidata: Wrigley Field",
+        "url": "https://www.wikidata.org/wiki/Q1052807"
+      }
+    ],
+    "bbcapyankeestadium": [
+      {
+        "title": "Wikipedia: Yankee Stadium",
+        "url": "https://en.wikipedia.org/wiki/Yankee_Stadium"
+      }
+    ],
+    "mtnannapurnai": [
+      {
+        "title": "Wikidata: Annapurna I",
+        "url": "https://www.wikidata.org/wiki/Q16466024"
+      }
+    ],
+    "mtnbroadpeak": [
+      {
+        "title": "Wikidata: Broad Peak",
+        "url": "https://www.wikidata.org/wiki/Q180996"
+      }
+    ],
+    "mtnchooyu": [
+      {
+        "title": "Wikidata: Cho Oyu",
+        "url": "https://www.wikidata.org/wiki/Q170089"
+      }
+    ],
+    "mtndhaulagirii": [
+      {
+        "title": "Wikidata: Dhaulagiri I",
+        "url": "https://www.wikidata.org/wiki/Q165440"
+      }
+    ],
+    "mtngasherbrumi": [
+      {
+        "title": "Wikidata: Gasherbrum I",
+        "url": "https://www.wikidata.org/wiki/Q187138"
+      }
+    ],
+    "mtngasherbrumii": [
+      {
+        "title": "Wikidata: Gasherbrum II",
+        "url": "https://www.wikidata.org/wiki/Q186853"
+      }
+    ],
+    "mtnk2": [
+      {
+        "title": "Wikidata: K2",
+        "url": "https://www.wikidata.org/wiki/Q43512"
+      }
+    ],
+    "mtnkangchenjunga": [
+      {
+        "title": "Wikidata: Kangchenjunga",
+        "url": "https://www.wikidata.org/wiki/Q82019"
+      }
+    ],
+    "mtnlhotse": [
+      {
+        "title": "Wikidata: Lhotse",
+        "url": "https://www.wikidata.org/wiki/Q168702"
+      }
+    ],
+    "mtnmakalu": [
+      {
+        "title": "Wikidata: Makalu",
+        "url": "https://www.wikidata.org/wiki/Q169986"
+      }
+    ],
+    "mtnmanaslu": [
+      {
+        "title": "Wikidata: Manaslu",
+        "url": "https://www.wikidata.org/wiki/Q170070"
+      }
+    ],
+    "mtnnangaparbat": [
+      {
+        "title": "Wikidata: Nanga Parbat",
+        "url": "https://www.wikidata.org/wiki/Q130736"
+      }
+    ],
+    "mtnshishapangma": [
+      {
+        "title": "Wikidata: Shishapangma",
+        "url": "https://www.wikidata.org/wiki/Q105124"
+      }
+    ],
+    "oly2008": [
+      {
+        "title": "Wikidata: 2008 Summer Olympics",
+        "url": "https://www.wikidata.org/wiki/Q8567"
+      }
+    ],
+    "oly2012": [
+      {
+        "title": "Wikidata: 2012 Summer Olympics",
+        "url": "https://www.wikidata.org/wiki/Q8577"
+      }
+    ],
+    "oly2016": [
+      {
+        "title": "Wikidata: 2016 Summer Olympics",
+        "url": "https://www.wikidata.org/wiki/Q8613"
+      }
+    ],
+    "oly2021": [
+      {
+        "title": "Wikidata: 2020 Summer Olympics",
+        "url": "https://www.wikidata.org/wiki/Q181278"
+      }
+    ],
+    "oly2024": [
+      {
+        "title": "Wikidata: 2024 Summer Olympics",
+        "url": "https://www.wikidata.org/wiki/Q995653"
+      }
+    ],
+    "popbrazil": [
+      {
+        "title": "Wikidata: Brazil",
+        "url": "https://www.wikidata.org/wiki/Q155"
+      }
+    ],
+    "popegypt": [
+      {
+        "title": "Wikidata: Egypt",
+        "url": "https://www.wikidata.org/wiki/Q79"
+      }
+    ],
+    "popjapan": [
+      {
+        "title": "Wikidata: Japan",
+        "url": "https://www.wikidata.org/wiki/Q17"
+      }
+    ],
+    "popnigeria": [
+      {
+        "title": "World Bank",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NG"
+      }
+    ],
+    "popunitedkingdom": [
+      {
+        "title": "Wikidata: United Kingdom",
+        "url": "https://www.wikidata.org/wiki/Q145"
+      }
+    ],
+    "bldgabrajalbait": [
+      {
+        "title": "Wikidata: Abraj Al Bait",
+        "url": "https://www.wikidata.org/wiki/Q189476"
+      }
+    ],
+    "bldgburjkhalifa": [
+      {
+        "title": "Wikidata: Burj Khalifa",
+        "url": "https://www.wikidata.org/wiki/Q12495"
+      }
+    ],
+    "bldglotteworldtower": [
+      {
+        "title": "Wikidata: Lotte World Tower",
+        "url": "https://www.wikidata.org/wiki/Q494895"
+      }
+    ],
+    "bldgpinganfinancecentre": [
+      {
+        "title": "Wikidata: Ping An Finance Centre",
+        "url": "https://www.wikidata.org/wiki/Q1077308"
+      }
+    ],
+    "bldgshanghaitower": [
+      {
+        "title": "Wikidata: Shanghai Tower",
+        "url": "https://www.wikidata.org/wiki/Q18547"
+      }
+    ],
+    "nflcaparrowheadstadium": [
+      {
+        "title": "Wikidata: Arrowhead Stadium",
+        "url": "https://www.wikidata.org/wiki/Q544553"
+      }
+    ],
+    "nflcapattstadium": [
+      {
+        "title": "Wikipedia: AT&T Stadium",
+        "url": "https://en.wikipedia.org/wiki/AT%26T_Stadium"
+      }
+    ],
+    "nflcaplambeaufield": [
+      {
+        "title": "Wikidata: Lambeau Field",
+        "url": "https://www.wikidata.org/wiki/Q860790"
+      }
+    ],
+    "nflcapmetlifestadium": [
+      {
+        "title": "Wikidata: MetLife Stadium",
+        "url": "https://www.wikidata.org/wiki/Q10862290"
+      }
+    ],
+    "nflcapsofistadium": [
+      {
+        "title": "Wikidata: SoFi Stadium",
+        "url": "https://www.wikidata.org/wiki/Q19520501"
+      }
+    ],
+    "pop2china": [
+      {
+        "title": "Wikidata: China",
+        "url": "https://www.wikidata.org/wiki/Q148"
+      }
+    ],
+    "pop2india": [
+      {
+        "title": "World Bank",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN"
+      }
+    ],
+    "pop2indonesia": [
+      {
+        "title": "Wikidata: Indonesia",
+        "url": "https://www.wikidata.org/wiki/Q252"
+      }
+    ],
+    "pop2pakistan": [
+      {
+        "title": "Wikidata: Pakistan",
+        "url": "https://www.wikidata.org/wiki/Q843"
+      }
+    ],
+    "pop2unitedstates": [
+      {
+        "title": "Wikidata: United States",
+        "url": "https://www.wikidata.org/wiki/Q30"
+      }
+    ],
+    "hpaconcagua": [
+      {
+        "title": "Wikidata: Aconcagua",
+        "url": "https://www.wikidata.org/wiki/Q39739"
+      }
+    ],
+    "hpdenali": [
+      {
+        "title": "Wikidata: Denali",
+        "url": "https://www.wikidata.org/wiki/Q130018"
+      }
+    ],
+    "hpmountelbrus": [
+      {
+        "title": "Wikidata: Mount Elbrus",
+        "url": "https://www.wikidata.org/wiki/Q43105"
+      }
+    ],
+    "hpmountkilimanjaro": [
+      {
+        "title": "Wikidata: Mount Kilimanjaro",
+        "url": "https://www.wikidata.org/wiki/Q7296"
+      }
+    ],
+    "hpvinsonmassif": [
+      {
+        "title": "Wikidata: Vinson Massif",
+        "url": "https://www.wikidata.org/wiki/Q163758"
+      }
+    ],
+    "nbacapchasecenter": [
+      {
+        "title": "Wikidata: Chase Center",
+        "url": "https://www.wikidata.org/wiki/Q15262098"
+      }
+    ],
+    "nbacapcryptocomarena": [
+      {
+        "title": "Wikidata: Crypto.com Arena",
+        "url": "https://www.wikidata.org/wiki/Q186080"
+      }
+    ],
+    "nbacapmadisonsquaregarden": [
+      {
+        "title": "Wikidata: Madison Square Garden",
+        "url": "https://www.wikidata.org/wiki/Q186125"
+      }
+    ],
+    "nbacaptdgarden": [
+      {
+        "title": "Wikipedia: TD Garden",
+        "url": "https://en.wikipedia.org/wiki/TD_Garden"
+      }
+    ],
+    "nbacapunitedcenter": [
+      {
+        "title": "Wikidata: United Center",
+        "url": "https://www.wikidata.org/wiki/Q639975"
+      }
+    ],
+    "riveramazon": [
+      {
+        "title": "Wikidata: Amazon",
+        "url": "https://www.wikidata.org/wiki/Q3783"
+      }
+    ],
+    "rivermississippiriver": [
+      {
+        "title": "Wikidata: Mississippi River",
+        "url": "https://www.wikidata.org/wiki/Q1497"
+      }
+    ],
+    "rivernile": [
+      {
+        "title": "Wikidata: Nile",
+        "url": "https://www.wikidata.org/wiki/Q3392"
+      }
+    ],
+    "riveryangtze": [
+      {
+        "title": "Wikidata: Yangtze",
+        "url": "https://www.wikidata.org/wiki/Q5413"
+      }
+    ],
+    "riveryenisei": [
+      {
+        "title": "Wikidata: Yenisei",
+        "url": "https://www.wikidata.org/wiki/Q78707"
+      }
+    ],
+    "speedcheetah": [
+      {
+        "title": "Wikipedia: Cheetah",
+        "url": "https://en.wikipedia.org/wiki/Cheetah"
+      }
+    ],
+    "emmymerylstreep": [
+      {
+        "title": "Wikipedia: List of awards and nominations received by Meryl Streep",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Meryl_Streep"
+      }
+    ],
+    "grammyalisonkrauss": [
+      {
+        "title": "Wikipedia: List of awards and nominations received by Alison Krauss",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Alison_Krauss"
+      }
+    ],
+    "grammybeyonce": [
+      {
+        "title": "Wikipedia: List of awards and nominations received by Beyoncé",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Beyonc%C3%A9"
+      }
+    ],
+    "grammyquincyjones": [
+      {
+        "title": "Wikipedia: List of awards and nominations received by Quincy Jones",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Quincy_Jones"
+      }
+    ],
+    "oscarmerylstreep": [
+      {
+        "title": "Wikipedia: List of awards and nominations received by Meryl Streep",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Meryl_Streep"
+      }
+    ],
+    "wombatpoop": [
+      {
+        "title": "theconversation.com",
+        "url": "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975"
+      },
+      {
+        "title": "Wikipedia: Wombat feces",
+        "url": "https://en.wikipedia.org/wiki/Wombat_feces"
+      }
+    ],
+    "antsperperson": [
+      {
+        "title": "theconversation.com",
+        "url": "https://theconversation.com/earth-harbours-20-000-000-000-000-000-ants-and-they-weigh-more-than-wild-birds-and-mammals-combined-190831"
+      },
+      {
+        "title": "Wikipedia: Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      }
+    ],
+    "honeyflowers": [
+      {
+        "title": "goldenblossomhoney.com",
+        "url": "https://www.goldenblossomhoney.com/education_bees.php"
+      }
+    ],
+    "godwitflight": [
+      {
+        "title": "usgs.gov",
+        "url": "https://usgs.gov/centers/alaska-science-center/news/juvenile-bar-tailed-godwit-b6-sets-world-record"
+      },
+      {
+        "title": "Wikipedia: Bar-tailed godwit",
+        "url": "https://en.wikipedia.org/wiki/Bar-tailed_godwit"
+      }
+    ],
+    "snailrace": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://guinnessworldrecords.com/world-records/70393-fastest-snail-racing"
+      },
+      {
+        "title": "Wikipedia: World Snail Racing Championships",
+        "url": "https://en.wikipedia.org/wiki/World_Snail_Racing_Championships"
+      },
+      {
+        "title": "Wikipedia: Snail racing",
+        "url": "https://en.wikipedia.org/wiki/Snail_racing"
+      }
+    ],
+    "racingpigeon": [
+      {
+        "title": "cbsnews.com",
+        "url": "https://www.cbsnews.com/news/new-kim-racing-pigeon-sells-record-1-9-million-belgium"
+      },
+      {
+        "title": "Wikipedia: Racing pigeon",
+        "url": "https://en.wikipedia.org/wiki/Racing_pigeon"
+      }
+    ],
+    "tootsiepop": [
+      {
+        "title": "tastingtable.com",
+        "url": "https://tastingtable.com/1038767/these-studies-tried-to-determine-how-many-licks-to-the-center-of-a-tootsie-pop"
+      }
+    ],
+    "bellybutton": [
+      {
+        "title": "news.ncsu.edu",
+        "url": "https://news.ncsu.edu/2012/11/wms-belly-button-biodiversity/"
+      },
+      {
+        "title": "National Geographic",
+        "url": "https://www.nationalgeographic.com/science/article/121114-belly-button-bacteria-science-health-dunn"
+      }
+    ],
+    "cloudweight": [
+      {
+        "title": "usgs.gov",
+        "url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh"
+      }
+    ],
+    "lightningheat": [
+      {
+        "title": "weather.gov",
+        "url": "https://www.weather.gov/safety/lightning-temperature"
+      }
+    ],
+    "venusday": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/venus/venus-facts/"
+      }
+    ],
+    "saturnmoons": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/saturn/moons/"
+      },
+      {
+        "title": "Wikipedia: Moons of Saturn",
+        "url": "https://en.wikipedia.org/wiki/Moons_of_Saturn"
+      }
+    ],
+    "hotdogrecord": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/546576-most-hot-dogs-eaten-at-a-nathans-hot-dog-eating-contest-male"
+      },
+      {
+        "title": "Wikipedia: Nathan's Hot Dog Eating Contest",
+        "url": "https://en.wikipedia.org/wiki/Nathan%27s_Hot_Dog_Eating_Contest"
+      },
+      {
+        "title": "Wikipedia: Joey Chestnut",
+        "url": "https://en.wikipedia.org/wiki/Joey_Chestnut"
+      }
+    ],
+    "giantpumpkin": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/heaviest-pumpkin"
+      }
+    ],
+    "biggestpizza": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/news/2023/1/youtuber-airrack-claims-slice-of-history-with-worlds-largest-pizza-735637"
+      }
+    ],
+    "peanutbutter": [
+      {
+        "title": "nationalpeanutboard.org",
+        "url": "https://www.nationalpeanutboard.org/news/fun-facts"
+      }
+    ],
+    "bigmacs": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/news/2025/3/man-who-enjoys-daily-burgers-has-35000th-big-mac-since-1972-where-did-the-time-go"
+      },
+      {
+        "title": "Wikipedia: Don Gorske",
+        "url": "https://en.wikipedia.org/wiki/Don_Gorske"
+      }
+    ],
+    "rubikmoves": [
+      {
+        "title": "cube20.org",
+        "url": "https://www.cube20.org/"
+      },
+      {
+        "title": "Wikipedia: Optimal solutions for the Rubik's Cube",
+        "url": "https://en.wikipedia.org/wiki/Optimal_solutions_for_the_Rubik%27s_Cube"
+      }
+    ],
+    "monopolymoney": [
+      {
+        "title": "Wikipedia: Monopoly (game)",
+        "url": "https://en.wikipedia.org/wiki/Monopoly_(game)"
+      },
+      {
+        "title": "Wikipedia: Monopoly money",
+        "url": "https://en.wikipedia.org/wiki/Monopoly_money"
+      }
+    ],
+    "pacmanperfect": [
+      {
+        "title": "spectrum.ieee.org",
+        "url": "https://spectrum.ieee.org/pacman-fever"
+      },
+      {
+        "title": "Wikipedia: Pac-Man",
+        "url": "https://en.wikipedia.org/wiki/Pac-Man"
+      },
+      {
+        "title": "Wikipedia: Billy Mitchell (gamer)",
+        "url": "https://en.wikipedia.org/wiki/Billy_Mitchell_(gamer)"
+      }
+    ],
+    "legocombos": [
+      {
+        "title": "oeis.org",
+        "url": "https://oeis.org/A112389"
+      },
+      {
+        "title": "Wikipedia: Lego",
+        "url": "https://en.wikipedia.org/wiki/Lego"
+      }
+    ],
+    "brainrotplayers": [
+      {
+        "title": "pocketgamer.biz",
+        "url": "https://www.pocketgamer.biz/robloxs-steal-a-brainrot-becomes-first-game-to-surpass-25m-concurrent-players"
+      },
+      {
+        "title": "Wikipedia: Steal a Brainrot",
+        "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot"
+      }
+    ],
+    "upballoons": [
+      {
+        "title": "emanuellevy.com",
+        "url": "https://emanuellevy.com/review/up-pixars-technical-team-reaches-new-heights-5/"
+      },
+      {
+        "title": "Wikipedia: Up (2009 film)",
+        "url": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+      }
+    ],
+    "sulleyhair": [
+      {
+        "title": "theweek.com",
+        "url": "https://theweek.com/articles/474500/brave-pixars-other-incredibly-detailoriented-movies-by-numbers"
+      },
+      {
+        "title": "Wikipedia: Monsters, Inc.",
+        "url": "https://en.wikipedia.org/wiki/Monsters,_Inc."
+      }
+    ],
+    "elsahair": [
+      {
+        "title": "motionpictures.org",
+        "url": "https://www.motionpictures.org/2013/11/a-tale-of-two-sisters-meet-the-creators-of-walt-disney-animation-studios-frozen/"
+      },
+      {
+        "title": "Wikipedia: Frozen (2013 film)",
+        "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+      }
+    ],
+    "babyyoda": [
+      {
+        "title": "winteriscoming.net",
+        "url": "https://winteriscoming.net/2020/01/13/jon-favreau-reveals-baby-yoda-puppet-cost-5-million-dollars"
+      },
+      {
+        "title": "Wikipedia: Grogu",
+        "url": "https://en.wikipedia.org/wiki/Grogu"
+      }
+    ],
+    "minecraftmovie": [
+      {
+        "title": "boxofficemojo.com",
+        "url": "https://www.boxofficemojo.com/title/tt3566834/"
+      },
+      {
+        "title": "the-numbers.com",
+        "url": "https://www.the-numbers.com/movie/Minecraft-Movie-A-(2025)"
+      }
+    ],
+    "mosttshirts": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-t-shirts-worn-at-once"
+      }
+    ],
+    "rubberbandball": [
+      {
+        "title": "foodandhome.co.za",
+        "url": "https://www.foodandhome.co.za/features/one-for-the-records-chicken-licken-breaks-guinness-world-record-with-6045-kg-rubber-band-ball"
+      },
+      {
+        "title": "capetownetc.com",
+        "url": "https://www.capetownetc.com/food-and-drink/chicken-licken-breaks-guinness-world-record-with-6-045kg-rubber-band-ball/"
+      }
+    ],
+    "pillowfight": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-pillow-fight"
+      }
+    ],
+    "dominorecord": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-dominoes-toppled-by-a-group"
+      }
+    ],
+    "gangnamlimit": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/news/world-asia-30288542"
+      },
+      {
+        "title": "Wikipedia: Gangnam Style",
+        "url": "https://en.wikipedia.org/wiki/Gangnam_Style"
+      }
+    ],
+    "instagramegg": [
+      {
+        "title": "fortune.com",
+        "url": "https://fortune.com/2019/01/14/instagram-egg-kylie-jenner/"
+      },
+      {
+        "title": "Wikipedia: Instagram egg",
+        "url": "https://en.wikipedia.org/wiki/Instagram_egg"
+      }
+    ],
+    "firstemoji": [
+      {
+        "title": "moma.org",
+        "url": "https://www.moma.org/collection/works/196070"
+      },
+      {
+        "title": "Wikipedia: Emoji",
+        "url": "https://en.wikipedia.org/wiki/Emoji"
+      }
+    ],
+    "youtubesold": [
+      {
+        "title": "nbcnews.com",
+        "url": "https://www.nbcnews.com/id/wbna15196982"
+      },
+      {
+        "title": "Wikipedia: YouTube",
+        "url": "https://en.wikipedia.org/wiki/YouTube"
+      }
+    ],
+    "shortestsong": [
+      {
+        "title": "loudersound.com",
+        "url": "https://www.loudersound.com/music/tracks-singles/napalm-death-story-behind-the-song-you-suffer"
+      }
+    ],
+    "longestconcert": [
+      {
+        "title": "universes.art",
+        "url": "https://universes.art/en/specials/john-cage-organ-project-halberstadt"
+      },
+      {
+        "title": "Wikipedia: As Slow as Possible",
+        "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible"
+      }
+    ],
+    "rapgod": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/112754-most-words-in-a-hit-single"
+      },
+      {
+        "title": "Wikipedia: Rap God",
+        "url": "https://en.wikipedia.org/wiki/Rap_God"
+      }
+    ],
+    "brunobrainrot": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/782027-largest-music-concert-in-a-videogame-by-a-single-artist"
+      }
+    ],
+    "legocrush": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/news/magazine-20578627"
+      }
+    ],
+    "earthsinsun": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/sun/facts/"
+      }
+    ],
+    "balloonhouse": [
+      {
+        "title": "archdaily.com",
+        "url": "https://www.archdaily.com/121243/balloon-house-takes-flight"
+      }
+    ],
+    "dominotower": [
+      {
+        "title": "physicsworld.com",
+        "url": "https://physicsworld.com/a/how-many-dominoes-will-topple-a-cathedral-tower/"
+      }
+    ],
+    "lostbathtoys": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea"
+      },
+      {
+        "title": "Wikipedia: Friendly Floatees spill",
+        "url": "https://en.wikipedia.org/wiki/Friendly_Floatees_spill"
+      }
+    ],
+    "molassesflood": [
+      {
+        "title": "history.com",
+        "url": "https://www.history.com/articles/the-great-molasses-flood-of-1919"
+      },
+      {
+        "title": "Wikipedia: Great Molasses Flood",
+        "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+      }
+    ],
+    "balloonfest": [
+      {
+        "title": "rarehistoricalphotos.com",
+        "url": "https://rarehistoricalphotos.com/cleveland-balloons-1986/"
+      },
+      {
+        "title": "Wikipedia: Balloonfest '86",
+        "url": "https://en.wikipedia.org/wiki/Balloonfest_%2786"
+      }
+    ],
+    "pisatower": [
+      {
+        "title": "newworldencyclopedia.org",
+        "url": "https://www.newworldencyclopedia.org/entry/Leaning_Tower_of_Pisa"
+      },
+      {
+        "title": "Wikipedia: Leaning Tower of Pisa",
+        "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+      }
+    ],
+    "bananaart": [
+      {
+        "title": "NPR",
+        "url": "https://www.npr.org/2024/11/21/nx-s1-5199568/a-duct-taped-banana-sells-for-6-2-million-at-an-art-auction"
+      },
+      {
+        "title": "Wikipedia: Comedian (artwork)",
+        "url": "https://en.wikipedia.org/wiki/Comedian_(artwork)"
+      }
+    ],
+    "bitcoinpizza": [
+      {
+        "title": "bitcointalk.org",
+        "url": "https://bitcointalk.org/index.php?topic=137.0"
+      },
+      {
+        "title": "Wikipedia: Bitcoin Pizza Day",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"
+      }
+    ],
+    "pikachucard": [
+      {
+        "title": "Wikipedia: List of most expensive cards from collectible card games",
+        "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_cards_from_collectible_card_games"
+      },
+      {
+        "title": "dogonews.com",
+        "url": "https://www.dogonews.com/2026/3/17/rare-pikachu-illustrator-card-sells-for-record-16-dollars-49-cents-million"
+      }
+    ],
+    "falcondive": [
+      {
+        "title": "Wikipedia: Peregrine falcon",
+        "url": "https://en.wikipedia.org/wiki/Peregrine_falcon"
+      },
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving"
+      }
+    ],
+    "penguindive": [
+      {
+        "title": "Wikipedia: Emperor penguin",
+        "url": "https://en.wikipedia.org/wiki/Emperor_penguin"
+      },
+      {
+        "title": "antarctica.gov.au",
+        "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/"
+      }
+    ],
+    "batcave": [
+      {
+        "title": "Wikipedia: Bracken Cave",
+        "url": "https://en.wikipedia.org/wiki/Bracken_Cave"
+      },
+      {
+        "title": "audubon.org",
+        "url": "https://audubon.org/magazine/worlds-largest-bat-colony-benefits-birds-and-farms"
+      }
+    ],
+    "dognose": [
+      {
+        "title": "pbs.org",
+        "url": "https://www.pbs.org/wgbh/nova/article/dogs-sense-of-smell/"
+      }
+    ],
+    "mmsdaily": [
+      {
+        "title": "mashed.com",
+        "url": "https://www.mashed.com/313583/the-ridiculous-number-of-mms-made-each-day"
+      }
+    ],
+    "instantnoodles": [
+      {
+        "title": "instantnoodles.org",
+        "url": "https://instantnoodles.org/en/noodles/demand/table/"
+      }
+    ],
+    "peeps": [
+      {
+        "title": "nbcnewyork.com",
+        "url": "https://www.nbcnewyork.com/holidays/the-great-easter-basket-question-to-peep-or-not-peep/6226544/"
+      },
+      {
+        "title": "spokesman.com",
+        "url": "https://www.spokesman.com/stories/2005/mar/27/the-story-behind-peeps-hit-world-in-1953"
+      }
+    ],
+    "longesthotdog": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-hot-dog"
+      }
+    ],
+    "wiisportssales": [
+      {
+        "title": "Wikipedia: Wii Sports",
+        "url": "https://en.wikipedia.org/wiki/Wii_Sports"
+      }
+    ],
+    "scrabbleword": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/84523-highest-scoring-single-play-in-scrabble"
+      },
+      {
+        "title": "Wikipedia: Scrabble",
+        "url": "https://en.wikipedia.org/wiki/Scrabble"
+      }
+    ],
+    "jengablocks": [
+      {
+        "title": "museumofplay.org",
+        "url": "https://www.museumofplay.org/toys/jenga/"
+      },
+      {
+        "title": "Wikipedia: Jenga",
+        "url": "https://en.wikipedia.org/wiki/Jenga"
+      }
+    ],
+    "pokemoncards": [
+      {
+        "title": "pokeguardian.com",
+        "url": "https://www.pokeguardian.com/3191786_pokemon-cards-continue-strong-sales-as-total-production-hits-85-billion"
+      },
+      {
+        "title": "Wikipedia: Pokémon Trading Card Game",
+        "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game"
+      }
+    ],
+    "toystoryhours": [
+      {
+        "title": "wired.com",
+        "url": "https://www.wired.com/1995/12/toy-story/"
+      },
+      {
+        "title": "Wikipedia: Toy Story",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story"
+      }
+    ],
+    "wickedtulips": [
+      {
+        "title": "goodmorningamerica.com",
+        "url": "https://www.goodmorningamerica.com/culture/story/wicked-director-discusses-9-million-tulips-planted-create-114648638"
+      },
+      {
+        "title": "Wikipedia: Wicked (2024 film)",
+        "url": "https://en.wikipedia.org/wiki/Wicked_(2024_film)"
+      }
+    ],
+    "wonkasquirrels": [
+      {
+        "title": "whatculture.com",
+        "url": "https://whatculture.com/film/10-even-more-movie-scenes-shot-for-real-2?page=3"
+      },
+      {
+        "title": "fandomwire.com",
+        "url": "https://fandomwire.com/this-475m-johnny-depp-movie-charlie-and-the-chocolate-factory-actually-trained-40-squirrels-to-attack-8-year-old-child-star-in-one-scene/"
+      }
+    ],
+    "jurassicminutes": [
+      {
+        "title": "Wikipedia: Jurassic Park (film)",
+        "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+      },
+      {
+        "title": "nofilmschool.com",
+        "url": "https://nofilmschool.com/jurassic-park-dinosaur-screen-time"
+      }
+    ],
+    "bubblegum": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-bubblegum-bubble-blown"
+      }
+    ],
+    "tallestman": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-man-ever"
+      },
+      {
+        "title": "Wikipedia: Robert Wadlow",
+        "url": "https://en.wikipedia.org/wiki/Robert_Wadlow"
+      }
+    ],
+    "rubberducks": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-collection-of-rubber-ducks"
+      }
+    ],
+    "hulahoop": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-marathon-hula-hooping"
+      },
+      {
+        "title": "news.wttw.com",
+        "url": "https://news.wttw.com/2020/04/06/it-s-official-chicagoan-jenny-doan-sets-new-world-record-hula-hooping"
+      }
+    ],
+    "paperplane": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/farthest-flight-by-a-paper-aircraft"
+      }
+    ],
+    "googlesearches": [
+      {
+        "title": "searchengineland.com",
+        "url": "https://searchengineland.com/google-5-trillion-searches-per-year-452928"
+      },
+      {
+        "title": "seroundtable.com",
+        "url": "https://www.seroundtable.com/google-5-trillion-searches-per-year-38995.html"
+      }
+    ],
+    "wikipediaarticles": [
+      {
+        "title": "Wikipedia: English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/English_Wikipedia"
+      }
+    ],
+    "emojitotal": [
+      {
+        "title": "Wikipedia: List of emojis",
+        "url": "https://en.wikipedia.org/wiki/List_of_emojis"
+      },
+      {
+        "title": "emojipedia.org",
+        "url": "https://emojipedia.org/stats"
+      }
+    ],
+    "rplacepixels": [
+      {
+        "title": "mediaweek.com.au",
+        "url": "https://www.mediaweek.com.au/10-4-million-people-get-involved-as-r-place-returns-to-reddit"
+      },
+      {
+        "title": "Wikipedia: R/place",
+        "url": "https://en.wikipedia.org/wiki/R/place"
+      }
+    ],
+    "harrypotterbooks": [
+      {
+        "title": "Wikipedia: Harry Potter",
+        "url": "https://en.wikipedia.org/wiki/Harry_Potter"
+      }
+    ],
+    "biggestorchestra": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-orchestra"
+      },
+      {
+        "title": "euronews.com",
+        "url": "https://www.euronews.com/culture/2021/11/23/venezuela-wins-guinness-record-for-world-s-largest-orchestra-with-12-000-musicians"
+      }
+    ],
+    "pianostrings": [
+      {
+        "title": "yamaha.com",
+        "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism004.html"
+      },
+      {
+        "title": "merriammusic.com",
+        "url": "https://www.merriammusic.com/pianos/how-many-piano-keys-strings/"
+      }
+    ],
+    "sharedbirthday": [
+      {
+        "title": "Wikipedia: Birthday problem",
+        "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+      },
+      {
+        "title": "scientificamerican.com",
+        "url": "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+      }
+    ],
+    "earthstomoon": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/moon/facts/"
+      }
+    ],
+    "papermoon": [
+      {
+        "title": "scientificamerican.com",
+        "url": "https://www.scientificamerican.com/article/how-many-paper-folds-would-get-you-to-the-moon/"
+      },
+      {
+        "title": "bigthink.com",
+        "url": "https://bigthink.com/starts-with-a-bang/paper-folding-to-the-moon/"
+      }
+    ],
+    "balloonkid": [
+      {
+        "title": "nbcnews.com",
+        "url": "https://www.nbcnews.com/science/cosmic-log/balloon-science-lesson-flna6c10404217"
+      }
+    ],
+    "earthsinjupiter": [
+      {
+        "title": "Wikipedia: Jupiter",
+        "url": "https://en.wikipedia.org/wiki/Jupiter"
+      }
+    ],
+    "shortestwar": [
+      {
+        "title": "Wikipedia: Anglo-Zanzibar War",
+        "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+      }
+    ],
+    "greatwall": [
+      {
+        "title": "Wikipedia: Great Wall of China",
+        "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+      }
+    ],
+    "pyramidblocks": [
+      {
+        "title": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/giza-pyramids"
+      },
+      {
+        "title": "Wikipedia: Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      }
+    ],
+    "terracottaarmy": [
+      {
+        "title": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/emperor-qin"
+      },
+      {
+        "title": "Wikipedia: Terracotta Army",
+        "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+      }
+    ],
+    "versaillesrooms": [
+      {
+        "title": "en.chateauversailles.fr",
+        "url": "https://en.chateauversailles.fr/discover/estate/palace"
+      },
+      {
+        "title": "Wikipedia: Palace of Versailles",
+        "url": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+      }
+    ],
+    "charliebitme": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/news/newsbeat-57227290"
+      },
+      {
+        "title": "Wikipedia: Charlie Bit My Finger",
+        "url": "https://en.wikipedia.org/wiki/Charlie_Bit_My_Finger"
+      }
+    ],
+    "rubyslippers": [
+      {
+        "title": "Wikipedia: Ruby slippers",
+        "url": "https://en.wikipedia.org/wiki/Ruby_slippers"
+      }
+    ],
+    "pennycost": [
+      {
+        "title": "coinnews.net",
+        "url": "https://www.coinnews.net/2025/02/10/penny-costs-3-69-cents-to-make-in-2024/"
+      },
+      {
+        "title": "Wikipedia: Penny (United States coin)",
+        "url": "https://en.wikipedia.org/wiki/Penny_(United_States_coin)"
+      }
+    ],
+    "spacetoilet": [
+      {
+        "title": "space.com",
+        "url": "https://www.space.com/nasa-space-toilet-ready-for-launch"
+      },
+      {
+        "title": "smithsonianmag.com",
+        "url": "https://www.smithsonianmag.com/science-nature/nasa-just-sent-new-23-million-space-toilet-international-space-station-180976037/"
+      }
+    ],
+    "toothfairy": [
+      {
+        "title": "deltadental.com",
+        "url": "https://www.deltadental.com/about-us/press-center/2026-press-releases/the-tooth-fairy-gives-kids-a-raise/"
+      },
+      {
+        "title": "axios.com",
+        "url": "https://www.axios.com/2026/02/25/tooth-fairy-going-rate-2026"
+      }
+    ],
+    "flappybird": [
+      {
+        "title": "theverge.com",
+        "url": "https://www.theverge.com/2014/2/5/5383708/flappy-bird-revenue-50-k-per-day-dong-nguyen-interview"
+      },
+      {
+        "title": "Wikipedia: Flappy Bird",
+        "url": "https://en.wikipedia.org/wiki/Flappy_Bird"
+      }
+    ],
+    "longestspaceflight": [
+      {
+        "title": "Wikipedia: Valeri Polyakov",
+        "url": "https://en.wikipedia.org/wiki/Valeri_Polyakov"
+      },
+      {
+        "title": "astronomy.com",
+        "url": "https://www.astronomy.com/space-exploration/valeri-polyakov-record-breaking-cosmonaut-dies-at-age-80/"
+      }
+    ],
+    "spacesunrises": [
+      {
+        "title": "nasa.gov",
+        "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      }
+    ],
+    "moonrocks": [
+      {
+        "title": "curator.jsc.nasa.gov",
+        "url": "https://curator.jsc.nasa.gov/lunar/"
+      },
+      {
+        "title": "Wikipedia: Apollo program",
+        "url": "https://en.wikipedia.org/wiki/Apollo_program"
+      }
+    ],
+    "ohtanicontract": [
+      {
+        "title": "Wikipedia: Shohei Ohtani",
+        "url": "https://en.wikipedia.org/wiki/Shohei_Ohtani"
+      }
+    ],
+    "longesttennis": [
+      {
+        "title": "Wikipedia: Isner–Mahut match at the 2010 Wimbledon Championships",
+        "url": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships"
+      }
+    ],
+    "baseballstitches": [
+      {
+        "title": "Wikipedia: Baseball (ball)",
+        "url": "https://en.wikipedia.org/wiki/Baseball_(ball)"
+      }
+    ],
+    "bluewhaleheart": [
+      {
+        "title": "Wikipedia: Blue whale",
+        "url": "https://en.wikipedia.org/wiki/Blue_whale"
+      }
+    ],
+    "headlesschicken": [
+      {
+        "title": "Wikipedia: Mike the Headless Chicken",
+        "url": "https://en.wikipedia.org/wiki/Mike_the_Headless_Chicken"
+      }
+    ],
+    "puppylitter": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-litter-dog"
+      }
+    ],
+    "otterfur": [
+      {
+        "title": "Wikipedia: Sea otter",
+        "url": "https://en.wikipedia.org/wiki/Sea_otter"
+      }
+    ],
+    "mantisshrimp": [
+      {
+        "title": "Wikipedia: Mantis shrimp",
+        "url": "https://en.wikipedia.org/wiki/Mantis_shrimp"
+      }
+    ],
+    "popcornpop": [
+      {
+        "title": "Wikipedia: Popcorn",
+        "url": "https://en.wikipedia.org/wiki/Popcorn"
+      }
+    ],
+    "biggestcookie": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-biscuit-cookie"
+      },
+      {
+        "title": "tastingtable.com",
+        "url": "https://www.tastingtable.com/1933074/worlds-biggest-cookie-chocolate-chip-how-heavy"
+      }
+    ],
+    "girlscoutcookies": [
+      {
+        "title": "Wikipedia: Girl Scout Cookies",
+        "url": "https://en.wikipedia.org/wiki/Girl_Scout_Cookies"
+      }
+    ],
+    "pokedex": [
+      {
+        "title": "Wikipedia: List of Pokémon",
+        "url": "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon"
+      }
+    ],
+    "tetrissales": [
+      {
+        "title": "Wikipedia: Tetris",
+        "url": "https://en.wikipedia.org/wiki/Tetris"
+      }
+    ],
+    "robotcube": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/fastest-robot-to-solve-a-rubiks-cube"
+      }
+    ],
+    "barbiedolls": [
+      {
+        "title": "Wikipedia: Barbie",
+        "url": "https://en.wikipedia.org/wiki/Barbie"
+      }
+    ],
+    "blueyminutes": [
+      {
+        "title": "Wikipedia: Bluey (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+      }
+    ],
+    "jackheads": [
+      {
+        "title": "Wikipedia: The Nightmare Before Christmas",
+        "url": "https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas"
+      }
+    ],
+    "simpsonsepisodes": [
+      {
+        "title": "Wikipedia: List of The Simpsons episodes",
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes"
+      }
+    ],
+    "rapunzelhair": [
+      {
+        "title": "80.lv",
+        "url": "https://80.lv/articles/how-disney-simulated-rapunzel-s-70-feet-of-hair-in-tangled"
+      },
+      {
+        "title": "Wikipedia: Rapunzel (Tangled)",
+        "url": "https://en.wikipedia.org/wiki/Rapunzel_(Tangled)"
+      }
+    ],
+    "legomoviebricks": [
+      {
+        "title": "avclub.com",
+        "url": "https://www.avclub.com/heres-how-many-legos-were-actually-in-the-lego-movie-1798266051"
+      },
+      {
+        "title": "gmanetwork.com",
+        "url": "https://www.gmanetwork.com/news/scitech/technology/346123/the-lego-movie-15-million-bricks-in-the-making/story"
+      }
+    ],
+    "snowballfight": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-snowball-fight"
+      }
+    ],
+    "hiccups": [
+      {
+        "title": "Wikipedia: Hiccup",
+        "url": "https://en.wikipedia.org/wiki/Hiccup"
+      }
+    ],
+    "mostsocks": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-socks-worn-on-one-foot"
+      }
+    ],
+    "snowwoman": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-snowman"
+      },
+      {
+        "title": "Wikipedia: Snowman",
+        "url": "https://en.wikipedia.org/wiki/Snowman"
+      }
+    ],
+    "spacejump": [
+      {
+        "title": "Wikipedia: Alan Eustace",
+        "url": "https://en.wikipedia.org/wiki/Alan_Eustace"
+      }
+    ],
+    "wordleanswers": [
+      {
+        "title": "Wikipedia: Wordle",
+        "url": "https://en.wikipedia.org/wiki/Wordle"
+      }
+    ],
+    "youtubeuploads": [
+      {
+        "title": "Wikipedia: YouTube",
+        "url": "https://en.wikipedia.org/wiki/YouTube"
+      }
+    ],
+    "rickroll": [
+      {
+        "title": "Wikipedia: Never Gonna Give You Up",
+        "url": "https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up"
+      }
+    ],
+    "vangoghpaintings": [
+      {
+        "title": "Wikipedia: Vincent van Gogh",
+        "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+      }
+    ],
+    "greeneggs": [
+      {
+        "title": "Wikipedia: Green Eggs and Ham",
+        "url": "https://en.wikipedia.org/wiki/Green_Eggs_and_Ham"
+      }
+    ],
+    "wimpykid": [
+      {
+        "title": "Wikipedia: Diary of a Wimpy Kid",
+        "url": "https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid"
+      }
+    ],
+    "monalisa": [
+      {
+        "title": "Wikipedia: Mona Lisa",
+        "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+      }
+    ],
+    "cardshuffles": [
+      {
+        "title": "Wikipedia: Shuffling",
+        "url": "https://en.wikipedia.org/wiki/Shuffling"
+      }
+    ],
+    "treesonearth": [
+      {
+        "title": "Wikipedia: Tree",
+        "url": "https://en.wikipedia.org/wiki/Tree"
+      }
+    ],
+    "earthsacrosssun": [
+      {
+        "title": "Wikipedia: Sun",
+        "url": "https://en.wikipedia.org/wiki/Sun"
+      },
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/sun/facts/"
+      }
+    ],
+    "kingtut": [
+      {
+        "title": "Wikipedia: Tomb of Tutankhamun",
+        "url": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun"
+      }
+    ],
+    "hundredyearswar": [
+      {
+        "title": "Wikipedia: Hundred Years' War",
+        "url": "https://en.wikipedia.org/wiki/Hundred_Years%27_War"
+      }
+    ],
+    "eiffelrivets": [
+      {
+        "title": "Wikipedia: Eiffel Tower",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      }
+    ],
+    "longestplacename": [
+      {
+        "title": "Wikipedia: Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu",
+        "url": "https://en.wikipedia.org/wiki/Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu"
+      }
+    ],
+    "eniac": [
+      {
+        "title": "Wikipedia: ENIAC",
+        "url": "https://en.wikipedia.org/wiki/ENIAC"
+      }
+    ],
+    "firsttweet": [
+      {
+        "title": "Wikipedia: Non-fungible token",
+        "url": "https://en.wikipedia.org/wiki/Non-fungible_token"
+      }
+    ],
+    "sealedmario": [
+      {
+        "title": "engadget.com",
+        "url": "https://www.engadget.com/super-mario-bros-rally-sale-164126689.html"
+      },
+      {
+        "title": "gamesradar.com",
+        "url": "https://www.gamesradar.com/rare-copy-of-super-mario-bros-sells-for-dollar2-million-the-most-ever-paid-for-a-video-game"
+      }
+    ],
+    "grilledcheese": [
+      {
+        "title": "news.bbc.co.uk",
+        "url": "http://news.bbc.co.uk/2/hi/4034787.stm"
+      },
+      {
+        "title": "nbcnews.com",
+        "url": "https://www.nbcnews.com/id/wbna6511148"
+      }
+    ],
+    "firstcellphone": [
+      {
+        "title": "Wikipedia: Motorola DynaTAC",
+        "url": "https://en.wikipedia.org/wiki/Motorola_DynaTAC"
+      }
+    ],
+    "zimbabwenote": [
+      {
+        "title": "Wikipedia: Zimbabwean dollar (1980–2009)",
+        "url": "https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)"
+      }
+    ],
+    "humongousfungus": [
+      {
+        "title": "Wikipedia: Armillaria ostoyae",
+        "url": "https://en.wikipedia.org/wiki/Armillaria_ostoyae"
+      }
+    ],
+    "voyagerspeed": [
+      {
+        "title": "Wikipedia: Voyager 1",
+        "url": "https://en.wikipedia.org/wiki/Voyager_1"
+      }
+    ],
+    "lightningflashes": [
+      {
+        "title": "weather.gov",
+        "url": "https://www.weather.gov/safety/lightning-science-overview"
+      }
+    ],
+    "olympusmons": [
+      {
+        "title": "Wikipedia: Olympus Mons",
+        "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+      }
+    ],
+    "plutoyear": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      },
+      {
+        "title": "Wikipedia: Pluto",
+        "url": "https://en.wikipedia.org/wiki/Pluto"
+      }
+    ],
+    "phelpsmedals": [
+      {
+        "title": "Wikipedia: Michael Phelps",
+        "url": "https://en.wikipedia.org/wiki/Michael_Phelps"
+      }
+    ],
+    "owngoals": [
+      {
+        "title": "Wikipedia: AS Adema 149–0 SO l'Emyrne",
+        "url": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne"
+      }
+    ],
+    "moongolf": [
+      {
+        "title": "Wikipedia: Alan Shepard",
+        "url": "https://en.wikipedia.org/wiki/Alan_Shepard"
+      }
+    ],
+    "hachiko": [
+      {
+        "title": "Wikipedia: Hachikō",
+        "url": "https://en.wikipedia.org/wiki/Hachik%C5%8D"
+      },
+      {
+        "title": "nippon.com",
+        "url": "https://www.nippon.com/en/japan-glances/jg00137/hachiko-the-faithful-dog.html"
+      }
+    ],
+    "cicadas": [
+      {
+        "title": "Wikipedia: Periodical cicadas",
+        "url": "https://en.wikipedia.org/wiki/Periodical_cicadas"
+      },
+      {
+        "title": "epa.gov",
+        "url": "https://www.epa.gov/safepestcontrol/cicadas"
+      }
+    ],
+    "giraffetongue": [
+      {
+        "title": "Wikipedia: Giraffe",
+        "url": "https://en.wikipedia.org/wiki/Giraffe"
+      },
+      {
+        "title": "sfzoo.org",
+        "url": "https://www.sfzoo.org/reticulated-giraffe/"
+      }
+    ],
+    "chickens": [
+      {
+        "title": "Wikipedia: Chicken",
+        "url": "https://en.wikipedia.org/wiki/Chicken"
+      }
+    ],
+    "oreossold": [
+      {
+        "title": "newsfeed.time.com",
+        "url": "https://newsfeed.time.com/?p=131165"
+      },
+      {
+        "title": "Wikipedia: Oreo",
+        "url": "https://en.wikipedia.org/wiki/Oreo"
+      }
+    ],
+    "applekinds": [
+      {
+        "title": "Wikipedia: Apple",
+        "url": "https://en.wikipedia.org/wiki/Apple"
+      },
+      {
+        "title": "selecthealth.org",
+        "url": "https://selecthealth.org/blog/2020/02/how-many-types-of-apples-are-there-and-which-is-best"
+      }
+    ],
+    "longestpizza": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-pizza"
+      }
+    ],
+    "biggestburger": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-hamburger"
+      }
+    ],
+    "gingerbreadcalories": [
+      {
+        "title": "upi.com",
+        "url": "https://www.upi.com/Odd_News/2013/12/06/Everything-is-bigger-in-Texas-including-gingerbread-houses/8861386341712/"
+      },
+      {
+        "title": "odt.co.nz",
+        "url": "https://odt.co.nz/node/284522"
+      }
+    ],
+    "connectfour": [
+      {
+        "title": "Wikipedia: Connect Four",
+        "url": "https://en.wikipedia.org/wiki/Connect_Four"
+      },
+      {
+        "title": "arxiv.org",
+        "url": "https://arxiv.org/html/2507.05267v1"
+      }
+    ],
+    "furbies": [
+      {
+        "title": "Wikipedia: Furby",
+        "url": "https://en.wikipedia.org/wiki/Furby"
+      },
+      {
+        "title": "computerhistory.org",
+        "url": "https://www.computerhistory.org/blog/how-old-is-your-furby/"
+      }
+    ],
+    "pokemongo": [
+      {
+        "title": "engadget.com",
+        "url": "https://www.engadget.com/2019/07/31/pokemon-go-1-billion-downloads/"
+      },
+      {
+        "title": "Wikipedia: Pokémon Go",
+        "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+      }
+    ],
+    "legotower": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-structure-built-with-interlocking-plastic-bricks"
+      }
+    ],
+    "avatarepisodes": [
+      {
+        "title": "Wikipedia: Avatar: The Last Airbender",
+        "url": "https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender"
+      },
+      {
+        "title": "epguides.com",
+        "url": "https://epguides.com/AvatarTheLastAirbender"
+      }
+    ],
+    "hanksuckers": [
+      {
+        "title": "cgw.com",
+        "url": "https://www.cgw.com/Press-Center/In-Focus/2016/A-Fine-Fettle-of-Fish.aspx"
+      },
+      {
+        "title": "animationmagazine.net",
+        "url": "https://animationmagazine.net/?p=211276"
+      }
+    ],
+    "titanictank": [
+      {
+        "title": "Wikipedia: Titanic (1997 film)",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+      },
+      {
+        "title": "news.yahoo.com",
+        "url": "https://news.yahoo.com/where-titanic-filmed-150000486.html"
+      }
+    ],
+    "phineasferb": [
+      {
+        "title": "Wikipedia: Phineas and Ferb",
+        "url": "https://en.wikipedia.org/wiki/Phineas_and_Ferb"
+      }
+    ],
+    "waterballoonfight": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-water-balloon-fight"
+      }
+    ],
+    "longestnoodle": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-noodle"
+      }
+    ],
+    "tallestsandcastle": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle"
+      },
+      {
+        "title": "rte.ie",
+        "url": "https://www.rte.ie/news/newslens/2021/0707/1233546-sandcastle"
+      }
+    ],
+    "oldestperson": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/oldest-person"
+      },
+      {
+        "title": "Wikipedia: Jeanne Calment",
+        "url": "https://en.wikipedia.org/wiki/Jeanne_Calment"
+      }
+    ],
+    "stormarea51": [
+      {
+        "title": "Wikipedia: Storm Area 51",
+        "url": "https://en.wikipedia.org/wiki/Storm_Area_51"
+      },
+      {
+        "title": "abcnews.com",
+        "url": "https://abcnews.com/US/botched-area-51-event-draws-100-people-million/story?id=65744257"
+      }
+    ],
+    "peopleonline": [
+      {
+        "title": "itu.int",
+        "url": "https://www.itu.int/en/ITU-D/Statistics/pages/stat/default.aspx"
+      }
+    ],
+    "goosebumps": [
+      {
+        "title": "Wikipedia: Goosebumps",
+        "url": "https://en.wikipedia.org/wiki/Goosebumps"
+      },
+      {
+        "title": "mediaroom.scholastic.com",
+        "url": "https://mediaroom.scholastic.com/Goosebumps"
+      }
+    ],
+    "hungrycaterpillar": [
+      {
+        "title": "Wikipedia: The Very Hungry Caterpillar",
+        "url": "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar"
+      },
+      {
+        "title": "penguin.co.uk",
+        "url": "https://www.penguin.co.uk/books/481723/can-you-spot-around-the-world-with-the-very-hungry-caterpillar-by-carle-eric/9780241828304"
+      }
+    ],
+    "davidstatue": [
+      {
+        "title": "galleriaaccademiafirenze.it",
+        "url": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/"
+      },
+      {
+        "title": "Wikipedia: David (Michelangelo)",
+        "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+      }
+    ],
+    "tamagotchis": [
+      {
+        "title": "Wikipedia: Tamagotchi",
+        "url": "https://en.wikipedia.org/wiki/Tamagotchi"
+      }
+    ],
+    "moonsinearth": [
+      {
+        "title": "chandra.harvard.edu",
+        "url": "https://chandra.harvard.edu/edu/formal/ems/ems_earthMoon.html"
+      },
+      {
+        "title": "arxiv.org",
+        "url": "https://arxiv.org/abs/2006.00603v1"
+      }
+    ],
+    "londonfire": [
+      {
+        "title": "collections.museumoflondon.org.uk",
+        "url": "https://collections.museumoflondon.org.uk/online/event/28.html"
+      },
+      {
+        "title": "london-fire.gov.uk",
+        "url": "https://www.london-fire.gov.uk/museum/history-and-stories/the-great-fire-of-london"
+      }
+    ],
+    "veniceislands": [
+      {
+        "title": "en.unesco.org",
+        "url": "https://en.unesco.org/silkroad/silk-road-themes/world-heritage-sites/venice-and-its-lagoon"
+      },
+      {
+        "title": "Wikipedia: Venice",
+        "url": "https://en.wikipedia.org/wiki/Venice"
+      }
+    ],
+    "wrightflight": [
+      {
+        "title": "Wikipedia: Wright Flyer",
+        "url": "https://en.wikipedia.org/wiki/Wright_Flyer"
+      }
+    ],
+    "hollywoodsign": [
+      {
+        "title": "Wikipedia: Hollywood Sign",
+        "url": "https://en.wikipedia.org/wiki/Hollywood_Sign"
+      }
+    ],
+    "alaskaprice": [
+      {
+        "title": "history.state.gov",
+        "url": "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+      },
+      {
+        "title": "archives.gov",
+        "url": "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+      }
+    ],
+    "nyancat": [
+      {
+        "title": "nasdaq.com",
+        "url": "https://www.nasdaq.com/articles/nyan-cat-nft-sells-for-300-eth-opening-door-to-the-meme-economy-2021-02-19"
+      },
+      {
+        "title": "Wikipedia: Nyan Cat",
+        "url": "https://en.wikipedia.org/wiki/Nyan_Cat"
+      }
+    ],
+    "messinapkin": [
+      {
+        "title": "nbcnews.com",
+        "url": "https://www.nbcnews.com/news/sports/deal-written-napkin-sent-lionel-messi-barcelona-sells-auction-965000-rcna152777"
+      },
+      {
+        "title": "NPR",
+        "url": "https://www.npr.org/2024/05/18/1252319131/lionel-messi-first-contract-barcelona-auction-soccer-napkin"
+      }
+    ],
+    "pixelpage": [
+      {
+        "title": "historyofinformation.com",
+        "url": "https://historyofinformation.com/detail.php?entryid=2463"
+      },
+      {
+        "title": "Wikipedia: The Million Dollar Homepage",
+        "url": "https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage"
+      }
+    ],
+    "treviwishes": [
+      {
+        "title": "wantedinrome.com",
+        "url": "https://www.wantedinrome.com/news/what-does-rome-do-with-all-the-trevi-fountain-coins.html"
+      },
+      {
+        "title": "euronews.com",
+        "url": "https://euronews.com/travel/2024/03/29/tourists-throw-over-1-million-into-italys-trevi-fountain-each-year-heres-what-happens-to-i"
+      }
+    ],
+    "brainneurons": [
+      {
+        "title": "pubmed.ncbi.nlm.nih.gov",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/"
+      },
+      {
+        "title": "Wikipedia: Human brain",
+        "url": "https://en.wikipedia.org/wiki/Human_brain"
+      }
+    ],
+    "bodycells": [
+      {
+        "title": "Wikipedia: Cell (biology)",
+        "url": "https://en.wikipedia.org/wiki/Cell_(biology)"
+      },
+      {
+        "title": "National Geographic",
+        "url": "https://www.nationalgeographic.com/science/article/how-many-cells-are-in-your-body"
+      }
+    ],
+    "megaflash": [
+      {
+        "title": "wmo.int",
+        "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+      },
+      {
+        "title": "Wikipedia: Lightning",
+        "url": "https://en.wikipedia.org/wiki/Lightning"
+      }
+    ],
+    "webbtelescope": [
+      {
+        "title": "NASA",
+        "url": "https://science.nasa.gov/mission/webb/orbit/"
+      },
+      {
+        "title": "Wikipedia: James Webb Space Telescope",
+        "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+      }
+    ],
+    "challengerdeep": [
+      {
+        "title": "oceanexplorer.noaa.gov",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/challenger-deep/"
+      },
+      {
+        "title": "Wikipedia: Challenger Deep",
+        "url": "https://en.wikipedia.org/wiki/Challenger_Deep"
+      }
+    ],
+    "earthspeed": [
+      {
+        "title": "Wikipedia: Earth's orbit",
+        "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit"
+      },
+      {
+        "title": "scientificamerican.com",
+        "url": "https://www.scientificamerican.com/article/how-fast-is-the-earth-mov/"
+      }
+    ],
+    "slowestmarathon": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/585341-longest-time-to-complete-a-marathon"
+      },
+      {
+        "title": "Wikipedia: Shizo Kanakuri",
+        "url": "https://en.wikipedia.org/wiki/Shizo_Kanakuri"
+      }
+    ],
+    "wimbledonballs": [
+      {
+        "title": "spokesman.com",
+        "url": "https://www.spokesman.com/stories/2022/jul/08/youre-looking-for-a-lack-of-fluff-why-wimbledon-us/"
+      },
+      {
+        "title": "redbull.com",
+        "url": "https://www.redbull.com/us-en/wimbledon-tennis-interesting-facts"
+      }
+    ],
+    "firstolympics": [
+      {
+        "title": "olympics.com",
+        "url": "https://olympics.com/ioc/news/athens-1896-the-revival-of-the-olympic-games"
+      },
+      {
+        "title": "Wikipedia: 1896 Summer Olympics",
+        "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+      }
+    ],
+    "biggestwave": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/78115-largest-wave-surfed-unlimited"
+      },
+      {
+        "title": "Wikipedia: Sebastian Steudtner",
+        "url": "https://en.wikipedia.org/wiki/Sebastian_Steudtner"
+      }
+    ],
+    "fastestserve": [
+      {
+        "title": "Wikipedia: Fastest recorded tennis serves",
+        "url": "https://en.wikipedia.org/wiki/Fastest_recorded_tennis_serves"
+      }
+    ],
+    "messigoals": [
+      {
+        "title": "Wikipedia: Lionel Messi",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+      }
+    ],
+    "worldcupcrowd": [
+      {
+        "title": "Wikipedia: 1950 FIFA World Cup",
+        "url": "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup"
+      },
+      {
+        "title": "Wikipedia: Maracanã Stadium",
+        "url": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
+      }
+    ],
+    "paultheoctopus": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/news/world-europe-11626050"
+      },
+      {
+        "title": "Wikipedia: Paul the Octopus",
+        "url": "https://en.wikipedia.org/wiki/Paul_the_Octopus"
+      }
+    ],
+    "neymartransfer": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/sport/football/40762417"
+      },
+      {
+        "title": "Wikipedia: Neymar",
+        "url": "https://en.wikipedia.org/wiki/Neymar"
+      }
+    ],
+    "fifamembers": [
+      {
+        "title": "inside.fifa.com",
+        "url": "https://inside.fifa.com/associations"
+      },
+      {
+        "title": "Wikipedia: FIFA",
+        "url": "https://en.wikipedia.org/wiki/FIFA"
+      }
+    ],
+    "ashchampion": [
+      {
+        "title": "Wikipedia: Ash Ketchum",
+        "url": "https://en.wikipedia.org/wiki/Ash_Ketchum"
+      }
+    ],
+    "overninethousand": [
+      {
+        "title": "Wikipedia: It's Over 9000!",
+        "url": "https://en.wikipedia.org/wiki/It%27s_Over_9000!"
+      },
+      {
+        "title": "knowyourmeme.com",
+        "url": "https://knowyourmeme.com/memes/its-over-9000"
+      }
+    ],
+    "narutoepisodes": [
+      {
+        "title": "Wikipedia: Naruto (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Naruto_(TV_series)"
+      },
+      {
+        "title": "Wikipedia: List of Naruto: Shippuden episodes",
+        "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes"
+      }
+    ],
+    "onepiecemanga": [
+      {
+        "title": "animenewsnetwork.com",
+        "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=1223"
+      },
+      {
+        "title": "Wikipedia: One Piece",
+        "url": "https://en.wikipedia.org/wiki/One_Piece"
+      }
+    ],
+    "demonslayermovie": [
+      {
+        "title": "boxofficemojo.com",
+        "url": "https://www.boxofficemojo.com/title/tt32820897/"
+      },
+      {
+        "title": "Wikipedia: Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_%E2%80%93_The_Movie:_Infinity_Castle"
+      }
+    ],
+    "colossaltitan": [
+      {
+        "title": "Wikipedia: List of Attack on Titan characters",
+        "url": "https://en.wikipedia.org/wiki/List_of_Attack_on_Titan_characters"
+      }
+    ],
+    "hellokitty": [
+      {
+        "title": "Wikipedia: Hello Kitty",
+        "url": "https://en.wikipedia.org/wiki/Hello_Kitty"
+      }
+    ],
+    "squidgameplayers": [
+      {
+        "title": "Wikipedia: Squid Game",
+        "url": "https://en.wikipedia.org/wiki/Squid_Game"
+      },
+      {
+        "title": "Wikipedia: List of Squid Game characters",
+        "url": "https://en.wikipedia.org/wiki/List_of_Squid_Game_characters"
+      }
+    ],
+    "bigbird": [
+      {
+        "title": "sesameworkshop.org",
+        "url": "https://sesameworkshop.org/our-work/shows/sesame-street/sesame-street-characters/"
+      },
+      {
+        "title": "Wikipedia: Big Bird",
+        "url": "https://en.wikipedia.org/wiki/Big_Bird"
+      }
+    ],
+    "jeopardystreak": [
+      {
+        "title": "Wikipedia: Ken Jennings",
+        "url": "https://en.wikipedia.org/wiki/Ken_Jennings"
+      }
+    ],
+    "wednesdayviews": [
+      {
+        "title": "Wikipedia: List of most-watched Netflix original programming",
+        "url": "https://en.wikipedia.org/wiki/List_of_most-watched_Netflix_original_programming"
+      },
+      {
+        "title": "Wikipedia: Wednesday (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Wednesday_(TV_series)"
+      }
+    ],
+    "friendsepisodes": [
+      {
+        "title": "Wikipedia: List of Friends episodes",
+        "url": "https://en.wikipedia.org/wiki/List_of_Friends_episodes"
+      },
+      {
+        "title": "epguides.com",
+        "url": "https://epguides.com/Friends/"
+      }
+    ],
+    "fortniteplayers": [
+      {
+        "title": "Wikipedia: Fortnite Battle Royale",
+        "url": "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale"
+      }
+    ],
+    "amongus": [
+      {
+        "title": "Wikipedia: Among Us",
+        "url": "https://en.wikipedia.org/wiki/Among_Us"
+      }
+    ],
+    "minecraftwidth": [
+      {
+        "title": "minecraft.wiki",
+        "url": "https://minecraft.wiki/w/World_border"
+      },
+      {
+        "title": "Wikipedia: Minecraft",
+        "url": "https://en.wikipedia.org/wiki/Minecraft"
+      }
+    ],
+    "nintendoage": [
+      {
+        "title": "nintendo.co.jp",
+        "url": "https://www.nintendo.co.jp/corporate/en/history/index.html"
+      },
+      {
+        "title": "Wikipedia: Nintendo",
+        "url": "https://en.wikipedia.org/wiki/Nintendo"
+      }
+    ],
+    "buriedatari": [
+      {
+        "title": "Wikipedia: Atari video game burial",
+        "url": "https://en.wikipedia.org/wiki/Atari_video_game_burial"
+      },
+      {
+        "title": "Wikipedia: E.T. the Extra-Terrestrial (video game)",
+        "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)"
+      }
+    ],
+    "switchsales": [
+      {
+        "title": "nintendo.co.jp",
+        "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/"
+      },
+      {
+        "title": "Wikipedia: List of best-selling Nintendo Switch video games",
+        "url": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+      }
+    ],
+    "mariospeedrun": [
+      {
+        "title": "Wikipedia: Super Mario Bros.",
+        "url": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+      },
+      {
+        "title": "Wikipedia: Super Mario Bros. speedrunning",
+        "url": "https://en.wikipedia.org/wiki/Super_Mario_Bros._speedrunning"
+      }
+    ],
+    "mrbeastcounting": [
+      {
+        "title": "businessinsider.com",
+        "url": "https://www.businessinsider.com/mrbeast-youtube-jimmy-donaldson-net-worth-life-career-challenges-teamtrees-2019-11"
+      },
+      {
+        "title": "Wikipedia: MrBeast",
+        "url": "https://en.wikipedia.org/wiki/MrBeast"
+      }
+    ],
+    "twitchrecord": [
+      {
+        "title": "Wikipedia: Ibai Llanos",
+        "url": "https://en.wikipedia.org/wiki/Ibai_Llanos"
+      },
+      {
+        "title": "Wikipedia: La Velada del Año",
+        "url": "https://en.wikipedia.org/wiki/La_Velada_del_A%C3%B1o"
+      }
+    ],
+    "tweetlength": [
+      {
+        "title": "Wikipedia: Twitter",
+        "url": "https://en.wikipedia.org/wiki/Twitter"
+      },
+      {
+        "title": "theverge.com",
+        "url": "https://www.theverge.com/2017/11/7/16616076/twitter-280-characters-global-rollout"
+      }
+    ],
+    "voicedotcom": [
+      {
+        "title": "Wikipedia: List of most expensive domain names",
+        "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_domain_names"
+      }
+    ],
+    "grumpycat": [
+      {
+        "title": "BBC",
+        "url": "https://www.bbc.com/news/world-us-canada-42808521"
+      },
+      {
+        "title": "Wikipedia: Grumpy Cat",
+        "url": "https://en.wikipedia.org/wiki/Grumpy_Cat"
+      }
+    ],
+    "youtubevideos": [
+      {
+        "title": "blog.youtube",
+        "url": "https://blog.youtube/news-and-events/happy-birthday-youtube-20/"
+      }
+    ],
+    "oscarweight": [
+      {
+        "title": "Wikipedia: Academy Awards",
+        "url": "https://en.wikipedia.org/wiki/Academy_Awards"
+      }
+    ],
+    "disneyoscars": [
+      {
+        "title": "Wikipedia: Walt Disney",
+        "url": "https://en.wikipedia.org/wiki/Walt_Disney"
+      },
+      {
+        "title": "Wikipedia: List of Academy Awards for Walt Disney",
+        "url": "https://en.wikipedia.org/wiki/List_of_Academy_Awards_for_Walt_Disney"
+      }
+    ],
+    "youngestoscar": [
+      {
+        "title": "Wikipedia: Tatum O'Neal",
+        "url": "https://en.wikipedia.org/wiki/Tatum_O%27Neal"
+      },
+      {
+        "title": "Wikipedia: List of oldest and youngest Academy Award winners and nominees",
+        "url": "https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+      }
+    ],
+    "youngestnobel": [
+      {
+        "title": "Wikipedia: Malala Yousafzai",
+        "url": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
+      },
+      {
+        "title": "nobelprize.org",
+        "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+      }
+    ],
+    "slimejump": [
+      {
+        "title": "Wikipedia: Nickelodeon Kids' Choice Awards",
+        "url": "https://en.wikipedia.org/wiki/Nickelodeon_Kids%27_Choice_Awards"
+      }
+    ],
+    "priciestpainting": [
+      {
+        "title": "Wikipedia: Salvator Mundi (Leonardo)",
+        "url": "https://en.wikipedia.org/wiki/Salvator_Mundi_(Leonardo)"
+      }
+    ],
+    "rushmoreheads": [
+      {
+        "title": "Wikipedia: Mount Rushmore",
+        "url": "https://en.wikipedia.org/wiki/Mount_Rushmore"
+      }
+    ],
+    "shakespearewords": [
+      {
+        "title": "shakespeare.org.uk",
+        "url": "https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/shakespeares-words/"
+      }
+    ],
+    "dogman": [
+      {
+        "title": "scholastic.com",
+        "url": "https://www.scholastic.com/newsroom/all-news/press-release/scholastic-celebrates-a-decade-of-dav-pilkey-s-dog-man--one-of-t.html"
+      }
+    ],
+    "whereswaldo": [
+      {
+        "title": "Wikipedia: Where's Wally?",
+        "url": "https://en.wikipedia.org/wiki/Where%27s_Wally%3F"
+      }
+    ],
+    "tonyhawk": [
+      {
+        "title": "Wikipedia: Tony Hawk",
+        "url": "https://en.wikipedia.org/wiki/Tony_Hawk"
+      },
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/first-900-on-a-skateboard"
+      }
+    ],
+    "hardestslapshot": [
+      {
+        "title": "Wikipedia: Zdeno Chára",
+        "url": "https://en.wikipedia.org/wiki/Zdeno_Ch%C3%A1ra"
+      },
+      {
+        "title": "Wikipedia: Slapshot",
+        "url": "https://en.wikipedia.org/wiki/Slapshot"
+      }
+    ],
+    "perfectbracket": [
+      {
+        "title": "ncaa.com",
+        "url": "https://www.ncaa.com/news/basketball-men/bracketiq/2026-02-18/perfect-ncaa-bracket-absurd-odds-march-madness-dream"
+      }
+    ],
+    "surfboardcrowd": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-people-riding-a-surfboard"
+      },
+      {
+        "title": "NPR",
+        "url": "https://www.npr.org/2015/06/22/416389959/66-surfers-on-a-single-board-break-surfing-record"
+      }
+    ],
+    "holeinone": [
+      {
+        "title": "Wikipedia: Hole in one",
+        "url": "https://en.wikipedia.org/wiki/Hole_in_one"
+      }
+    ],
+    "fastestpitstop": [
+      {
+        "title": "Wikipedia: Pit stop",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop"
+      }
+    ],
+    "usainbolt": [
+      {
+        "title": "Wikipedia: Footspeed",
+        "url": "https://en.wikipedia.org/wiki/Footspeed"
+      },
+      {
+        "title": "Wikipedia: Usain Bolt",
+        "url": "https://en.wikipedia.org/wiki/Usain_Bolt"
+      }
+    ],
+    "perfectbowling": [
+      {
+        "title": "Wikipedia: Perfect game (bowling)",
+        "url": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)"
+      }
+    ],
+    "galliummelt": [
+      {
+        "title": "Wikipedia: Gallium",
+        "url": "https://en.wikipedia.org/wiki/Gallium"
+      }
+    ],
+    "swedenislands": [
+      {
+        "title": "Wikipedia: List of islands of Sweden",
+        "url": "https://en.wikipedia.org/wiki/List_of_islands_of_Sweden"
+      },
+      {
+        "title": "Wikipedia: List of countries by number of islands",
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_islands"
+      }
+    ],
+    "handbones": [
+      {
+        "title": "my.clevelandclinic.org",
+        "url": "https://my.clevelandclinic.org/health/body/25060-anatomy-of-the-hand-and-wrist"
+      },
+      {
+        "title": "Wikipedia: Hand",
+        "url": "https://en.wikipedia.org/wiki/Hand"
+      }
+    ],
+    "breathhold": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-time-breath-held-voluntarily-(male)"
+      },
+      {
+        "title": "Wikipedia: Static apnea",
+        "url": "https://en.wikipedia.org/wiki/Static_apnea"
+      }
+    ],
+    "smallintestine": [
+      {
+        "title": "my.clevelandclinic.org",
+        "url": "https://my.clevelandclinic.org/health/body/22135-small-intestine"
+      },
+      {
+        "title": "Wikipedia: Small intestine",
+        "url": "https://en.wikipedia.org/wiki/Small_intestine"
+      }
+    ],
+    "redbloodcell": [
+      {
+        "title": "my.clevelandclinic.org",
+        "url": "https://my.clevelandclinic.org/health/body/21691-function-of-red-blood-cells"
+      },
+      {
+        "title": "Wikipedia: Red blood cell",
+        "url": "https://en.wikipedia.org/wiki/Red_blood_cell"
+      }
+    ],
+    "heartbeats": [
+      {
+        "title": "pbs.org",
+        "url": "https://www.pbs.org/wgbh/nova/heart/heartfacts.html"
+      }
+    ],
+    "longestnails": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-fingernails-(female)-ever"
+      },
+      {
+        "title": "Wikipedia: Diana Armstrong (world record holder)",
+        "url": "https://en.wikipedia.org/wiki/Diana_Armstrong_(world_record_holder)"
+      }
+    ],
+    "pitchdrop": [
+      {
+        "title": "smp.uq.edu.au",
+        "url": "https://smp.uq.edu.au/pitch-drop-experiment"
+      },
+      {
+        "title": "Wikipedia: Pitch drop experiment",
+        "url": "https://en.wikipedia.org/wiki/Pitch_drop_experiment"
+      }
+    ],
+    "atomsmasher": [
+      {
+        "title": "home.cern",
+        "url": "https://home.cern/science/accelerators/large-hadron-collider"
+      },
+      {
+        "title": "Wikipedia: Large Hadron Collider",
+        "url": "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
+      }
+    ],
+    "tungstenmelt": [
+      {
+        "title": "Wikipedia: Tungsten",
+        "url": "https://en.wikipedia.org/wiki/Tungsten"
+      }
+    ],
+    "underwatersound": [
+      {
+        "title": "Wikipedia: Speed of sound",
+        "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+      }
+    ],
+    "oldestbulb": [
+      {
+        "title": "centennialbulb.org",
+        "url": "https://www.centennialbulb.org/facts.htm"
+      },
+      {
+        "title": "Wikipedia: Centennial Light",
+        "url": "https://en.wikipedia.org/wiki/Centennial_Light"
+      }
+    ],
+    "krakatoa": [
+      {
+        "title": "Wikipedia: 1883 eruption of Krakatoa",
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+      }
+    ],
+    "philippines": [
+      {
+        "title": "Wikipedia: Philippines",
+        "url": "https://en.wikipedia.org/wiki/Philippines"
+      },
+      {
+        "title": "Wikipedia: List of islands of the Philippines",
+        "url": "https://en.wikipedia.org/wiki/List_of_islands_of_the_Philippines"
+      }
+    ],
+    "hawaiiislands": [
+      {
+        "title": "Wikipedia: Hawaii",
+        "url": "https://en.wikipedia.org/wiki/Hawaii"
+      }
+    ],
+    "easterislandheads": [
+      {
+        "title": "Wikipedia: Moai",
+        "url": "https://en.wikipedia.org/wiki/Moai"
+      }
+    ],
+    "mcdonalds": [
+      {
+        "title": "Wikipedia: McDonald's",
+        "url": "https://en.wikipedia.org/wiki/McDonald%27s"
+      }
+    ],
+    "interpol": [
+      {
+        "title": "interpol.int",
+        "url": "https://www.interpol.int/en/Who-we-are/Member-countries"
+      }
+    ],
+    "europeanunion": [
+      {
+        "title": "european-union.europa.eu",
+        "url": "https://european-union.europa.eu/easy-read_en"
+      },
+      {
+        "title": "Wikipedia: European Union",
+        "url": "https://en.wikipedia.org/wiki/European_Union"
+      }
+    ],
+    "oldestnobel": [
+      {
+        "title": "nobelprize.org",
+        "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+      },
+      {
+        "title": "Wikipedia: John B. Goodenough",
+        "url": "https://en.wikipedia.org/wiki/John_B._Goodenough"
+      }
+    ],
+    "youngestgrammy": [
+      {
+        "title": "Wikipedia: Grammy Award records",
+        "url": "https://en.wikipedia.org/wiki/Grammy_Award_records"
+      }
+    ],
+    "lotroscars": [
+      {
+        "title": "Wikipedia: The Lord of the Rings: The Return of the King",
+        "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King"
+      },
+      {
+        "title": "Wikipedia: List of Academy Award–winning films",
+        "url": "https://en.wikipedia.org/wiki/List_of_Academy_Award%E2%80%93winning_films"
+      }
+    ],
+    "gameawards": [
+      {
+        "title": "Wikipedia: The Game Awards 2025",
+        "url": "https://en.wikipedia.org/wiki/The_Game_Awards_2025"
+      }
+    ],
+    "spellingbee": [
+      {
+        "title": "NPR",
+        "url": "https://www.npr.org/2019/05/31/728515896/a-first-for-the-national-spelling-bee-8-champions-win"
+      },
+      {
+        "title": "Wikipedia: 92nd Scripps National Spelling Bee",
+        "url": "https://en.wikipedia.org/wiki/92nd_Scripps_National_Spelling_Bee"
+      }
+    ],
+    "walkoffame": [
+      {
+        "title": "walkoffame.com",
+        "url": "https://walkoffame.com/"
+      },
+      {
+        "title": "Wikipedia: Hollywood Walk of Fame",
+        "url": "https://en.wikipedia.org/wiki/Hollywood_Walk_of_Fame"
+      }
+    ],
+    "soupcans": [
+      {
+        "title": "Wikipedia: Campbell's Soup Cans",
+        "url": "https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans"
+      }
+    ],
+    "bayeuxtapestry": [
+      {
+        "title": "bayeuxmuseum.com",
+        "url": "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/"
+      },
+      {
+        "title": "Wikipedia: Bayeux Tapestry",
+        "url": "https://en.wikipedia.org/wiki/Bayeux_Tapestry"
+      }
+    ],
+    "banksyshredder": [
+      {
+        "title": "Wikipedia: Love is in the Bin",
+        "url": "https://en.wikipedia.org/wiki/Love_is_in_the_Bin"
+      }
+    ],
+    "ladyliberty": [
+      {
+        "title": "nps.gov",
+        "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+      },
+      {
+        "title": "Wikipedia: Statue of Liberty",
+        "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+      }
+    ],
+    "sagradafamilia": [
+      {
+        "title": "Wikipedia: Sagrada Família",
+        "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+      }
+    ],
+    "overduebook": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/67353-most-overdue-library-book"
+      },
+      {
+        "title": "sid.cam.ac.uk",
+        "url": "https://www.sid.cam.ac.uk/life/lib/most_overdue_book"
+      }
+    ],
+    "firstharrypotter": [
+      {
+        "title": "Wikipedia: Harry Potter and the Philosopher's Stone",
+        "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone"
+      }
+    ],
+    "babysittersclub": [
+      {
+        "title": "Wikipedia: The Baby-Sitters Club",
+        "url": "https://en.wikipedia.org/wiki/The_Baby-Sitters_Club"
+      }
+    ],
+    "dahlwords": [
+      {
+        "title": "Wikipedia: Roald Dahl",
+        "url": "https://en.wikipedia.org/wiki/Roald_Dahl"
+      }
+    ],
+    "bobross": [
+      {
+        "title": "Wikipedia: The Joy of Painting",
+        "url": "https://en.wikipedia.org/wiki/The_Joy_of_Painting"
+      }
+    ],
+    "mashfinale": [
+      {
+        "title": "Wikipedia: Goodbye, Farewell and Amen",
+        "url": "https://en.wikipedia.org/wiki/Goodbye,_Farewell_and_Amen"
+      }
+    ],
+    "spiritedaway": [
+      {
+        "title": "Wikipedia: Spirited Away",
+        "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+      }
+    ],
+    "doraemon": [
+      {
+        "title": "Wikipedia: Doraemon (1979 TV series)",
+        "url": "https://en.wikipedia.org/wiki/Doraemon_(1979_TV_series)"
+      }
+    ],
+    "mononokecels": [
+      {
+        "title": "Wikipedia: Princess Mononoke",
+        "url": "https://en.wikipedia.org/wiki/Princess_Mononoke"
+      }
+    ],
+    "twitchplayspokemon": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-participants-on-a-single-player-online-videogame"
+      },
+      {
+        "title": "Wikipedia: Twitch Plays Pokémon",
+        "url": "https://en.wikipedia.org/wiki/Twitch_Plays_Pok%C3%A9mon"
+      }
+    ],
+    "waybackmachine": [
+      {
+        "title": "blog.archive.org",
+        "url": "https://blog.archive.org/trillion/"
+      },
+      {
+        "title": "Wikipedia: Wayback Machine",
+        "url": "https://en.wikipedia.org/wiki/Wayback_Machine"
+      }
+    ],
+    "boatymcboatface": [
+      {
+        "title": "iflscience.com",
+        "url": "https://www.iflscience.com/boaty-mcboatface-winner-antarctic-ship-name-vote-dont-get-your-hopes-35112"
+      },
+      {
+        "title": "NPR",
+        "url": "https://www.npr.org/sections/thetwo-way/2016/05/06/477010650/boaty-by-another-name-sir-david-attenborough-is-chosen-for-british-research-ship"
+      }
+    ],
+    "potatosalad": [
+      {
+        "title": "adweek.com",
+        "url": "https://www.adweek.com/digital/kickstarter-social-stats-potato-salad/"
+      },
+      {
+        "title": "knowyourmeme.com",
+        "url": "https://knowyourmeme.com/memes/events/the-potato-salad-kickstarter"
+      }
+    ],
+    "longestputt": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-golf-putt-(non-tournament)"
+      }
+    ],
+    "longesthockeygame": [
+      {
+        "title": "nhl.com",
+        "url": "https://www.nhl.com/news/detroit-red-wings-win-longest-overtime-playoff-game-in-nhl-history-289219150"
+      },
+      {
+        "title": "Wikipedia: 1935–36 Montreal Maroons season",
+        "url": "https://en.wikipedia.org/wiki/1935%E2%80%9336_Montreal_Maroons_season"
+      }
+    ],
+    "hamiltonwins": [
+      {
+        "title": "formula1.com",
+        "url": "https://www.formula1.com/en/drivers/lewis-hamilton"
+      },
+      {
+        "title": "Wikipedia: Lewis Hamilton",
+        "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
+      }
+    ],
+    "badmintonsmash": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male"
+      },
+      {
+        "title": "Wikipedia: Satwiksairaj Rankireddy",
+        "url": "https://en.wikipedia.org/wiki/Satwiksairaj_Rankireddy"
+      }
+    ],
+    "longestrace": [
+      {
+        "title": "3100.srichinmoyraces.org",
+        "url": "https://3100.srichinmoyraces.org/"
+      },
+      {
+        "title": "Wikipedia: Self-Transcendence 3100 Mile Race",
+        "url": "https://en.wikipedia.org/wiki/Self-Transcendence_3100_Mile_Race"
+      }
+    ],
+    "youngestgrandmaster": [
+      {
+        "title": "Wikipedia: Abhimanyu Mishra",
+        "url": "https://en.wikipedia.org/wiki/Abhimanyu_Mishra"
+      },
+      {
+        "title": "Wikipedia: List of youngest grandmasters",
+        "url": "https://en.wikipedia.org/wiki/List_of_youngest_grandmasters"
+      }
+    ],
+    "heaviestsumo": [
+      {
+        "title": "Wikipedia: Orora Satoshi",
+        "url": "https://en.wikipedia.org/wiki/Orora_Satoshi"
+      }
+    ],
+    "billionseconds": [
+      {
+        "title": "Wikipedia: Year",
+        "url": "https://en.wikipedia.org/wiki/Year"
+      }
+    ],
+    "dollarchange": [
+      {
+        "title": "Wikipedia: Change-making problem",
+        "url": "https://en.wikipedia.org/wiki/Change-making_problem"
+      }
+    ],
+    "tictactoegames": [
+      {
+        "title": "Wikipedia: Game complexity",
+        "url": "https://en.wikipedia.org/wiki/Game_complexity"
+      },
+      {
+        "title": "jesperjuul.net",
+        "url": "https://www.jesperjuul.net/ludologist/2003/12/28/255168-ways-of-playing-tic-tac-toe/"
+      }
+    ],
+    "sudokuclues": [
+      {
+        "title": "Wikipedia: Mathematics of Sudoku",
+        "url": "https://en.wikipedia.org/wiki/Mathematics_of_Sudoku"
+      }
+    ],
+    "chesssquares": [
+      {
+        "title": "Wikipedia: Mathematical chess problem",
+        "url": "https://en.wikipedia.org/wiki/Mathematical_chess_problem"
+      }
+    ],
+    "pingpongboat": [
+      {
+        "title": "ffden-2.phys.uaf.edu",
+        "url": "https://ffden-2.phys.uaf.edu/104_2012_web_projects/Benjamin_Renshaw/mythbusters.html"
+      },
+      {
+        "title": "imdb.com",
+        "url": "https://www.imdb.com/title/tt0768492"
+      }
+    ],
+    "rhodeislands": [
+      {
+        "title": "Wikipedia: Alaska",
+        "url": "https://en.wikipedia.org/wiki/Alaska"
+      },
+      {
+        "title": "Wikipedia: Rhode Island",
+        "url": "https://en.wikipedia.org/wiki/Rhode_Island"
+      }
+    ],
+    "libertyeverest": [
+      {
+        "title": "nps.gov",
+        "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+      },
+      {
+        "title": "Wikipedia: Mount Everest",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+      }
+    ],
+    "drivemoon": [
+      {
+        "title": "Wikipedia: Lunar distance",
+        "url": "https://en.wikipedia.org/wiki/Lunar_distance"
+      }
+    ],
+    "drivesun": [
+      {
+        "title": "Wikipedia: Astronomical unit",
+        "url": "https://en.wikipedia.org/wiki/Astronomical_unit"
+      }
+    ],
+    "poundofdollars": [
+      {
+        "title": "Wikipedia: United States one-dollar bill",
+        "url": "https://en.wikipedia.org/wiki/United_States_one-dollar_bill"
+      }
+    ],
+    "pennymile": [
+      {
+        "title": "Wikipedia: Penny (United States coin)",
+        "url": "https://en.wikipedia.org/wiki/Penny_(United_States_coin)"
+      }
+    ],
+    "poolwater": [
+      {
+        "title": "Wikipedia: Olympic-size swimming pool",
+        "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+      }
+    ],
+    "classhandshakes": [
+      {
+        "title": "Wikipedia: Handshaking lemma",
+        "url": "https://en.wikipedia.org/wiki/Handshaking_lemma"
+      }
+    ],
+    "twelvedays": [
+      {
+        "title": "Wikipedia: The Twelve Days of Christmas (song)",
+        "url": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
+      }
+    ],
+    "doublingpenny": [
+      {
+        "title": "Wikipedia: Wheat and chessboard problem",
+        "url": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem"
+      }
+    ],
+    "smurfs": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-people-dressed-as-smurfs"
+      }
+    ],
+    "bodyspoons": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/103131-most-spoons-balanced-on-the-body"
+      },
+      {
+        "title": "upi.com",
+        "url": "https://www.upi.com/Odd_News/2025/05/21/iran-Guinness-World-Records-spoons-balanced/3351747843033/"
+      }
+    ],
+    "lightningman": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-lightning-strikes-survived"
+      },
+      {
+        "title": "Wikipedia: Roy Sullivan",
+        "url": "https://en.wikipedia.org/wiki/Roy_Sullivan"
+      }
+    ],
+    "fastesttoilet": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/fastest-toilet"
+      }
+    ],
+    "giantyoyo": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-yo-yo"
+      }
+    ],
+    "shortestman": [
+      {
+        "title": "Wikipedia: Chandra Bahadur Dangi",
+        "url": "https://en.wikipedia.org/wiki/Chandra_Bahadur_Dangi"
+      }
+    ],
+    "pogojumps": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-consecutive-jumps-on-a-pogo-stick"
+      }
+    ],
+    "fastestclaps": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-claps-in-a-minute"
+      }
+    ],
+    "biggestfeet": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-feet-on-a-living-person-male"
+      }
+    ],
+    "longesttongue": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-tongue"
+      }
+    ],
+    "heaviestwatermelon": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/heaviest-watermelon"
+      },
+      {
+        "title": "Wikipedia: Watermelon",
+        "url": "https://en.wikipedia.org/wiki/Watermelon"
+      }
+    ],
+    "biggestchocolate": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-chocolate-bar"
+      },
+      {
+        "title": "Wikipedia: Chocolate bar",
+        "url": "https://en.wikipedia.org/wiki/Chocolate_bar"
+      }
+    ],
+    "kitkatflavors": [
+      {
+        "title": "Wikipedia: Kit Kats in Japan",
+        "url": "https://en.wikipedia.org/wiki/Kit_Kats_in_Japan"
+      }
+    ],
+    "superbowlwings": [
+      {
+        "title": "nationalchickencouncil.org",
+        "url": "https://www.nationalchickencouncil.org/americans-to-eat-1-48-billion-chicken-wings-for-super-bowl-lx/"
+      }
+    ],
+    "costcohotdogs": [
+      {
+        "title": "cfodive.com",
+        "url": "https://www.cfodive.com/news/costco-cfo-calls-hot-dog-combo-important-amid-economic-uncertainty/761297/"
+      },
+      {
+        "title": "mashed.com",
+        "url": "https://www.mashed.com/2096043/costco-hot-dog-soda-combo-sales-2025"
+      }
+    ],
+    "fiveguysburgers": [
+      {
+        "title": "mashed.com",
+        "url": "https://mashed.com/290337/the-ridiculous-number-of-ways-you-can-customize-a-five-guys-burger"
+      }
+    ],
+    "icecreamscoops": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-ice-cream-scoops-balanced-on-a-cone"
+      }
+    ],
+    "weddingcake": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-wedding-cake"
+      }
+    ],
+    "supermancomic": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/71169-most-expensive-comic"
+      },
+      {
+        "title": "cgccomics.com",
+        "url": "https://www.cgccomics.com/news/article/14820/action-comics-superman-record/"
+      }
+    ],
+    "lennontooth": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-expensive-tooth-sold-at-auction"
+      },
+      {
+        "title": "cbsnews.com",
+        "url": "https://www.cbsnews.com/news/john-lennons-tooth-sells-for-more-than-31000"
+      }
+    ],
+    "firstiphone": [
+      {
+        "title": "Wikipedia: IPhone (1st generation)",
+        "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+      }
+    ],
+    "beeplenft": [
+      {
+        "title": "Wikipedia: Everydays: the First 5000 Days",
+        "url": "https://en.wikipedia.org/wiki/Everydays:_the_First_5000_Days"
+      },
+      {
+        "title": "cnbc.com",
+        "url": "https://www.cnbc.com/2021/03/11/most-expensive-nft-ever-sold-auctions-for-over-60-million.html"
+      }
+    ],
+    "priciestcar": [
+      {
+        "title": "Wikipedia: Mercedes-Benz 300 SLR",
+        "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_300_SLR"
+      }
+    ],
+    "kidneystone": [
+      {
+        "title": "Wikipedia: William Shatner",
+        "url": "https://en.wikipedia.org/wiki/William_Shatner"
+      }
+    ],
+    "powerballjackpot": [
+      {
+        "title": "Wikipedia: Lottery jackpot records",
+        "url": "https://en.wikipedia.org/wiki/Lottery_jackpot_records"
+      },
+      {
+        "title": "Wikipedia: Powerball",
+        "url": "https://en.wikipedia.org/wiki/Powerball"
+      }
+    ],
+    "johnwilliams": [
+      {
+        "title": "Wikipedia: List of Academy Award records",
+        "url": "https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+      },
+      {
+        "title": "Wikipedia: List of awards and nominations received by John Williams",
+        "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_John_Williams"
+      }
+    ],
+    "sinnersoscars": [
+      {
+        "title": "Wikipedia: 98th Academy Awards",
+        "url": "https://en.wikipedia.org/wiki/98th_Academy_Awards"
+      },
+      {
+        "title": "Wikipedia: List of Academy Award records",
+        "url": "https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+      }
+    ],
+    "thrillergrammys": [
+      {
+        "title": "Wikipedia: Thriller (album)",
+        "url": "https://en.wikipedia.org/wiki/Thriller_(album)"
+      },
+      {
+        "title": "Wikipedia: Grammy Award records",
+        "url": "https://en.wikipedia.org/wiki/Grammy_Award_records"
+      }
+    ],
+    "spongebobblimps": [
+      {
+        "title": "Wikipedia: Nickelodeon Kids' Choice Awards",
+        "url": "https://en.wikipedia.org/wiki/Nickelodeon_Kids%27_Choice_Awards"
+      }
+    ],
+    "simpsonsemmys": [
+      {
+        "title": "Wikipedia: The Simpsons",
+        "url": "https://en.wikipedia.org/wiki/The_Simpsons"
+      }
+    ],
+    "tallestdog": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-dog-ever"
+      }
+    ],
+    "chaserdog": [
+      {
+        "title": "Wikipedia: Chaser (dog)",
+        "url": "https://en.wikipedia.org/wiki/Chaser_(dog)"
+      }
+    ],
+    "oldesttortoise": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/news/2022/1/190-year-old-jonathan-becomes-worlds-oldest-tortoise-ever-688683"
+      },
+      {
+        "title": "Wikipedia: Jonathan (tortoise)",
+        "url": "https://en.wikipedia.org/wiki/Jonathan_(tortoise)"
+      }
+    ],
+    "emuwar": [
+      {
+        "title": "Wikipedia: Emu War",
+        "url": "https://en.wikipedia.org/wiki/Emu_War"
+      }
+    ]
+  }
+}

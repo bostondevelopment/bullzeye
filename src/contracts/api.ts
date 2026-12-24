@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UnitSystemSchema } from './banks';
+import { AnswerSourceSchema, UnitSystemSchema } from './banks';
 
 /** Wire format of the API. Version 1, served under /api/v1. */
 export const API_VERSION = 'v1';
@@ -79,6 +79,8 @@ export const GuessReceiptSchema = z.object({
   guess: z.object({ value: z.number().positive(), system: UnitSystemSchema, outsideRuler: z.boolean() }).nullable(),
   truth: z.object({ metric: z.number().positive(), us: z.number().positive().optional() }),
   fact: z.object({ metric: z.string(), us: z.string().optional() }),
+  /** Where the answer comes from. Absent when none is recorded, and on receipts stored before sources were sent. */
+  sources: z.array(AnswerSourceSchema).optional(),
   score: ScoreDTOSchema,
 });
 export type GuessReceipt = z.infer<typeof GuessReceiptSchema>;

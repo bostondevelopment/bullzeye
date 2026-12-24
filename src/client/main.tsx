@@ -45,6 +45,13 @@ if (location.hash === '#timer-qa') {
   void Promise.all([import('../styles/bully-lab.css'), import('./screens/BullyLabScreen')]).then(([, mod]) =>
     render(<mod.BullyLabScreen />, root),
   );
+} else if (import.meta.env.DEV && location.hash === '#sound-lab') {
+  // The sound lab: the game's sounds beside the ones that might replace them. Dev server only, so
+  // neither the page nor a single unapproved recording is in the build a player gets.
+  document.title = 'BullzEye \u2014 sound lab';
+  void Promise.all([import('../styles/sound-lab.css'), import('./screens/SoundLabScreen')]).then(([, mod]) =>
+    render(<mod.SoundLabScreen />, root),
+  );
 } else if (location.hash === '#live-export') {
   // The live rig alone on a transparent page, one panel per composite, so an artist can be given the
   // real thing rather than a screenshot. scripts/art/export-live-rig.ts photographs it. Hash only,
@@ -60,5 +67,9 @@ if (location.hash === '#timer-qa') {
   );
 } else {
   startSound();
+  // Dev server only: ?mix plays the real game with whatever was picked in the sound lab.
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('mix')) {
+    void import('./sound/lab/mix').then((mod) => mod.applyPicks(mod.loadPicks()));
+  }
   render(<App api={createAppApi()} />, root);
 }

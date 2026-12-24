@@ -43,6 +43,8 @@ export interface GameState {
 }
 
 export type Action =
+  /** Back to the front door, with nothing loaded and no clock running. */
+  | { type: 'home' }
   | { type: 'loading'; mode: PuzzleMode }
   | {
       type: 'loaded';
@@ -142,6 +144,9 @@ function fitEstimate(value: number, ruler: RulerDTO, slack: number): { value: nu
 
 export function gameReducer(s: GameState, a: Action): GameState {
   switch (a.type) {
+    case 'home':
+      return { ...initialState, system: s.system, rules: s.rules };
+
     case 'loading':
       return { ...initialState, mode: a.mode, system: s.system, rules: s.rules, phase: 'loading' };
 

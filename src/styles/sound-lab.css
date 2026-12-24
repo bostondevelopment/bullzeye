@@ -1,0 +1,107 @@
+/* The sound lab, at #sound-lab on the dev server. Nothing in the game imports it. */
+
+.sound-lab {
+  font:
+    15px / 1.45 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.sound-lab h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.sound-lab h2 {
+  font-size: 17px;
+  margin: 24px 0 8px;
+}
+
+.sound-lab a {
+  color: inherit;
+}
+
+.sound-lab button {
+  font: inherit;
+  min-height: 40px;
+  padding: 6px 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sound-lab .lab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sound-lab .stop {
+  font-weight: 700;
+}
+
+.sound-lab fieldset {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+}
+
+.sound-lab legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.sound-lab ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sound-lab li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.sound-lab li label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+}
+
+.sound-lab li small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.sound-lab .gain {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.sound-lab .gain input {
+  flex: 1;
+}
+
+.sound-lab textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+  font:
+    13px / 1.4 ui-monospace,
+    monospace;
+}

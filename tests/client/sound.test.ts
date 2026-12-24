@@ -1,7 +1,9 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import scoring from '../../data/scoring.json' with { type: 'json' };
 import type { ShotCue } from '../../src/client/shot/scene';
-import { voicesFor } from '../../src/client/sound/cues';
+import { clockMoment, MOMENTS, roundMoment, voicesFor } from '../../src/client/sound/cues';
+import candidates from '../../src/client/sound/lab/candidates.json' with { type: 'json' };
 import { leadIn, soundOf } from '../../src/client/sound/player';
 import { type Shot, shotFor } from '../../src/domain/placement';
 
@@ -23,7 +25,10 @@ const heard = (cue: ShotCue, shot: Shot | undefined) => voicesFor(cue, shot as S
 describe('what a shot sounds like', () => {
   it('has a recording for every sound it can ask for, and asks for every recording', () => {
     const have = new Set(readdirSync('src/client/sound/clips').map(soundOf));
-    const asked = new Set(Object.values(SHOTS).flatMap((s) => CUES.flatMap((c) => heard(c, s))));
+    const asked = new Set<string>([
+      ...Object.values(SHOTS).flatMap((s) => CUES.flatMap((c) => heard(c, s))),
+      ...Object.values(MOMENTS).map((v) => v.sound),
+    ]);
     expect([...asked].sort()).toEqual([...have].sort());
   });
 
@@ -39,7 +44,7 @@ describe('what a shot sounds like', () => {
     for (const [name, shot] of Object.entries(SHOTS)) {
       expect(heard('impact', shot).includes('hit'), name).toBe(shot.ring !== 'off');
     }
-    expect(heard('impact', SHOTS.over)).toContain('whoosh');
+    expect(heard('impact', SHOTS.over)).toContain('over');
     expect(heard('impact', SHOTS.under)).toContain('dirt');
     expect(heard('impact', SHOTS.none)).toContain('dirt');
   });
@@ -66,5 +71,60 @@ describe('clips', () => {
     expect(leadIn(samples, 1000)).toBeCloseTo(0.098);
     expect(leadIn(new Float32Array(10).fill(0.5), 1000)).toBe(0);
     expect(leadIn(new Float32Array(10), 1000)).toBe(0);
+  });
+});
+
+describe('the moments outside a shot', () => {
+  const run = (seconds: number[]) => seconds.slice(1).map((now, i) => clockMoment(seconds[i] as number, now));
+
+  it('warns once at ten, ticks from five to one, and leaves zero to the end of time', () => {
+    const all = run(Array.from({ length: 31 }, (_, i) => 30 - i));
+    expect(all.filter((m) => m === 'warn')).toHaveLength(1);
+    expect(all.filter((m) => m === 'tick')).toHaveLength(5);
+    expect(clockMoment(11, 10)).toBe('warn');
+    expect(clockMoment(1, 0)).toBeNull();
+  });
+
+  it('never plays the seconds that were missed', () => {
+    expect(run([20, 3])).toEqual([null]);
+    expect(run([12, 9, 8])).toEqual([null, null]);
+    expect(run([30, 0])).toEqual([null]);
+    expect(run([4, 30])).toEqual([null]);
+    expect(run([5, 5])).toEqual([null]);
+  });
+
+  it('closes a round by its rating', () => {
+    const tune = (total: number) => roundMoment(total, scoring.ratings);
+    expect([500, 325].map(tune)).toEqual(['great', 'great']);
+    expect([324, 125].map(tune)).toEqual(['fine', 'fine']);
+    expect([124, 0].map(tune)).toEqual(['poor', 'poor']);
+  });
+
+  it('plays every chosen recording as loud as it was in the lab, at its own speed', () => {
+    const voices = [
+      ...Object.values(MOMENTS),
+      ...Object.values(SHOTS).flatMap((s) => CUES.flatMap((c) => voicesFor(c, s))),
+    ];
+    const chosen = candidates.filter((c) => c.status === 'in the game');
+    expect(chosen).toHaveLength(21);
+    for (const c of chosen) {
+      const here = voices.filter((v) => v.slot === c.slot);
+      expect(here.length, c.slot).toBeGreaterThan(0);
+      for (const v of here) expect([v.gain, v.rate], c.slot).toEqual([c.gain, 1]);
+    }
+  });
+});
+
+describe('the lab candidates', () => {
+  it('each have a source, a licence and every file they name', () => {
+    expect(new Set(candidates.map((c) => c.id)).size).toBe(candidates.length);
+    for (const c of candidates) {
+      expect(c.license, c.id).toBe('CC0 1.0');
+      expect(c.url, c.id).toMatch(/^https:\/\/(freesound\.org\/s\/\d+\/|kenney\.nl\/)/);
+      for (const t of c.takes) {
+        expect(existsSync(`src/client/sound/lab/clips/${t.file}`), t.file).toBe(true);
+        expect(t.end).toBeLessThanOrEqual(c.sourceSeconds + 0.001);
+      }
+    }
   });
 });

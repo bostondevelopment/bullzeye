@@ -1,6 +1,8 @@
 import { Button } from '../components/chrome';
 
 export interface IntroScreenProps {
+  /** Today's daily is done: its results are what is left to see. */
+  finished: boolean;
   onDaily(): void;
   onPractice(): void;
 }
@@ -20,7 +22,7 @@ export function IntroScreen(p: IntroScreenProps) {
         </p>
       </div>
       <div class="actions">
-        <Button onClick={p.onDaily}>Start daily</Button>
+        <Button onClick={p.onDaily}>{p.finished ? 'See today’s results' : 'Start daily'}</Button>
         <Button variant="ghost" onClick={p.onPractice}>
           Practice round
         </Button>

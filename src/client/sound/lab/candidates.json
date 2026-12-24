@@ -1,0 +1,1105 @@
+[
+  {
+    "id": "whoosh-a",
+    "slot": "whoosh",
+    "gain": 0.5,
+    "title": "arrow whoosh",
+    "author": "saturdaysoundguy",
+    "url": "https://freesound.org/s/388036/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_388036.wav",
+    "sha256": "3fee342ddbab22448ec0eb1df0e6b59a9aec11acb93e7c77e895255392e12cf4",
+    "sourceSeconds": 31.083,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "whoosh-a1.m4a",
+        "start": 20.5,
+        "end": 20.8,
+        "seconds": 0.3,
+        "bytes": 7519
+      }
+    ]
+  },
+  {
+    "id": "whoosh-b",
+    "slot": "whoosh",
+    "gain": 0.5,
+    "title": "arrow whoosh",
+    "author": "saturdaysoundguy",
+    "url": "https://freesound.org/s/388036/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_388036.wav",
+    "sha256": "3fee342ddbab22448ec0eb1df0e6b59a9aec11acb93e7c77e895255392e12cf4",
+    "sourceSeconds": 31.083,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "whoosh-b1.m4a",
+        "start": 5.76,
+        "end": 6.04,
+        "seconds": 0.28,
+        "bytes": 7547
+      }
+    ]
+  },
+  {
+    "id": "whoosh-c",
+    "slot": "whoosh",
+    "gain": 0.5,
+    "title": "Arrow Whoosh 1",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/s/384908/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "384908__ali_6868__arrow-whoosh-1.wav",
+    "sha256": "7de7a3e0ea533ce27b3e5ac4b9a65ebef8d86c4747f5c715ddad411063a354fc",
+    "sourceSeconds": 0.812,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "whoosh-c1.m4a",
+        "start": 0.0,
+        "end": 0.34,
+        "seconds": 0.34,
+        "bytes": 8527
+      }
+    ]
+  },
+  {
+    "id": "over-a",
+    "slot": "over",
+    "gain": 0.35,
+    "title": "Arrow Flying 2",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/s/384910/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "384910__ali_6868__arrow-flying-2.wav",
+    "sha256": "b493c940a43c2673d9e4cd2786eae781dc08bb1347029d3f7fd3abbf57f811dc",
+    "sourceSeconds": 0.625,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "over-a1.m4a",
+        "start": 0.1,
+        "end": 0.34,
+        "seconds": 0.24,
+        "bytes": 7441
+      }
+    ]
+  },
+  {
+    "id": "over-b",
+    "slot": "over",
+    "gain": 0.35,
+    "title": "arrow whoosh",
+    "author": "saturdaysoundguy",
+    "url": "https://freesound.org/s/388036/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_388036.wav",
+    "sha256": "3fee342ddbab22448ec0eb1df0e6b59a9aec11acb93e7c77e895255392e12cf4",
+    "sourceSeconds": 31.083,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "over-b1.m4a",
+        "start": 14.88,
+        "end": 15.12,
+        "seconds": 0.24,
+        "bytes": 7070
+      }
+    ]
+  },
+  {
+    "id": "fall-a",
+    "slot": "fall",
+    "gain": 0.5,
+    "title": "Cartoon Fall",
+    "author": "plasterbrain",
+    "url": "https://freesound.org/s/395443/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_395443.flac",
+    "sha256": "58f3ae1b4cbfd86d6a0145c7ef7209f03e0f56f613c5445ae6951f8cc82819a8",
+    "sourceSeconds": 2.046,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "fall-a1.m4a",
+        "start": 1.0,
+        "end": 1.24,
+        "seconds": 0.24,
+        "bytes": 6813
+      }
+    ]
+  },
+  {
+    "id": "fall-b",
+    "slot": "fall",
+    "gain": 0.5,
+    "title": "Arrow Flying 2",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/s/384910/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "384910__ali_6868__arrow-flying-2.wav",
+    "sha256": "b493c940a43c2673d9e4cd2786eae781dc08bb1347029d3f7fd3abbf57f811dc",
+    "sourceSeconds": 0.625,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "fall-b1.m4a",
+        "start": 0.01,
+        "end": 0.25,
+        "seconds": 0.24,
+        "bytes": 7449
+      }
+    ]
+  },
+  {
+    "id": "accent-a",
+    "slot": "accent",
+    "gain": 0.75,
+    "title": "ARROW_WOOD_IMPACT_SINGLE_ARCHERY_01",
+    "author": "JoeDinesSound",
+    "url": "https://freesound.org/s/534956/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_534956.wav",
+    "sha256": "2304456204de130ef57faeaa6b890ce62eac2de4e7379906ba514c58d73cd83d",
+    "sourceSeconds": 1.548,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "accent-a1.m4a",
+        "start": 0.105,
+        "end": 0.42,
+        "seconds": 0.315,
+        "bytes": 7499
+      }
+    ]
+  },
+  {
+    "id": "accent-b",
+    "slot": "accent",
+    "gain": 0.75,
+    "title": "Thump 1",
+    "author": "jameswrowles",
+    "url": "https://freesound.org/s/380641/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "380641__jameswrowles__thump-1.wav",
+    "sha256": "dad4c0faf0c10f6599c2e82742620b5c218fd751999a6a927b9637e0975c63b1",
+    "sourceSeconds": 0.293,
+    "status": "not chosen",
+    "note": "clipped in the source recording",
+    "takes": [
+      {
+        "file": "accent-b1.m4a",
+        "start": 0.015,
+        "end": 0.292,
+        "seconds": 0.277,
+        "bytes": 6799
+      }
+    ]
+  },
+  {
+    "id": "stomp-a",
+    "slot": "stomp",
+    "gain": 0.8,
+    "title": "Horse steps on grass",
+    "author": "Luisa_Sanchez",
+    "url": "https://freesound.org/s/813383/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_813383.wav",
+    "sha256": "18fc0fe26217a5cd16026171dda57e106fa94638414c92b82340c259b45082ab",
+    "sourceSeconds": 3.837,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "stomp-a1.m4a",
+        "start": 1.99,
+        "end": 2.33,
+        "seconds": 0.34,
+        "bytes": 8848
+      },
+      {
+        "file": "stomp-a2.m4a",
+        "start": 1.53,
+        "end": 1.87,
+        "seconds": 0.34,
+        "bytes": 8925
+      }
+    ]
+  },
+  {
+    "id": "stomp-b",
+    "slot": "stomp",
+    "gain": 0.8,
+    "title": "Footsteps - Dirt, Grass, Ground, Nature",
+    "author": "SecureSubset",
+    "url": "https://freesound.org/s/813621/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "813621__securesubset__footsteps-dirt-grass-ground-nature.wav",
+    "sha256": "b22dd0e10370569e0e1648c941182bb45935c6d5b140d9ac60c00d65e98b7654",
+    "sourceSeconds": 3.733,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "stomp-b1.m4a",
+        "start": 0.02,
+        "end": 0.32,
+        "seconds": 0.3,
+        "bytes": 7689
+      },
+      {
+        "file": "stomp-b2.m4a",
+        "start": 2.98,
+        "end": 3.34,
+        "seconds": 0.36,
+        "bytes": 8565
+      }
+    ]
+  },
+  {
+    "id": "dirt-a",
+    "slot": "dirt",
+    "gain": 0.9,
+    "title": "Stick into soft dirt",
+    "author": "worthahep88",
+    "url": "https://freesound.org/s/319216/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_319216.wav",
+    "sha256": "73a17f7e5d8389cb766382ae761793f63bb8230b04f220e9bf1158eaa72a9228",
+    "sourceSeconds": 17.387,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "dirt-a1.m4a",
+        "start": 1.265,
+        "end": 1.565,
+        "seconds": 0.3,
+        "bytes": 7854
+      }
+    ]
+  },
+  {
+    "id": "dirt-b",
+    "slot": "dirt",
+    "gain": 0.9,
+    "title": "Sticks in dirt 2",
+    "author": "worthahep88",
+    "url": "https://freesound.org/s/319214/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "319214__worthahep88__sticks-in-dirt-2.wav",
+    "sha256": "e6e9d56f7fedb05a73649213c7f1944b6ace9e9002bc89332bed36ddbfa8fff0",
+    "sourceSeconds": 14.507,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "dirt-b1.m4a",
+        "start": 5.47,
+        "end": 5.8,
+        "seconds": 0.33,
+        "bytes": 8229
+      }
+    ]
+  },
+  {
+    "id": "bellow-a",
+    "slot": "bellow",
+    "gain": 0.85,
+    "title": "Cow - Moo 2",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233129/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233129.wav",
+    "sha256": "1220a05c3e8fa534beb8a786297c0a2d72ad6e067284b70c8e48286b4ddba27a",
+    "sourceSeconds": 2.177,
+    "status": "in the game",
+    "note": "clipped in the source recording",
+    "takes": [
+      {
+        "file": "bellow-a1.m4a",
+        "start": 0.05,
+        "end": 1.62,
+        "seconds": 1.57,
+        "bytes": 22391
+      }
+    ]
+  },
+  {
+    "id": "bellow-b",
+    "slot": "bellow",
+    "gain": 0.85,
+    "title": "Cow - Moo 5",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233134/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "233134__jarredgibb__cow-moo-5-96khz.wav",
+    "sha256": "fa3581a48a8b2524a1e6196f48ac5ec426d29d990efb5eee92644796e3bf4237",
+    "sourceSeconds": 2.969,
+    "status": "not chosen",
+    "note": "clipped in the source recording",
+    "takes": [
+      {
+        "file": "bellow-b1.m4a",
+        "start": 0.74,
+        "end": 2.14,
+        "seconds": 1.4,
+        "bytes": 20144
+      }
+    ]
+  },
+  {
+    "id": "snort-a",
+    "slot": "snort",
+    "gain": 0.85,
+    "title": "Cow - Breath Multiple 2",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233144/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233144.wav",
+    "sha256": "e3aabe87b266b40f7bb8f341293ff2d52d412b0f8b38309a04044094bb65a0f4",
+    "sourceSeconds": 4.618,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "snort-a1.m4a",
+        "start": 0.6,
+        "end": 0.92,
+        "seconds": 0.32,
+        "bytes": 8247
+      },
+      {
+        "file": "snort-a2.m4a",
+        "start": 2.16,
+        "end": 2.48,
+        "seconds": 0.32,
+        "bytes": 8524
+      }
+    ]
+  },
+  {
+    "id": "snort-b",
+    "slot": "snort",
+    "gain": 0.85,
+    "title": "Cow - Breath Multiple 3",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233143/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "233143__jarredgibb__cow-breath-multiple-3-96khz.wav",
+    "sha256": "d126fdfc4c91e4fdb64f364a773892a118ff44fd2302467e1d8239700b69276c",
+    "sourceSeconds": 2.954,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "snort-b1.m4a",
+        "start": 1.46,
+        "end": 1.8,
+        "seconds": 0.34,
+        "bytes": 8466
+      },
+      {
+        "file": "snort-b2.m4a",
+        "start": 2.14,
+        "end": 2.6,
+        "seconds": 0.46,
+        "bytes": 10029
+      }
+    ]
+  },
+  {
+    "id": "grunt-a",
+    "slot": "grunt",
+    "gain": 0.7,
+    "title": "Cow - Breath Multiple 3",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233143/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "233143__jarredgibb__cow-breath-multiple-3-96khz.wav",
+    "sha256": "d126fdfc4c91e4fdb64f364a773892a118ff44fd2302467e1d8239700b69276c",
+    "sourceSeconds": 2.954,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "grunt-a1.m4a",
+        "start": 0.66,
+        "end": 0.96,
+        "seconds": 0.3,
+        "bytes": 7971
+      }
+    ]
+  },
+  {
+    "id": "grunt-b",
+    "slot": "grunt",
+    "gain": 0.7,
+    "title": "Cow - Moan 1",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233141/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233141.wav",
+    "sha256": "96d1bf8b2c06d5759078c3b89cef09e4055e5c7465ed09c4e509834e1df42243",
+    "sourceSeconds": 1.536,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "grunt-b1.m4a",
+        "start": 0.37,
+        "end": 0.75,
+        "seconds": 0.38,
+        "bytes": 9003
+      }
+    ]
+  },
+  {
+    "id": "groan-a",
+    "slot": "groan",
+    "gain": 0.65,
+    "title": "Cow - Moan 1",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233141/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233141.wav",
+    "sha256": "96d1bf8b2c06d5759078c3b89cef09e4055e5c7465ed09c4e509834e1df42243",
+    "sourceSeconds": 1.536,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "groan-a1.m4a",
+        "start": 0.36,
+        "end": 1.26,
+        "seconds": 0.9,
+        "bytes": 14921
+      }
+    ]
+  },
+  {
+    "id": "groan-b",
+    "slot": "groan",
+    "gain": 0.65,
+    "title": "Cow - Moan 2",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233146/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233146.wav",
+    "sha256": "88de223af684c797bba8102963f116fc0148797456692e4b2344f6fc5c1bf2b9",
+    "sourceSeconds": 2.176,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "groan-b1.m4a",
+        "start": 0.42,
+        "end": 1.8,
+        "seconds": 1.38,
+        "bytes": 21196
+      }
+    ]
+  },
+  {
+    "id": "sigh-a",
+    "slot": "sigh",
+    "gain": 0.75,
+    "title": "Cow - Breath 1",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233138/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233138.wav",
+    "sha256": "f819abf8323106c717a9f23a0286b1400b9509aff5b48702c3aba6013c1803ea",
+    "sourceSeconds": 0.946,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "sigh-a1.m4a",
+        "start": 0.3,
+        "end": 0.94,
+        "seconds": 0.64,
+        "bytes": 12073
+      }
+    ]
+  },
+  {
+    "id": "sigh-b",
+    "slot": "sigh",
+    "gain": 0.75,
+    "title": "Cow - Breath Multiple 2",
+    "author": "JarredGibb",
+    "url": "https://freesound.org/s/233144/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_233144.wav",
+    "sha256": "e3aabe87b266b40f7bb8f341293ff2d52d412b0f8b38309a04044094bb65a0f4",
+    "sourceSeconds": 4.618,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "sigh-b1.m4a",
+        "start": 1.2,
+        "end": 1.9,
+        "seconds": 0.7,
+        "bytes": 13233
+      }
+    ]
+  },
+  {
+    "id": "win-a",
+    "slot": "win",
+    "gain": 0.8,
+    "title": "jingles_PIZZI10",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_PIZZI10.ogg",
+    "sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478",
+    "sourceSeconds": 0.797,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "win-a1.m4a",
+        "start": 0,
+        "end": 0.797,
+        "seconds": 0.797,
+        "bytes": 11767
+      }
+    ]
+  },
+  {
+    "id": "win-b",
+    "slot": "win",
+    "gain": 0.8,
+    "title": "jingles_STEEL10",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL10.ogg",
+    "sha256": "88a6645658b15dc327a2377ca7354e364625f081cd6ff9fda0b46dc54f664b71",
+    "sourceSeconds": 0.909,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "win-b1.m4a",
+        "start": 0,
+        "end": 0.909,
+        "seconds": 0.909,
+        "bytes": 13432
+      }
+    ]
+  },
+  {
+    "id": "nice-a",
+    "slot": "nice",
+    "gain": 0.6,
+    "title": "jingles_STEEL08",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL08.ogg",
+    "sha256": "8b0df04c5e9e1adfd1d7a99c111894956e18374db03c681e14f2fd2c7d387626",
+    "sourceSeconds": 0.801,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "nice-a1.m4a",
+        "start": 0,
+        "end": 0.801,
+        "seconds": 0.801,
+        "bytes": 11460
+      }
+    ]
+  },
+  {
+    "id": "lose-a",
+    "slot": "lose",
+    "gain": 0.5,
+    "title": "jingles_STEEL07",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL07.ogg",
+    "sha256": "206b5cb18870c1faa393047cb857eda28441b9682380c9eb5910119ea04c2ece",
+    "sourceSeconds": 1.555,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "lose-a1.m4a",
+        "start": 0,
+        "end": 1.555,
+        "seconds": 1.555,
+        "bytes": 19402
+      }
+    ]
+  },
+  {
+    "id": "warn-a",
+    "slot": "warn",
+    "gain": 0.3,
+    "title": "Woodblock-soft",
+    "author": "hollandm",
+    "url": "https://freesound.org/s/692828/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_692828.wav",
+    "sha256": "995620f09197c48feeb408684d8cd6f1362248ee2bc7672066b84f57303bdad0",
+    "sourceSeconds": 0.5,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "warn-a1.m4a",
+        "start": 0,
+        "end": 0.3,
+        "seconds": 0.3,
+        "bytes": 7100
+      }
+    ]
+  },
+  {
+    "id": "warn-b",
+    "slot": "warn",
+    "gain": 0.3,
+    "title": "Small Bell",
+    "author": "steffcaffrey",
+    "url": "https://freesound.org/s/452371/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_452371.wav",
+    "sha256": "041481ec8f7909dbad44fb6be9a9224f4492735bf57840c8190ada9ed29f7592",
+    "sourceSeconds": 2.104,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "warn-b1.m4a",
+        "start": 0,
+        "end": 0.35,
+        "seconds": 0.35,
+        "bytes": 7265
+      }
+    ]
+  },
+  {
+    "id": "tick-a",
+    "slot": "tick",
+    "gain": 0.32,
+    "title": "Clock Old Tick Sequence",
+    "author": "Nox_Sound",
+    "url": "https://freesound.org/s/790019/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_790019.wav",
+    "sha256": "7ac29fe6892abd1d3176bf11723646e13db058ef7d41955526f20774288fe5f7",
+    "sourceSeconds": 16.401,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "tick-a1.m4a",
+        "start": 0.005,
+        "end": 0.12,
+        "seconds": 0.115,
+        "bytes": 5820
+      },
+      {
+        "file": "tick-a2.m4a",
+        "start": 1.075,
+        "end": 1.19,
+        "seconds": 0.115,
+        "bytes": 5862
+      }
+    ]
+  },
+  {
+    "id": "tick-b",
+    "slot": "tick",
+    "gain": 0.32,
+    "title": "Clock Tick (Tik Tak) Loop",
+    "author": "KaosMakinesi",
+    "url": "https://freesound.org/s/403001/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "403001__kaosmakinesi__clock-tick-tik-tak-loop.wav",
+    "sha256": "7f77408bad29bba823ff991877ffc191d3c18c07dbc71843bcd8677e8f138401",
+    "sourceSeconds": 2.0,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "tick-b1.m4a",
+        "start": 0.005,
+        "end": 0.1,
+        "seconds": 0.095,
+        "bytes": 5397
+      },
+      {
+        "file": "tick-b2.m4a",
+        "start": 1.005,
+        "end": 1.1,
+        "seconds": 0.095,
+        "bytes": 5323
+      }
+    ]
+  },
+  {
+    "id": "tick-c",
+    "slot": "tick",
+    "gain": 0.32,
+    "title": "Wooden Click",
+    "author": "BenjaminNelan",
+    "url": "https://freesound.org/s/321083/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "321083__benjaminnelan__wooden-click.wav",
+    "sha256": "d2b26b22e1327aa4d7168fb1f1b127029c37df20b53c7a7298aeafb025ab3835",
+    "sourceSeconds": 0.086,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "tick-c1.m4a",
+        "start": 0,
+        "end": 0.086,
+        "seconds": 0.086,
+        "bytes": 5626
+      }
+    ]
+  },
+  {
+    "id": "timeup-a",
+    "slot": "timeup",
+    "gain": 0.6,
+    "title": "Small Bell",
+    "author": "steffcaffrey",
+    "url": "https://freesound.org/s/452371/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_452371.wav",
+    "sha256": "041481ec8f7909dbad44fb6be9a9224f4492735bf57840c8190ada9ed29f7592",
+    "sourceSeconds": 2.104,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "timeup-a1.m4a",
+        "start": 0,
+        "end": 0.7,
+        "seconds": 0.7,
+        "bytes": 9712
+      }
+    ]
+  },
+  {
+    "id": "timeup-b",
+    "slot": "timeup",
+    "gain": 0.6,
+    "title": "Clack",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/s/51133/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "51133__rutgermuller__clack.wav",
+    "sha256": "7bbba2b1725fa9de58e0d7dda3a325d791e82f71becaf216fe1915b410a3500b",
+    "sourceSeconds": 0.323,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "timeup-b1.m4a",
+        "start": 0,
+        "end": 0.323,
+        "seconds": 0.323,
+        "bytes": 7925
+      }
+    ]
+  },
+  {
+    "id": "lock-a",
+    "slot": "lock",
+    "gain": 0.5,
+    "title": "Click - Wooden 2",
+    "author": "GameAudio",
+    "url": "https://freesound.org/s/220196/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "freesound_220196.wav",
+    "sha256": "f2264e7439cb4e3a8cffef101fa9c49809e6f968478559cd71aaa944c4eef727",
+    "sourceSeconds": 0.5,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "lock-a1.m4a",
+        "start": 0,
+        "end": 0.18,
+        "seconds": 0.18,
+        "bytes": 6407
+      }
+    ]
+  },
+  {
+    "id": "lock-b",
+    "slot": "lock",
+    "gain": 0.5,
+    "title": "Clack",
+    "author": "RutgerMuller",
+    "url": "https://freesound.org/s/51133/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "51133__rutgermuller__clack.wav",
+    "sha256": "7bbba2b1725fa9de58e0d7dda3a325d791e82f71becaf216fe1915b410a3500b",
+    "sourceSeconds": 0.323,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "lock-b1.m4a",
+        "start": 0,
+        "end": 0.18,
+        "seconds": 0.18,
+        "bytes": 6510
+      }
+    ]
+  },
+  {
+    "id": "lock-c",
+    "slot": "lock",
+    "gain": 0.5,
+    "title": "Wooden Click",
+    "author": "BenjaminNelan",
+    "url": "https://freesound.org/s/321083/",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "321083__benjaminnelan__wooden-click.wav",
+    "sha256": "d2b26b22e1327aa4d7168fb1f1b127029c37df20b53c7a7298aeafb025ab3835",
+    "sourceSeconds": 0.086,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "lock-c1.m4a",
+        "start": 0,
+        "end": 0.086,
+        "seconds": 0.086,
+        "bytes": 5626
+      }
+    ]
+  },
+  {
+    "id": "great-a",
+    "slot": "great",
+    "gain": 0.6,
+    "title": "jingles_STEEL01",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL01.ogg",
+    "sha256": "099b192f120f7eb7c24613be277428628b9ec9c81e1f8420254abce336fbe7e5",
+    "sourceSeconds": 1.374,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "great-a1.m4a",
+        "start": 0,
+        "end": 1.374,
+        "seconds": 1.374,
+        "bytes": 18037
+      }
+    ]
+  },
+  {
+    "id": "great-b",
+    "slot": "great",
+    "gain": 0.6,
+    "title": "jingles_STEEL02",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL02.ogg",
+    "sha256": "891c2b48d3586744b38be18b8c5a35f46ac30fe06efb48f70f3f5528a0cec0c3",
+    "sourceSeconds": 1.387,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "great-b1.m4a",
+        "start": 0,
+        "end": 1.387,
+        "seconds": 1.387,
+        "bytes": 18750
+      }
+    ]
+  },
+  {
+    "id": "great-c",
+    "slot": "great",
+    "gain": 0.6,
+    "title": "jingles_PIZZI03",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_PIZZI03.ogg",
+    "sha256": "88da900ec74a79fb845f2dcf2068383998833a9ee1b87a23f074924781af5700",
+    "sourceSeconds": 1.147,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "great-c1.m4a",
+        "start": 0,
+        "end": 1.147,
+        "seconds": 1.147,
+        "bytes": 14147
+      }
+    ]
+  },
+  {
+    "id": "fine-a",
+    "slot": "fine",
+    "gain": 0.55,
+    "title": "jingles_STEEL06",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL06.ogg",
+    "sha256": "7a332720d8a70ac87fe1eae55e440466c2b9a3b39068a946faa30da7753b1df8",
+    "sourceSeconds": 1.374,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "fine-a1.m4a",
+        "start": 0,
+        "end": 1.374,
+        "seconds": 1.374,
+        "bytes": 16453
+      }
+    ]
+  },
+  {
+    "id": "fine-b",
+    "slot": "fine",
+    "gain": 0.55,
+    "title": "jingles_STEEL14",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL14.ogg",
+    "sha256": "a24f6f6f76063d8e0442b15e660896ec4dd11a7be45d19f71088408e002c99f8",
+    "sourceSeconds": 1.375,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "fine-b1.m4a",
+        "start": 0,
+        "end": 1.375,
+        "seconds": 1.375,
+        "bytes": 17766
+      }
+    ]
+  },
+  {
+    "id": "fine-c",
+    "slot": "fine",
+    "gain": 0.55,
+    "title": "jingles_PIZZI01",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_PIZZI01.ogg",
+    "sha256": "3f8f2534a297d19386c233a7ee4fa8737cc40870dd206010263760e1983dde46",
+    "sourceSeconds": 1.002,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "fine-c1.m4a",
+        "start": 0,
+        "end": 1.002,
+        "seconds": 1.002,
+        "bytes": 13742
+      }
+    ]
+  },
+  {
+    "id": "poor-a",
+    "slot": "poor",
+    "gain": 0.45,
+    "title": "jingles_PIZZI07",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_PIZZI07.ogg",
+    "sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+    "sourceSeconds": 1.324,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "poor-a1.m4a",
+        "start": 0,
+        "end": 1.324,
+        "seconds": 1.324,
+        "bytes": 16491
+      }
+    ]
+  },
+  {
+    "id": "poor-b",
+    "slot": "poor",
+    "gain": 0.45,
+    "title": "jingles_STEEL07",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_STEEL07.ogg",
+    "sha256": "206b5cb18870c1faa393047cb857eda28441b9682380c9eb5910119ea04c2ece",
+    "sourceSeconds": 1.555,
+    "status": "in the game",
+    "takes": [
+      {
+        "file": "poor-b1.m4a",
+        "start": 0,
+        "end": 1.555,
+        "seconds": 1.555,
+        "bytes": 19402
+      }
+    ]
+  },
+  {
+    "id": "poor-c",
+    "slot": "poor",
+    "gain": 0.45,
+    "title": "jingles_PIZZI12",
+    "author": "Kenney",
+    "url": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "checked": "2026-12-24",
+    "original": "jingles_PIZZI12.ogg",
+    "sha256": "f5fc4c01b106e6317acaee1bffb51704e41c85b0fa7529dff86b447bdabf150c",
+    "sourceSeconds": 0.993,
+    "status": "not chosen",
+    "takes": [
+      {
+        "file": "poor-c1.m4a",
+        "start": 0,
+        "end": 0.993,
+        "seconds": 0.993,
+        "bytes": 13462
+      }
+    ]
+  }
+]

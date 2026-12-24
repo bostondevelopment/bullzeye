@@ -1,6 +1,6 @@
 import type { Shot } from '../../domain/placement';
 import type { ShotCue } from '../shot/scene';
-import { type Sound, voicesFor } from './cues';
+import { MOMENTS, type Moment, type Slot, type Voice, voicesFor } from './cues';
 
 /**
  * Plays the game's sounds through the Web Audio API.
@@ -27,9 +27,19 @@ let on = savedSound();
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let loading = false;
+let loaded: Promise<void> = Promise.resolve();
 const takes = new Map<string, Clip[]>();
 const lastTake = new Map<string, number>();
-const playing = new Set<{ source: AudioBufferSourceNode; gain: GainNode }>();
+/** What a sound belongs to, so that one part of the game can fall silent without cutting off another. */
+export type Channel = 'shot' | 'clock' | 'round';
+const playing = new Set<{ source: AudioBufferSourceNode; gain: GainNode; channel: Channel }>();
+
+/** Something else to play in a slot, in place of the game's own clip: the sound lab's choices. No takes is silence. */
+export interface Swap {
+  urls: string[];
+  gain: number;
+}
+const swaps = new Map<Slot, Swap>();
 
 function savedSound(): boolean {
   try {
@@ -65,9 +75,33 @@ export function leadIn(samples: Float32Array, sampleRate: number): number {
   return first < 0 ? 0 : Math.max(0, first / sampleRate - 0.002);
 }
 
+const swapped = (slot: Slot) => `swap:${slot}`;
+
+async function loadSwap(audio: AudioContext, slot: Slot, swap: Swap): Promise<void> {
+  const clips = await Promise.all(
+    swap.urls.map(async (url) => {
+      const buffer = await audio.decodeAudioData(await (await fetch(url)).arrayBuffer());
+      return { buffer, lead: leadIn(buffer.getChannelData(0), buffer.sampleRate) };
+    }),
+  );
+  if (swaps.get(slot) === swap) takes.set(swapped(slot), clips);
+}
+
+/** Fills a slot with something else, or with its own sound again. Used by the sound lab and by nothing a player sees. */
+export async function setSwap(slot: Slot, swap: Swap | null): Promise<void> {
+  takes.delete(swapped(slot));
+  if (!swap) {
+    swaps.delete(slot);
+    return;
+  }
+  swaps.set(slot, swap);
+  if (ctx) await loadSwap(ctx, slot, swap);
+}
+
 async function load(audio: AudioContext): Promise<void> {
   if (loading) return;
   loading = true;
+  for (const [slot, swap] of swaps) loadSwap(audio, slot, swap).catch(() => undefined);
   const fetched = await Promise.allSettled(
     Object.entries(files).map(async ([path, url]) => {
       const res = await fetch(url);
@@ -106,10 +140,17 @@ function wake(): void {
       master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => undefined);
-    void load(ctx);
+    if (!loading) loaded = load(ctx);
   } catch {
     ctx = null;
   }
+}
+
+/** Resolves once sounds can be heard. Only for the sound lab: the game never waits for a sound. */
+export async function soundReady(): Promise<void> {
+  wake();
+  await ctx?.resume();
+  await loaded;
 }
 
 /** Listens for the first tap, and for the page being put away and brought back. */
@@ -126,7 +167,7 @@ export function startSound(): void {
   });
 }
 
-function pick(sound: Sound): Clip | undefined {
+function pick(sound: string): Clip | undefined {
   const list = takes.get(sound);
   if (!list?.length) return undefined;
   // any take but the last one heard
@@ -138,21 +179,30 @@ function pick(sound: Sound): Clip | undefined {
 }
 
 /** Tunes stay in tune; everything else is nudged up or down a little so it never sounds like a recording. */
-const TUNES: ReadonlySet<Sound> = new Set<Sound>(['win', 'nice', 'lose']);
+const TUNES: ReadonlySet<string> = new Set(['win', 'nice', 'lose', 'warn', 'timeup', 'great', 'fine']);
 
-export function playCue(cue: ShotCue, shot: Shot): void {
+export const playCue = (cue: ShotCue, shot: Shot): void => play(voicesFor(cue, shot), 'shot');
+
+const CHANNEL: Partial<Record<Moment, Channel>> = { warn: 'clock', tick: 'clock', timeup: 'clock' };
+
+/** A moment outside the shot. */
+export const playMoment = (moment: Moment): void => play([MOMENTS[moment]], CHANNEL[moment] ?? 'round');
+
+export function play(voices: Voice[], channel: Channel): void {
   // Not yet running means not yet allowed: playing now would save it all up and let it go at the next tap.
   if (!on || !ctx || !master || ctx.state !== 'running' || document.hidden) return;
-  for (const voice of voicesFor(cue, shot)) {
-    const clip = pick(voice.sound);
+  for (const voice of voices) {
+    const swap = swaps.get(voice.slot);
+    const clip = pick(swap ? swapped(voice.slot) : voice.sound);
     if (!clip) continue;
     const source = ctx.createBufferSource();
     source.buffer = clip.buffer;
-    source.playbackRate.value = voice.rate * (TUNES.has(voice.sound) ? 1 : 0.96 + Math.random() * 0.08);
+    // a recording made for its slot needs none of the bending that made another one fit
+    source.playbackRate.value = (swap ? 1 : voice.rate) * (TUNES.has(voice.sound) ? 1 : 0.96 + Math.random() * 0.08);
     const gain = ctx.createGain();
-    gain.gain.value = voice.gain;
+    gain.gain.value = swap?.gain ?? voice.gain;
     source.connect(gain).connect(master);
-    const entry = { source, gain };
+    const entry = { source, gain, channel };
     playing.add(entry);
     source.onended = () => {
       playing.delete(entry);
@@ -162,13 +212,15 @@ export function playCue(cue: ShotCue, shot: Shot): void {
   }
 }
 
-/** Cuts off everything playing or waiting to. */
-export function stopSounds(): void {
+/** Cuts off everything playing or waiting to, or only what belongs to one channel. */
+export function stopSounds(only?: Channel): void {
   if (!ctx) return;
   const now = ctx.currentTime;
-  for (const { source, gain } of playing) {
+  for (const entry of playing) {
+    if (only && entry.channel !== only) continue;
+    const { source, gain } = entry;
     gain.gain.setTargetAtTime(0, now, FADE_S / 4);
     source.stop(now + FADE_S);
+    playing.delete(entry);
   }
-  playing.clear();
 }

@@ -1,5 +1,6 @@
 import answersJson from '../../data/answers.json';
 import calendarJson from '../../data/calendar.json';
+import sourcesJson from '../../data/question-sources.json';
 import questionsJson from '../../data/questions.json';
 import scoringJson from '../../data/scoring.json';
 import type { ScoringRulesDTO } from '../contracts/api';
@@ -12,12 +13,15 @@ import {
   QuestionBankSchema,
   type ScoringBank,
   ScoringBankSchema,
+  type SourceBank,
+  SourceBankSchema,
 } from '../contracts/banks';
 
 export interface LoadedBank {
   questions: QuestionBank['questions'];
   byId: Map<string, QuestionBank['questions'][number]>;
   answers: Map<string, AnswerBank['answers'][number]>;
+  sources: SourceBank['sources'];
   scoring: ScoringBank;
   calendar: CalendarBank;
   rules: ScoringRulesDTO;
@@ -25,20 +29,23 @@ export interface LoadedBank {
 
 /** Validates the banks and checks they agree with each other. Throws with every problem listed. */
 export function loadBank(
-  raw: { questions: unknown; answers: unknown; scoring: unknown; calendar: unknown } = {
+  raw: { questions: unknown; answers: unknown; scoring: unknown; calendar: unknown; sources: unknown } = {
     questions: questionsJson,
     answers: answersJson,
     scoring: scoringJson,
     calendar: calendarJson,
+    sources: sourcesJson,
   },
 ): LoadedBank {
   const questions = QuestionBankSchema.parse(raw.questions);
   const answers = AnswerBankSchema.parse(raw.answers);
   const scoring = ScoringBankSchema.parse(raw.scoring);
   const calendar = CalendarSchema.parse(raw.calendar);
+  const { sources } = SourceBankSchema.parse(raw.sources);
   const problems = [
     ...checkConsistency(questions, answers),
     ...checkCalendar(calendar, questions, scoring.questionsPerPuzzle),
+    ...checkSources(sources, questions),
   ];
   if (problems.length > 0) throw new Error(`Bank problems:\n${problems.join('\n')}`);
 
@@ -48,6 +55,7 @@ export function loadBank(
     questions: questions.questions,
     byId,
     answers: answerById,
+    sources,
     scoring,
     calendar,
     rules: toRulesDTO(scoring),
@@ -81,6 +89,14 @@ export function checkCalendar(calendar: CalendarBank, questions: QuestionBank, p
     for (const id of ids) if (!known.has(id)) errs.push(`[calendar ${day}] unknown question ${id}`);
   }
   return errs;
+}
+
+/** A source for a question that is gone is a typo or a leftover. A question may have no source. */
+export function checkSources(sources: SourceBank['sources'], questions: QuestionBank): string[] {
+  const known = new Set(questions.questions.map((q) => q.id));
+  return Object.keys(sources)
+    .filter((id) => !known.has(id))
+    .map((id) => `[sources] unknown question ${id}`);
 }
 
 /** Cross-bank rules a schema cannot express. */

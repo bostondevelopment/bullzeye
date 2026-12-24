@@ -45,6 +45,15 @@ body {
   margin-left: max(0px, calc((100% - 720px) / 2));
   margin-right: auto;
 }
+/* the results stand in two columns once there is room, so they get a wider one to share */
+@media (min-width: 900px) {
+  .wrap.results > #app {
+    max-width: 1040px;
+  }
+  .wrap.results > .meta {
+    margin-left: max(0px, calc((100% - 1040px) / 2));
+  }
+}
 /* for screen readers only */
 .vh {
   position: absolute;

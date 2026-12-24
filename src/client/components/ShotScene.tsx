@@ -188,9 +188,9 @@ export function ShotScene(props: {
 
   // The next question, or leaving the round, cuts off whatever is still ringing.
   useEffect(() => {
-    if (asking) stopSounds();
+    if (asking) stopSounds('shot');
   }, [asking]);
-  useEffect(() => stopSounds, []);
+  useEffect(() => () => stopSounds('shot'), []);
 
   // After typing on a phone the page may be scrolled past the picture.
   useLayoutEffect(() => {

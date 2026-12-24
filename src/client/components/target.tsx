@@ -121,7 +121,7 @@ export function DoneTarget(props: { shots: { key: string; shot: Shot }[]; label:
         })}
       </svg>
       <figcaption class="legend">
-        <span class="lg you">Arrows 1 to 5, in the order you shot them</span>
+        <span class="lg you">Your arrows, in question order</span>
       </figcaption>
     </figure>
   );

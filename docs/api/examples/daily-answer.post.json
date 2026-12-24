@@ -30,6 +30,12 @@
       "metric": "It floats because the air around and below it is even heavier.",
       "us": "It floats because the air around and below it is even heavier."
     },
+    "sources": [
+      {
+        "title": "usgs.gov",
+        "url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh"
+      }
+    ],
     "score": {
       "accuracy": 75,
       "total": 75,

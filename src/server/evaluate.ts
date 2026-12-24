@@ -24,7 +24,9 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
     truth.us = answer.truths.us.value;
     fact.us = answer.truths.us.fact;
   }
-  if (!guess) return { ref, questionId, guess: null, truth, fact, score: { ...NO_ANSWER_SCORE } };
+  const recorded = bank.sources[questionId];
+  const sources = recorded ? { sources: recorded } : {};
+  if (!guess) return { ref, questionId, guess: null, truth, fact, ...sources, score: { ...NO_ANSWER_SCORE } };
 
   const system: UnitSystem = guess.system;
   if (!question.presentations[system]) {
@@ -57,6 +59,7 @@ export function evaluateGuess(bank: LoadedBank, ref: PuzzleRef, req: GuessReques
     guess: { value: accepted, system, outsideRuler },
     truth,
     fact,
+    ...sources,
     score,
   };
 }

@@ -13,6 +13,8 @@ import { IntroScreen } from './screens/IntroScreen';
 import { PlayScreen } from './screens/PlayScreen';
 import { ReadyScreen } from './screens/ReadyScreen';
 import { RevealScreen } from './screens/RevealScreen';
+import { clockMoment, roundMoment } from './sound/cues';
+import { playMoment, stopSounds } from './sound/player';
 import { liveStreak } from './state/progress';
 import { currentQuestion, effectiveSystem, presentationOf, totalOf } from './state/reducer';
 import { revealViewOf, shotOf } from './state/selectors';
@@ -54,13 +56,34 @@ export function App(props: { api: GameApi }) {
    */
   const liveKey = useRef(clockKey);
   liveKey.current = clockKey;
-  const onExpire = useCallback(() => setExpiredKey(liveKey.current), []);
+  const onExpire = useCallback(() => {
+    setExpiredKey(liveKey.current);
+    playMoment('timeup');
+  }, []);
   const clock = useCountdown({
     key: clockKey,
     running: s.phase === 'ask' && !s.submitting,
     onExpire,
     initialElapsedMs: s.resumeElapsedMs ?? 0,
   });
+  // The clock's own sounds, heard as the number changes on the plaque and never from a second timer.
+  const heardSecond = useRef({ key: clockKey, seconds: clock.seconds });
+  useEffect(() => {
+    const was = heardSecond.current;
+    heardSecond.current = { key: clockKey, seconds: clock.seconds };
+    if (!clock.running || was.key !== clockKey) return;
+    const moment = clockMoment(was.seconds, clock.seconds);
+    if (moment) playMoment(moment);
+  }, [clockKey, clock.seconds, clock.running]);
+
+  // The closing tune belongs to finishing a round, not to opening one already finished.
+  const lastPhase = useRef(s.phase);
+  useEffect(() => {
+    const was = lastPhase.current;
+    lastPhase.current = s.phase;
+    if (s.phase === 'loading') stopSounds();
+    if (was === 'reveal' && s.phase === 'done' && s.rules) playMoment(roundMoment(total, s.rules.ratings));
+  }, [s.phase]);
   /**
    * When the guess last moved on the question now open, and whether it has moved at all.
    *
@@ -131,7 +154,9 @@ export function App(props: { api: GameApi }) {
         class={
           s.phase === 'intro' || s.phase === 'ready' || s.phase === 'ask' || s.phase === 'reveal'
             ? 'wrap playing'
-            : 'wrap'
+            : s.phase === 'done'
+              ? 'wrap results'
+              : 'wrap'
         }
       >
         <header class="top">
@@ -172,7 +197,13 @@ function Body(props: {
   if (s.phase === 'intro')
     return (
       <PlayScreen clock={props.clock} answered={0} total={0} shot={null} landed={false} onLand={props.onLand}>
-        {() => <IntroScreen onDaily={() => game.start('daily')} onPractice={() => game.start('practice')} />}
+        {() => (
+          <IntroScreen
+            finished={game.finishedToday}
+            onDaily={() => game.start('daily')}
+            onPractice={() => game.start('practice')}
+          />
+        )}
       </PlayScreen>
     );
 

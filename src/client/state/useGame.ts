@@ -7,6 +7,7 @@ import { COUNTDOWN } from '../../domain/countdown';
 import { dayKey } from '../../domain/dates';
 import { track } from '../analytics';
 import type { GameApi } from '../api/gameApi';
+import { playMoment, stopSounds } from '../sound/player';
 import {
   liveStreak,
   loadProgress,
@@ -19,12 +20,15 @@ import {
   saveSystem,
 } from './progress';
 import { type Action, currentQuestion, type GameState, gameReducer, initialState, totalOf } from './reducer';
+import { useResultsUrl } from './useResultsUrl';
 
 export interface GameController {
   state: GameState;
   stats: Stats;
   streak: number;
   today: string;
+  /** Today's daily is done, so Daily means its results rather than a round. */
+  finishedToday: boolean;
   start(mode: PuzzleMode): void;
   /** The resume gate's Continue button: opens the question `ready` is waiting on. */
   begin(): void;
@@ -43,6 +47,8 @@ const hasRoundToday = (p: ProgressStore) => {
   const day = p.days[dayKey(0)];
   return (day?.receipts.length ?? 0) > 0 || Boolean(day?.pending);
 };
+
+const isFinishedToday = (p: ProgressStore) => p.days[dayKey(0)]?.completed === true;
 
 /** Owns the game: loads puzzles, submits guesses, keeps progress. Components only call these methods. */
 export function useGame(api: GameApi): GameController {
@@ -63,10 +69,13 @@ export function useGame(api: GameApi): GameController {
     render(action);
   }, []);
 
+  /** Counts loads, so one that was overtaken -- by another, or by Back -- cannot take over the screen. */
+  const loadId = useRef(0);
   const load = useCallback(
     async (mode: PuzzleMode, auto: boolean) => {
       // `auto` is the background resume on mount, not a player action, so only a real Start/Practice click counts.
       if (!auto) track('game_start', { mode });
+      const id = ++loadId.current;
       dispatch({ type: 'loading', mode });
       try {
         const rules = latest.current.state.rules ?? (await api.getScoringRules());
@@ -91,9 +100,10 @@ export function useGame(api: GameApi): GameController {
             resumeElapsedMs = elapsed;
           }
         }
-        dispatch({ type: 'loaded', puzzle, rules, receipts, auto, resumeElapsedMs, forceRevealLast });
+        if (id === loadId.current)
+          dispatch({ type: 'loaded', puzzle, rules, receipts, auto, resumeElapsedMs, forceRevealLast });
       } catch (err) {
-        dispatch({ type: 'failed', message: messageOf(err) });
+        if (id === loadId.current) dispatch({ type: 'failed', message: messageOf(err) });
       }
     },
     [api, dispatch],
@@ -106,6 +116,20 @@ export function useGame(api: GameApi): GameController {
   useEffect(() => {
     if (hasRoundToday(latest.current.progress)) void load('daily', true);
   }, [load]);
+
+  useResultsUrl({
+    phase: state.phase,
+    mode: state.mode,
+    finishedToday: () => isFinishedToday(latest.current.progress),
+    onResults: () => void load('daily', true),
+    onLeave: () => {
+      // A new day's round may already be under way by now, and that one waits on its resume gate.
+      const { progress: p } = latest.current;
+      if (hasRoundToday(p) && !isFinishedToday(p)) return void load('daily', true);
+      loadId.current++;
+      dispatch({ type: 'home' });
+    },
+  });
 
   // The moment a daily question actually opens, mark it as started, with the real time it opened at
   // -- not just the fact that it was submitted -- so a reload can never hand back a fresh clock for a
@@ -151,6 +175,10 @@ export function useGame(api: GameApi): GameController {
       const { value, system } = s.estimate;
       if (value === null && !outOfTime) return;
       dispatch({ type: 'submitting' });
+      if (!outOfTime) {
+        stopSounds('clock');
+        playMoment('lock');
+      }
       try {
         const receipt: GuessReceipt = await api.submitGuess(s.puzzle.ref, {
           questionId: q.id,
@@ -217,7 +245,9 @@ export function useGame(api: GameApi): GameController {
     stats: progress.stats,
     streak: liveStreak(progress, today),
     today,
-    start: (mode) => void load(mode, false),
+    finishedToday: isFinishedToday(progress),
+    // Opening results that are already in is not a new game.
+    start: (mode) => void load(mode, mode === 'daily' && isFinishedToday(latest.current.progress)),
     begin: () => void beginQuestion(),
     setSystem: (system) => {
       saveSystem(system);
