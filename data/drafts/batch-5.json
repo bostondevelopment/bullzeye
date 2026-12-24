@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "hachiko",
+      "short": "Hachiko the loyal dog",
+      "category": "animals",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "After his owner died, a dog named Hachiko kept going back to the train station to wait. For how many years?",
+        "unit": "years",
+        "value": 9
+      },
+      "fact": "There is a statue of him at Shibuya Station in Tokyo.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hachik%C5%8D",
+        "https://www.nippon.com/en/japan-glances/jg00137/hachiko-the-faithful-dog.html"
+      ],
+      "note": "A little sad, but well loved."
+    },
+    {
+      "id": "cicadas",
+      "short": "Cicadas underground",
+      "category": "animals",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "Up to how many years do some cicadas stay underground before they come out?",
+        "unit": "years",
+        "value": 17
+      },
+      "fact": "Then millions of them crawl out at about the same time.",
+      "sources": ["https://en.wikipedia.org/wiki/Periodical_cicadas", "https://www.epa.gov/safepestcontrol/cicadas"]
+    },
+    {
+      "id": "giraffetongue",
+      "short": "A giraffe's tongue",
+      "category": "animals",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How long is a giraffe's tongue, in centimetres?",
+        "unit": "cm",
+        "value": 45.7
+      },
+      "us": {
+        "prompt": "How long is a giraffe's tongue, in inches?",
+        "unit": "inches",
+        "value": 18,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "It is dark, maybe to stop it from getting sunburned.",
+      "sources": ["https://en.wikipedia.org/wiki/Giraffe", "https://www.sfzoo.org/reticulated-giraffe/"],
+      "note": "Zoos give 18 to 20 inches."
+    },
+    {
+      "id": "chickens",
+      "short": "Chickens on Earth",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many chickens were alive on Earth in 2023?",
+        "unit": "chickens",
+        "value": 26500000000
+      },
+      "fact": "That is more than three for every person.",
+      "sources": ["https://en.wikipedia.org/wiki/Chicken"]
+    },
+    {
+      "id": "oreossold",
+      "short": "Oreos sold",
+      "category": "food",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many Oreos had been sold by the cookie's 100th birthday in 2012?",
+        "unit": "cookies",
+        "value": 450000000000
+      },
+      "fact": "Laid end to end, they would go around the world hundreds of times.",
+      "sources": ["https://newsfeed.time.com/?p=131165", "https://en.wikipedia.org/wiki/Oreo"],
+      "note": "Guinness gives 500 billion."
+    },
+    {
+      "id": "applekinds",
+      "short": "Kinds of apples",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many different kinds of apples are there in the world?",
+        "unit": "kinds",
+        "value": 7500
+      },
+      "fact": "Trying a new one every day would take you more than 20 years.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple",
+        "https://selecthealth.org/blog/2020/02/how-many-types-of-apples-are-there-and-which-is-best"
+      ],
+      "note": "Counts range from 7,000 to more than 10,000."
+    },
+    {
+      "id": "longestpizza",
+      "short": "Longest pizza ever",
+      "category": "food",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How long was the world's longest pizza, in metres?",
+        "unit": "m",
+        "value": 1930.39
+      },
+      "us": {
+        "prompt": "How long was the world's longest pizza, in feet?",
+        "unit": "ft",
+        "value": 6333,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "That is about as long as 17 football fields.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/longest-pizza"]
+    },
+    {
+      "id": "biggestburger",
+      "short": "Biggest burger ever",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How much did the world's biggest hamburger weigh, in kilograms?",
+        "unit": "kg",
+        "value": 1164.2
+      },
+      "us": {
+        "prompt": "How much did the world's biggest hamburger weigh, in pounds?",
+        "unit": "lb",
+        "value": 2566.6,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "That is about as heavy as a small car.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-hamburger"]
+    },
+    {
+      "id": "gingerbreadcalories",
+      "short": "A giant gingerbread house",
+      "category": "food",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many calories were in the world's biggest gingerbread house, built in Texas in 2013?",
+        "unit": "calories",
+        "value": 35800000
+      },
+      "fact": "It was about 20 feet tall, and Santa sat inside.",
+      "sources": [
+        "https://www.upi.com/Odd_News/2013/12/06/Everything-is-bigger-in-Texas-including-gingerbread-houses/8861386341712/",
+        "https://odt.co.nz/node/284522"
+      ],
+      "note": "An estimate reported in the news. Guinness certified the size, not the calories."
+    },
+    {
+      "id": "connectfour",
+      "short": "Connect Four boards",
+      "category": "games.toys",
+      "hard": 0.65,
+      "span": 5,
+      "metric": {
+        "prompt": "How many different ways can the pieces sit on a Connect Four board?",
+        "unit": "positions",
+        "value": 4531985219092
+      },
+      "fact": "If you go first and never make a mistake, you can always win.",
+      "sources": ["https://en.wikipedia.org/wiki/Connect_Four", "https://arxiv.org/html/2507.05267v1"]
+    },
+    {
+      "id": "furbies",
+      "short": "Furby fever",
+      "category": "games.toys",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many Furbies were sold in the toy's first three years?",
+        "unit": "Furbies",
+        "value": 40000000
+      },
+      "fact": "They started out speaking their own language, Furbish.",
+      "sources": ["https://en.wikipedia.org/wiki/Furby", "https://www.computerhistory.org/blog/how-old-is-your-furby/"]
+    },
+    {
+      "id": "pokemongo",
+      "short": "Pokémon Go downloads",
+      "category": "games.video",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many times had Pokémon Go been downloaded by the summer of 2019?",
+        "unit": "downloads",
+        "value": 1000000000
+      },
+      "fact": "It had been out for only three years.",
+      "sources": [
+        "https://www.engadget.com/2019/07/31/pokemon-go-1-billion-downloads/",
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+      ],
+      "note": "Counts people who downloaded it more than once."
+    },
+    {
+      "id": "legotower",
+      "short": "Tallest LEGO tower",
+      "category": "games.toys",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall was the tallest LEGO tower ever built, in metres?",
+        "unit": "m",
+        "value": 35.05
+      },
+      "us": {
+        "prompt": "How tall was the tallest LEGO tower ever built, in feet?",
+        "unit": "ft",
+        "value": 115,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It was built in Milan, Italy, in 2015.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/tallest-structure-built-with-interlocking-plastic-bricks"
+      ]
+    },
+    {
+      "id": "avatarepisodes",
+      "short": "Avatar: The Last Airbender",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many episodes of the original Avatar: The Last Airbender cartoon are there?",
+        "unit": "episodes",
+        "value": 61
+      },
+      "fact": "The three seasons are called Water, Earth and Fire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender",
+        "https://epguides.com/AvatarTheLastAirbender"
+      ]
+    },
+    {
+      "id": "hanksuckers",
+      "short": "Hank the octopus",
+      "category": "screen.film",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many suckers does Hank the octopus have in Finding Dory?",
+        "unit": "suckers",
+        "value": 350
+      },
+      "fact": "He has only seven arms, not eight.",
+      "sources": [
+        "https://www.cgw.com/Press-Center/In-Focus/2016/A-Fine-Fettle-of-Fish.aspx",
+        "https://animationmagazine.net/?p=211276"
+      ]
+    },
+    {
+      "id": "harrypotterwands",
+      "short": "Harry Potter wands",
+      "category": "screen.film",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many wands were made for the Harry Potter movies?",
+        "unit": "wands",
+        "value": 3000
+      },
+      "fact": "Daniel Radcliffe wore out 60 or 70 of them by himself.",
+      "sources": [
+        "https://mugglenet.com/?p=108779",
+        "https://www.hollywoodreporter.com/movies/movie-news/harry-potter-25-surprising-facts-209338"
+      ],
+      "note": "The prop maker has guessed a much higher number."
+    },
+    {
+      "id": "titanictank",
+      "short": "Titanic's giant pool",
+      "category": "screen.film",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many litres of water did the giant tank built for the movie Titanic hold?",
+        "unit": "litres",
+        "value": 64350000
+      },
+      "us": {
+        "prompt": "How many gallons of water did the giant tank built for the movie Titanic hold?",
+        "unit": "gallons",
+        "value": 17000000,
+        "fromMetric": 0.264172052358148
+      },
+      "fact": "A nearly full-size copy of the ship sat in it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "https://news.yahoo.com/where-titanic-filmed-150000486.html"
+      ]
+    },
+    {
+      "id": "phineasferb",
+      "short": "Phineas and Ferb's summer",
+      "category": "screen.tv",
+      "hard": 0.3,
+      "span": 3,
+      "metric": {
+        "prompt": "How many days of summer vacation do Phineas and Ferb sing about?",
+        "unit": "days",
+        "value": 104
+      },
+      "fact": "It is right there in the first line of the theme song.",
+      "sources": ["https://en.wikipedia.org/wiki/Phineas_and_Ferb"]
+    },
+    {
+      "id": "waterballoonfight",
+      "short": "Biggest water balloon fight",
+      "category": "records",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many people were in the world's biggest water balloon fight?",
+        "unit": "people",
+        "value": 8957
+      },
+      "fact": "It was at the University of Kentucky in 2011.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-water-balloon-fight"]
+    },
+    {
+      "id": "longestnoodle",
+      "short": "Longest noodle ever",
+      "category": "records",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How long was the longest noodle ever made, in metres?",
+        "unit": "m",
+        "value": 3084.32
+      },
+      "us": {
+        "prompt": "How long was the longest noodle ever made, in feet?",
+        "unit": "ft",
+        "value": 10119,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It was one single noodle, made in China in 2017.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/longest-noodle"]
+    },
+    {
+      "id": "tallestsandcastle",
+      "short": "Tallest sandcastle",
+      "category": "records",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall was the tallest sandcastle ever built, in metres?",
+        "unit": "m",
+        "value": 21.16
+      },
+      "us": {
+        "prompt": "How tall was the tallest sandcastle ever built, in feet?",
+        "unit": "ft",
+        "value": 69.4,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It was built in Denmark in 2021.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+        "https://www.rte.ie/news/newslens/2021/0707/1233546-sandcastle"
+      ]
+    },
+    {
+      "id": "oldestperson",
+      "short": "Oldest person ever",
+      "category": "records",
+      "hard": 0.25,
+      "span": 2,
+      "metric": {
+        "prompt": "How many years did the oldest person ever live?",
+        "unit": "years",
+        "value": 122
+      },
+      "fact": "Jeanne Calment was born before the telephone was invented.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/oldest-person",
+        "https://en.wikipedia.org/wiki/Jeanne_Calment"
+      ]
+    },
+    {
+      "id": "stormarea51",
+      "short": "Storm Area 51",
+      "category": "internet.memes",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many people clicked \"going\" on the joke Facebook event to storm Area 51 in 2019?",
+        "unit": "people",
+        "value": 2000000
+      },
+      "fact": "Only about 3,000 actually showed up.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Storm_Area_51",
+        "https://abcnews.com/US/botched-area-51-event-draws-100-people-million/story?id=65744257"
+      ]
+    },
+    {
+      "id": "icebucket",
+      "short": "Ice Bucket Challenge",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many Ice Bucket Challenge videos did people post on Facebook in the summer of 2014?",
+        "unit": "videos",
+        "value": 17000000
+      },
+      "fact": "It raised $115 million for the ALS Association.",
+      "sources": [
+        "https://www.nature.com/nature/journal/v550/n7676_supp_out/full/550S113a.html",
+        "https://digital.bentley.umich.edu/midaily/midaily.2015.09.16.001/13"
+      ],
+      "note": "Wikipedia has a lower early count of 2.4 million."
+    },
+    {
+      "id": "peopleonline",
+      "short": "People on the internet",
+      "category": "internet.web",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many people use the internet, as of 2026?",
+        "unit": "people",
+        "value": 6300000000
+      },
+      "fact": "That is about three out of every four people on Earth.",
+      "sources": ["https://www.itu.int/en/ITU-D/Statistics/pages/stat/default.aspx"]
+    },
+    {
+      "id": "goosebumps",
+      "short": "Goosebumps books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many Goosebumps books had been sold by 2022?",
+        "unit": "books",
+        "value": 400000000
+      },
+      "fact": "R.L. Stine began the series in 1992.",
+      "sources": ["https://en.wikipedia.org/wiki/Goosebumps", "https://mediaroom.scholastic.com/Goosebumps"],
+      "note": "Scholastic says 400 million \"in print\". Another publisher says 300 million sold."
+    },
+    {
+      "id": "hungrycaterpillar",
+      "short": "The Very Hungry Caterpillar",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many copies has The Very Hungry Caterpillar sold?",
+        "unit": "books",
+        "value": 55000000
+      },
+      "fact": "You can read it in about 70 languages.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar",
+        "https://www.penguin.co.uk/books/481723/can-you-spot-around-the-world-with-the-very-hungry-caterpillar-by-carle-eric/9780241828304"
+      ]
+    },
+    {
+      "id": "davidstatue",
+      "short": "Michelangelo's David",
+      "category": "arts.art",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is Michelangelo's statue of David, in metres?",
+        "unit": "m",
+        "value": 5.17
+      },
+      "us": {
+        "prompt": "How tall is Michelangelo's statue of David, in feet?",
+        "unit": "ft",
+        "value": 17,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "He carved it from one giant block of marble.",
+      "sources": [
+        "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+        "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+      ]
+    },
+    {
+      "id": "tamagotchis",
+      "short": "Tamagotchis sold",
+      "category": "games.toys",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many Tamagotchi virtual pets had been sold by 2025?",
+        "unit": "Tamagotchis",
+        "value": 98000000
+      },
+      "fact": "If you forgot to feed one, it could die.",
+      "sources": ["https://en.wikipedia.org/wiki/Tamagotchi"]
+    },
+    {
+      "id": "moonsinearth",
+      "short": "Moons inside Earth",
+      "category": "howmany",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "If Earth were hollow, about how many Moons would it take to fill it up?",
+        "unit": "moons",
+        "value": 50
+      },
+      "fact": "You would have to squish them, because balls leave gaps.",
+      "sources": [
+        "https://chandra.harvard.edu/edu/formal/ems/ems_earthMoon.html",
+        "https://arxiv.org/abs/2006.00603v1"
+      ],
+      "note": "By volume. Without squishing, fewer would fit."
+    },
+    {
+      "id": "londonfire",
+      "short": "Great Fire of London",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many houses burned down in the Great Fire of London in 1666?",
+        "unit": "houses",
+        "value": 13200
+      },
+      "fact": "It started in a bakery.",
+      "sources": [
+        "https://collections.museumoflondon.org.uk/online/event/28.html",
+        "https://www.london-fire.gov.uk/museum/history-and-stories/the-great-fire-of-london"
+      ]
+    },
+    {
+      "id": "veniceislands",
+      "short": "Islands of Venice",
+      "category": "geo.island",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many little islands is the city of Venice, Italy, built on?",
+        "unit": "islands",
+        "value": 118
+      },
+      "fact": "Hundreds of bridges connect them.",
+      "sources": [
+        "https://en.unesco.org/silkroad/silk-road-themes/world-heritage-sites/venice-and-its-lagoon",
+        "https://en.wikipedia.org/wiki/Venice"
+      ],
+      "note": "Some counts go up to 126."
+    },
+    {
+      "id": "wrightflight",
+      "short": "First airplane flight",
+      "category": "world.history",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "In 1903, how many seconds did the Wright brothers' first airplane flight last?",
+        "unit": "seconds",
+        "value": 12
+      },
+      "fact": "A jumbo jet's wings are wider than the distance it flew.",
+      "sources": ["https://en.wikipedia.org/wiki/Wright_Flyer"]
+    },
+    {
+      "id": "hollywoodsign",
+      "short": "The Hollywood Sign",
+      "category": "world.history",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall are the letters of the Hollywood Sign, in metres?",
+        "unit": "m",
+        "value": 13.7
+      },
+      "us": {
+        "prompt": "How tall are the letters of the Hollywood Sign, in feet?",
+        "unit": "ft",
+        "value": 45,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "It used to say \"Hollywoodland\".",
+      "sources": ["https://en.wikipedia.org/wiki/Hollywood_Sign"]
+    },
+    {
+      "id": "alaskaprice",
+      "short": "Buying Alaska",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did the US pay Russia for Alaska in 1867?",
+        "unit": "dollars",
+        "value": 7200000
+      },
+      "fact": "That works out to about two cents an acre.",
+      "sources": [
+        "https://history.state.gov/milestones/1866-1898/alaska-purchase",
+        "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+      ]
+    },
+    {
+      "id": "nyancat",
+      "short": "Nyan Cat",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many US dollars did the Nyan Cat GIF sell for in 2021?",
+        "unit": "dollars",
+        "value": 590000
+      },
+      "fact": "Nyan Cat is a flying cat with a Pop-Tart for a body.",
+      "sources": [
+        "https://www.nasdaq.com/articles/nyan-cat-nft-sells-for-300-eth-opening-door-to-the-meme-economy-2021-02-19",
+        "https://en.wikipedia.org/wiki/Nyan_Cat"
+      ],
+      "note": "Paid in cryptocurrency, so reports range from $560,000 to $605,000."
+    },
+    {
+      "id": "messinapkin",
+      "short": "Messi's napkin",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "Lionel Messi's first deal with Barcelona was written on a napkin. How many US dollars did it sell for in 2024?",
+        "unit": "dollars",
+        "value": 965000
+      },
+      "fact": "Messi was only 13 when it was written.",
+      "sources": [
+        "https://www.nbcnews.com/news/sports/deal-written-napkin-sent-lionel-messi-barcelona-sells-auction-965000-rcna152777",
+        "https://www.npr.org/2024/05/18/1252319131/lionel-messi-first-contract-barcelona-auction-soccer-napkin"
+      ]
+    },
+    {
+      "id": "pixelpage",
+      "short": "Selling tiny ads",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "In 2005, a student sold ads on one web page, a few pixels at a time. How many US dollars did it bring in?",
+        "unit": "dollars",
+        "value": 1037100
+      },
+      "fact": "He started it to help pay for college.",
+      "sources": [
+        "https://historyofinformation.com/detail.php?entryid=2463",
+        "https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage"
+      ]
+    },
+    {
+      "id": "treviwishes",
+      "short": "Wishing fountain money",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many euros in coins do people throw into Rome's Trevi Fountain in a year?",
+        "unit": "euros",
+        "value": 1500000
+      },
+      "fact": "The money goes to charity.",
+      "sources": [
+        "https://www.wantedinrome.com/news/what-does-rome-do-with-all-the-trevi-fountain-coins.html",
+        "https://euronews.com/travel/2024/03/29/tourists-throw-over-1-million-into-italys-trevi-fountain-each-year-heres-what-happens-to-i"
+      ],
+      "note": "The usual estimate. The 2025 total was about 1.86 million."
+    },
+    {
+      "id": "brainneurons",
+      "short": "Brain cells",
+      "category": "science.body",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many neurons, the cells that do your thinking, are in a human brain?",
+        "unit": "neurons",
+        "value": 86000000000
+      },
+      "fact": "That is about ten for every person on Earth.",
+      "sources": ["https://pubmed.ncbi.nlm.nih.gov/19226510/", "https://en.wikipedia.org/wiki/Human_brain"]
+    },
+    {
+      "id": "bodycells",
+      "short": "Cells in your body",
+      "category": "science.body",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many cells is a human body made of?",
+        "unit": "cells",
+        "value": 30000000000000
+      },
+      "fact": "Most of them are red blood cells.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cell_(biology)",
+        "https://www.nationalgeographic.com/science/article/how-many-cells-are-in-your-body"
+      ],
+      "note": "An older estimate is 37 trillion."
+    },
+    {
+      "id": "megaflash",
+      "short": "Longest lightning bolt",
+      "category": "science.silly",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How long was the longest lightning flash ever recorded, in kilometres?",
+        "unit": "km",
+        "value": 829
+      },
+      "us": {
+        "prompt": "How long was the longest lightning flash ever recorded, in miles?",
+        "unit": "mi",
+        "value": 515,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "It stretched from Texas to near Kansas City.",
+      "sources": [
+        "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa",
+        "https://en.wikipedia.org/wiki/Lightning"
+      ]
+    },
+    {
+      "id": "webbtelescope",
+      "short": "Webb telescope",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how far from Earth is the James Webb Space Telescope, in kilometres?",
+        "unit": "km",
+        "value": 1500000
+      },
+      "us": {
+        "prompt": "About how far from Earth is the James Webb Space Telescope, in miles?",
+        "unit": "mi",
+        "value": 930000,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is almost four times as far as the Moon.",
+      "sources": [
+        "https://science.nasa.gov/mission/webb/orbit/",
+        "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+      ]
+    },
+    {
+      "id": "challengerdeep",
+      "short": "Deepest spot in the ocean",
+      "category": "science.space-earth",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How deep is the deepest spot in the ocean, in metres?",
+        "unit": "m",
+        "value": 10935
+      },
+      "us": {
+        "prompt": "How deep is the deepest spot in the ocean, in feet?",
+        "unit": "ft",
+        "value": 35876,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Mount Everest would fit inside with more than a mile of water on top.",
+      "sources": [
+        "https://oceanexplorer.noaa.gov/ocean-fact/challenger-deep/",
+        "https://en.wikipedia.org/wiki/Challenger_Deep"
+      ]
+    },
+    {
+      "id": "earthspeed",
+      "short": "How fast Earth is moving",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How fast is Earth zooming around the Sun, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 107208
+      },
+      "us": {
+        "prompt": "How fast is Earth zooming around the Sun, in miles per hour?",
+        "unit": "mph",
+        "value": 66616,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "You are along for the ride right now, and you cannot feel it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+        "https://www.scientificamerican.com/article/how-fast-is-the-earth-mov/"
+      ]
+    },
+    {
+      "id": "slowestmarathon",
+      "short": "Slowest marathon ever",
+      "category": "sport.running",
+      "hard": 0.5,
+      "span": 2,
+      "metric": {
+        "prompt": "A runner quit the 1912 Olympic marathon without telling anyone, then came back to finish it. How many years did it take him?",
+        "unit": "years",
+        "value": 54
+      },
+      "fact": "Shizo Kanakuri crossed the finish line in 1967, at age 75.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/585341-longest-time-to-complete-a-marathon",
+        "https://en.wikipedia.org/wiki/Shizo_Kanakuri"
+      ]
+    },
+    {
+      "id": "wimbledonballs",
+      "short": "Tennis balls at Wimbledon",
+      "category": "sport.tennis",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many tennis balls does Wimbledon use in one tournament?",
+        "unit": "balls",
+        "value": 55000
+      },
+      "fact": "They are kept at 68 degrees so they all bounce the same.",
+      "sources": [
+        "https://www.spokesman.com/stories/2022/jul/08/youre-looking-for-a-lack-of-fluff-why-wimbledon-us/",
+        "https://www.redbull.com/us-en/wimbledon-tennis-interesting-facts"
+      ],
+      "note": "The exact count in 2019 was 54,250."
+    },
+    {
+      "id": "firstolympics",
+      "short": "The first modern Olympics",
+      "category": "sport.olympics",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How many athletes were in the first modern Olympics, in 1896?",
+        "unit": "athletes",
+        "value": 241
+      },
+      "fact": "All of them were men. Women joined in 1900.",
+      "sources": [
+        "https://olympics.com/ioc/news/athens-1896-the-revival-of-the-olympic-games",
+        "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+      ]
+    },
+    {
+      "id": "biggestwave",
+      "short": "Biggest wave ever surfed",
+      "category": "sport.surfing",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall was the biggest wave ever surfed, as of 2026, in metres?",
+        "unit": "m",
+        "value": 26.21
+      },
+      "us": {
+        "prompt": "How tall was the biggest wave ever surfed, as of 2026, in feet?",
+        "unit": "ft",
+        "value": 86,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Sebastian Steudtner rode it in Nazaré, Portugal.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/78115-largest-wave-surfed-unlimited",
+        "https://en.wikipedia.org/wiki/Sebastian_Steudtner"
+      ],
+      "note": "Bigger waves have been claimed since 2024 but were not confirmed when I checked."
+    },
+    {
+      "id": "fastestserve",
+      "short": "Fastest tennis serve",
+      "category": "sport.tennis",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How fast was the fastest tennis serve ever recorded, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 263.4
+      },
+      "us": {
+        "prompt": "How fast was the fastest tennis serve ever recorded, in miles per hour?",
+        "unit": "mph",
+        "value": 163.7,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "Sam Groth of Australia hit it in 2012.",
+      "sources": ["https://en.wikipedia.org/wiki/Fastest_recorded_tennis_serves"],
+      "note": "Not an official tour record, because it came at a smaller event."
+    }
+  ]
+}

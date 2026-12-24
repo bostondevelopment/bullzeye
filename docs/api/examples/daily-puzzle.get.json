@@ -13,86 +13,86 @@
     "number": 5,
     "questions": [
       {
-        "id": "popnigeria",
-        "short": "Nigeria",
+        "id": "wrightflight",
+        "short": "First airplane flight",
         "presentations": {
           "metric": {
-            "prompt": "What was the population of Nigeria as of 2021-06?",
-            "unit": "count",
+            "prompt": "In 1903, how many seconds did the Wright brothers' first airplane flight last?",
+            "unit": "seconds",
             "ruler": {
               "scale": "log",
-              "min": 19580735.458095074,
-              "max": 1958073545.8095074
+              "min": 1.6068524526111576,
+              "max": 160.68524526111582
             }
           }
         }
       },
       {
-        "id": "scrabbleword",
-        "short": "Best Scrabble word",
+        "id": "wimbledonballs",
+        "short": "Tennis balls at Wimbledon",
         "presentations": {
           "metric": {
-            "prompt": "What is the most points anyone has scored with one word in a Scrabble tournament?",
-            "unit": "points",
+            "prompt": "About how many tennis balls does Wimbledon use in one tournament?",
+            "unit": "balls",
             "ruler": {
               "scale": "log",
-              "min": 10.419574878703177,
-              "max": 10419.574878703183
+              "min": 18.739758939358005,
+              "max": 187397.58939357987
             }
           }
         }
       },
       {
-        "id": "hulahoop",
-        "short": "Longest hula hoop session",
+        "id": "mtngasherbrumi",
+        "short": "Gasherbrum I",
         "presentations": {
           "metric": {
-            "prompt": "What is the most hours anyone has hula hooped in one go?",
-            "unit": "hours",
+            "prompt": "How high is Gasherbrum I above sea level, in metres?",
+            "unit": "m",
             "ruler": {
               "scale": "log",
-              "min": 60.341485843473386,
-              "max": 60341.48584347342
-            }
-          }
-        }
-      },
-      {
-        "id": "falcondive",
-        "short": "Fastest animal alive",
-        "presentations": {
-          "metric": {
-            "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in kilometres per hour?",
-            "unit": "km/h",
-            "ruler": {
-              "scale": "log",
-              "min": 39.59022773928478,
-              "max": 39590.22773928478
+              "min": 3.3927745365724613,
+              "max": 33927.745365724586
             }
           },
           "us": {
-            "prompt": "What is the fastest dive ever recorded for a peregrine falcon, in miles per hour?",
-            "unit": "mph",
+            "prompt": "How high is Gasherbrum I above sea level, in feet?",
+            "unit": "ft",
             "ruler": {
               "scale": "log",
-              "min": 0.39290359269352937,
-              "max": 392.9035926935293
+              "min": 56.517637556688726,
+              "max": 565176.375566887
             },
-            "fromMetric": 0.621371192237334
+            "fromMetric": 3.280839895013123
           }
         }
       },
       {
-        "id": "nbacapcryptocomarena",
-        "short": "Crypto.com Arena",
+        "id": "pixelpage",
+        "short": "Selling tiny ads",
         "presentations": {
           "metric": {
-            "prompt": "What is the seating capacity of Crypto.com Arena, home of the Los Angeles Lakers and Clippers, in Los Angeles?",
+            "prompt": "In 2005, a student sold ads on one web page, a few pixels at a time. How many US dollars did it bring in?",
+            "unit": "dollars",
+            "ruler": {
+              "scale": "log",
+              "min": 14827.297449445628,
+              "max": 1482729744.9445598
+            }
+          }
+        }
+      },
+      {
+        "id": "oscarmerylstreep",
+        "short": "Meryl Streep",
+        "presentations": {
+          "metric": {
+            "prompt": "How many Academy Awards (Oscars) has Meryl Streep won?",
             "unit": "count",
             "ruler": {
               "scale": "log",
-              "min": 5557.711514553716,
-              "max": 555771.1514553716
+              "min": 0.10875118552255877,
+              "max": 10.87511855225588
             }
           }
         }

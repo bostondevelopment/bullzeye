@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "status": "added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "bluewhaleheart",
+      "short": "A blue whale's heart",
+      "category": "animals",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How much did the biggest whale heart ever weighed come to, in kilograms?",
+        "unit": "kg",
+        "value": 180
+      },
+      "us": {
+        "prompt": "How much did the biggest whale heart ever weighed come to, in pounds?",
+        "unit": "lb",
+        "value": 400,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "When a blue whale dives deep, its heart can beat just twice a minute.",
+      "sources": ["https://en.wikipedia.org/wiki/Blue_whale"]
+    },
+    {
+      "id": "headlesschicken",
+      "short": "Mike the Headless Chicken",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "In 1945, a chicken named Mike lost his head and kept walking around. How many months did he live?",
+        "unit": "months",
+        "value": 18
+      },
+      "fact": "Most of his brain stem was still there, which kept him going.",
+      "sources": ["https://en.wikipedia.org/wiki/Mike_the_Headless_Chicken"],
+      "note": "A bit gross. Cut it if that is too much for younger kids."
+    },
+    {
+      "id": "puppylitter",
+      "short": "Biggest litter of puppies",
+      "category": "animals",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many puppies were in the biggest litter ever born?",
+        "unit": "puppies",
+        "value": 24
+      },
+      "fact": "Their mother was Tia, a Neapolitan mastiff from England.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-litter-dog"]
+    },
+    {
+      "id": "otterfur",
+      "short": "Sea otter fur",
+      "category": "animals",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "Up to how many hairs does a sea otter have on one square centimetre of skin?",
+        "unit": "hairs",
+        "value": 150000
+      },
+      "us": {
+        "prompt": "Up to how many hairs does a sea otter have on one square inch of skin?",
+        "unit": "hairs",
+        "value": 970000,
+        "fromMetric": 6.4516
+      },
+      "fact": "It is the thickest fur of any animal.",
+      "sources": ["https://en.wikipedia.org/wiki/Sea_otter"]
+    },
+    {
+      "id": "mantisshrimp",
+      "short": "Mantis shrimp punch",
+      "category": "animals",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How fast can a peacock mantis shrimp throw a punch, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 82.8
+      },
+      "us": {
+        "prompt": "How fast can a peacock mantis shrimp throw a punch, in miles per hour?",
+        "unit": "mph",
+        "value": 51,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "It hits hard enough to smash open snail shells.",
+      "sources": ["https://en.wikipedia.org/wiki/Mantis_shrimp"]
+    },
+    {
+      "id": "popcornpop",
+      "short": "When popcorn pops",
+      "category": "food",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How hot does the inside of a popcorn kernel get before it pops, in degrees Fahrenheit?",
+        "unit": "degrees",
+        "value": 356
+      },
+      "fact": "The water inside turns to steam and bursts the shell.",
+      "sources": ["https://en.wikipedia.org/wiki/Popcorn"]
+    },
+    {
+      "id": "biggestcookie",
+      "short": "Biggest cookie ever",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How much did the biggest cookie ever baked weigh, in kilograms?",
+        "unit": "kg",
+        "value": 18144
+      },
+      "us": {
+        "prompt": "How much did the biggest cookie ever baked weigh, in pounds?",
+        "unit": "lb",
+        "value": 40000,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It was about 101 feet wide.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/largest-biscuit-cookie",
+        "https://www.tastingtable.com/1933074/worlds-biggest-cookie-chocolate-chip-how-heavy"
+      ]
+    },
+    {
+      "id": "girlscoutcookies",
+      "short": "Girl Scout Cookies",
+      "category": "food",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many boxes of Girl Scout Cookies are sold in a normal year?",
+        "unit": "boxes",
+        "value": 200000000
+      },
+      "fact": "More than a million Girl Scouts help sell them.",
+      "sources": ["https://en.wikipedia.org/wiki/Girl_Scout_Cookies"]
+    },
+    {
+      "id": "pokedex",
+      "short": "Every Pokémon",
+      "category": "games.video",
+      "hard": 0.35,
+      "span": 3,
+      "metric": {
+        "prompt": "How many different Pokémon are there in total, as of 2026?",
+        "unit": "Pokémon",
+        "value": 1025
+      },
+      "fact": "The very first games had only 151.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon"],
+      "note": "Grows with new games. Recheck before adding."
+    },
+    {
+      "id": "tetrissales",
+      "short": "Tetris copies sold",
+      "category": "games.video",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many copies of Tetris had been sold by 2022?",
+        "unit": "copies",
+        "value": 520000000
+      },
+      "fact": "It was invented in Moscow in the 1980s.",
+      "sources": ["https://en.wikipedia.org/wiki/Tetris"],
+      "note": "The Tetris Company's own figure. It counts every version of the game."
+    },
+    {
+      "id": "robotcube",
+      "short": "Robot vs. Rubik's Cube",
+      "category": "games.toys",
+      "hard": 0.55,
+      "span": 3,
+      "metric": {
+        "prompt": "How many thousandths of a second did the fastest robot take to solve a puzzle cube, as of 2026?",
+        "unit": "milliseconds",
+        "value": 81
+      },
+      "fact": "That is faster than you can blink.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/fastest-robot-to-solve-a-rubiks-cube"],
+      "note": "Set on 26 November 2026."
+    },
+    {
+      "id": "barbiedolls",
+      "short": "Barbie dolls sold",
+      "category": "games.toys",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many Barbie dolls had been sold by 2006?",
+        "unit": "dolls",
+        "value": 1000000000
+      },
+      "fact": "Barbie has been on sale since 1959.",
+      "sources": ["https://en.wikipedia.org/wiki/Barbie"],
+      "note": "The source says \"over a billion\"."
+    },
+    {
+      "id": "blueyminutes",
+      "short": "Watching Bluey",
+      "category": "screen.tv",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "In 2024, how many minutes of Bluey did people in the US stream?",
+        "unit": "minutes",
+        "value": 55600000000
+      },
+      "fact": "Added up, that is about 106,000 years of Bluey.",
+      "sources": ["https://en.wikipedia.org/wiki/Bluey_(TV_series)"]
+    },
+    {
+      "id": "jackheads",
+      "short": "Jack Skellington's heads",
+      "category": "screen.film",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many different heads did the Jack Skellington puppet have for The Nightmare Before Christmas?",
+        "unit": "heads",
+        "value": 400
+      },
+      "fact": "Swapping heads is how the animators changed his face.",
+      "sources": ["https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas"]
+    },
+    {
+      "id": "simpsonsepisodes",
+      "short": "Simpsons episodes",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many episodes of The Simpsons had aired by December 20, 2026?",
+        "unit": "episodes",
+        "value": 821
+      },
+      "fact": "The show started in 1989, and Bart is still 10.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes"]
+    },
+    {
+      "id": "rapunzelhair",
+      "short": "Rapunzel's hair",
+      "category": "screen.film",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How long is Rapunzel's hair in the movie Tangled, in metres?",
+        "unit": "m",
+        "value": 21.3
+      },
+      "us": {
+        "prompt": "How long is Rapunzel's hair in the movie Tangled, in feet?",
+        "unit": "ft",
+        "value": 70,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Disney had to build special software just to make it move.",
+      "sources": [
+        "https://80.lv/articles/how-disney-simulated-rapunzel-s-70-feet-of-hair-in-tangled",
+        "https://en.wikipedia.org/wiki/Rapunzel_(Tangled)"
+      ]
+    },
+    {
+      "id": "legomoviebricks",
+      "short": "Building The Lego Movie",
+      "category": "screen.film",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "How many real LEGO bricks would you need to build everything in The Lego Movie?",
+        "unit": "bricks",
+        "value": 15080330
+      },
+      "fact": "In the movie, the bricks were all made on computers.",
+      "sources": [
+        "https://www.avclub.com/heres-how-many-legos-were-actually-in-the-lego-movie-1798266051",
+        "https://www.gmanetwork.com/news/scitech/technology/346123/the-lego-movie-15-million-bricks-in-the-making/story"
+      ]
+    },
+    {
+      "id": "snowballfight",
+      "short": "Biggest snowball fight",
+      "category": "records",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "How many people were in the world's biggest snowball fight?",
+        "unit": "people",
+        "value": 7681
+      },
+      "fact": "It was in Saskatoon, Canada, in 2016.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-snowball-fight"]
+    },
+    {
+      "id": "hiccups",
+      "short": "Longest case of hiccups",
+      "category": "records",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "How many years did the longest case of hiccups last?",
+        "unit": "years",
+        "value": 68
+      },
+      "fact": "Charles Osborne hiccuped from 1922 to 1990.",
+      "sources": ["https://en.wikipedia.org/wiki/Hiccup"]
+    },
+    {
+      "id": "mostsocks",
+      "short": "Most socks on one foot",
+      "category": "records",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most socks anyone has worn on one foot at once?",
+        "unit": "socks",
+        "value": 184
+      },
+      "fact": "Kamil Kulik did it in Poland in 2016.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-socks-worn-on-one-foot"]
+    },
+    {
+      "id": "snowwoman",
+      "short": "Tallest snow person",
+      "category": "records",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How tall was the tallest snow person ever built, in metres?",
+        "unit": "m",
+        "value": 37.21
+      },
+      "us": {
+        "prompt": "How tall was the tallest snow person ever built, in feet?",
+        "unit": "ft",
+        "value": 122.1,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "Her name was Olympia, and she stood in Bethel, Maine.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/tallest-snowman",
+        "https://en.wikipedia.org/wiki/Snowman"
+      ]
+    },
+    {
+      "id": "spacejump",
+      "short": "Highest skydive",
+      "category": "records",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How high up was Alan Eustace when he made the highest skydive ever, in metres?",
+        "unit": "m",
+        "value": 41419
+      },
+      "us": {
+        "prompt": "How high up was Alan Eustace when he made the highest skydive ever, in feet?",
+        "unit": "ft",
+        "value": 135889,
+        "fromMetric": 3.28083989501312
+      },
+      "fact": "That is about four times as high as airliners fly.",
+      "sources": ["https://en.wikipedia.org/wiki/Alan_Eustace"]
+    },
+    {
+      "id": "wordleanswers",
+      "short": "Wordle answers",
+      "category": "internet.web",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many words were on the Wordle answer list after The New York Times trimmed it in 2022?",
+        "unit": "words",
+        "value": 2309
+      },
+      "fact": "The original list had 2,315.",
+      "sources": ["https://en.wikipedia.org/wiki/Wordle"]
+    },
+    {
+      "id": "youtubeuploads",
+      "short": "YouTube uploads",
+      "category": "internet.video",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2019, how many hours of video were people uploading to YouTube every minute?",
+        "unit": "hours",
+        "value": 500
+      },
+      "fact": "You could never catch up, even if you never slept.",
+      "sources": ["https://en.wikipedia.org/wiki/YouTube"]
+    },
+    {
+      "id": "rickroll",
+      "short": "Getting Rickrolled",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many YouTube views does the Rickroll video have, as of 2026?",
+        "unit": "views",
+        "value": 1700000000
+      },
+      "fact": "It passed 1 billion in 2021.",
+      "sources": ["https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up"],
+      "note": "Goes up over time, so the date matters."
+    },
+    {
+      "id": "vangoghpaintings",
+      "short": "Van Gogh's paintings",
+      "category": "arts.art",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "About how many oil paintings did Vincent van Gogh make?",
+        "unit": "paintings",
+        "value": 860
+      },
+      "fact": "He made them all in just over 10 years.",
+      "sources": ["https://en.wikipedia.org/wiki/Vincent_van_Gogh"]
+    },
+    {
+      "id": "greeneggs",
+      "short": "Green Eggs and Ham",
+      "category": "arts.books",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many different words did Dr. Seuss use in Green Eggs and Ham?",
+        "unit": "words",
+        "value": 50
+      },
+      "fact": "His editor bet him $50 that he could not do it.",
+      "sources": ["https://en.wikipedia.org/wiki/Green_Eggs_and_Ham"]
+    },
+    {
+      "id": "wimpykid",
+      "short": "Wimpy Kid books sold",
+      "category": "arts.books",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many Diary of a Wimpy Kid books had been sold by 2020?",
+        "unit": "books",
+        "value": 250000000
+      },
+      "fact": "It started as a free comic on a website.",
+      "sources": ["https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid"],
+      "note": "The source says \"more than 250 million\"."
+    },
+    {
+      "id": "monalisa",
+      "short": "How big is the Mona Lisa?",
+      "category": "arts.art",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is the Mona Lisa painting, in centimetres?",
+        "unit": "cm",
+        "value": 77
+      },
+      "us": {
+        "prompt": "How tall is the Mona Lisa painting, in inches?",
+        "unit": "inches",
+        "value": 30.3,
+        "fromMetric": 0.393700787401575
+      },
+      "fact": "Many visitors are surprised by how small it is.",
+      "sources": ["https://en.wikipedia.org/wiki/Mona_Lisa"]
+    },
+    {
+      "id": "cardshuffles",
+      "short": "Shuffling cards",
+      "category": "howmany",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How many times should you riffle shuffle a deck of cards to mix it up properly?",
+        "unit": "shuffles",
+        "value": 7
+      },
+      "fact": "A mathematician who used to be a magician helped work it out.",
+      "sources": ["https://en.wikipedia.org/wiki/Shuffling"]
+    },
+    {
+      "id": "treesonearth",
+      "short": "Trees on Earth",
+      "category": "howmany",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many trees are there on Earth?",
+        "unit": "trees",
+        "value": 3040000000000
+      },
+      "fact": "That is more than the number of stars in the Milky Way.",
+      "sources": ["https://en.wikipedia.org/wiki/Tree"],
+      "note": "A 2015 scientific estimate."
+    },
+    {
+      "id": "earthsacrosssun",
+      "short": "Earths across the Sun",
+      "category": "howmany",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Earths would fit side by side across the middle of the Sun?",
+        "unit": "Earths",
+        "value": 109
+      },
+      "fact": "Next to the Sun, Earth is about the size of a pea next to a beach ball.",
+      "sources": ["https://en.wikipedia.org/wiki/Sun", "https://science.nasa.gov/sun/facts/"],
+      "note": "NASA rounds this to \"about 100\"."
+    },
+    {
+      "id": "kingtut",
+      "short": "King Tut's treasure",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many objects were packed into King Tut's tomb?",
+        "unit": "objects",
+        "value": 5398
+      },
+      "fact": "It took about 10 years to clear them all out.",
+      "sources": ["https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun"]
+    },
+    {
+      "id": "hundredyearswar",
+      "short": "The Hundred Years' War",
+      "category": "world.history",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many years did the Hundred Years' War really last, from start to finish?",
+        "unit": "years",
+        "value": 116
+      },
+      "fact": "It was not one long fight. There were breaks in between.",
+      "sources": ["https://en.wikipedia.org/wiki/Hundred_Years%27_War"]
+    },
+    {
+      "id": "eiffelrivets",
+      "short": "Holding up the Eiffel Tower",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many metal rivets hold the Eiffel Tower together?",
+        "unit": "rivets",
+        "value": 2500000
+      },
+      "fact": "They join more than 18,000 pieces of iron.",
+      "sources": ["https://en.wikipedia.org/wiki/Eiffel_Tower"]
+    },
+    {
+      "id": "longestplacename",
+      "short": "Longest place name",
+      "category": "world.history",
+      "hard": 0.45,
+      "span": 2,
+      "metric": {
+        "prompt": "A hill in New Zealand has the longest place name in the world. How many letters is it?",
+        "unit": "letters",
+        "value": 85
+      },
+      "fact": "Most people just call it Taumata.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu"
+      ]
+    },
+    {
+      "id": "eniac",
+      "short": "A very heavy computer",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How much did ENIAC, a famous computer from 1945, weigh, in kilograms?",
+        "unit": "kg",
+        "value": 27000
+      },
+      "us": {
+        "prompt": "How much did ENIAC, a famous computer from 1945, weigh, in pounds?",
+        "unit": "lb",
+        "value": 60000,
+        "fromMetric": 2.20462262184878
+      },
+      "fact": "It was about 100 feet long and filled a whole room.",
+      "sources": ["https://en.wikipedia.org/wiki/ENIAC"]
+    },
+    {
+      "id": "firsttweet",
+      "short": "The first tweet",
+      "category": "money",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "How many US dollars did someone pay for the first tweet ever in 2021?",
+        "unit": "dollars",
+        "value": 2900000
+      },
+      "fact": "A year later, bids to buy it came in far lower.",
+      "sources": ["https://en.wikipedia.org/wiki/Non-fungible_token"]
+    },
+    {
+      "id": "sealedmario",
+      "short": "Unopened Super Mario Bros.",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many US dollars did an unopened copy of Super Mario Bros. sell for in 2021?",
+        "unit": "dollars",
+        "value": 2000000
+      },
+      "fact": "The seller had bought it a year earlier for about $140,000.",
+      "sources": [
+        "https://www.engadget.com/super-mario-bros-rally-sale-164126689.html",
+        "https://www.gamesradar.com/rare-copy-of-super-mario-bros-sells-for-dollar2-million-the-most-ever-paid-for-a-video-game"
+      ],
+      "note": "One report says a copy sold for $3 million in June 2026. The question names 2021, so it stays right."
+    },
+    {
+      "id": "grilledcheese",
+      "short": "Famous grilled cheese",
+      "category": "money",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "In 2004, a 10-year-old grilled cheese sandwich that seemed to have a face on it sold on eBay. For how many US dollars?",
+        "unit": "dollars",
+        "value": 28000
+      },
+      "fact": "It already had a bite taken out of it.",
+      "sources": ["http://news.bbc.co.uk/2/hi/4034787.stm", "https://www.nbcnews.com/id/wbna6511148"],
+      "note": "People said the face was the Virgin Mary. The question leaves that out."
+    },
+    {
+      "id": "firstcellphone",
+      "short": "The first cell phone",
+      "category": "money",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many US dollars did the first handheld cell phone in stores cost in 1984?",
+        "unit": "dollars",
+        "value": 3995
+      },
+      "fact": "With inflation, that is more than $12,000 today.",
+      "sources": ["https://en.wikipedia.org/wiki/Motorola_DynaTAC"]
+    },
+    {
+      "id": "zimbabwenote",
+      "short": "The biggest banknote",
+      "category": "money",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "Zimbabwe once printed a banknote with a gigantic number on it. How many Zimbabwe dollars was it?",
+        "unit": "dollars",
+        "value": 100000000000000
+      },
+      "fact": "Prices were rising so fast that the money was almost worthless.",
+      "sources": ["https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)"]
+    },
+    {
+      "id": "humongousfungus",
+      "short": "The humongous fungus",
+      "category": "science.silly",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "One giant fungus in Oregon may be the biggest living thing on Earth. How many acres does it cover?",
+        "unit": "acres",
+        "value": 2200
+      },
+      "fact": "Most of it is hidden underground.",
+      "sources": ["https://en.wikipedia.org/wiki/Armillaria_ostoyae"],
+      "note": "Some sources say 2,385 acres."
+    },
+    {
+      "id": "voyagerspeed",
+      "short": "Voyager 1's speed",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How fast is the Voyager 1 spacecraft flying away from the Sun, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 61197
+      },
+      "us": {
+        "prompt": "How fast is the Voyager 1 spacecraft flying away from the Sun, in miles per hour?",
+        "unit": "mph",
+        "value": 38026,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "It left Earth in 1977 and is still going.",
+      "sources": ["https://en.wikipedia.org/wiki/Voyager_1"]
+    },
+    {
+      "id": "lightningflashes",
+      "short": "Lightning in the US",
+      "category": "science.silly",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many times does lightning flash in the US every year?",
+        "unit": "flashes",
+        "value": 25000000
+      },
+      "fact": "Thunder is the sound of the air around it exploding outward.",
+      "sources": ["https://www.weather.gov/safety/lightning-science-overview"]
+    },
+    {
+      "id": "olympusmons",
+      "short": "Biggest volcano on Mars",
+      "category": "science.space-earth",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How tall is Olympus Mons, the giant volcano on Mars, in kilometres?",
+        "unit": "km",
+        "value": 21.9
+      },
+      "us": {
+        "prompt": "How tall is Olympus Mons, the giant volcano on Mars, in miles?",
+        "unit": "mi",
+        "value": 13.6,
+        "fromMetric": 0.621371192237334
+      },
+      "fact": "That is about two and a half times as tall as Mount Everest.",
+      "sources": ["https://en.wikipedia.org/wiki/Olympus_Mons"],
+      "note": "Sources measure it differently, from 21 to 26 km."
+    },
+    {
+      "id": "plutoyear",
+      "short": "A year on Pluto",
+      "category": "science.space-earth",
+      "hard": 0.4,
+      "span": 3,
+      "metric": {
+        "prompt": "How many Earth years does it take Pluto to go around the Sun once?",
+        "unit": "years",
+        "value": 248
+      },
+      "fact": "It has not finished one lap since it was discovered in 1930.",
+      "sources": ["https://science.nasa.gov/dwarf-planets/pluto/facts/", "https://en.wikipedia.org/wiki/Pluto"]
+    },
+    {
+      "id": "phelpsmedals",
+      "short": "Michael Phelps's medals",
+      "category": "sport.olympics",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "How many Olympic medals did swimmer Michael Phelps win?",
+        "unit": "medals",
+        "value": 28
+      },
+      "fact": "No one has ever won more.",
+      "sources": ["https://en.wikipedia.org/wiki/Michael_Phelps"]
+    },
+    {
+      "id": "owngoals",
+      "short": "Silliest soccer score",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "A soccer team in Madagascar kept scoring on itself on purpose. How many goals did it lose by?",
+        "unit": "goals",
+        "value": 149
+      },
+      "fact": "The players were protesting a referee's decision.",
+      "sources": ["https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne"]
+    },
+    {
+      "id": "moongolf",
+      "short": "Golf on the Moon",
+      "category": "sport.golf",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How far did Alan Shepard's best golf shot on the Moon go, in metres?",
+        "unit": "m",
+        "value": 36.6
+      },
+      "us": {
+        "prompt": "How far did Alan Shepard's best golf shot on the Moon go, in yards?",
+        "unit": "yards",
+        "value": 40,
+        "fromMetric": 1.09361329833771
+      },
+      "fact": "He joked that it went \"miles and miles and miles\".",
+      "sources": ["https://en.wikipedia.org/wiki/Alan_Shepard"]
+    }
+  ]
+}

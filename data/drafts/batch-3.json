@@ -147,21 +147,18 @@
       "sources": ["https://www.guinnessworldrecords.com/world-records/longest-hot-dog"]
     },
     {
-      "id": "minecraftsales",
-      "short": "Minecraft copies sold",
+      "id": "wiisportssales",
+      "short": "Wii Sports copies sold",
       "category": "games.video",
       "hard": 0.45,
       "span": 4,
       "metric": {
-        "prompt": "How many copies of Minecraft had been sold by October 2023?",
+        "prompt": "How many copies of Wii Sports had been sold by March 2021?",
         "unit": "copies",
-        "value": 300000000
+        "value": 82900000
       },
-      "fact": "It is the best-selling video game of all time.",
-      "sources": [
-        "https://www.theverge.com/2023/10/15/23916349/minecraft-mojang-sold-300-million-copies-live-2023",
-        "https://en.wikipedia.org/wiki/Minecraft"
-      ]
+      "fact": "In most countries, it came free in the box with the Wii.",
+      "sources": ["https://en.wikipedia.org/wiki/Wii_Sports"]
     },
     {
       "id": "scrabbleword",

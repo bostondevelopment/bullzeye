@@ -32,7 +32,7 @@ All 50 were added to the game on 2026-12-24.
 
 | #   | Question                                                                          | Answer               | Fun fact                                                       |
 | --- | --------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- |
-| 9   | How many copies of Minecraft had been sold by October 2023?                       | 300,000,000 copies   | It is the best-selling video game of all time.                 |
+| 9   | How many copies of Wii Sports had been sold by March 2021?                        | 82,900,000 copies    | In most countries, it came free in the box with the Wii.       |
 | 10  | What is the most points anyone has scored with one word in a Scrabble tournament? | 392 points           | The word was CAZIQUES, and it covered two triple word squares. |
 | 11  | How many wooden blocks are in a Jenga tower?                                      | 54 blocks            | The name comes from a Swahili word that means "to build".      |
 | 12  | How many Pokémon cards had been made in total by March 2026?                      | 85,000,000,000 cards | About 10 billion of them were made in the last year alone.     |
@@ -122,7 +122,7 @@ All 50 were added to the game on 2026-12-24.
 - **6. Instant noodles:** [instantnoodles.org](https://instantnoodles.org/en/noodles/demand/table/).
 - **7. Making a Peep:** [nbcnewyork.com](https://www.nbcnewyork.com/holidays/the-great-easter-basket-question-to-peep-or-not-peep/6226544/), [spokesman.com](https://www.spokesman.com/stories/2005/mar/27/the-story-behind-peeps-hit-world-in-1953).
 - **8. Longest hot dog ever:** [guinnessworldrecords.com](https://www.guinnessworldrecords.com/world-records/longest-hot-dog).
-- **9. Minecraft copies sold:** [theverge.com](https://www.theverge.com/2023/10/15/23916349/minecraft-mojang-sold-300-million-copies-live-2023), [en.wikipedia.org](https://en.wikipedia.org/wiki/Minecraft).
+- **9. Wii Sports copies sold:** [en.wikipedia.org](https://en.wikipedia.org/wiki/Wii_Sports). Replaced a repeat of an older Minecraft question.
 - **10. Best Scrabble word:** [guinnessworldrecords.com](https://www.guinnessworldrecords.com/world-records/84523-highest-scoring-single-play-in-scrabble), [en.wikipedia.org](https://en.wikipedia.org/wiki/Scrabble).
 - **11. Jenga blocks:** [museumofplay.org](https://www.museumofplay.org/toys/jenga/), [en.wikipedia.org](https://en.wikipedia.org/wiki/Jenga).
 - **12. Pokémon cards ever made:** [pokeguardian.com](https://www.pokeguardian.com/3191786_pokemon-cards-continue-strong-sales-as-total-production-hits-85-billion), [en.wikipedia.org](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game).

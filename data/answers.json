@@ -1635,11 +1635,11 @@
       }
     },
     {
-      "id": "minecraftsales",
+      "id": "wiisportssales",
       "truths": {
         "metric": {
-          "value": 300000000,
-          "fact": "It is the best-selling video game of all time."
+          "value": 82900000,
+          "fact": "In most countries, it came free in the box with the Wii."
         }
       }
     },
@@ -2029,6 +2029,1014 @@
         "metric": {
           "value": 108,
           "fact": "Every one is sewn by hand."
+        }
+      }
+    },
+    {
+      "id": "bluewhaleheart",
+      "truths": {
+        "metric": {
+          "value": 180,
+          "fact": "When a blue whale dives deep, its heart can beat just twice a minute."
+        },
+        "us": {
+          "value": 400,
+          "fact": "When a blue whale dives deep, its heart can beat just twice a minute."
+        }
+      }
+    },
+    {
+      "id": "headlesschicken",
+      "truths": {
+        "metric": {
+          "value": 18,
+          "fact": "Most of his brain stem was still there, which kept him going."
+        }
+      }
+    },
+    {
+      "id": "puppylitter",
+      "truths": {
+        "metric": {
+          "value": 24,
+          "fact": "Their mother was Tia, a Neapolitan mastiff from England."
+        }
+      }
+    },
+    {
+      "id": "otterfur",
+      "truths": {
+        "metric": {
+          "value": 150000,
+          "fact": "It is the thickest fur of any animal."
+        },
+        "us": {
+          "value": 970000,
+          "fact": "It is the thickest fur of any animal."
+        }
+      }
+    },
+    {
+      "id": "mantisshrimp",
+      "truths": {
+        "metric": {
+          "value": 82.8,
+          "fact": "It hits hard enough to smash open snail shells."
+        },
+        "us": {
+          "value": 51,
+          "fact": "It hits hard enough to smash open snail shells."
+        }
+      }
+    },
+    {
+      "id": "popcornpop",
+      "truths": {
+        "metric": {
+          "value": 356,
+          "fact": "The water inside turns to steam and bursts the shell."
+        }
+      }
+    },
+    {
+      "id": "biggestcookie",
+      "truths": {
+        "metric": {
+          "value": 18144,
+          "fact": "It was about 101 feet wide."
+        },
+        "us": {
+          "value": 40000,
+          "fact": "It was about 101 feet wide."
+        }
+      }
+    },
+    {
+      "id": "girlscoutcookies",
+      "truths": {
+        "metric": {
+          "value": 200000000,
+          "fact": "More than a million Girl Scouts help sell them."
+        }
+      }
+    },
+    {
+      "id": "pokedex",
+      "truths": {
+        "metric": {
+          "value": 1025,
+          "fact": "The very first games had only 151."
+        }
+      }
+    },
+    {
+      "id": "tetrissales",
+      "truths": {
+        "metric": {
+          "value": 520000000,
+          "fact": "It was invented in Moscow in the 1980s."
+        }
+      }
+    },
+    {
+      "id": "robotcube",
+      "truths": {
+        "metric": {
+          "value": 81,
+          "fact": "That is faster than you can blink."
+        }
+      }
+    },
+    {
+      "id": "barbiedolls",
+      "truths": {
+        "metric": {
+          "value": 1000000000,
+          "fact": "Barbie has been on sale since 1959."
+        }
+      }
+    },
+    {
+      "id": "blueyminutes",
+      "truths": {
+        "metric": {
+          "value": 55600000000,
+          "fact": "Added up, that is about 106,000 years of Bluey."
+        }
+      }
+    },
+    {
+      "id": "jackheads",
+      "truths": {
+        "metric": {
+          "value": 400,
+          "fact": "Swapping heads is how the animators changed his face."
+        }
+      }
+    },
+    {
+      "id": "simpsonsepisodes",
+      "truths": {
+        "metric": {
+          "value": 821,
+          "fact": "The show started in 1989, and Bart is still 10."
+        }
+      }
+    },
+    {
+      "id": "rapunzelhair",
+      "truths": {
+        "metric": {
+          "value": 21.3,
+          "fact": "Disney had to build special software just to make it move."
+        },
+        "us": {
+          "value": 70,
+          "fact": "Disney had to build special software just to make it move."
+        }
+      }
+    },
+    {
+      "id": "legomoviebricks",
+      "truths": {
+        "metric": {
+          "value": 15080330,
+          "fact": "In the movie, the bricks were all made on computers."
+        }
+      }
+    },
+    {
+      "id": "snowballfight",
+      "truths": {
+        "metric": {
+          "value": 7681,
+          "fact": "It was in Saskatoon, Canada, in 2016."
+        }
+      }
+    },
+    {
+      "id": "hiccups",
+      "truths": {
+        "metric": {
+          "value": 68,
+          "fact": "Charles Osborne hiccuped from 1922 to 1990."
+        }
+      }
+    },
+    {
+      "id": "mostsocks",
+      "truths": {
+        "metric": {
+          "value": 184,
+          "fact": "Kamil Kulik did it in Poland in 2016."
+        }
+      }
+    },
+    {
+      "id": "snowwoman",
+      "truths": {
+        "metric": {
+          "value": 37.21,
+          "fact": "Her name was Olympia, and she stood in Bethel, Maine."
+        },
+        "us": {
+          "value": 122.1,
+          "fact": "Her name was Olympia, and she stood in Bethel, Maine."
+        }
+      }
+    },
+    {
+      "id": "spacejump",
+      "truths": {
+        "metric": {
+          "value": 41419,
+          "fact": "That is about four times as high as airliners fly."
+        },
+        "us": {
+          "value": 135889,
+          "fact": "That is about four times as high as airliners fly."
+        }
+      }
+    },
+    {
+      "id": "wordleanswers",
+      "truths": {
+        "metric": {
+          "value": 2309,
+          "fact": "The original list had 2,315."
+        }
+      }
+    },
+    {
+      "id": "youtubeuploads",
+      "truths": {
+        "metric": {
+          "value": 500,
+          "fact": "You could never catch up, even if you never slept."
+        }
+      }
+    },
+    {
+      "id": "rickroll",
+      "truths": {
+        "metric": {
+          "value": 1700000000,
+          "fact": "It passed 1 billion in 2021."
+        }
+      }
+    },
+    {
+      "id": "vangoghpaintings",
+      "truths": {
+        "metric": {
+          "value": 860,
+          "fact": "He made them all in just over 10 years."
+        }
+      }
+    },
+    {
+      "id": "greeneggs",
+      "truths": {
+        "metric": {
+          "value": 50,
+          "fact": "His editor bet him $50 that he could not do it."
+        }
+      }
+    },
+    {
+      "id": "wimpykid",
+      "truths": {
+        "metric": {
+          "value": 250000000,
+          "fact": "It started as a free comic on a website."
+        }
+      }
+    },
+    {
+      "id": "monalisa",
+      "truths": {
+        "metric": {
+          "value": 77,
+          "fact": "Many visitors are surprised by how small it is."
+        },
+        "us": {
+          "value": 30.3,
+          "fact": "Many visitors are surprised by how small it is."
+        }
+      }
+    },
+    {
+      "id": "cardshuffles",
+      "truths": {
+        "metric": {
+          "value": 7,
+          "fact": "A mathematician who used to be a magician helped work it out."
+        }
+      }
+    },
+    {
+      "id": "treesonearth",
+      "truths": {
+        "metric": {
+          "value": 3040000000000,
+          "fact": "That is more than the number of stars in the Milky Way."
+        }
+      }
+    },
+    {
+      "id": "earthsacrosssun",
+      "truths": {
+        "metric": {
+          "value": 109,
+          "fact": "Next to the Sun, Earth is about the size of a pea next to a beach ball."
+        }
+      }
+    },
+    {
+      "id": "kingtut",
+      "truths": {
+        "metric": {
+          "value": 5398,
+          "fact": "It took about 10 years to clear them all out."
+        }
+      }
+    },
+    {
+      "id": "hundredyearswar",
+      "truths": {
+        "metric": {
+          "value": 116,
+          "fact": "It was not one long fight. There were breaks in between."
+        }
+      }
+    },
+    {
+      "id": "eiffelrivets",
+      "truths": {
+        "metric": {
+          "value": 2500000,
+          "fact": "They join more than 18,000 pieces of iron."
+        }
+      }
+    },
+    {
+      "id": "longestplacename",
+      "truths": {
+        "metric": {
+          "value": 85,
+          "fact": "Most people just call it Taumata."
+        }
+      }
+    },
+    {
+      "id": "eniac",
+      "truths": {
+        "metric": {
+          "value": 27000,
+          "fact": "It was about 100 feet long and filled a whole room."
+        },
+        "us": {
+          "value": 60000,
+          "fact": "It was about 100 feet long and filled a whole room."
+        }
+      }
+    },
+    {
+      "id": "firsttweet",
+      "truths": {
+        "metric": {
+          "value": 2900000,
+          "fact": "A year later, bids to buy it came in far lower."
+        }
+      }
+    },
+    {
+      "id": "sealedmario",
+      "truths": {
+        "metric": {
+          "value": 2000000,
+          "fact": "The seller had bought it a year earlier for about $140,000."
+        }
+      }
+    },
+    {
+      "id": "grilledcheese",
+      "truths": {
+        "metric": {
+          "value": 28000,
+          "fact": "It already had a bite taken out of it."
+        }
+      }
+    },
+    {
+      "id": "firstcellphone",
+      "truths": {
+        "metric": {
+          "value": 3995,
+          "fact": "With inflation, that is more than $12,000 today."
+        }
+      }
+    },
+    {
+      "id": "zimbabwenote",
+      "truths": {
+        "metric": {
+          "value": 100000000000000,
+          "fact": "Prices were rising so fast that the money was almost worthless."
+        }
+      }
+    },
+    {
+      "id": "humongousfungus",
+      "truths": {
+        "metric": {
+          "value": 2200,
+          "fact": "Most of it is hidden underground."
+        }
+      }
+    },
+    {
+      "id": "voyagerspeed",
+      "truths": {
+        "metric": {
+          "value": 61197,
+          "fact": "It left Earth in 1977 and is still going."
+        },
+        "us": {
+          "value": 38026,
+          "fact": "It left Earth in 1977 and is still going."
+        }
+      }
+    },
+    {
+      "id": "lightningflashes",
+      "truths": {
+        "metric": {
+          "value": 25000000,
+          "fact": "Thunder is the sound of the air around it exploding outward."
+        }
+      }
+    },
+    {
+      "id": "olympusmons",
+      "truths": {
+        "metric": {
+          "value": 21.9,
+          "fact": "That is about two and a half times as tall as Mount Everest."
+        },
+        "us": {
+          "value": 13.6,
+          "fact": "That is about two and a half times as tall as Mount Everest."
+        }
+      }
+    },
+    {
+      "id": "plutoyear",
+      "truths": {
+        "metric": {
+          "value": 248,
+          "fact": "It has not finished one lap since it was discovered in 1930."
+        }
+      }
+    },
+    {
+      "id": "phelpsmedals",
+      "truths": {
+        "metric": {
+          "value": 28,
+          "fact": "No one has ever won more."
+        }
+      }
+    },
+    {
+      "id": "owngoals",
+      "truths": {
+        "metric": {
+          "value": 149,
+          "fact": "The players were protesting a referee's decision."
+        }
+      }
+    },
+    {
+      "id": "moongolf",
+      "truths": {
+        "metric": {
+          "value": 36.6,
+          "fact": "He joked that it went \"miles and miles and miles\"."
+        },
+        "us": {
+          "value": 40,
+          "fact": "He joked that it went \"miles and miles and miles\"."
+        }
+      }
+    },
+    {
+      "id": "hachiko",
+      "truths": {
+        "metric": {
+          "value": 9,
+          "fact": "There is a statue of him at Shibuya Station in Tokyo."
+        }
+      }
+    },
+    {
+      "id": "cicadas",
+      "truths": {
+        "metric": {
+          "value": 17,
+          "fact": "Then millions of them crawl out at about the same time."
+        }
+      }
+    },
+    {
+      "id": "giraffetongue",
+      "truths": {
+        "metric": {
+          "value": 45.7,
+          "fact": "It is dark, maybe to stop it from getting sunburned."
+        },
+        "us": {
+          "value": 18,
+          "fact": "It is dark, maybe to stop it from getting sunburned."
+        }
+      }
+    },
+    {
+      "id": "chickens",
+      "truths": {
+        "metric": {
+          "value": 26500000000,
+          "fact": "That is more than three for every person."
+        }
+      }
+    },
+    {
+      "id": "oreossold",
+      "truths": {
+        "metric": {
+          "value": 450000000000,
+          "fact": "Laid end to end, they would go around the world hundreds of times."
+        }
+      }
+    },
+    {
+      "id": "applekinds",
+      "truths": {
+        "metric": {
+          "value": 7500,
+          "fact": "Trying a new one every day would take you more than 20 years."
+        }
+      }
+    },
+    {
+      "id": "longestpizza",
+      "truths": {
+        "metric": {
+          "value": 1930.39,
+          "fact": "That is about as long as 17 football fields."
+        },
+        "us": {
+          "value": 6333,
+          "fact": "That is about as long as 17 football fields."
+        }
+      }
+    },
+    {
+      "id": "biggestburger",
+      "truths": {
+        "metric": {
+          "value": 1164.2,
+          "fact": "That is about as heavy as a small car."
+        },
+        "us": {
+          "value": 2566.6,
+          "fact": "That is about as heavy as a small car."
+        }
+      }
+    },
+    {
+      "id": "gingerbreadcalories",
+      "truths": {
+        "metric": {
+          "value": 35800000,
+          "fact": "It was about 20 feet tall, and Santa sat inside."
+        }
+      }
+    },
+    {
+      "id": "connectfour",
+      "truths": {
+        "metric": {
+          "value": 4531985219092,
+          "fact": "If you go first and never make a mistake, you can always win."
+        }
+      }
+    },
+    {
+      "id": "furbies",
+      "truths": {
+        "metric": {
+          "value": 40000000,
+          "fact": "They started out speaking their own language, Furbish."
+        }
+      }
+    },
+    {
+      "id": "pokemongo",
+      "truths": {
+        "metric": {
+          "value": 1000000000,
+          "fact": "It had been out for only three years."
+        }
+      }
+    },
+    {
+      "id": "legotower",
+      "truths": {
+        "metric": {
+          "value": 35.05,
+          "fact": "It was built in Milan, Italy, in 2015."
+        },
+        "us": {
+          "value": 115,
+          "fact": "It was built in Milan, Italy, in 2015."
+        }
+      }
+    },
+    {
+      "id": "avatarepisodes",
+      "truths": {
+        "metric": {
+          "value": 61,
+          "fact": "The three seasons are called Water, Earth and Fire."
+        }
+      }
+    },
+    {
+      "id": "hanksuckers",
+      "truths": {
+        "metric": {
+          "value": 350,
+          "fact": "He has only seven arms, not eight."
+        }
+      }
+    },
+    {
+      "id": "harrypotterwands",
+      "truths": {
+        "metric": {
+          "value": 3000,
+          "fact": "Daniel Radcliffe wore out 60 or 70 of them by himself."
+        }
+      }
+    },
+    {
+      "id": "titanictank",
+      "truths": {
+        "metric": {
+          "value": 64350000,
+          "fact": "A nearly full-size copy of the ship sat in it."
+        },
+        "us": {
+          "value": 17000000,
+          "fact": "A nearly full-size copy of the ship sat in it."
+        }
+      }
+    },
+    {
+      "id": "phineasferb",
+      "truths": {
+        "metric": {
+          "value": 104,
+          "fact": "It is right there in the first line of the theme song."
+        }
+      }
+    },
+    {
+      "id": "waterballoonfight",
+      "truths": {
+        "metric": {
+          "value": 8957,
+          "fact": "It was at the University of Kentucky in 2011."
+        }
+      }
+    },
+    {
+      "id": "longestnoodle",
+      "truths": {
+        "metric": {
+          "value": 3084.32,
+          "fact": "It was one single noodle, made in China in 2017."
+        },
+        "us": {
+          "value": 10119,
+          "fact": "It was one single noodle, made in China in 2017."
+        }
+      }
+    },
+    {
+      "id": "tallestsandcastle",
+      "truths": {
+        "metric": {
+          "value": 21.16,
+          "fact": "It was built in Denmark in 2021."
+        },
+        "us": {
+          "value": 69.4,
+          "fact": "It was built in Denmark in 2021."
+        }
+      }
+    },
+    {
+      "id": "oldestperson",
+      "truths": {
+        "metric": {
+          "value": 122,
+          "fact": "Jeanne Calment was born before the telephone was invented."
+        }
+      }
+    },
+    {
+      "id": "stormarea51",
+      "truths": {
+        "metric": {
+          "value": 2000000,
+          "fact": "Only about 3,000 actually showed up."
+        }
+      }
+    },
+    {
+      "id": "icebucket",
+      "truths": {
+        "metric": {
+          "value": 17000000,
+          "fact": "It raised $115 million for the ALS Association."
+        }
+      }
+    },
+    {
+      "id": "peopleonline",
+      "truths": {
+        "metric": {
+          "value": 6300000000,
+          "fact": "That is about three out of every four people on Earth."
+        }
+      }
+    },
+    {
+      "id": "goosebumps",
+      "truths": {
+        "metric": {
+          "value": 400000000,
+          "fact": "R.L. Stine began the series in 1992."
+        }
+      }
+    },
+    {
+      "id": "hungrycaterpillar",
+      "truths": {
+        "metric": {
+          "value": 55000000,
+          "fact": "You can read it in about 70 languages."
+        }
+      }
+    },
+    {
+      "id": "davidstatue",
+      "truths": {
+        "metric": {
+          "value": 5.17,
+          "fact": "He carved it from one giant block of marble."
+        },
+        "us": {
+          "value": 17,
+          "fact": "He carved it from one giant block of marble."
+        }
+      }
+    },
+    {
+      "id": "tamagotchis",
+      "truths": {
+        "metric": {
+          "value": 98000000,
+          "fact": "If you forgot to feed one, it could die."
+        }
+      }
+    },
+    {
+      "id": "moonsinearth",
+      "truths": {
+        "metric": {
+          "value": 50,
+          "fact": "You would have to squish them, because balls leave gaps."
+        }
+      }
+    },
+    {
+      "id": "londonfire",
+      "truths": {
+        "metric": {
+          "value": 13200,
+          "fact": "It started in a bakery."
+        }
+      }
+    },
+    {
+      "id": "veniceislands",
+      "truths": {
+        "metric": {
+          "value": 118,
+          "fact": "Hundreds of bridges connect them."
+        }
+      }
+    },
+    {
+      "id": "wrightflight",
+      "truths": {
+        "metric": {
+          "value": 12,
+          "fact": "A jumbo jet's wings are wider than the distance it flew."
+        }
+      }
+    },
+    {
+      "id": "hollywoodsign",
+      "truths": {
+        "metric": {
+          "value": 13.7,
+          "fact": "It used to say \"Hollywoodland\"."
+        },
+        "us": {
+          "value": 45,
+          "fact": "It used to say \"Hollywoodland\"."
+        }
+      }
+    },
+    {
+      "id": "alaskaprice",
+      "truths": {
+        "metric": {
+          "value": 7200000,
+          "fact": "That works out to about two cents an acre."
+        }
+      }
+    },
+    {
+      "id": "nyancat",
+      "truths": {
+        "metric": {
+          "value": 590000,
+          "fact": "Nyan Cat is a flying cat with a Pop-Tart for a body."
+        }
+      }
+    },
+    {
+      "id": "messinapkin",
+      "truths": {
+        "metric": {
+          "value": 965000,
+          "fact": "Messi was only 13 when it was written."
+        }
+      }
+    },
+    {
+      "id": "pixelpage",
+      "truths": {
+        "metric": {
+          "value": 1037100,
+          "fact": "He started it to help pay for college."
+        }
+      }
+    },
+    {
+      "id": "treviwishes",
+      "truths": {
+        "metric": {
+          "value": 1500000,
+          "fact": "The money goes to charity."
+        }
+      }
+    },
+    {
+      "id": "brainneurons",
+      "truths": {
+        "metric": {
+          "value": 86000000000,
+          "fact": "That is about ten for every person on Earth."
+        }
+      }
+    },
+    {
+      "id": "bodycells",
+      "truths": {
+        "metric": {
+          "value": 30000000000000,
+          "fact": "Most of them are red blood cells."
+        }
+      }
+    },
+    {
+      "id": "megaflash",
+      "truths": {
+        "metric": {
+          "value": 829,
+          "fact": "It stretched from Texas to near Kansas City."
+        },
+        "us": {
+          "value": 515,
+          "fact": "It stretched from Texas to near Kansas City."
+        }
+      }
+    },
+    {
+      "id": "webbtelescope",
+      "truths": {
+        "metric": {
+          "value": 1500000,
+          "fact": "That is almost four times as far as the Moon."
+        },
+        "us": {
+          "value": 930000,
+          "fact": "That is almost four times as far as the Moon."
+        }
+      }
+    },
+    {
+      "id": "challengerdeep",
+      "truths": {
+        "metric": {
+          "value": 10935,
+          "fact": "Mount Everest would fit inside with more than a mile of water on top."
+        },
+        "us": {
+          "value": 35876,
+          "fact": "Mount Everest would fit inside with more than a mile of water on top."
+        }
+      }
+    },
+    {
+      "id": "earthspeed",
+      "truths": {
+        "metric": {
+          "value": 107208,
+          "fact": "You are along for the ride right now, and you cannot feel it."
+        },
+        "us": {
+          "value": 66616,
+          "fact": "You are along for the ride right now, and you cannot feel it."
+        }
+      }
+    },
+    {
+      "id": "slowestmarathon",
+      "truths": {
+        "metric": {
+          "value": 54,
+          "fact": "Shizo Kanakuri crossed the finish line in 1967, at age 75."
+        }
+      }
+    },
+    {
+      "id": "wimbledonballs",
+      "truths": {
+        "metric": {
+          "value": 55000,
+          "fact": "They are kept at 68 degrees so they all bounce the same."
+        }
+      }
+    },
+    {
+      "id": "firstolympics",
+      "truths": {
+        "metric": {
+          "value": 241,
+          "fact": "All of them were men. Women joined in 1900."
+        }
+      }
+    },
+    {
+      "id": "biggestwave",
+      "truths": {
+        "metric": {
+          "value": 26.21,
+          "fact": "Sebastian Steudtner rode it in Nazaré, Portugal."
+        },
+        "us": {
+          "value": 86,
+          "fact": "Sebastian Steudtner rode it in Nazaré, Portugal."
+        }
+      }
+    },
+    {
+      "id": "fastestserve",
+      "truths": {
+        "metric": {
+          "value": 263.4,
+          "fact": "Sam Groth of Australia hit it in 2012."
+        },
+        "us": {
+          "value": 163.7,
+          "fact": "Sam Groth of Australia hit it in 2012."
         }
       }
     }

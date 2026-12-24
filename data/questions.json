@@ -2371,13 +2371,13 @@
       }
     },
     {
-      "id": "minecraftsales",
-      "short": "Minecraft copies sold",
+      "id": "wiisportssales",
+      "short": "Wii Sports copies sold",
       "category": "games.video",
       "hard": 0.45,
       "presentations": {
         "metric": {
-          "prompt": "How many copies of Minecraft had been sold by October 2023?",
+          "prompt": "How many copies of Wii Sports had been sold by March 2021?",
           "unit": "copies",
           "span": 4
         }
@@ -2943,6 +2943,1468 @@
           "prompt": "How many stitches are on a Major League baseball?",
           "unit": "stitches",
           "span": 2
+        }
+      }
+    },
+    {
+      "id": "bluewhaleheart",
+      "short": "A blue whale's heart",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the biggest whale heart ever weighed come to, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How much did the biggest whale heart ever weighed come to, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "headlesschicken",
+      "short": "Mike the Headless Chicken",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "In 1945, a chicken named Mike lost his head and kept walking around. How many months did he live?",
+          "unit": "months",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "puppylitter",
+      "short": "Biggest litter of puppies",
+      "category": "animals",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many puppies were in the biggest litter ever born?",
+          "unit": "puppies",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "otterfur",
+      "short": "Sea otter fur",
+      "category": "animals",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "Up to how many hairs does a sea otter have on one square centimetre of skin?",
+          "unit": "hairs",
+          "span": 5
+        },
+        "us": {
+          "prompt": "Up to how many hairs does a sea otter have on one square inch of skin?",
+          "unit": "hairs",
+          "span": 5,
+          "fromMetric": 6.4516
+        }
+      }
+    },
+    {
+      "id": "mantisshrimp",
+      "short": "Mantis shrimp punch",
+      "category": "animals",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast can a peacock mantis shrimp throw a punch, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How fast can a peacock mantis shrimp throw a punch, in miles per hour?",
+          "unit": "mph",
+          "span": 2,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "popcornpop",
+      "short": "When popcorn pops",
+      "category": "food",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How hot does the inside of a popcorn kernel get before it pops, in degrees Fahrenheit?",
+          "unit": "degrees",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "biggestcookie",
+      "short": "Biggest cookie ever",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the biggest cookie ever baked weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much did the biggest cookie ever baked weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "girlscoutcookies",
+      "short": "Girl Scout Cookies",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many boxes of Girl Scout Cookies are sold in a normal year?",
+          "unit": "boxes",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "pokedex",
+      "short": "Every Pokémon",
+      "category": "games.video",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different Pokémon are there in total, as of 2026?",
+          "unit": "Pokémon",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "tetrissales",
+      "short": "Tetris copies sold",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many copies of Tetris had been sold by 2022?",
+          "unit": "copies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "robotcube",
+      "short": "Robot vs. Rubik's Cube",
+      "category": "games.toys",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many thousandths of a second did the fastest robot take to solve a puzzle cube, as of 2026?",
+          "unit": "milliseconds",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "barbiedolls",
+      "short": "Barbie dolls sold",
+      "category": "games.toys",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Barbie dolls had been sold by 2006?",
+          "unit": "dolls",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "blueyminutes",
+      "short": "Watching Bluey",
+      "category": "screen.tv",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2024, how many minutes of Bluey did people in the US stream?",
+          "unit": "minutes",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "jackheads",
+      "short": "Jack Skellington's heads",
+      "category": "screen.film",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many different heads did the Jack Skellington puppet have for The Nightmare Before Christmas?",
+          "unit": "heads",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "simpsonsepisodes",
+      "short": "Simpsons episodes",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of The Simpsons had aired by December 20, 2026?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "rapunzelhair",
+      "short": "Rapunzel's hair",
+      "category": "screen.film",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is Rapunzel's hair in the movie Tangled, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How long is Rapunzel's hair in the movie Tangled, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "legomoviebricks",
+      "short": "Building The Lego Movie",
+      "category": "screen.film",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many real LEGO bricks would you need to build everything in The Lego Movie?",
+          "unit": "bricks",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "snowballfight",
+      "short": "Biggest snowball fight",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people were in the world's biggest snowball fight?",
+          "unit": "people",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "hiccups",
+      "short": "Longest case of hiccups",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years did the longest case of hiccups last?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "mostsocks",
+      "short": "Most socks on one foot",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most socks anyone has worn on one foot at once?",
+          "unit": "socks",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "snowwoman",
+      "short": "Tallest snow person",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was the tallest snow person ever built, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How tall was the tallest snow person ever built, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "spacejump",
+      "short": "Highest skydive",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How high up was Alan Eustace when he made the highest skydive ever, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How high up was Alan Eustace when he made the highest skydive ever, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "wordleanswers",
+      "short": "Wordle answers",
+      "category": "internet.web",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many words were on the Wordle answer list after The New York Times trimmed it in 2022?",
+          "unit": "words",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "youtubeuploads",
+      "short": "YouTube uploads",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2019, how many hours of video were people uploading to YouTube every minute?",
+          "unit": "hours",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "rickroll",
+      "short": "Getting Rickrolled",
+      "category": "internet.memes",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many YouTube views does the Rickroll video have, as of 2026?",
+          "unit": "views",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "vangoghpaintings",
+      "short": "Van Gogh's paintings",
+      "category": "arts.art",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many oil paintings did Vincent van Gogh make?",
+          "unit": "paintings",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "greeneggs",
+      "short": "Green Eggs and Ham",
+      "category": "arts.books",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different words did Dr. Seuss use in Green Eggs and Ham?",
+          "unit": "words",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "wimpykid",
+      "short": "Wimpy Kid books sold",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Diary of a Wimpy Kid books had been sold by 2020?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "monalisa",
+      "short": "How big is the Mona Lisa?",
+      "category": "arts.art",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is the Mona Lisa painting, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is the Mona Lisa painting, in inches?",
+          "unit": "inches",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "cardshuffles",
+      "short": "Shuffling cards",
+      "category": "howmany",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many times should you riffle shuffle a deck of cards to mix it up properly?",
+          "unit": "shuffles",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "treesonearth",
+      "short": "Trees on Earth",
+      "category": "howmany",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many trees are there on Earth?",
+          "unit": "trees",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "earthsacrosssun",
+      "short": "Earths across the Sun",
+      "category": "howmany",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earths would fit side by side across the middle of the Sun?",
+          "unit": "Earths",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "kingtut",
+      "short": "King Tut's treasure",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many objects were packed into King Tut's tomb?",
+          "unit": "objects",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "hundredyearswar",
+      "short": "The Hundred Years' War",
+      "category": "world.history",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years did the Hundred Years' War really last, from start to finish?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "eiffelrivets",
+      "short": "Holding up the Eiffel Tower",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many metal rivets hold the Eiffel Tower together?",
+          "unit": "rivets",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "longestplacename",
+      "short": "Longest place name",
+      "category": "world.history",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "A hill in New Zealand has the longest place name in the world. How many letters is it?",
+          "unit": "letters",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "eniac",
+      "short": "A very heavy computer",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did ENIAC, a famous computer from 1945, weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much did ENIAC, a famous computer from 1945, weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "firsttweet",
+      "short": "The first tweet",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did someone pay for the first tweet ever in 2021?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "sealedmario",
+      "short": "Unopened Super Mario Bros.",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did an unopened copy of Super Mario Bros. sell for in 2021?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "grilledcheese",
+      "short": "Famous grilled cheese",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2004, a 10-year-old grilled cheese sandwich that seemed to have a face on it sold on eBay. For how many US dollars?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "firstcellphone",
+      "short": "The first cell phone",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did the first handheld cell phone in stores cost in 1984?",
+          "unit": "dollars",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "zimbabwenote",
+      "short": "The biggest banknote",
+      "category": "money",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "Zimbabwe once printed a banknote with a gigantic number on it. How many Zimbabwe dollars was it?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "humongousfungus",
+      "short": "The humongous fungus",
+      "category": "science.silly",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "One giant fungus in Oregon may be the biggest living thing on Earth. How many acres does it cover?",
+          "unit": "acres",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "voyagerspeed",
+      "short": "Voyager 1's speed",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast is the Voyager 1 spacecraft flying away from the Sun, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How fast is the Voyager 1 spacecraft flying away from the Sun, in miles per hour?",
+          "unit": "mph",
+          "span": 4,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "lightningflashes",
+      "short": "Lightning in the US",
+      "category": "science.silly",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many times does lightning flash in the US every year?",
+          "unit": "flashes",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "olympusmons",
+      "short": "Biggest volcano on Mars",
+      "category": "science.space-earth",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Olympus Mons, the giant volcano on Mars, in kilometres?",
+          "unit": "km",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is Olympus Mons, the giant volcano on Mars, in miles?",
+          "unit": "mi",
+          "span": 2,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "plutoyear",
+      "short": "A year on Pluto",
+      "category": "science.space-earth",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Earth years does it take Pluto to go around the Sun once?",
+          "unit": "years",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "phelpsmedals",
+      "short": "Michael Phelps's medals",
+      "category": "sport.olympics",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many Olympic medals did swimmer Michael Phelps win?",
+          "unit": "medals",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "owngoals",
+      "short": "Silliest soccer score",
+      "category": "sport.soccer",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "A soccer team in Madagascar kept scoring on itself on purpose. How many goals did it lose by?",
+          "unit": "goals",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "moongolf",
+      "short": "Golf on the Moon",
+      "category": "sport.golf",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How far did Alan Shepard's best golf shot on the Moon go, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How far did Alan Shepard's best golf shot on the Moon go, in yards?",
+          "unit": "yards",
+          "span": 3,
+          "fromMetric": 1.09361329833771
+        }
+      }
+    },
+    {
+      "id": "hachiko",
+      "short": "Hachiko the loyal dog",
+      "category": "animals",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "After his owner died, a dog named Hachiko kept going back to the train station to wait. For how many years?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "cicadas",
+      "short": "Cicadas underground",
+      "category": "animals",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "Up to how many years do some cicadas stay underground before they come out?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "giraffetongue",
+      "short": "A giraffe's tongue",
+      "category": "animals",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How long is a giraffe's tongue, in centimetres?",
+          "unit": "cm",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How long is a giraffe's tongue, in inches?",
+          "unit": "inches",
+          "span": 2,
+          "fromMetric": 0.393700787401575
+        }
+      }
+    },
+    {
+      "id": "chickens",
+      "short": "Chickens on Earth",
+      "category": "animals",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many chickens were alive on Earth in 2023?",
+          "unit": "chickens",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "oreossold",
+      "short": "Oreos sold",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Oreos had been sold by the cookie's 100th birthday in 2012?",
+          "unit": "cookies",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "applekinds",
+      "short": "Kinds of apples",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many different kinds of apples are there in the world?",
+          "unit": "kinds",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longestpizza",
+      "short": "Longest pizza ever",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long was the world's longest pizza, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long was the world's longest pizza, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "biggestburger",
+      "short": "Biggest burger ever",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the world's biggest hamburger weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much did the world's biggest hamburger weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "gingerbreadcalories",
+      "short": "A giant gingerbread house",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many calories were in the world's biggest gingerbread house, built in Texas in 2013?",
+          "unit": "calories",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "connectfour",
+      "short": "Connect Four boards",
+      "category": "games.toys",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "How many different ways can the pieces sit on a Connect Four board?",
+          "unit": "positions",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "furbies",
+      "short": "Furby fever",
+      "category": "games.toys",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Furbies were sold in the toy's first three years?",
+          "unit": "Furbies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "pokemongo",
+      "short": "Pokémon Go downloads",
+      "category": "games.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many times had Pokémon Go been downloaded by the summer of 2019?",
+          "unit": "downloads",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "legotower",
+      "short": "Tallest LEGO tower",
+      "category": "games.toys",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was the tallest LEGO tower ever built, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall was the tallest LEGO tower ever built, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "avatarepisodes",
+      "short": "Avatar: The Last Airbender",
+      "category": "screen.tv",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How many episodes of the original Avatar: The Last Airbender cartoon are there?",
+          "unit": "episodes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "hanksuckers",
+      "short": "Hank the octopus",
+      "category": "screen.film",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many suckers does Hank the octopus have in Finding Dory?",
+          "unit": "suckers",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "harrypotterwands",
+      "short": "Harry Potter wands",
+      "category": "screen.film",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many wands were made for the Harry Potter movies?",
+          "unit": "wands",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "titanictank",
+      "short": "Titanic's giant pool",
+      "category": "screen.film",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How many litres of water did the giant tank built for the movie Titanic hold?",
+          "unit": "litres",
+          "span": 5
+        },
+        "us": {
+          "prompt": "How many gallons of water did the giant tank built for the movie Titanic hold?",
+          "unit": "gallons",
+          "span": 5,
+          "fromMetric": 0.264172052358148
+        }
+      }
+    },
+    {
+      "id": "phineasferb",
+      "short": "Phineas and Ferb's summer",
+      "category": "screen.tv",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many days of summer vacation do Phineas and Ferb sing about?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "waterballoonfight",
+      "short": "Biggest water balloon fight",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people were in the world's biggest water balloon fight?",
+          "unit": "people",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "longestnoodle",
+      "short": "Longest noodle ever",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long was the longest noodle ever made, in metres?",
+          "unit": "m",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How long was the longest noodle ever made, in feet?",
+          "unit": "ft",
+          "span": 4,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "tallestsandcastle",
+      "short": "Tallest sandcastle",
+      "category": "records",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was the tallest sandcastle ever built, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall was the tallest sandcastle ever built, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "oldestperson",
+      "short": "Oldest person ever",
+      "category": "records",
+      "hard": 0.25,
+      "presentations": {
+        "metric": {
+          "prompt": "How many years did the oldest person ever live?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "stormarea51",
+      "short": "Storm Area 51",
+      "category": "internet.memes",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people clicked \"going\" on the joke Facebook event to storm Area 51 in 2019?",
+          "unit": "people",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "icebucket",
+      "short": "Ice Bucket Challenge",
+      "category": "internet.video",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Ice Bucket Challenge videos did people post on Facebook in the summer of 2014?",
+          "unit": "videos",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "peopleonline",
+      "short": "People on the internet",
+      "category": "internet.web",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people use the internet, as of 2026?",
+          "unit": "people",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "goosebumps",
+      "short": "Goosebumps books",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Goosebumps books had been sold by 2022?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "hungrycaterpillar",
+      "short": "The Very Hungry Caterpillar",
+      "category": "arts.books",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many copies has The Very Hungry Caterpillar sold?",
+          "unit": "books",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "davidstatue",
+      "short": "Michelangelo's David",
+      "category": "arts.art",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall is Michelangelo's statue of David, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall is Michelangelo's statue of David, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "tamagotchis",
+      "short": "Tamagotchis sold",
+      "category": "games.toys",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many Tamagotchi virtual pets had been sold by 2025?",
+          "unit": "Tamagotchis",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "moonsinearth",
+      "short": "Moons inside Earth",
+      "category": "howmany",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "If Earth were hollow, about how many Moons would it take to fill it up?",
+          "unit": "moons",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "londonfire",
+      "short": "Great Fire of London",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many houses burned down in the Great Fire of London in 1666?",
+          "unit": "houses",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "veniceislands",
+      "short": "Islands of Venice",
+      "category": "geo.island",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many little islands is the city of Venice, Italy, built on?",
+          "unit": "islands",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "wrightflight",
+      "short": "First airplane flight",
+      "category": "world.history",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "In 1903, how many seconds did the Wright brothers' first airplane flight last?",
+          "unit": "seconds",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "hollywoodsign",
+      "short": "The Hollywood Sign",
+      "category": "world.history",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall are the letters of the Hollywood Sign, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall are the letters of the Hollywood Sign, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "alaskaprice",
+      "short": "Buying Alaska",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many US dollars did the US pay Russia for Alaska in 1867?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "nyancat",
+      "short": "Nyan Cat",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many US dollars did the Nyan Cat GIF sell for in 2021?",
+          "unit": "dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "messinapkin",
+      "short": "Messi's napkin",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Lionel Messi's first deal with Barcelona was written on a napkin. How many US dollars did it sell for in 2024?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "pixelpage",
+      "short": "Selling tiny ads",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "In 2005, a student sold ads on one web page, a few pixels at a time. How many US dollars did it bring in?",
+          "unit": "dollars",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "treviwishes",
+      "short": "Wishing fountain money",
+      "category": "money",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many euros in coins do people throw into Rome's Trevi Fountain in a year?",
+          "unit": "euros",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "brainneurons",
+      "short": "Brain cells",
+      "category": "science.body",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many neurons, the cells that do your thinking, are in a human brain?",
+          "unit": "neurons",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "bodycells",
+      "short": "Cells in your body",
+      "category": "science.body",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many cells is a human body made of?",
+          "unit": "cells",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "megaflash",
+      "short": "Longest lightning bolt",
+      "category": "science.silly",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How long was the longest lightning flash ever recorded, in kilometres?",
+          "unit": "km",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How long was the longest lightning flash ever recorded, in miles?",
+          "unit": "mi",
+          "span": 3,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "webbtelescope",
+      "short": "Webb telescope",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how far from Earth is the James Webb Space Telescope, in kilometres?",
+          "unit": "km",
+          "span": 5
+        },
+        "us": {
+          "prompt": "About how far from Earth is the James Webb Space Telescope, in miles?",
+          "unit": "mi",
+          "span": 5,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "challengerdeep",
+      "short": "Deepest spot in the ocean",
+      "category": "science.space-earth",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How deep is the deepest spot in the ocean, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How deep is the deepest spot in the ocean, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "earthspeed",
+      "short": "How fast Earth is moving",
+      "category": "science.space-earth",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast is Earth zooming around the Sun, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How fast is Earth zooming around the Sun, in miles per hour?",
+          "unit": "mph",
+          "span": 4,
+          "fromMetric": 0.621371192237334
+        }
+      }
+    },
+    {
+      "id": "slowestmarathon",
+      "short": "Slowest marathon ever",
+      "category": "sport.running",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "A runner quit the 1912 Olympic marathon without telling anyone, then came back to finish it. How many years did it take him?",
+          "unit": "years",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "wimbledonballs",
+      "short": "Tennis balls at Wimbledon",
+      "category": "sport.tennis",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many tennis balls does Wimbledon use in one tournament?",
+          "unit": "balls",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "firstolympics",
+      "short": "The first modern Olympics",
+      "category": "sport.olympics",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How many athletes were in the first modern Olympics, in 1896?",
+          "unit": "athletes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "biggestwave",
+      "short": "Biggest wave ever surfed",
+      "category": "sport.surfing",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How tall was the biggest wave ever surfed, as of 2026, in metres?",
+          "unit": "m",
+          "span": 2
+        },
+        "us": {
+          "prompt": "How tall was the biggest wave ever surfed, as of 2026, in feet?",
+          "unit": "ft",
+          "span": 2,
+          "fromMetric": 3.28083989501312
+        }
+      }
+    },
+    {
+      "id": "fastestserve",
+      "short": "Fastest tennis serve",
+      "category": "sport.tennis",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How fast was the fastest tennis serve ever recorded, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How fast was the fastest tennis serve ever recorded, in miles per hour?",
+          "unit": "mph",
+          "span": 3,
+          "fromMetric": 0.621371192237334
         }
       }
     }
