@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import questions from '../../data/questions.json' with { type: 'json' };
-import { choose, lockSlider, modeToggle, nextButton, openDaily, playRound, TODAY, unitToggle } from './helpers';
+import { choose, lockSlider, modeToggle, nextButton, openDaily, playRound, TODAY, US_DAY, unitToggle } from './helpers';
 
 const score = (page: Page) => page.locator('.big strong');
 const startDaily = (page: Page) => page.getByRole('button', { name: 'Start daily' });
@@ -40,7 +40,7 @@ test.describe('what the results show', () => {
   });
 
   test('the questions follow the unit toggle', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, US_DAY);
     await playRound(page);
     const prompts = page.locator('.rows h3');
     const us = await prompts.allTextContents();

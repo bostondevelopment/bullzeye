@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "status": "holiday questions, added to the bank 2026-12-24",
+  "questions": [
+    {
+      "id": "whitechristmas",
+      "short": "White Christmas",
+      "category": "arts.music",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many copies has Bing Crosby's single \"White Christmas\" sold around the world?",
+        "unit": "copies",
+        "value": 50000000
+      },
+      "fact": "Guinness lists it as the best-selling physical single ever.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/best-selling-single"]
+    },
+    {
+      "id": "tallestxmastree",
+      "short": "Tallest cut Christmas tree",
+      "category": "records",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "The tallest cut Christmas tree on record stood in a Seattle shopping center in 1950. How tall was it, in metres?",
+        "unit": "m",
+        "value": 64.6
+      },
+      "fact": "It was a Douglas fir.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/77271-tallest-christmas-tree",
+        "https://www.historylink.org/File/21359"
+      ],
+      "us": {
+        "prompt": "The tallest cut Christmas tree on record stood in a Seattle shopping center in 1950. How tall was it, in feet?",
+        "unit": "ft",
+        "fromMetric": 3.2808398950131235,
+        "value": 212
+      }
+    },
+    {
+      "id": "balldropcrystals",
+      "short": "Crystals on the New Year ball",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "How many crystals cover the Times Square New Year's Eve ball introduced for 2026?",
+        "unit": "crystals",
+        "value": 5280
+      },
+      "fact": "The ball is 12.5 feet across.",
+      "sources": ["https://www.timessquarenyc.org/nye/nye-history-times-square-ball"]
+    },
+    {
+      "id": "nyeconfetti",
+      "short": "New Year's Eve confetti",
+      "category": "records",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how much confetti, in kilograms, is dropped on Times Square at midnight on New Year's Eve?",
+        "unit": "kg",
+        "value": 1360
+      },
+      "fact": "People throw it by hand from the rooftops.",
+      "sources": [
+        "https://www.cbsnews.com/amp/newyork/news/new-years-eve-organizers-test-out-confetti-drop-in-times-square-last-day-to-submit-wishes",
+        "https://www.timessquarenyc.org/news-and-press-releases/nye-2025-confetti-test"
+      ],
+      "us": {
+        "prompt": "About how much confetti, in pounds, is dropped on Times Square at midnight on New Year's Eve?",
+        "unit": "lb",
+        "fromMetric": 2.20462262184878,
+        "value": 2998
+      }
+    },
+    {
+      "id": "earthorbit",
+      "short": "One trip around the Sun",
+      "category": "science.space-earth",
+      "hard": 0.6,
+      "span": 6,
+      "metric": {
+        "prompt": "Happy New Year! About how far did Earth travel on its last trip around the Sun, in kilometres?",
+        "unit": "km",
+        "value": 940000000
+      },
+      "fact": "That works out to about 30 kilometres every second.",
+      "sources": ["https://en.wikipedia.org/wiki/Earth%27s_orbit"],
+      "us": {
+        "prompt": "Happy New Year! About how far did Earth travel on its last trip around the Sun, in miles?",
+        "unit": "mi",
+        "fromMetric": 0.621371,
+        "value": 584100000
+      }
+    },
+    {
+      "id": "bigbenbell",
+      "short": "Big Ben's bell",
+      "category": "geo.building",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Big Ben is the great bell that rings in the New Year in London. How much does it weigh, in kilograms?",
+        "unit": "kg",
+        "value": 13700
+      },
+      "fact": "The hammer that strikes it weighs as much as a small motorcycle.",
+      "sources": ["https://en.wikipedia.org/wiki/Big_Ben"],
+      "us": {
+        "prompt": "Big Ben is the great bell that rings in the New Year in London. How much does it weigh, in pounds?",
+        "unit": "lb",
+        "fromMetric": 2.20462262184878,
+        "value": 30200
+      }
+    },
+    {
+      "id": "busboycott",
+      "short": "Montgomery Bus Boycott",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Martin Luther King Jr. helped lead the Montgomery Bus Boycott. How many days did it last?",
+        "unit": "days",
+        "value": 381
+      },
+      "fact": "It ended with the city's buses being desegregated.",
+      "sources": ["https://kinginstitute.stanford.edu/montgomery-bus-boycott"]
+    },
+    {
+      "id": "mlknobelage",
+      "short": "King's Nobel Prize",
+      "category": "awards.nobel",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "How old was Martin Luther King Jr. when he won the Nobel Peace Prize?",
+        "unit": "years old",
+        "value": 35
+      },
+      "fact": "He was the youngest person to win it at the time.",
+      "sources": ["https://www.nobelprize.org/prizes/peace/1964/king/facts/"]
+    },
+    {
+      "id": "groundhogheart",
+      "short": "A sleeping groundhog's heart",
+      "category": "animals",
+      "hard": 0.55,
+      "span": 3,
+      "metric": {
+        "prompt": "A groundhog's heart beats about 80 times a minute. About how many times a minute does it beat during hibernation?",
+        "unit": "beats per minute",
+        "value": 5
+      },
+      "fact": "Its body gets far colder than usual, too.",
+      "sources": ["https://blog.nwf.org/?p=11676"]
+    },
+    {
+      "id": "groundhogfilm",
+      "short": "Groundhog Day, the movie",
+      "category": "screen.film",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how much money did the movie \"Groundhog Day\" make at the box office around the world?",
+        "unit": "US dollars",
+        "value": 71100000
+      },
+      "fact": "The same day happens over and over in the film.",
+      "sources": ["https://www.the-numbers.com/movie/Groundhog-Day"]
+    },
+    {
+      "id": "valentineroses",
+      "short": "Valentine roses",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many roses are grown for Valentine's Day in the United States?",
+        "unit": "roses",
+        "value": 250000000
+      },
+      "fact": "Most of them are flown in from other countries.",
+      "sources": ["https://safnow.org/aboutflowers/holidays-occasions/valentines-day/valentines-day-floral-statistics/"]
+    },
+    {
+      "id": "longestkiss",
+      "short": "Longest kiss",
+      "category": "records",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "A couple in Thailand set the record for the longest kiss in 2013. About how many hours did it last?",
+        "unit": "hours",
+        "value": 58.6
+      },
+      "fact": "Guinness has since retired the record for safety reasons.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2023/7/why-did-we-deactivate-the-longest-kiss-world-record-754853"
+      ]
+    },
+    {
+      "id": "washingtonspeech",
+      "short": "Shortest inaugural speech",
+      "category": "world.history",
+      "hard": 0.55,
+      "span": 3,
+      "metric": {
+        "prompt": "George Washington gave the shortest inaugural speech ever, at his second swearing-in. How many words was it?",
+        "unit": "words",
+        "value": 135
+      },
+      "fact": "He gave it in Philadelphia in 1793.",
+      "sources": ["https://www.mountvernon.org/George-Washington/the-first-president/second-term-1793-1797/"]
+    },
+    {
+      "id": "cloverleaves",
+      "short": "Luckiest clover",
+      "category": "records",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most leaves ever counted on a single clover?",
+        "unit": "leaves",
+        "value": 63
+      },
+      "fact": "A man in Japan grew it.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-leaves-on-a-clover/"]
+    },
+    {
+      "id": "guinnesslease",
+      "short": "The Guinness lease",
+      "category": "food",
+      "hard": 0.6,
+      "span": 5,
+      "metric": {
+        "prompt": "In 1759, Arthur Guinness rented a brewery in Dublin. How many years long was the lease he signed?",
+        "unit": "years",
+        "value": 9000
+      },
+      "fact": "The rent was 45 pounds a year.",
+      "sources": [
+        "https://www.guinness-storehouse.com/en/discover/story-of-guinness",
+        "https://en.wikipedia.org/wiki/St._James%27s_Gate"
+      ]
+    },
+    {
+      "id": "biggesteasteregg",
+      "short": "Biggest chocolate Easter egg",
+      "category": "records",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How much did the biggest chocolate Easter egg ever made weigh, in kilograms?",
+        "unit": "kg",
+        "value": 7200
+      },
+      "fact": "It was made in Italy in 2011.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-chocolate-easter-egg"],
+      "us": {
+        "prompt": "How much did the biggest chocolate Easter egg ever made weigh, in pounds?",
+        "unit": "lb",
+        "fromMetric": 2.20462262184878,
+        "value": 15870
+      }
+    },
+    {
+      "id": "biggestguacamole",
+      "short": "Biggest guacamole",
+      "category": "records",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "How much did the biggest serving of guacamole ever weigh, as of 2026, in kilograms?",
+        "unit": "kg",
+        "value": 12646
+      },
+      "fact": "It was made in Guadalajara, Mexico.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/largest-serving-of-guacamole"],
+      "us": {
+        "prompt": "How much did the biggest serving of guacamole ever weigh, as of 2026, in pounds?",
+        "unit": "lb",
+        "fromMetric": 2.20462262184878,
+        "value": 27880
+      }
+    },
+    {
+      "id": "pueblafrench",
+      "short": "Battle of Puebla",
+      "category": "world.history",
+      "hard": 0.65,
+      "span": 4,
+      "metric": {
+        "prompt": "Cinco de Mayo marks Mexico's victory at the Battle of Puebla. About how many French soldiers did it defeat there?",
+        "unit": "soldiers",
+        "value": 6000
+      },
+      "fact": "The French came back and took the city a year later.",
+      "sources": ["https://www.history.com/this-day-in-history/may-5/cinco-de-mayo"]
+    },
+    {
+      "id": "mostchildren",
+      "short": "Most children born to one mother",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 3,
+      "metric": {
+        "prompt": "What is the most children recorded as born to one mother?",
+        "unit": "children",
+        "value": 69
+      },
+      "fact": "The record comes from 1700s Russia, and even Guinness says to take it with a pinch of salt.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-prolific-mother-ever"]
+    },
+    {
+      "id": "elephantpregnancy",
+      "short": "Elephant pregnancy",
+      "category": "animals",
+      "hard": 0.4,
+      "span": 2,
+      "metric": {
+        "prompt": "About how many months is an African elephant pregnant?",
+        "unit": "months",
+        "value": 22
+      },
+      "fact": "It is the longest pregnancy of any mammal.",
+      "sources": [
+        "https://www.ifaw.org/international/journal/animals-with-long-gestations",
+        "https://www.ox.ac.uk/node/6940820"
+      ]
+    },
+    {
+      "id": "arlingtonburials",
+      "short": "Arlington National Cemetery",
+      "category": "world.history",
+      "hard": 0.5,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many people are buried at Arlington National Cemetery?",
+        "unit": "people",
+        "value": 400000
+      },
+      "fact": "Two presidents are among them.",
+      "sources": ["https://www.history.com/topics/us-government/arlington-national-cemetery"]
+    },
+    {
+      "id": "indyrecordspeed",
+      "short": "Fast Indy 500",
+      "category": "sport.racing",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "Tony Kanaan won a record-fast Indianapolis 500 in 2013. What was Kanaan's average speed, in kilometres per hour?",
+        "unit": "km/h",
+        "value": 301.6
+      },
+      "fact": "The whole 500-mile race took about 2 hours and 40 minutes.",
+      "sources": ["https://en.wikipedia.org/wiki/Indianapolis_500"],
+      "us": {
+        "prompt": "Tony Kanaan won a record-fast Indianapolis 500 in 2013. What was Kanaan's average speed, in miles per hour?",
+        "unit": "mph",
+        "fromMetric": 0.621371,
+        "value": 187
+      }
+    },
+    {
+      "id": "texasfreed",
+      "short": "Juneteenth in Texas",
+      "category": "world.history",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many enslaved people in Texas were freed when the news arrived on the first Juneteenth, in 1865?",
+        "unit": "people",
+        "value": 250000
+      },
+      "fact": "It came two and a half years after the Emancipation Proclamation.",
+      "sources": ["https://nmaahc.si.edu/juneteenth"]
+    },
+    {
+      "id": "opalleeage",
+      "short": "Grandmother of Juneteenth",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 2,
+      "metric": {
+        "prompt": "Opal Lee campaigned for years to make Juneteenth a national holiday. How old was Lee when it became one in 2021?",
+        "unit": "years old",
+        "value": 94
+      },
+      "fact": "Lee is known as the grandmother of Juneteenth.",
+      "sources": ["https://en.wikipedia.org/wiki/Opal_Lee"]
+    },
+    {
+      "id": "seahorsebabies",
+      "short": "Seahorse dads",
+      "category": "animals",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "Male seahorses give birth. What is about the most babies one can carry at once?",
+        "unit": "babies",
+        "value": 2000
+      },
+      "fact": "Many broods are much smaller.",
+      "sources": ["https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth"]
+    },
+    {
+      "id": "findingnemo",
+      "short": "Finding Nemo",
+      "category": "screen.film",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "A dad crosses the ocean in \"Finding Nemo\". About how much money has the movie made at the box office worldwide?",
+        "unit": "US dollars",
+        "value": 941600000
+      },
+      "fact": "That includes later re-releases.",
+      "sources": ["https://www.boxofficemojo.com/title/tt0266543/"]
+    },
+    {
+      "id": "declarationsigners",
+      "short": "Signers of the Declaration",
+      "category": "world.history",
+      "hard": 0.3,
+      "span": 2,
+      "metric": {
+        "prompt": "How many people signed the Declaration of Independence?",
+        "unit": "people",
+        "value": 56
+      },
+      "fact": "The oldest was Benjamin Franklin, at 70.",
+      "sources": ["https://www.archives.gov/founding-docs/signers-gallery"]
+    },
+    {
+      "id": "julyhotdogs",
+      "short": "Fourth of July hot dogs",
+      "category": "food",
+      "hard": 0.45,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many hot dogs do Americans eat on the Fourth of July?",
+        "unit": "hot dogs",
+        "value": 150000000
+      },
+      "fact": "That is nearly one for every two people in the country.",
+      "sources": ["https://www.foxbusiness.com/lifestyle/4th-july-numbers-look-american-holiday"]
+    },
+    {
+      "id": "empirestatedays",
+      "short": "Building the Empire State",
+      "category": "geo.building",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "How many days did it take to build the Empire State Building?",
+        "unit": "days",
+        "value": 410
+      },
+      "fact": "It opened in 1931.",
+      "sources": ["https://www.history.com/articles/empire-state-building-construction"]
+    },
+    {
+      "id": "hooverworkers",
+      "short": "Building Hoover Dam",
+      "category": "world.history",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many different people worked on building Hoover Dam?",
+        "unit": "workers",
+        "value": 21000
+      },
+      "fact": "The most on the job in one day was a bit over 5,000.",
+      "sources": ["https://usbr.gov/lc/hooverdam/history/essays/workforc.html"]
+    },
+    {
+      "id": "federaltribes",
+      "short": "Recognized Tribes",
+      "category": "world.organizations",
+      "hard": 0.6,
+      "span": 3,
+      "metric": {
+        "prompt": "As of 2026, how many Native American Tribes does the United States government officially recognize?",
+        "unit": "Tribes",
+        "value": 575
+      },
+      "fact": "The Lumbee Tribe of North Carolina joined the list most recently.",
+      "sources": ["https://www.bia.gov/news/lumbee-tribe-added-official-list-federally-recognized-tribes"]
+    },
+    {
+      "id": "columbusdays",
+      "short": "Columbus crosses the Atlantic",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 3,
+      "metric": {
+        "prompt": "On the first voyage of Columbus, how many days passed between leaving the Canary Islands and sighting land?",
+        "unit": "days",
+        "value": 36
+      },
+      "fact": "The voyage used three ships.",
+      "sources": ["https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"]
+    },
+    {
+      "id": "jackolanternrecord",
+      "short": "Most lit jack-o'-lanterns",
+      "category": "records",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "What is the most lit jack-o'-lanterns ever displayed in one place?",
+        "unit": "jack-o'-lanterns",
+        "value": 30581
+      },
+      "fact": "The city of Keene, New Hampshire set the record in 2013.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/most-lit-jack-o-lanterns-displayed"]
+    },
+    {
+      "id": "candycorn",
+      "short": "Candy corn",
+      "category": "food",
+      "hard": 0.55,
+      "span": 6,
+      "metric": {
+        "prompt": "About how many pieces of candy corn are made in a year?",
+        "unit": "pieces",
+        "value": 9000000000
+      },
+      "fact": "That is about 35 million pounds of it.",
+      "sources": ["https://en.wikipedia.org/wiki/Candy_corn"]
+    },
+    {
+      "id": "towerpoppies",
+      "short": "Poppies at the Tower",
+      "category": "arts.art",
+      "hard": 0.55,
+      "span": 5,
+      "metric": {
+        "prompt": "For the 100th anniversary of the First World War, artists filled the moat of the Tower of London with ceramic poppies. How many?",
+        "unit": "poppies",
+        "value": 888246
+      },
+      "fact": "Each one stood for a British or Commonwealth service member who died.",
+      "sources": ["https://en.wikipedia.org/wiki/Blood_Swept_Lands_and_Seas_of_Red"]
+    },
+    {
+      "id": "tombsteps",
+      "short": "Guarding the Tomb",
+      "category": "world.history",
+      "hard": 0.35,
+      "span": 2,
+      "metric": {
+        "prompt": "How many steps does the guard at the Tomb of the Unknown Soldier take before turning?",
+        "unit": "steps",
+        "value": 21
+      },
+      "fact": "The number honors the 21-gun salute.",
+      "sources": ["https://www.army.mil/article/38013/the_tomb_of_the_unknowns"]
+    },
+    {
+      "id": "heaviestturkey",
+      "short": "Heaviest turkey",
+      "category": "records",
+      "hard": 0.45,
+      "span": 3,
+      "metric": {
+        "prompt": "How much did the heaviest turkey on record weigh, in kilograms?",
+        "unit": "kg",
+        "value": 39.09
+      },
+      "fact": "The turkey was named Tyson.",
+      "sources": ["https://www.guinnessworldrecords.com/world-records/70769-heaviest-turkey"],
+      "us": {
+        "prompt": "How much did the heaviest turkey on record weigh, in pounds?",
+        "unit": "lb",
+        "fromMetric": 2.20462262184878,
+        "value": 86.18
+      }
+    },
+    {
+      "id": "thanksgivingturkeys",
+      "short": "Thanksgiving turkeys",
+      "category": "food",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many turkeys were Americans expected to eat for Thanksgiving in 2025?",
+        "unit": "turkeys",
+        "value": 30000000
+      },
+      "fact": "That estimate came from the National Turkey Federation.",
+      "sources": [
+        "https://www.provisioneronline.com/articles/119674-nearly-30-million-turkeys-likely-to-be-consumed-during-thanksgiving-2025"
+      ]
+    },
+    {
+      "id": "rocktreelights",
+      "short": "Rockefeller tree lights",
+      "category": "howmany",
+      "hard": 0.5,
+      "span": 5,
+      "metric": {
+        "prompt": "About how many lights were on the Rockefeller Center Christmas tree in 2025?",
+        "unit": "lights",
+        "value": 50000
+      },
+      "fact": "They hang on about five miles of wire.",
+      "sources": ["https://www.rockefellercenter.com/magazine/arts-culture/rockefeller-center-christmas-tree/"]
+    },
+    {
+      "id": "homealone",
+      "short": "Home Alone",
+      "category": "screen.film",
+      "hard": 0.45,
+      "span": 4,
+      "metric": {
+        "prompt": "About how much money did \"Home Alone\" make at the box office worldwide?",
+        "unit": "US dollars",
+        "value": 476700000
+      },
+      "fact": "Kevin was eight years old.",
+      "sources": ["https://www.the-numbers.com/movie/Home-Alone"]
+    },
+    {
+      "id": "noradvolunteers",
+      "short": "Tracking Santa",
+      "category": "howmany",
+      "hard": 0.55,
+      "span": 4,
+      "metric": {
+        "prompt": "About how many volunteers answer children's calls for NORAD Tracks Santa on Christmas Eve?",
+        "unit": "volunteers",
+        "value": 1100
+      },
+      "fact": "The tradition began in 1955.",
+      "sources": ["https://www.cbsnews.com/news/norad-santa-sleigh-tracking-christmas-eve"]
+    }
+  ]
+}

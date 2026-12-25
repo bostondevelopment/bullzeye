@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "holidays": [
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "questions": ["whitechristmas", "noradvolunteers", "tallestxmastree"]
+    },
+    {
+      "date": "2026-12-31",
+      "name": "New Year's Eve",
+      "questions": ["balldropcrystals", "nyeconfetti"]
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "questions": ["earthorbit", "bigbenbell"]
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Martin Luther King Jr. Day",
+      "questions": ["busboycott", "mlknobelage"]
+    },
+    {
+      "date": "2027-02-02",
+      "name": "Groundhog Day",
+      "questions": ["groundhogheart", "groundhogfilm"]
+    },
+    {
+      "date": "2027-02-14",
+      "name": "Valentine's Day",
+      "questions": ["valentineroses", "longestkiss"]
+    },
+    {
+      "date": "2027-02-15",
+      "name": "Presidents' Day",
+      "questions": ["washingtonspeech", "rushmoreheads"]
+    },
+    {
+      "date": "2027-03-17",
+      "name": "St. Patrick's Day",
+      "questions": ["cloverleaves", "guinnesslease"]
+    },
+    {
+      "date": "2027-03-28",
+      "name": "Easter",
+      "questions": ["biggesteasteregg", "peeps"]
+    },
+    {
+      "date": "2027-05-05",
+      "name": "Cinco de Mayo",
+      "questions": ["biggestguacamole", "pueblafrench"]
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Mother's Day",
+      "questions": ["mostchildren", "elephantpregnancy"]
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "questions": ["arlingtonburials", "indyrecordspeed"]
+    },
+    {
+      "date": "2027-06-19",
+      "name": "Juneteenth",
+      "questions": ["texasfreed", "opalleeage"]
+    },
+    {
+      "date": "2027-06-20",
+      "name": "Father's Day",
+      "questions": ["seahorsebabies", "findingnemo"]
+    },
+    {
+      "date": "2027-07-04",
+      "name": "Independence Day",
+      "questions": ["declarationsigners", "julyhotdogs"]
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "questions": ["empirestatedays", "hooverworkers"]
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Columbus and Indigenous Peoples' Day",
+      "questions": ["federaltribes", "columbusdays"]
+    },
+    {
+      "date": "2027-10-31",
+      "name": "Halloween",
+      "questions": ["jackolanternrecord", "candycorn", "jackheads"]
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Veterans Day",
+      "questions": ["towerpoppies", "tombsteps"]
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Thanksgiving",
+      "questions": ["heaviestturkey", "thanksgivingturkeys"]
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve",
+      "questions": ["rocktreelights", "homealone"]
+    }
+  ]
+}

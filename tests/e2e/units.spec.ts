@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { aimMiddle, choose, lockSlider, nextButton, openDaily, readoutValue, unitToggle } from './helpers';
+import { aimMiddle, choose, lockSlider, nextButton, openDaily, readoutValue, US_DAY, unitToggle } from './helpers';
 
 test.describe('units', () => {
   test('US is the default and is shown as pressed', async ({ page }) => {
@@ -9,7 +9,7 @@ test.describe('units', () => {
   });
 
   test('toggling converts the estimate and back again without losing it', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, US_DAY);
     let converted = 0;
     for (let i = 0; i < 5; i++) {
       const unit = page.locator('.readout .unit');
@@ -44,7 +44,7 @@ test.describe('units', () => {
   });
 
   test('the results list follows the unit toggle', async ({ page }) => {
-    await openDaily(page);
+    await openDaily(page, US_DAY);
     for (let i = 0; i < 5; i++) {
       await lockSlider(page);
       await nextButton(page).click();

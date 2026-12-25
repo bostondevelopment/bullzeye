@@ -40,7 +40,7 @@ Variety comes from three things:
    - It must be stable. Avoid populations, prices, records, and anything that changes yearly unless the prompt fixes a date.
    - It should fill a thin decade from step 1. Prefer an answer whose magnitude is in a decade with fewer than average answers.
    - It must not be within 0.01 decades (about 2.3%) of an existing answer. The checker reports near-duplicates.
-   - **It must not be mental arithmetic.** If the prompt itself states the numbers needed to compute the answer (e.g. "how many seconds are in one day of 24 hours", "how many feet are in a 3-mile walk"), a player can just multiply instead of guessing — and gets frustrated when the clock runs out mid-calculation. The checker's mental-arithmetic guard catches the obvious phrasing of this ("how many `<unit>` ... in/per ... `<number>`"), but re-read every new prompt for the same trap even if the checker passes, since it is a heuristic, not proof. A fact can still state context (a date, a location) — the line is whether the stated numbers are the conversion factors that produce the answer.
+   - **It must not be workable from the prompt.** No calculation or count that the prompt's own words set up: unit conversions, doubling, handshakes, squares on a board, adding up the verses of a song. A player who can work it out is not estimating, and gets frustrated when the clock runs out mid-sum. A fact can still state context (a date, a location). `src/domain/mentalMath.ts` flags the wordings it knows, and `npm test` fails on a flagged prompt. It cannot catch every case, so re-read every new prompt for the same trap. If it flags a prompt that really does need estimating, add it to `REVIEWED` there with the reason.
    - Verify the fact against a primary or official source, or two independent sources. Record the source in the code comment or the sourcing data, as the sourcing plan requires. List its URLs under `sources` in a `data/drafts` file, then run `npm run questions:sources`, so players see them on the results page. A test fails if any question has no source.
 
 3. **Pick the span.** Use this as the default, then vary it.
@@ -99,18 +99,22 @@ Variety comes from three things:
 
 8. **Report.** In the commit or hand-off, give the new question ids, their decades and spans, and the output of `npm run questions:check`.
 
+## Holidays
+
+`data/holidays.json` holds two or three questions for each holiday, one family each. They are never used on an ordinary day. A holiday asks them whether its day is on the calendar, gets added by `calendar:extend`, or is a replay after the questions run out. The list runs to 2027-12-24: add the next year's dates, with new questions, before then. A holiday already on the calendar must list the same questions there; the bank will not load otherwise.
+
 ## What the checker measures
 
-| Check                   | Passes when                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| Mental-arithmetic guard | No prompt reads as "how many `<unit>` ... in/per ... `<number>`" (heuristic only — see step 2) |
-| Decades covered         | Answers cover at least 6 powers of ten                                                         |
-| Largest decade share    | No one power of ten holds more than 30% of metric answers                                      |
-| Distinct spans          | At least 3 spans are in use                                                                    |
-| Largest span share      | No one span holds more than 40% of presentations                                               |
-| Near-duplicates         | No two metric answers are within 0.01 decades                                                  |
-| Placement by tenth      | Each inner tenth of the ruler gets at least 3% of placed answers                               |
-| Placement per question  | Each question's placed position, across 400 seeds, covers at least 80% of the band             |
+| Check                   | Passes when                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| Mental-arithmetic guard | No unreviewed prompt matches a known workable wording (heuristic only — see step 2); also in `npm test` |
+| Decades covered         | Answers cover at least 6 powers of ten                                                                  |
+| Largest decade share    | No one power of ten holds more than 30% of metric answers                                               |
+| Distinct spans          | At least 3 spans are in use                                                                             |
+| Largest span share      | No one span holds more than 40% of presentations                                                        |
+| Near-duplicates         | No two metric answers are within 0.01 decades                                                           |
+| Placement by tenth      | Each inner tenth of the ruler gets at least 3% of placed answers                                        |
+| Placement per question  | Each question's placed position, across 400 seeds, covers at least 80% of the band                      |
 
 It also reports the median distance of answers from the ruler's centre, and the share within one decade. Those are informational. Use them to judge whether a batch of new questions is pulling the mix toward or away from the centre.
 

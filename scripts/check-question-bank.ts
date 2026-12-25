@@ -3,6 +3,7 @@
  * answers, and answers that land all over their rulers across puzzles, not clustered near the centre.
  * Run with `npm run questions:check`. Exits 1 when a check fails, so an agent adding questions sees it at once.
  */
+import { mentalMathProblems } from '../src/domain/mentalMath';
 import { toPosition } from '../src/domain/scale';
 import { loadBank } from '../src/server/bank';
 import { placedRuler } from '../src/server/puzzles';
@@ -39,25 +40,10 @@ const bank = loadBank();
 const { truthMinFraction, truthMaxFraction } = bank.scoring.scoring;
 const band = { minFraction: truthMinFraction, maxFraction: truthMaxFraction };
 
-// 0. Mental-arithmetic guard. A prompt that states the exact factor needed to compute its own answer
-// (e.g. "how many seconds are in one day of 24 hours") lets a player multiply it out instead of guessing,
-// and frustrates anyone who runs out of time mid-calculation. See docs/adding-questions.md. This is a
-// heuristic, not a full check: it flags "how many <unit> ... in/per ... <number>" phrasing for a human to
-// re-read, since no regex can prove a prompt is or isn't mental arithmetic.
-const ARITHMETIC_UNIT_WORDS =
-  'seconds?|minutes?|hours?|days?|weeks?|months?|years?|inch(?:es)?|feet|foot|yards?|miles?|ounces?|pounds?|grams?|kilograms?|millimet(?:re|er)s?|centimet(?:re|er)s?|met(?:re|er)s?|kilomet(?:re|er)s?';
-const ARITHMETIC_PATTERN = new RegExp(
-  `\\bhow many\\s+(?:${ARITHMETIC_UNIT_WORDS})\\b[\\s\\S]*\\b(?:in|per)\\b[\\s\\S]*\\d`,
-  'i',
-);
-const arithmetic: string[] = [];
-for (const q of bank.questions) {
-  for (const pres of [q.presentations.metric, q.presentations.us]) {
-    if (pres && ARITHMETIC_PATTERN.test(pres.prompt)) arithmetic.push(`${q.id}: "${pres.prompt}"`);
-  }
-}
+// 0. Mental-arithmetic guard: no prompt a player can work out instead of estimating. See domain/mentalMath.ts.
+const arithmetic = mentalMathProblems(bank.questions);
 console.log(
-  `\n  ${check(arithmetic.length === 0, `prompts a player can just multiply out: ${arithmetic.join('; ')}`)}  mental-arithmetic guard`,
+  `\n  ${check(arithmetic.length === 0, `prompts a player can work out: ${arithmetic.join('; ')}`)}  mental-arithmetic guard`,
 );
 
 // 1. Decade coverage of metric answers.

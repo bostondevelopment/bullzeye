@@ -10,6 +10,9 @@ import { placeRuler } from '../../src/domain/ruler';
 /** Pinned clock: local noon on 20 December 2026, so the daily puzzle and its number are stable. */
 export const TODAY = new Date(2026, 11, 20, 12);
 
+/** Launch day: already played, so its questions never change. It has some with a US version and some without. */
+export const US_DAY = new Date(2026, 11, 24, 12);
+
 /**
  * The first day from the pinned one whose opening ruler, in the default units, covers 250 to 500, for tests
  * that type a plain number and expect it kept as typed. Searched for, not pinned: any change to the bank

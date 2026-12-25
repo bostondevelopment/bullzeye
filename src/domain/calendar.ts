@@ -8,6 +8,8 @@ export interface Calendar {
   alreadyAsked: readonly string[];
   /** Date key to that day's question ids, in order. */
   days: Readonly<Record<string, readonly string[]>>;
+  /** Date key to questions reserved for that day. Fewer than a full day; the rest is filled around them. */
+  holidays?: Readonly<Record<string, readonly string[]>>;
 }
 
 interface Categorised {
@@ -19,7 +21,8 @@ const familyOf = (q: Categorised) => q.category?.split('.')[0] ?? q.id;
 
 /**
  * The daily puzzle's questions. A scheduled day is read straight from the calendar. A day with no entry after the
- * calendar begins means the questions ran out: it replays the days before it, oldest first, in a new order. It looks
+ * calendar begins means the questions ran out: it replays the days before it, oldest first, in a new order. A holiday
+ * still asks its own questions then, with the replay filling the rest. It looks
  * only at earlier days, so scheduling later ones never changes it. Days before the calendar are dealt from the bank.
  */
 export function dailyIds(calendar: Calendar, questions: readonly Categorised[], key: string, n: number): string[] {
@@ -31,7 +34,21 @@ export function dailyIds(calendar: Calendar, questions: readonly Categorised[], 
   const last = earlier.at(-1);
   if (!last) return pickVaried(questions, key, n);
   const missed = daysBetween(last, key) - 1;
-  return pickIds(calendar.days[earlier[missed % earlier.length] as string] ?? [], key, n);
+  const replay = calendar.days[earlier[missed % earlier.length] as string] ?? [];
+  return pickIds(withHoliday(calendar.holidays?.[key] ?? [], replay, questions, n), key, n);
+}
+
+/** The holiday's questions, then as many of `others` as fill the day without repeating a family. */
+function withHoliday(
+  holiday: readonly string[],
+  others: readonly string[],
+  questions: readonly Categorised[],
+  n: number,
+) {
+  const family = new Map(questions.map((q) => [q.id, familyOf(q)]));
+  const used = new Set(holiday.map((id) => family.get(id)));
+  const rest = others.filter((id) => !holiday.includes(id) && !used.has(family.get(id)));
+  return [...holiday, ...rest].slice(0, n);
 }
 
 /**
@@ -53,9 +70,10 @@ export function practiceIds(calendar: Calendar, questions: readonly Categorised[
 
 export const practiceSeed = (today: string, random: string) => today.replaceAll('-', '') + random;
 
-/** Questions the calendar has never used. */
+/** Questions the calendar has never used and no holiday is holding. */
 export function unscheduled<Q extends Categorised>(calendar: Calendar, questions: readonly Q[]): Q[] {
-  const used = new Set([...calendar.alreadyAsked, ...Object.values(calendar.days).flat()]);
+  const taken = [...Object.values(calendar.days), ...Object.values(calendar.holidays ?? {})].flat();
+  const used = new Set([...calendar.alreadyAsked, ...taken]);
   return questions.filter((q) => !used.has(q.id));
 }
 
@@ -65,7 +83,7 @@ export const daysLeft = (calendar: Calendar, today: string) =>
 
 /**
  * Adds as many days as the unused questions allow, each with `n` questions from `n` different families. Existing days
- * are never touched. New days follow the last one, or start tomorrow if the calendar has already run out, since
+ * are never touched. A new day that is a holiday takes that holiday's questions first. New days follow the last one, or start tomorrow if the calendar has already run out, since
  * today's replay may have been played. Questions that cannot make a varied day wait for the next batch.
  */
 export function extendCalendar(
@@ -84,18 +102,21 @@ export function extendCalendar(
 
   for (let left = varietyDays(byFamily, n); left > 0; left--) {
     const r = rngFor(`calendar|${day}`);
+    const holiday = calendar.holidays?.[day] ?? [];
+    const taken = new Set(questions.filter((q) => holiday.includes(q.id)).map(familyOf));
     // A family with a question for every remaining day must appear today, or the last day comes up short.
     // The others are drawn in proportion to what they have left.
     const families = [...byFamily]
-      .filter(([, ids]) => ids.length > 0)
+      .filter(([family, ids]) => ids.length > 0 && !taken.has(family))
       .map(([family, ids]) => ({ family, rank: ids.length >= left ? 2 + r() : r() ** (1 / ids.length) }))
       .sort((a, b) => b.rank - a.rank)
-      .slice(0, n);
+      .slice(0, n - holiday.length);
+    if (families.length < n - holiday.length) break;
     const picked = families.map(({ family }) => {
       const ids = byFamily.get(family) as string[];
       return ids.splice(Math.floor(r() * ids.length), 1)[0] as string;
     });
-    added[day] = pickIds(picked, day, n);
+    added[day] = pickIds([...holiday, ...picked], day, n);
     day = shiftKey(day, 1);
   }
   return added;

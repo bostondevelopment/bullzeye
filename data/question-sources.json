@@ -3089,12 +3089,6 @@
         "url": "https://en.wikipedia.org/wiki/Mathematics_of_Sudoku"
       }
     ],
-    "chesssquares": [
-      {
-        "title": "Wikipedia: Mathematical chess problem",
-        "url": "https://en.wikipedia.org/wiki/Mathematical_chess_problem"
-      }
-    ],
     "pingpongboat": [
       {
         "title": "ffden-2.phys.uaf.edu",
@@ -3153,24 +3147,6 @@
       {
         "title": "Wikipedia: Olympic-size swimming pool",
         "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
-      }
-    ],
-    "classhandshakes": [
-      {
-        "title": "Wikipedia: Handshaking lemma",
-        "url": "https://en.wikipedia.org/wiki/Handshaking_lemma"
-      }
-    ],
-    "twelvedays": [
-      {
-        "title": "Wikipedia: The Twelve Days of Christmas (song)",
-        "url": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
-      }
-    ],
-    "doublingpenny": [
-      {
-        "title": "Wikipedia: Wheat and chessboard problem",
-        "url": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem"
       }
     ],
     "smurfs": [
@@ -3427,6 +3403,268 @@
       {
         "title": "Wikipedia: Emu War",
         "url": "https://en.wikipedia.org/wiki/Emu_War"
+      }
+    ],
+    "whitechristmas": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/best-selling-single"
+      }
+    ],
+    "tallestxmastree": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/77271-tallest-christmas-tree"
+      },
+      {
+        "title": "historylink.org",
+        "url": "https://www.historylink.org/File/21359"
+      }
+    ],
+    "balldropcrystals": [
+      {
+        "title": "timessquarenyc.org",
+        "url": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball"
+      }
+    ],
+    "nyeconfetti": [
+      {
+        "title": "cbsnews.com",
+        "url": "https://www.cbsnews.com/amp/newyork/news/new-years-eve-organizers-test-out-confetti-drop-in-times-square-last-day-to-submit-wishes"
+      },
+      {
+        "title": "timessquarenyc.org",
+        "url": "https://www.timessquarenyc.org/news-and-press-releases/nye-2025-confetti-test"
+      }
+    ],
+    "earthorbit": [
+      {
+        "title": "Wikipedia: Earth's orbit",
+        "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit"
+      }
+    ],
+    "bigbenbell": [
+      {
+        "title": "Wikipedia: Big Ben",
+        "url": "https://en.wikipedia.org/wiki/Big_Ben"
+      }
+    ],
+    "busboycott": [
+      {
+        "title": "kinginstitute.stanford.edu",
+        "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott"
+      }
+    ],
+    "mlknobelage": [
+      {
+        "title": "nobelprize.org",
+        "url": "https://www.nobelprize.org/prizes/peace/1964/king/facts/"
+      }
+    ],
+    "groundhogheart": [
+      {
+        "title": "blog.nwf.org",
+        "url": "https://blog.nwf.org/?p=11676"
+      }
+    ],
+    "groundhogfilm": [
+      {
+        "title": "the-numbers.com",
+        "url": "https://www.the-numbers.com/movie/Groundhog-Day"
+      }
+    ],
+    "valentineroses": [
+      {
+        "title": "safnow.org",
+        "url": "https://safnow.org/aboutflowers/holidays-occasions/valentines-day/valentines-day-floral-statistics/"
+      }
+    ],
+    "longestkiss": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/news/2023/7/why-did-we-deactivate-the-longest-kiss-world-record-754853"
+      }
+    ],
+    "washingtonspeech": [
+      {
+        "title": "mountvernon.org",
+        "url": "https://www.mountvernon.org/George-Washington/the-first-president/second-term-1793-1797/"
+      }
+    ],
+    "cloverleaves": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-leaves-on-a-clover/"
+      }
+    ],
+    "guinnesslease": [
+      {
+        "title": "guinness-storehouse.com",
+        "url": "https://www.guinness-storehouse.com/en/discover/story-of-guinness"
+      },
+      {
+        "title": "Wikipedia: St. James's Gate",
+        "url": "https://en.wikipedia.org/wiki/St._James%27s_Gate"
+      }
+    ],
+    "biggesteasteregg": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-chocolate-easter-egg"
+      }
+    ],
+    "biggestguacamole": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-serving-of-guacamole"
+      }
+    ],
+    "pueblafrench": [
+      {
+        "title": "history.com",
+        "url": "https://www.history.com/this-day-in-history/may-5/cinco-de-mayo"
+      }
+    ],
+    "mostchildren": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-prolific-mother-ever"
+      }
+    ],
+    "elephantpregnancy": [
+      {
+        "title": "ifaw.org",
+        "url": "https://www.ifaw.org/international/journal/animals-with-long-gestations"
+      },
+      {
+        "title": "ox.ac.uk",
+        "url": "https://www.ox.ac.uk/node/6940820"
+      }
+    ],
+    "arlingtonburials": [
+      {
+        "title": "history.com",
+        "url": "https://www.history.com/topics/us-government/arlington-national-cemetery"
+      }
+    ],
+    "indyrecordspeed": [
+      {
+        "title": "Wikipedia: Indianapolis 500",
+        "url": "https://en.wikipedia.org/wiki/Indianapolis_500"
+      }
+    ],
+    "texasfreed": [
+      {
+        "title": "nmaahc.si.edu",
+        "url": "https://nmaahc.si.edu/juneteenth"
+      }
+    ],
+    "opalleeage": [
+      {
+        "title": "Wikipedia: Opal Lee",
+        "url": "https://en.wikipedia.org/wiki/Opal_Lee"
+      }
+    ],
+    "seahorsebabies": [
+      {
+        "title": "National Geographic",
+        "url": "https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth"
+      }
+    ],
+    "findingnemo": [
+      {
+        "title": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0266543/"
+      }
+    ],
+    "declarationsigners": [
+      {
+        "title": "archives.gov",
+        "url": "https://www.archives.gov/founding-docs/signers-gallery"
+      }
+    ],
+    "julyhotdogs": [
+      {
+        "title": "foxbusiness.com",
+        "url": "https://www.foxbusiness.com/lifestyle/4th-july-numbers-look-american-holiday"
+      }
+    ],
+    "empirestatedays": [
+      {
+        "title": "history.com",
+        "url": "https://www.history.com/articles/empire-state-building-construction"
+      }
+    ],
+    "hooverworkers": [
+      {
+        "title": "usbr.gov",
+        "url": "https://usbr.gov/lc/hooverdam/history/essays/workforc.html"
+      }
+    ],
+    "federaltribes": [
+      {
+        "title": "bia.gov",
+        "url": "https://www.bia.gov/news/lumbee-tribe-added-official-list-federally-recognized-tribes"
+      }
+    ],
+    "columbusdays": [
+      {
+        "title": "Wikipedia: Voyages of Christopher Columbus",
+        "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+      }
+    ],
+    "jackolanternrecord": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-lit-jack-o-lanterns-displayed"
+      }
+    ],
+    "candycorn": [
+      {
+        "title": "Wikipedia: Candy corn",
+        "url": "https://en.wikipedia.org/wiki/Candy_corn"
+      }
+    ],
+    "towerpoppies": [
+      {
+        "title": "Wikipedia: Blood Swept Lands and Seas of Red",
+        "url": "https://en.wikipedia.org/wiki/Blood_Swept_Lands_and_Seas_of_Red"
+      }
+    ],
+    "tombsteps": [
+      {
+        "title": "army.mil",
+        "url": "https://www.army.mil/article/38013/the_tomb_of_the_unknowns"
+      }
+    ],
+    "heaviestturkey": [
+      {
+        "title": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/70769-heaviest-turkey"
+      }
+    ],
+    "thanksgivingturkeys": [
+      {
+        "title": "provisioneronline.com",
+        "url": "https://www.provisioneronline.com/articles/119674-nearly-30-million-turkeys-likely-to-be-consumed-during-thanksgiving-2025"
+      }
+    ],
+    "rocktreelights": [
+      {
+        "title": "rockefellercenter.com",
+        "url": "https://www.rockefellercenter.com/magazine/arts-culture/rockefeller-center-christmas-tree/"
+      }
+    ],
+    "homealone": [
+      {
+        "title": "the-numbers.com",
+        "url": "https://www.the-numbers.com/movie/Home-Alone"
+      }
+    ],
+    "noradvolunteers": [
+      {
+        "title": "cbsnews.com",
+        "url": "https://www.cbsnews.com/news/norad-santa-sleigh-tracking-christmas-eve"
       }
     ]
   }

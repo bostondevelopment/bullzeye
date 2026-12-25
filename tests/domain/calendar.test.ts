@@ -44,7 +44,9 @@ describe('the shipped calendar', () => {
 describe('dailyIds after the calendar ends', () => {
   it('replays the oldest days first, one whole day at a time', () => {
     days.forEach((day, i) => {
-      const replay = dailyIds(calendar, questions, shiftKey(LAST, i + 1), 5);
+      const key = shiftKey(LAST, i + 1);
+      if (calendar.holidays[key]) return;
+      const replay = dailyIds(calendar, questions, key, 5);
       expect([...replay].sort()).toEqual([...(calendar.days[day] ?? [])].sort());
     });
   });
@@ -53,6 +55,31 @@ describe('dailyIds after the calendar ends', () => {
     const gap = shiftKey(LAST, 1);
     const later: Calendar = { ...calendar, days: { ...calendar.days, [shiftKey(LAST, 2)]: ['a', 'b', 'c', 'd', 'e'] } };
     expect(dailyIds(later, questions, gap, 5)).toEqual(dailyIds(calendar, questions, gap, 5));
+  });
+});
+
+describe('holidays', () => {
+  const holidays = Object.entries(calendar.holidays);
+
+  it('asks its questions on every holiday, scheduled or replayed, one family each', () => {
+    for (const [date, ids] of holidays) {
+      const asked = dailyIds(calendar, questions, date, 5);
+      expect(asked, date).toEqual(expect.arrayContaining(ids));
+      expect(new Set(asked.map(family)).size, date).toBe(5);
+    }
+  });
+
+  it('puts them on the day when the calendar is extended, and nowhere else', () => {
+    const bankOf = ['a', 'b', 'c', 'd', 'e', 'f'].flatMap((name) =>
+      Array.from({ length: 4 }, (_, i) => ({ id: name + i, category: name })),
+    );
+    const held: Calendar = { alreadyAsked: [], days: {}, holidays: { '2027-01-03': ['a0', 'b0'] } };
+    const added = extendCalendar(held, bankOf, '2027-01-01', 5);
+    expect(added['2027-01-03']).toEqual(expect.arrayContaining(['a0', 'b0']));
+    for (const [day, ids] of Object.entries(added)) {
+      expect(new Set(ids.map((id) => id[0])).size, day).toBe(5);
+      if (day !== '2027-01-03') expect(ids.filter((id) => id === 'a0' || id === 'b0')).toEqual([]);
+    }
   });
 });
 

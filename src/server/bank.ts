@@ -1,5 +1,6 @@
 import answersJson from '../../data/answers.json';
 import calendarJson from '../../data/calendar.json';
+import holidaysJson from '../../data/holidays.json';
 import sourcesJson from '../../data/question-sources.json';
 import questionsJson from '../../data/questions.json';
 import scoringJson from '../../data/scoring.json';
@@ -9,6 +10,8 @@ import {
   AnswerBankSchema,
   type CalendarBank,
   CalendarSchema,
+  type HolidayBank,
+  HolidayBankSchema,
   type QuestionBank,
   QuestionBankSchema,
   type ScoringBank,
@@ -23,29 +26,39 @@ export interface LoadedBank {
   answers: Map<string, AnswerBank['answers'][number]>;
   sources: SourceBank['sources'];
   scoring: ScoringBank;
-  calendar: CalendarBank;
+  calendar: CalendarBank & { holidays: Record<string, string[]> };
   rules: ScoringRulesDTO;
 }
 
 /** Validates the banks and checks they agree with each other. Throws with every problem listed. */
 export function loadBank(
-  raw: { questions: unknown; answers: unknown; scoring: unknown; calendar: unknown; sources: unknown } = {
+  raw: {
+    questions: unknown;
+    answers: unknown;
+    scoring: unknown;
+    calendar: unknown;
+    sources: unknown;
+    holidays: unknown;
+  } = {
     questions: questionsJson,
     answers: answersJson,
     scoring: scoringJson,
     calendar: calendarJson,
     sources: sourcesJson,
+    holidays: holidaysJson,
   },
 ): LoadedBank {
   const questions = QuestionBankSchema.parse(raw.questions);
   const answers = AnswerBankSchema.parse(raw.answers);
   const scoring = ScoringBankSchema.parse(raw.scoring);
   const calendar = CalendarSchema.parse(raw.calendar);
+  const { holidays } = HolidayBankSchema.parse(raw.holidays);
   const { sources } = SourceBankSchema.parse(raw.sources);
   const problems = [
     ...checkConsistency(questions, answers),
     ...checkCalendar(calendar, questions, scoring.questionsPerPuzzle),
     ...checkSources(sources, questions),
+    ...checkHolidays(holidays, calendar, questions, scoring.questionsPerPuzzle),
   ];
   if (problems.length > 0) throw new Error(`Bank problems:\n${problems.join('\n')}`);
 
@@ -57,7 +70,7 @@ export function loadBank(
     answers: answerById,
     sources,
     scoring,
-    calendar,
+    calendar: { ...calendar, holidays: Object.fromEntries(holidays.map((h) => [h.date, h.questions])) },
     rules: toRulesDTO(scoring),
   };
 }
@@ -87,6 +100,39 @@ export function checkCalendar(calendar: CalendarBank, questions: QuestionBank, p
     if (new Set(ids).size !== perPuzzle || ids.length !== perPuzzle)
       errs.push(`[calendar ${day}] needs ${perPuzzle} different questions`);
     for (const id of ids) if (!known.has(id)) errs.push(`[calendar ${day}] unknown question ${id}`);
+  }
+  return errs;
+}
+
+/**
+ * A holiday's questions must exist, leave room in the puzzle, come from different families, and run on no other day.
+ * A holiday already on the calendar must be asking them.
+ */
+export function checkHolidays(
+  holidays: HolidayBank['holidays'],
+  calendar: CalendarBank,
+  questions: QuestionBank,
+  perPuzzle: number,
+): string[] {
+  const family = new Map(questions.questions.map((q) => [q.id, q.category?.split('.')[0] ?? q.id]));
+  const errs: string[] = [];
+  const dates = new Set<string>();
+  const reserved = new Set(calendar.alreadyAsked);
+  for (const { date, questions: ids } of holidays) {
+    const at = `[holiday ${date}]`;
+    if (dates.has(date)) errs.push(`${at} listed twice`);
+    dates.add(date);
+    if (ids.length > perPuzzle) errs.push(`${at} has more than ${perPuzzle} questions`);
+    if (new Set(ids.map((id) => family.get(id))).size !== ids.length) errs.push(`${at} shares a family`);
+    for (const id of ids) {
+      if (!family.has(id)) errs.push(`${at} unknown question ${id}`);
+      if (reserved.has(id)) errs.push(`${at} ${id} is already used`);
+      reserved.add(id);
+      const day = calendar.days[date];
+      if (day && !day.includes(id)) errs.push(`${at} the calendar day is missing ${id}`);
+      for (const [other, list] of Object.entries(calendar.days))
+        if (other !== date && list.includes(id)) errs.push(`${at} ${id} is also on ${other}`);
+    }
   }
   return errs;
 }

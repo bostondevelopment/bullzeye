@@ -11,7 +11,8 @@ const midGuess = (q: PuzzleDTO['questions'][number]) => fromPosition(0.5, q.pres
 /** The ruler the reducer shows a question on, which is US when the question has a US version (the default). */
 const shownRuler = (q: PuzzleDTO['questions'][number]) => (q.presentations.us ?? q.presentations.metric).ruler;
 
-const DAY = '2026-12-20';
+// Launch day: already played, so its questions never change. It has some with a US version and some without.
+const DAY = '2026-12-24';
 
 async function loadFixtures(): Promise<{ puzzle: PuzzleDTO; rules: ScoringRulesDTO }> {
   const api = createGameApi(localTransport);

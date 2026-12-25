@@ -45,6 +45,7 @@ Write a new browser test when a flow crosses screens or reaches the saved state.
 data/                    the three banks, the single source of game content
   questions.json         what players see: prompts, units, rulers, difficulty
   answers.json           the answer key: truths and facts (server-only)
+  holidays.json          questions held for holidays
   scoring.json           the score bank: rules, ratings, share squares, crowd model
 src/
   contracts/             zod schemas for the banks and the API. The single source of shape.

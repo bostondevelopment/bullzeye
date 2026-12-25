@@ -5830,19 +5830,6 @@
       }
     },
     {
-      "id": "chesssquares",
-      "short": "Squares on a chessboard",
-      "category": "howmany",
-      "hard": 0.45,
-      "presentations": {
-        "metric": {
-          "prompt": "How many squares of every size can you find on a chessboard, from the tiny ones up to the whole board?",
-          "unit": "squares",
-          "span": 3
-        }
-      }
-    },
-    {
       "id": "pingpongboat",
       "short": "Ping-pong ball rescue",
       "category": "howmany",
@@ -5949,45 +5936,6 @@
           "unit": "gallons",
           "span": 5,
           "fromMetric": 0.264172052358148
-        }
-      }
-    },
-    {
-      "id": "classhandshakes",
-      "short": "Everybody shakes hands",
-      "category": "howmany",
-      "hard": 0.5,
-      "presentations": {
-        "metric": {
-          "prompt": "If 30 kids in a class all shake hands with each other once, how many handshakes is that?",
-          "unit": "handshakes",
-          "span": 3
-        }
-      }
-    },
-    {
-      "id": "twelvedays",
-      "short": "The Twelve Days of Christmas",
-      "category": "howmany",
-      "hard": 0.45,
-      "presentations": {
-        "metric": {
-          "prompt": "If you got every gift in \"The Twelve Days of Christmas\" each time it is sung, how many presents would you get?",
-          "unit": "presents",
-          "span": 3
-        }
-      }
-    },
-    {
-      "id": "doublingpenny",
-      "short": "The doubling penny",
-      "category": "howmany",
-      "hard": 0.55,
-      "presentations": {
-        "metric": {
-          "prompt": "You get 1 cent on day one, 2 cents on day two, then 4, doubling every day. How many dollars do you get on day 30?",
-          "unit": "dollars",
-          "span": 5
         }
       }
     },
@@ -6483,6 +6431,587 @@
         "metric": {
           "prompt": "In the Great Emu War of 1932, Australia sent soldiers to stop a crowd of giant birds. About how many emus were there?",
           "unit": "emus",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "whitechristmas",
+      "short": "White Christmas",
+      "category": "arts.music",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many copies has Bing Crosby's single \"White Christmas\" sold around the world?",
+          "unit": "copies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "tallestxmastree",
+      "short": "Tallest cut Christmas tree",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "The tallest cut Christmas tree on record stood in a Seattle shopping center in 1950. How tall was it, in metres?",
+          "unit": "m",
+          "span": 3
+        },
+        "us": {
+          "prompt": "The tallest cut Christmas tree on record stood in a Seattle shopping center in 1950. How tall was it, in feet?",
+          "unit": "ft",
+          "span": 3,
+          "fromMetric": 3.2808398950131235
+        }
+      }
+    },
+    {
+      "id": "balldropcrystals",
+      "short": "Crystals on the New Year ball",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many crystals cover the Times Square New Year's Eve ball introduced for 2026?",
+          "unit": "crystals",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "nyeconfetti",
+      "short": "New Year's Eve confetti",
+      "category": "records",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how much confetti, in kilograms, is dropped on Times Square at midnight on New Year's Eve?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "About how much confetti, in pounds, is dropped on Times Square at midnight on New Year's Eve?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "earthorbit",
+      "short": "One trip around the Sun",
+      "category": "science.space-earth",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "Happy New Year! About how far did Earth travel on its last trip around the Sun, in kilometres?",
+          "unit": "km",
+          "span": 6
+        },
+        "us": {
+          "prompt": "Happy New Year! About how far did Earth travel on its last trip around the Sun, in miles?",
+          "unit": "mi",
+          "span": 6,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "bigbenbell",
+      "short": "Big Ben's bell",
+      "category": "geo.building",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Big Ben is the great bell that rings in the New Year in London. How much does it weigh, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "Big Ben is the great bell that rings in the New Year in London. How much does it weigh, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "busboycott",
+      "short": "Montgomery Bus Boycott",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Martin Luther King Jr. helped lead the Montgomery Bus Boycott. How many days did it last?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "mlknobelage",
+      "short": "King's Nobel Prize",
+      "category": "awards.nobel",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "How old was Martin Luther King Jr. when he won the Nobel Peace Prize?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "groundhogheart",
+      "short": "A sleeping groundhog's heart",
+      "category": "animals",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "A groundhog's heart beats about 80 times a minute. About how many times a minute does it beat during hibernation?",
+          "unit": "beats per minute",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "groundhogfilm",
+      "short": "Groundhog Day, the movie",
+      "category": "screen.film",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how much money did the movie \"Groundhog Day\" make at the box office around the world?",
+          "unit": "US dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "valentineroses",
+      "short": "Valentine roses",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many roses are grown for Valentine's Day in the United States?",
+          "unit": "roses",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "longestkiss",
+      "short": "Longest kiss",
+      "category": "records",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "A couple in Thailand set the record for the longest kiss in 2013. About how many hours did it last?",
+          "unit": "hours",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "washingtonspeech",
+      "short": "Shortest inaugural speech",
+      "category": "world.history",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "George Washington gave the shortest inaugural speech ever, at his second swearing-in. How many words was it?",
+          "unit": "words",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "cloverleaves",
+      "short": "Luckiest clover",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most leaves ever counted on a single clover?",
+          "unit": "leaves",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "guinnesslease",
+      "short": "The Guinness lease",
+      "category": "food",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "In 1759, Arthur Guinness rented a brewery in Dublin. How many years long was the lease he signed?",
+          "unit": "years",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "biggesteasteregg",
+      "short": "Biggest chocolate Easter egg",
+      "category": "records",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the biggest chocolate Easter egg ever made weigh, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much did the biggest chocolate Easter egg ever made weigh, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "biggestguacamole",
+      "short": "Biggest guacamole",
+      "category": "records",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the biggest serving of guacamole ever weigh, as of 2026, in kilograms?",
+          "unit": "kg",
+          "span": 4
+        },
+        "us": {
+          "prompt": "How much did the biggest serving of guacamole ever weigh, as of 2026, in pounds?",
+          "unit": "lb",
+          "span": 4,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "pueblafrench",
+      "short": "Battle of Puebla",
+      "category": "world.history",
+      "hard": 0.65,
+      "presentations": {
+        "metric": {
+          "prompt": "Cinco de Mayo marks Mexico's victory at the Battle of Puebla. About how many French soldiers did it defeat there?",
+          "unit": "soldiers",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "mostchildren",
+      "short": "Most children born to one mother",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most children recorded as born to one mother?",
+          "unit": "children",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "elephantpregnancy",
+      "short": "Elephant pregnancy",
+      "category": "animals",
+      "hard": 0.4,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many months is an African elephant pregnant?",
+          "unit": "months",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "arlingtonburials",
+      "short": "Arlington National Cemetery",
+      "category": "world.history",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many people are buried at Arlington National Cemetery?",
+          "unit": "people",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "indyrecordspeed",
+      "short": "Fast Indy 500",
+      "category": "sport.racing",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Tony Kanaan won a record-fast Indianapolis 500 in 2013. What was Kanaan's average speed, in kilometres per hour?",
+          "unit": "km/h",
+          "span": 3
+        },
+        "us": {
+          "prompt": "Tony Kanaan won a record-fast Indianapolis 500 in 2013. What was Kanaan's average speed, in miles per hour?",
+          "unit": "mph",
+          "span": 3,
+          "fromMetric": 0.621371
+        }
+      }
+    },
+    {
+      "id": "texasfreed",
+      "short": "Juneteenth in Texas",
+      "category": "world.history",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many enslaved people in Texas were freed when the news arrived on the first Juneteenth, in 1865?",
+          "unit": "people",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "opalleeage",
+      "short": "Grandmother of Juneteenth",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "Opal Lee campaigned for years to make Juneteenth a national holiday. How old was Lee when it became one in 2021?",
+          "unit": "years old",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "seahorsebabies",
+      "short": "Seahorse dads",
+      "category": "animals",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "Male seahorses give birth. What is about the most babies one can carry at once?",
+          "unit": "babies",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "findingnemo",
+      "short": "Finding Nemo",
+      "category": "screen.film",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "A dad crosses the ocean in \"Finding Nemo\". About how much money has the movie made at the box office worldwide?",
+          "unit": "US dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "declarationsigners",
+      "short": "Signers of the Declaration",
+      "category": "world.history",
+      "hard": 0.3,
+      "presentations": {
+        "metric": {
+          "prompt": "How many people signed the Declaration of Independence?",
+          "unit": "people",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "julyhotdogs",
+      "short": "Fourth of July hot dogs",
+      "category": "food",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many hot dogs do Americans eat on the Fourth of July?",
+          "unit": "hot dogs",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "empirestatedays",
+      "short": "Building the Empire State",
+      "category": "geo.building",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "How many days did it take to build the Empire State Building?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "hooverworkers",
+      "short": "Building Hoover Dam",
+      "category": "world.history",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many different people worked on building Hoover Dam?",
+          "unit": "workers",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "federaltribes",
+      "short": "Recognized Tribes",
+      "category": "world.organizations",
+      "hard": 0.6,
+      "presentations": {
+        "metric": {
+          "prompt": "As of 2026, how many Native American Tribes does the United States government officially recognize?",
+          "unit": "Tribes",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "columbusdays",
+      "short": "Columbus crosses the Atlantic",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "On the first voyage of Columbus, how many days passed between leaving the Canary Islands and sighting land?",
+          "unit": "days",
+          "span": 3
+        }
+      }
+    },
+    {
+      "id": "jackolanternrecord",
+      "short": "Most lit jack-o'-lanterns",
+      "category": "records",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "What is the most lit jack-o'-lanterns ever displayed in one place?",
+          "unit": "jack-o'-lanterns",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "candycorn",
+      "short": "Candy corn",
+      "category": "food",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many pieces of candy corn are made in a year?",
+          "unit": "pieces",
+          "span": 6
+        }
+      }
+    },
+    {
+      "id": "towerpoppies",
+      "short": "Poppies at the Tower",
+      "category": "arts.art",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "For the 100th anniversary of the First World War, artists filled the moat of the Tower of London with ceramic poppies. How many?",
+          "unit": "poppies",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "tombsteps",
+      "short": "Guarding the Tomb",
+      "category": "world.history",
+      "hard": 0.35,
+      "presentations": {
+        "metric": {
+          "prompt": "How many steps does the guard at the Tomb of the Unknown Soldier take before turning?",
+          "unit": "steps",
+          "span": 2
+        }
+      }
+    },
+    {
+      "id": "heaviestturkey",
+      "short": "Heaviest turkey",
+      "category": "records",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "How much did the heaviest turkey on record weigh, in kilograms?",
+          "unit": "kg",
+          "span": 3
+        },
+        "us": {
+          "prompt": "How much did the heaviest turkey on record weigh, in pounds?",
+          "unit": "lb",
+          "span": 3,
+          "fromMetric": 2.20462262184878
+        }
+      }
+    },
+    {
+      "id": "thanksgivingturkeys",
+      "short": "Thanksgiving turkeys",
+      "category": "food",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many turkeys were Americans expected to eat for Thanksgiving in 2025?",
+          "unit": "turkeys",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "rocktreelights",
+      "short": "Rockefeller tree lights",
+      "category": "howmany",
+      "hard": 0.5,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many lights were on the Rockefeller Center Christmas tree in 2025?",
+          "unit": "lights",
+          "span": 5
+        }
+      }
+    },
+    {
+      "id": "homealone",
+      "short": "Home Alone",
+      "category": "screen.film",
+      "hard": 0.45,
+      "presentations": {
+        "metric": {
+          "prompt": "About how much money did \"Home Alone\" make at the box office worldwide?",
+          "unit": "US dollars",
+          "span": 4
+        }
+      }
+    },
+    {
+      "id": "noradvolunteers",
+      "short": "Tracking Santa",
+      "category": "howmany",
+      "hard": 0.55,
+      "presentations": {
+        "metric": {
+          "prompt": "About how many volunteers answer children's calls for NORAD Tracks Santa on Christmas Eve?",
+          "unit": "volunteers",
           "span": 4
         }
       }

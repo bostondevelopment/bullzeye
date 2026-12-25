@@ -4022,15 +4022,6 @@
       }
     },
     {
-      "id": "chesssquares",
-      "truths": {
-        "metric": {
-          "value": 204,
-          "fact": "Most people stop at 64."
-        }
-      }
-    },
-    {
       "id": "pingpongboat",
       "truths": {
         "metric": {
@@ -4103,33 +4094,6 @@
         "us": {
           "value": 660000,
           "fact": "That is enough for thousands and thousands of baths."
-        }
-      }
-    },
-    {
-      "id": "classhandshakes",
-      "truths": {
-        "metric": {
-          "value": 435,
-          "fact": "Add just one more kid and you need 30 more handshakes."
-        }
-      }
-    },
-    {
-      "id": "twelvedays",
-      "truths": {
-        "metric": {
-          "value": 364,
-          "fact": "That is one for every day of the year, minus one."
-        }
-      }
-    },
-    {
-      "id": "doublingpenny",
-      "truths": {
-        "metric": {
-          "value": 5368709,
-          "fact": "On day 10 you would get only $5.12."
         }
       }
     },
@@ -4472,6 +4436,407 @@
         "metric": {
           "value": 20000,
           "fact": "The emus won."
+        }
+      }
+    },
+    {
+      "id": "whitechristmas",
+      "truths": {
+        "metric": {
+          "value": 50000000,
+          "fact": "Guinness lists it as the best-selling physical single ever."
+        }
+      }
+    },
+    {
+      "id": "tallestxmastree",
+      "truths": {
+        "metric": {
+          "value": 64.6,
+          "fact": "It was a Douglas fir."
+        },
+        "us": {
+          "value": 212,
+          "fact": "It was a Douglas fir."
+        }
+      }
+    },
+    {
+      "id": "balldropcrystals",
+      "truths": {
+        "metric": {
+          "value": 5280,
+          "fact": "The ball is 12.5 feet across."
+        }
+      }
+    },
+    {
+      "id": "nyeconfetti",
+      "truths": {
+        "metric": {
+          "value": 1360,
+          "fact": "People throw it by hand from the rooftops."
+        },
+        "us": {
+          "value": 2998,
+          "fact": "People throw it by hand from the rooftops."
+        }
+      }
+    },
+    {
+      "id": "earthorbit",
+      "truths": {
+        "metric": {
+          "value": 940000000,
+          "fact": "That works out to about 30 kilometres every second."
+        },
+        "us": {
+          "value": 584100000,
+          "fact": "That works out to about 19 miles every second."
+        }
+      }
+    },
+    {
+      "id": "bigbenbell",
+      "truths": {
+        "metric": {
+          "value": 13700,
+          "fact": "The hammer that strikes it weighs as much as a small motorcycle."
+        },
+        "us": {
+          "value": 30200,
+          "fact": "The hammer that strikes it weighs as much as a small motorcycle."
+        }
+      }
+    },
+    {
+      "id": "busboycott",
+      "truths": {
+        "metric": {
+          "value": 381,
+          "fact": "It ended with the city's buses being desegregated."
+        }
+      }
+    },
+    {
+      "id": "mlknobelage",
+      "truths": {
+        "metric": {
+          "value": 35,
+          "fact": "He was the youngest person to win it at the time."
+        }
+      }
+    },
+    {
+      "id": "groundhogheart",
+      "truths": {
+        "metric": {
+          "value": 5,
+          "fact": "Its body gets far colder than usual, too."
+        }
+      }
+    },
+    {
+      "id": "groundhogfilm",
+      "truths": {
+        "metric": {
+          "value": 71100000,
+          "fact": "The same day happens over and over in the film."
+        }
+      }
+    },
+    {
+      "id": "valentineroses",
+      "truths": {
+        "metric": {
+          "value": 250000000,
+          "fact": "Most of them are flown in from other countries."
+        }
+      }
+    },
+    {
+      "id": "longestkiss",
+      "truths": {
+        "metric": {
+          "value": 58.6,
+          "fact": "Guinness has since retired the record for safety reasons."
+        }
+      }
+    },
+    {
+      "id": "washingtonspeech",
+      "truths": {
+        "metric": {
+          "value": 135,
+          "fact": "He gave it in Philadelphia in 1793."
+        }
+      }
+    },
+    {
+      "id": "cloverleaves",
+      "truths": {
+        "metric": {
+          "value": 63,
+          "fact": "A man in Japan grew it."
+        }
+      }
+    },
+    {
+      "id": "guinnesslease",
+      "truths": {
+        "metric": {
+          "value": 9000,
+          "fact": "The rent was 45 pounds a year."
+        }
+      }
+    },
+    {
+      "id": "biggesteasteregg",
+      "truths": {
+        "metric": {
+          "value": 7200,
+          "fact": "It was made in Italy in 2011."
+        },
+        "us": {
+          "value": 15870,
+          "fact": "It was made in Italy in 2011."
+        }
+      }
+    },
+    {
+      "id": "biggestguacamole",
+      "truths": {
+        "metric": {
+          "value": 12646,
+          "fact": "It was made in Guadalajara, Mexico."
+        },
+        "us": {
+          "value": 27880,
+          "fact": "It was made in Guadalajara, Mexico."
+        }
+      }
+    },
+    {
+      "id": "pueblafrench",
+      "truths": {
+        "metric": {
+          "value": 6000,
+          "fact": "The French came back and took the city a year later."
+        }
+      }
+    },
+    {
+      "id": "mostchildren",
+      "truths": {
+        "metric": {
+          "value": 69,
+          "fact": "The record comes from 1700s Russia, and even Guinness says to take it with a pinch of salt."
+        }
+      }
+    },
+    {
+      "id": "elephantpregnancy",
+      "truths": {
+        "metric": {
+          "value": 22,
+          "fact": "It is the longest pregnancy of any mammal."
+        }
+      }
+    },
+    {
+      "id": "arlingtonburials",
+      "truths": {
+        "metric": {
+          "value": 400000,
+          "fact": "Two presidents are among them."
+        }
+      }
+    },
+    {
+      "id": "indyrecordspeed",
+      "truths": {
+        "metric": {
+          "value": 301.6,
+          "fact": "The whole 500-mile race took about 2 hours and 40 minutes."
+        },
+        "us": {
+          "value": 187,
+          "fact": "The whole 500-mile race took about 2 hours and 40 minutes."
+        }
+      }
+    },
+    {
+      "id": "texasfreed",
+      "truths": {
+        "metric": {
+          "value": 250000,
+          "fact": "It came two and a half years after the Emancipation Proclamation."
+        }
+      }
+    },
+    {
+      "id": "opalleeage",
+      "truths": {
+        "metric": {
+          "value": 94,
+          "fact": "Lee is known as the grandmother of Juneteenth."
+        }
+      }
+    },
+    {
+      "id": "seahorsebabies",
+      "truths": {
+        "metric": {
+          "value": 2000,
+          "fact": "Many broods are much smaller."
+        }
+      }
+    },
+    {
+      "id": "findingnemo",
+      "truths": {
+        "metric": {
+          "value": 941600000,
+          "fact": "That includes later re-releases."
+        }
+      }
+    },
+    {
+      "id": "declarationsigners",
+      "truths": {
+        "metric": {
+          "value": 56,
+          "fact": "The oldest was Benjamin Franklin, at 70."
+        }
+      }
+    },
+    {
+      "id": "julyhotdogs",
+      "truths": {
+        "metric": {
+          "value": 150000000,
+          "fact": "That is nearly one for every two people in the country."
+        }
+      }
+    },
+    {
+      "id": "empirestatedays",
+      "truths": {
+        "metric": {
+          "value": 410,
+          "fact": "It opened in 1931."
+        }
+      }
+    },
+    {
+      "id": "hooverworkers",
+      "truths": {
+        "metric": {
+          "value": 21000,
+          "fact": "The most on the job in one day was a bit over 5,000."
+        }
+      }
+    },
+    {
+      "id": "federaltribes",
+      "truths": {
+        "metric": {
+          "value": 575,
+          "fact": "The Lumbee Tribe of North Carolina joined the list most recently."
+        }
+      }
+    },
+    {
+      "id": "columbusdays",
+      "truths": {
+        "metric": {
+          "value": 36,
+          "fact": "The voyage used three ships."
+        }
+      }
+    },
+    {
+      "id": "jackolanternrecord",
+      "truths": {
+        "metric": {
+          "value": 30581,
+          "fact": "The city of Keene, New Hampshire set the record in 2013."
+        }
+      }
+    },
+    {
+      "id": "candycorn",
+      "truths": {
+        "metric": {
+          "value": 9000000000,
+          "fact": "That is about 35 million pounds of it."
+        }
+      }
+    },
+    {
+      "id": "towerpoppies",
+      "truths": {
+        "metric": {
+          "value": 888246,
+          "fact": "Each one stood for a British or Commonwealth service member who died."
+        }
+      }
+    },
+    {
+      "id": "tombsteps",
+      "truths": {
+        "metric": {
+          "value": 21,
+          "fact": "The number honors the 21-gun salute."
+        }
+      }
+    },
+    {
+      "id": "heaviestturkey",
+      "truths": {
+        "metric": {
+          "value": 39.09,
+          "fact": "The turkey was named Tyson."
+        },
+        "us": {
+          "value": 86.18,
+          "fact": "The turkey was named Tyson."
+        }
+      }
+    },
+    {
+      "id": "thanksgivingturkeys",
+      "truths": {
+        "metric": {
+          "value": 30000000,
+          "fact": "That estimate came from the National Turkey Federation."
+        }
+      }
+    },
+    {
+      "id": "rocktreelights",
+      "truths": {
+        "metric": {
+          "value": 50000,
+          "fact": "They hang on about five miles of wire."
+        }
+      }
+    },
+    {
+      "id": "homealone",
+      "truths": {
+        "metric": {
+          "value": 476700000,
+          "fact": "Kevin was eight years old."
+        }
+      }
+    },
+    {
+      "id": "noradvolunteers",
+      "truths": {
+        "metric": {
+          "value": 1100,
+          "fact": "The tradition began in 1955."
         }
       }
     }

@@ -151,6 +151,19 @@ export const CalendarSchema = z.object({
 });
 export type CalendarBank = z.infer<typeof CalendarSchema>;
 
+/** data/holidays.json: questions reserved for a date. They join that day's puzzle, scheduled or replayed. */
+export const HolidayBankSchema = z.object({
+  schemaVersion: z.literal(1),
+  holidays: z.array(
+    z.object({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      name: z.string().min(1),
+      questions: z.array(z.string()).min(1),
+    }),
+  ),
+});
+export type HolidayBank = z.infer<typeof HolidayBankSchema>;
+
 /** data/scoring.json: the score bank. */
 export const ScoringBankSchema = z.object({
   schemaVersion: z.literal(1),
